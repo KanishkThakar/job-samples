@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Electric Air&#x27;s Schedule Service buttons on /repairs go nowhere · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Electric Air: dead booking buttons on two service pages, and an install crew scheduler with an independent validator that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Electric Air</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Electric Air</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Install crew scheduler · sample for Electric Air</div>
+  <h1>On your repairs page, <em>Schedule Service</em> doesn't do anything.</h1>
+  <p class="lede">Every “Schedule Service” button on electricair.io/repairs links to <code>#booking</code>, and that page has no element with that id, so a click changes the URL and nothing else. Two buttons on /ac-install have the same problem. The fix is one attribute per page. Below it is the scheduler my email proposed: crews, skills, permits and equipment dates in, a weekly plan out, and a validator that rejects any plan that breaks a rule.</p>
+  <div class="btns"><a class="btn" href="#tool">Build this week&#x27;s schedule</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>Anchor links with nothing to land on.</h2>
+  <div><p>On 11 Dec 2026 I clicked each button in a browser and recorded what moved. On <code>/repairs</code> the booking form is on the page twice, inside sections with ids <code>hero</code> and <code>cta</code>,
+but the buttons point at <code>#booking</code>. On <code>/ac-install</code>, “Get Started” works because that page does have an element with id <code>booking</code>, which is why this looks like a copy-paste between templates.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Button</th><th>Links to</th><th>Target exists?</th><th>On click</th></tr><tr><td>/repairs</td><td>Schedule Service (4 visible, 16 links in all)</td><td>#booking</td><td><span class="pill bad">no</span></td><td>URL changes, page doesn't move</td></tr><tr><td>/ac-install</td><td>Start My Assessment</td><td>#calculator</td><td><span class="pill bad">no</span></td><td>nothing</td></tr><tr><td>/ac-install</td><td>Why Use This</td><td>#why-assessment</td><td><span class="pill bad">no</span></td><td>nothing</td></tr><tr><td>/ac-install</td><td>Get Started</td><td>#booking</td><td><span class="pill good">yes</span></td><td>works</td></tr></table></div>
+  <pre><span class="c"># reproduce (server HTML)</span>
+curl -s https://www.electricair.io/repairs    | grep -c 'href="#booking"'     <span class="c"># 16</span>
+curl -s https://www.electricair.io/repairs    | grep -c 'id="booking"'        <span class="c"># 0</span>
+curl -s https://www.electricair.io/ac-install | grep -c 'id="calculator"'     <span class="c"># 0</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Give the target an id, or point the button at one that exists.</h2>
+  <div><p>The site is Next.js on Vercel. On the repairs page, put the id on the section that holds the booking form, for example the closing call-to-action:</p>
+<pre>&lt;section id="cta"&gt;   →   &lt;section id="booking"&gt;      <span class="c">// or change the 16 links to href="#cta"</span></pre>
+<p>On /ac-install, either add <code>id="calculator"</code> and <code>id="why-assessment"</code> to the sections those buttons describe, or remove the buttons if the calculator was taken out. A small test that fails when any <code>href="#x"</code> has no matching <code>id="x"</code> on the same page would catch this on the next template change.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Who installs what, and when, without breaking a rule?</h2>
+  <div style="margin-bottom:16px"><p>Your launch is about getting heat pumps into homes faster and cheaper, and much of that cost sits in scheduling: the right crew, after the permit, once the equipment is on site.
+This is a working miniature: ten jobs, three crews with different skills and days off, permit and delivery dates, multi-day jobs and home zones. A branch-and-bound search schedules as much priority as fits in the week,
+then keeps crews in their own zone where it can. A separate validator, sharing no code with the search, re-checks every rule. Edit the plan by hand to see it reject one.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Look at the jobs and crews</summary><div id="ea-jobs" style="margin-top:10px"></div>
+<p class="small">Crew A: heat pump, electrical, ductwork (North). Crew B: heat pump, mini-split (South), off Wednesday. Crew C: heat pump, ductwork, mini-split (East), off Friday.</p></details>
+<div class="row" style="margin-bottom:10px"><button class="btn" id="ea-solve">Build the schedule</button></div>
+<div id="ea-out"></div>
+<div class="label" style="margin-top:16px">The plan as data: edit a crew or a day, then validate</div>
+<textarea id="ea-ta" spellcheck="false" style="min-height:140px"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="ea-check">Validate my edited plan</button></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The jobs, crews and dates are invented, and the search is a small branch-and-bound in JavaScript, which is fine for ten jobs and one week. The version in my email uses OR-Tools CP-SAT
+for real volumes, adds drive times between addresses, inspection slots, two-crew jobs and customer time windows, and keeps the validator separate so a solver change can never ship a schedule that breaks a rule.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I've built this shape of tool before, for exams.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A CP-SAT scheduler with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with a React front end and an independent validator that checks every timetable.</div></div><div class="card"><h3>Operations</h3><div class="small">As Head of Operations at Go Shoonya I ran operations control and commercial execution.</div></div><div class="card"><h3>Benchmarks</h3><div class="small">I ran an 11-model benchmark in Thermal Comfort Forecasting, which is close to your world: temperature and comfort over time.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want the buttons fixed and the scheduler on real jobs?</h2>
+  <p>Happy to send the anchor fix first, then build the CP-SAT version against a real week of installs as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Electric Air%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/electric-air">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Electric Air. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Electric Air.</div></footer>
+<script src="sched.js"></script>
+<script>
+
+</script>
+</body>
+</html>
