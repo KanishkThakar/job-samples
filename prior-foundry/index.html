@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>One of Prior Foundry&#x27;s three sitemap URLs is the 404 page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Prior Foundry: a sitemap that lists the 404 page, and a program evidence test set with citation checks that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Prior Foundry</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Prior Foundry</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Program evidence test set · sample for Prior Foundry</div>
+  <h1>Your sitemap has three URLs, and one of them is <em>the 404 page</em>.</h1>
+  <p class="lede">priorfoundry.com/sitemap.xml lists the home page, the privacy page and <code>/404</code>, which answers 404. It's a small thing, and a two-minute fix in Framer. Below it is the test set my email proposed: questions about program reports, the correct answer and source passage for each, and a script that scores answers and checks that every citation really supports its answer.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an assistant release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>A sitemap entry that tells crawlers about a page that doesn't exist.</h2>
+  <div><p>On 11 Dec 2026, <code>robots.txt</code> pointed to <code>https://priorfoundry.com/sitemap.xml</code>, which lists three URLs. The site is built with Framer.
+Requesting <code>/404</code> returns status 404 with the title “Prior Foundry”, the same title as the home page. Search consoles report sitemap URLs that return 404 as errors, and the entry adds nothing.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL in sitemap.xml</th><th>Status</th><th>Title</th></tr><tr><td>https://priorfoundry.com/</td><td><span class="pill good">200</span></td><td>Prior Foundry</td></tr><tr><td>https://priorfoundry.com/404</td><td><span class="pill bad">404</span></td><td>Prior Foundry</td></tr><tr><td>https://priorfoundry.com/privacy</td><td><span class="pill good">200</span></td><td>Prior Foundry</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://priorfoundry.com/sitemap.xml | grep -o "<loc>[^<]*"
+curl -s -o /dev/null -w "%{http_code}\n" https://priorfoundry.com/404     <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Exclude the 404 page from search in Framer.</h2>
+  <div><p>In Framer, open the 404 page's settings and turn on the option that excludes it from search engines, then publish and check that <code>/404</code> is gone from <code>/sitemap.xml</code>.
+While there, all three pages share the title “Prior Foundry”; giving the home and privacy pages their own titles (for example “Prior Foundry: measuring government programs” and “Privacy · Prior Foundry”) would make them distinct in search results and browser tabs.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Is every answer right, and does its citation actually say so?</h2>
+  <div style="margin-bottom:16px"><p>Your page says Prior Foundry helps governments measure performance and evaluate outcomes. For a policy team, an answer without a source it can open is not an answer.
+This miniature uses two fictional program reports split into nine passages and six questions, including the hard kinds: a figure contradicted by an earlier draft, an answer that has to be computed from two numbers,
+and a question the report can't answer yet. Each answer is scored, the citation is checked against the gold passage, and a support check reads the cited passage to confirm it contains the answer (or the numbers it was computed from).</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Look at the nine passages</summary><div id="pf-corpus" style="margin-top:10px"></div></details>
+<div id="pf-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The reports are invented and short, and the support check is a simple rule (numbers present, or computable from two numbers in the passage), not a reader. The real version would use public grant and program reports,
+questions written with your policy users, two reviewers per gold answer, and the same three scores on every release, with unsupported citations treated as failures even when the answer is right.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. My research is built on answers that point back to their source.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked evidence</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers, with reproducible analysis.</div></div><div class="card"><h3>Extraction with review</h3><div class="small">My research on open-source LLMs for takeover documents (in progress) uses source-linked extraction and evidence review.</div></div><div class="card"><h3>Finance and operations</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on real program reports?</h2>
+  <p>Happy to build the evidence test set from public grant and program reports as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Prior Foundry%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/prior-foundry">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Prior Foundry. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Prior Foundry.</div></footer>
+<script src="../assets/scorer.js"></script><script src="evidence.js"></script>
+<script>
+
+</script>
+</body>
+</html>
