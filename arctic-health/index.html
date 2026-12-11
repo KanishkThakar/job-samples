@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>16 of Arctic Health&#x27;s state credentialing guides link to dead government pages · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Arctic Health: dead state board and Medicaid links in the credentialing guides, and a payer portal regression suite that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pform{border:1px solid #cfd8e3;border-radius:10px;background:#fbfdff;padding:12px}.pform .ph{font-weight:700;color:#24507a;margin-bottom:8px}.pform label{display:grid;grid-template-columns:200px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:14px}.pform input[type=checkbox]{width:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Arctic Health</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Arctic Health</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Payer portal test suite · sample for Arctic Health</div>
+  <h1>Sixteen of your state guides send providers to a <em>dead government page</em>.</h1>
+  <p class="lede">Your 51 state credentialing guides have 103 outbound links to medical boards and Medicaid programs. At least 16 are dead: 13 return 404 and 3 point at hosts that don't resolve. State sites move pages often, so this needs a scheduled check, which I wrote. Below that is the suite my email proposed: a payer form that changes between versions, two filling agents, and a field-by-field check against the source record.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the portal suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>One dead link in each of these 16 guides.</h2>
+  <div><p>On 11 Dec 2026 I collected every outbound link on <code>arctic.health/credentialing/&lt;state&gt;</code> for all 51 guides and checked each one three ways (Python, curl and Node, all with a normal browser user agent),
+plus DNS on two public resolvers. I list a link only if every check agreed it is gone. 39 more links could not be checked automatically (timeouts, TLS errors or bot protection answering 403), so the true number may be higher.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Guide</th><th>Link text</th><th>Target</th><th>Result</th></tr><tr><td><a href="https://arctic.health/credentialing/connecticut">/credentialing/connecticut</a></td><td>Connecticut Medical Examining Board</td><td><code style="word-break:break-all">portal.ct.gov/DPH/Practitioner-Licensing--Investigations/DPH-Practitioner-Licensing/Medical-Examining-Board</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/district-of-columbia">/credentialing/district-of-columbia</a></td><td>DC Medicaid</td><td><code style="word-break:break-all">dhcf.dc.gov/service/provider-information</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/georgia">/credentialing/georgia</a></td><td>Georgia Composite Medical Board</td><td><code style="word-break:break-all">gcmb.georgia.gov</code></td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td><a href="https://arctic.health/credentialing/idaho">/credentialing/idaho</a></td><td>Idaho Medicaid</td><td><code style="word-break:break-all">healthandwelfare.idaho.gov/providers/medicaid</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/illinois">/credentialing/illinois</a></td><td>Illinois IDFPR, Medical</td><td><code style="word-break:break-all">idfpr.illinois.gov/profs/med.asp</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/iowa">/credentialing/iowa</a></td><td>Iowa Medicaid</td><td><code style="word-break:break-all">medicaid.iowa.gov/providers/provider-information</code></td><td><span class="pill bad">no address record</span></td></tr><tr><td><a href="https://arctic.health/credentialing/maine">/credentialing/maine</a></td><td>Maine Medicaid (MaineCare)</td><td><code style="word-break:break-all">www.maine.gov/dhhs/ofi/programs-services/medicaid</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/north-carolina">/credentialing/north-carolina</a></td><td>NC Medicaid</td><td><code style="word-break:break-all">www.ncdhhs.gov/divisions/health-benefits/nc-medicaid-direct/providers</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/oregon">/credentialing/oregon</a></td><td>Oregon Health Plan</td><td><code style="word-break:break-all">www.oregon.gov/oha/HSD/OHP/Pages/Provider-Enrollment.aspx</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/south-dakota">/credentialing/south-dakota</a></td><td>South Dakota Board of Medical and Osteopathic Examiners</td><td><code style="word-break:break-all">doh.sd.gov/boards/medicine</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/tennessee">/credentialing/tennessee</a></td><td>Tennessee Board of Medical Examiners</td><td><code style="word-break:break-all">www.tn.gov/health/health-program-areas/health-professional-boards/bme-board.html</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/texas">/credentialing/texas</a></td><td>Texas Medicaid</td><td><code style="word-break:break-all">www.tmhp.com/programs/medicaid</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/utah">/credentialing/utah</a></td><td>Utah Medicaid</td><td><code style="word-break:break-all">medicaid.utah.gov/provider-information/</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/washington">/credentialing/washington</a></td><td>Washington Apple Health</td><td><code style="word-break:break-all">www.hca.wa.gov/billers-providers-partners/apple-health-medicaid-providers</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/west-virginia">/credentialing/west-virginia</a></td><td>West Virginia Medicaid</td><td><code style="word-break:break-all">dhhr.wv.gov/bms/provider/Pages/default.aspx</code></td><td><span class="pill bad">404</span></td></tr><tr><td><a href="https://arctic.health/credentialing/wyoming">/credentialing/wyoming</a></td><td>Wyoming Board of Medicine</td><td><code style="word-break:break-all">wyomingboard.state.wy.us</code></td><td><span class="pill bad">NXDOMAIN</span></td></tr></table></div>
+  <pre><span class="c"># reproduce two of them</span>
+curl -sL -o /dev/null -w "%{http_code}\n" https://www.tmhp.com/programs/medicaid      <span class="c"># 404</span>
+dig +short gcmb.georgia.gov                                                        <span class="c"># nothing (NXDOMAIN)</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Replace the sixteen links, then check them every week.</h2>
+  <div><p>The boards and Medicaid programs behind these links still exist; their pages most likely moved when the agencies reorganised their sites. So each fix is finding the current page and changing one line in the guide.
+I'd rather not guess sixteen replacement URLs here; that is a short task to do carefully with the state sites open.</p>
+<p>To keep it from drifting again, <code>fix/check-guide-links.mjs</code> (Node 18+, no dependencies) crawls the guide index, checks DNS and status for every outbound link, and lists anything that is gone, separating real failures from links it couldn't check.
+Run weekly in CI, it opens an issue before a provider finds the dead link.</p>
+<pre>node check-guide-links.mjs https://arctic.health/credentialing/
+<span class="c"># 51 guide pages, 103 outbound links</span>
+<span class="c"># BROKEN 404  https://www.tmhp.com/programs/medicaid  (on: texas)</span>
+<span class="c"># ...</span></pre></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What changes when the payer updates its form?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says your browser agents learn to navigate payer portals. Portals change on their own schedule, and the dangerous change is the one that still lets the form submit.
+This miniature has one fake payer's enrollment form in two versions. December renames two fields, adds a required CAQH ID, switches the date format, renames two specialty options, accepts PDF only, and now defaults “accepting new patients” to yes.
+Two agents fill it for three synthetic providers, and every submission is read back and compared with the source record, field by field and upload by upload.</p></div>
+  <div class="tool"><div class="grid2"><div><div class="row" style="margin-bottom:8px"><label class="small">Form version <select id="ar-ver" style="width:auto"><option>Oct 2026</option><option>Dec 2026</option></select></label></div><div id="ar-form"></div></div>
+<div><div class="label">Source records</div><div id="ar-providers"></div></div></div>
+<div class="row" style="margin-top:16px"><button class="btn" id="ar-go">Run all 12 submissions</button></div>
+<div id="ar-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The payer, form and providers are invented, and the agents are short scripts, not Arctic's. The real version would be Playwright replicas of the payer flows you file most often,
+kept up to date from recorded sessions, with these same read-back checks run on every agent release, and an alert when a live portal's form no longer matches its replica.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I build browser agents and I check what they actually submit.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Browser agents with approvals</h3><div class="small">I built Human Graph, an agent that runs browser workflows in Playwright with action-bound approvals.</div></div><div class="card"><h3>Evidence for review</h3><div class="small">My NyayaLens pipelines keep evidence for human review, so a person can see why a value was filled.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients, on FastAPI and Next.js with response validation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want the links fixed and the portals under test?</h2>
+  <p>Happy to research and fix the sixteen links first, then build Playwright replicas of your busiest payer flows as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arctic Health%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arctic-health">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arctic Health. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arctic Health.</div></footer>
+<script src="portal.js"></script>
+<script>
+
+</script>
+</body>
+</html>
