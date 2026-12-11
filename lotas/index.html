@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>lotas.ai is a contact card, and every path redirects to it · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Lotas: what visitors and search engines see on lotas.ai, and a data analysis benchmark that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Lotas</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Lotas</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Data analysis benchmark · sample for Lotas</div>
+  <h1>Someone clicking through from your launch finds a <em>contact card</em>, not the IDE.</h1>
+  <p class="lede">Every path on www.lotas.ai, including <code>/download</code>, <code>/docs</code> and <code>/pricing</code>, answers with a temporary redirect to a page titled “Contact Us - Lotas AI”. That may be deliberate while the site is rebuilt, so I'll keep this short. Below it is the benchmark my email proposed: analysis tasks on small datasets, the correct answer and conclusion for each, and a script that scores assistant releases.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an assistant release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>One page, and nothing on it says what Lotas does.</h2>
+  <div><p>On 11 Dec 2026 the home page's title was “Contact Us - Lotas AI”, its description “Get in touch with the Lotas team.”, and its content three email addresses.
+Your YC launch and company page both link to www.lotas.ai, so that is what a reader who wants to try “Cursor for Data Science” lands on. Any other path, real or made up, answers <b>307</b> to the home page.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 11 Dec 2026</th><th>Result</th></tr><tr><td><code>https://www.lotas.ai/</code></td><td>200 · title “Contact Us - Lotas AI” · description “Get in touch with the Lotas team.”</td></tr><tr><td><code>/download</code>, <code>/docs</code>, <code>/pricing</code>, <code>/blog</code></td><td>307 → https://www.lotas.ai/</td></tr><tr><td>A made-up path</td><td>307 → https://www.lotas.ai/ (no 404)</td></tr><tr><td>Linked from</td><td>YC launch “Cursor for Data Science” and the YC company page</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://www.lotas.ai/download | grep -i -E "^(HTTP|location)"     <span class="c"># 307, location: https://www.lotas.ai/</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Even a holding page can say what the product is.</h2>
+  <div><p>If the contact page is intentional for now, two lines would still tell visitors and search results what Lotas is:</p>
+<pre>&lt;title&gt;Lotas: an AI IDE for data science in R and Python&lt;/title&gt;
+&lt;meta name="description" content="Lotas reads and writes code, runs analyses and interprets
+  output across R and Python. Contact the founders for access."&gt;</pre>
+<p>and unknown paths could return 404 instead of a temporary redirect, so search engines don't keep old URLs alive as duplicates of the home page.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Are the analyses right, and are the conclusions right?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says the Lotas IDE can run analyses and interpret textual or visual output across R and Python. Data scientists will trust it when both the numbers and the reading of them are right.
+This miniature has small seeded datasets (shown below) and six tasks: a join that must keep unmatched rows, a median, a regression slope, a time-split forecast error, reading a scatter plot,
+and an A/B result where the overall number points the wrong way (Simpson's paradox). The gold answers are computed in your browser from the same data. Paste an assistant's answers to score them.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Look at the datasets</summary><div id="lt-data" style="margin-top:10px"></div></details>
+<div id="lt-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The data is generated and small, and the assistant answers are synthetic. The real benchmark would give each task to the assistant inside Lotas in both R and Python, check the code it runs
+as well as the final answer, include plots it has to read from images, and grade written conclusions with a rubric reviewed by a person.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. Evaluation mistakes are the ones I look for first.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A benchmark with honest splits</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark with chronological evaluation.</div></div><div class="card"><h3>Testing on data the model hasn&#x27;t seen</h3><div class="small">I co-authored LeafScope, which tested image classifiers on external data (99.41% internal, 17.51% external).</div></div><div class="card"><h3>The stack</h3><div class="small">Python, SQL, PyTorch, TensorFlow / Keras and Hugging Face; React and FastAPI for tools around them.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this benchmark run against the IDE?</h2>
+  <p>Happy to build the R and Python version of this benchmark as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Lotas%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lotas">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Lotas. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Lotas.</div></footer>
+<script src="../assets/scorer.js"></script><script src="bench.js"></script>
+<script>
+
+</script>
+</body>
+</html>
