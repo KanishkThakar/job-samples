@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Three of Docura&#x27;s blog links lead to a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Docura Health: three broken in-article blog links, and a record review chronology test set that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.pg{border:1px solid #d9d6cc;background:#fffdf7;padding:10px;font:12.5px/1.45 ui-monospace,Menlo,monospace;min-height:110px;position:relative}.pg .pn{font:600 11px var(--sans);color:#8a7f66;margin-bottom:4px}.pg.hand{font:16px/1.35 'Bradley Hand','Segoe Print','Comic Sans MS',cursive;color:#23408e}.pg.fax{background:#f2f1ec;color:#555}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Docura Health</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Docura Health</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Record review test set · sample for Docura Health</div>
+  <h1>Three links inside your blog posts lead to <em>404 pages</em>.</h1>
+  <p class="lede">Each one points at <code>blog-&lt;slug&gt;.html</code>, an older file-style address, while the articles now live at <code>/blog/&lt;slug&gt;</code>. I checked every page in your sitemap and these are the only three. Below that is the test set my email proposed: a records bundle, the correct chronology with page cites, and a script that scores every release.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a chronology release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>Relative .html links that resolve under /blog/blog-…</h2>
+  <div><p>On 11 Dec 2026 I fetched all 22 URLs in <code>docurahealth.com/sitemap.xml</code> and followed every internal link on them (25 distinct). Three return 404.
+Each is written as <code>href="blog-claim-handoff-tax.html"</code>, which a browser resolves relative to the current post, giving <code>/blog/blog-claim-handoff-tax.html</code>.
+The articles exist, one segment up and without the extension.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>On the post</th><th>Link text</th><th>Goes to (404)</th><th>The article is at (200)</th></tr><tr><td>/blog/claim-file-context-problem</td><td>claim handoff problem</td><td>/blog/blog-claim-handoff-tax.html</td><td>/blog/claim-handoff-tax</td></tr><tr><td>/blog/sibtf-reform-sb171</td><td>Why QME Reports Get Delayed</td><td>/blog/blog-why-qme-reports-get-delayed.html</td><td>/blog/why-qme-reports-get-delayed</td></tr><tr><td>/blog/sensitive-claims-data-ai</td><td>HIPAA Compliance in the Age of AI</td><td>/blog/blog-hipaa-compliance-ai.html</td><td>/blog/hipaa-compliance-ai</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://docurahealth.com/blog/claim-file-context-problem | grep -o 'href="blog-[^"]*"'
+curl -sI https://docurahealth.com/blog/blog-claim-handoff-tax.html | head -1     <span class="c"># HTTP/2 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Fix the three hrefs, and catch any old links with one redirect.</h2>
+  <div><p>In the three posts, change the links to root-relative paths:</p>
+<pre>href="blog-claim-handoff-tax.html"           →  href="/blog/claim-handoff-tax"
+href="blog-why-qme-reports-get-delayed.html" →  href="/blog/why-qme-reports-get-delayed"
+href="blog-hipaa-compliance-ai.html"         →  href="/blog/hipaa-compliance-ai"</pre>
+<p>The site is Next.js on Vercel, so a redirect in <code>next.config.js</code> also catches the old style if it was ever shared (test it locally before deploying):</p>
+<pre>async redirects() {
+  return [
+    { source: "/blog/blog-:slug([a-z0-9-]+).html", destination: "/blog/:slug", permanent: true },
+  ];
+}</pre></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Is every entry there once, with the right date and page?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says some QME cases run to tens of thousands of pages. A chronology entry with the wrong date or page cite can undo a report, so the test set grades exactly that.
+This miniature has a 12-page bundle with the usual traps: a fax cover, a handwritten PT note, an MRI report re-faxed as a duplicate, a billing page that is not a clinical event,
+and a final report that repeats the injury date. The gold chronology has eight entries. The scorer matches any release's entries to it and reports misses, duplicates, wrong dates and wrong page cites.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Look at the 12-page bundle and the gold chronology</summary><div id="dc-pages" class="pages" style="margin-top:10px"></div><div id="dc-gold" style="margin-top:12px"></div></details>
+<div class="tabs" id="dc-tabs"></div>
+<div class="label">Chronology being scored (a JSON array of entries: date, provider, finding, pages)</div>
+<textarea id="dc-ta" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" id="dc-go">Score this chronology</button></div>
+<div id="dc-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The bundle is invented and text-only, so it tests the logic of a chronology, not OCR on real scans. The matching rules (same date and provider, key finding present, exact page set) are simple on purpose.
+The real version would use de-identified bundles with real scans and handwriting, Bates-numbered pages, and expected entries checked by two reviewers, and would run on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. My document work keeps the page a claim came from.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>OCR that keeps its evidence</h3><div class="small">I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep visual evidence for human review.</div></div><div class="card"><h3>Source-linked records at scale</h3><div class="small">My research on earnings adjustments keeps 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Shipping for clients</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI and Next.js, with response validation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want the links fixed and a real bundle under test?</h2>
+  <p>Happy to send the three link changes first, then build this test set from de-identified record bundles as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Docura Health%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/docura">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Docura Health. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Docura Health.</div></footer>
+<script src="chrono.js"></script>
+<script>
+
+</script>
+</body>
+</html>
