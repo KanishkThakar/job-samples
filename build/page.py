@@ -1,0 +1,84 @@
+"""Render one job-sample page from a spec dict. Usage: from page import render; render(spec) -> html string."""
+import html
+
+E = html.escape
+EMAIL = "kanishkthakar15@gmail.com"
+GITHUB = "https://github.com/KanishkThakar"
+PORTFOLIO = "https://kanishk-thakar-portfolio.vercel.app"
+REPO = "https://github.com/KanishkThakar/job-samples"
+
+
+def render(s):
+    checked = s["checked"]  # e.g. "11 Dec 2026"
+    rows = "".join(
+        "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in s["finding"].get("rows", [])
+    )
+    heads = "".join(f"<th>{E(h)}</th>" for h in s["finding"].get("heads", []))
+    table = f'<div class="tablewrap" style="margin-top:16px"><table><tr>{heads}</tr>{rows}</table></div>' if rows else ""
+    why = "".join(f'<div class="card"><h3>{E(t)}</h3><div class="small">{b}</div></div>' for t, b in s["why"])
+    scripts = "".join(f'<script src="../assets/{x}"></script>' for x in s.get("assets", ["scorer.js"]))
+    scripts += "".join(f'<script src="{x}"></script>' for x in s.get("local_js", []))
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{E(s['title'])} · a job sample by Kanishk Thakar</title>
+<meta name="description" content="{E(s['description'])}">
+<link rel="stylesheet" href="../assets/style.css">
+{('<style>' + s['css'] + '</style>') if s.get('css') else ''}
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for {E(s['company'])}</b> · by Kanishk Thakar</span><span>Not made by or affiliated with {E(s['company'])}</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">{E(s['kicker'])}</div>
+  <h1>{s['h1']}</h1>
+  <p class="lede">{s['lede']}</p>
+  <div class="btns"><a class="btn" href="#tool">{E(s['tool']['button'])}</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked {E(checked)}</div>
+  <h2>{s['finding']['h2']}</h2>
+  <div>{s['finding']['body']}</div>
+  {table}
+  {s['finding'].get('after', '')}
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>{s['fix']['h2']}</h2>
+  <div>{s['fix']['body']}</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>{s['tool']['h2']}</h2>
+  <div style="margin-bottom:16px">{s['tool']['intro']}</div>
+  <div class="tool">{s['tool']['html']}</div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> {s['tool']['limits']}</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>{s.get('why_h2', 'Why I would be useful here')}</h2>
+  <p class="lede" style="font-size:17px">{s['why_lede']}</p>
+  <div class="grid2" style="margin-top:16px">{why}</div>
+</section>
+
+<section id="next">
+  <h2>{s['cta_h2']}</h2>
+  <p>{s['cta']}</p>
+  <div class="btns"><a class="btn" href="mailto:{EMAIL}?subject={E(s['company'])}%20job%20sample">{EMAIL}</a><a class="btn ghost" href="{REPO}/tree/main/{E(s['slug'])}">This page's code</a><a class="btn ghost" href="{PORTFOLIO}">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for {E(s['company'])}. Site checks were run on {E(checked)}; the sites may have changed since. {s.get('footer', '')} All test data on this page is synthetic. Not affiliated with {E(s['company'])}.</div></footer>
+{scripts}
+<script>
+{s['tool']['js']}
+</script>
+</body>
+</html>
+"""

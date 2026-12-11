@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cyberdesk&#x27;s sitemap points at a vercel.app deployment · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cyberdesk: a sitemap fix and a popup and UI drift regression suite that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+#cd-app .win{max-width:560px;border:2px solid #7a7f8c;background:#e9e7e1;border-radius:4px;font:13px Tahoma,Verdana,Segoe UI,sans-serif;position:relative;color:#111}
+#cd-app .wtitle{display:flex;justify-content:space-between;background:linear-gradient(90deg,#1d3f8f,#5a7fd0);color:#fff;padding:4px 8px;font-weight:bold}
+#cd-app .wbody{padding:14px;min-height:250px}
+#cd-app .wform label{display:grid;grid-template-columns:130px 1fr;align-items:center;margin:6px 0}
+#cd-app .wform input{font:13px Tahoma,Verdana,sans-serif;padding:4px 6px;border:1px solid #8a8f9a;border-radius:0;background:#fff;width:100%}
+#cd-app .wbtns{display:flex;gap:8px;margin-top:12px}
+#cd-app .wbtns button{font:13px Tahoma,sans-serif;padding:5px 16px;background:#f4f3ef;border:1px solid #6b6f78;box-shadow:inset -1px -1px #9a9ea8;cursor:pointer;width:120px}
+#cd-app .loading{padding:40px 0;text-align:center;color:#555}
+#cd-app .modal{position:absolute;inset:0;background:rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
+#cd-app .dlg{background:#e9e7e1;border:2px solid #7a7f8c;width:280px;box-shadow:4px 4px 0 rgba(0,0,0,.25)}
+#cd-app .dbody{padding:14px;text-align:center}#cd-app .dbody button{margin-top:10px;padding:4px 22px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cyberdesk</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cyberdesk</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Popup and UI drift test suite · sample for Cyberdesk</div>
+  <h1>Your sitemap sends crawlers to a <em>one-off vercel.app build</em>, not cyberdesk.io.</h1>
+  <p class="lede">The robots.txt on cyberdesk.io names a sitemap on <code>cyberdesk-ima9kz3v2-cyberdesk.vercel.app</code>, and all 13 URLs inside it are on that host, which answers with <code>noindex</code>. The fix is likely one line. Below it is the test suite my email proposed: a small fake legacy app with injected popups, moved buttons, slow loads and swapped fields, two replay bots, and a report of which runs finished and which saved wrong data.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the drift suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>Zero of the 13 sitemap URLs are on your domain.</h2>
+  <div><p>I fetched <code>https://www.cyberdesk.io/robots.txt</code>. Its last line is
+<code>Sitemap: https://cyberdesk-ima9kz3v2-cyberdesk.vercel.app/sitemap.xml</code>. That sitemap lists your home page, /security, /changelog, /blog and every blog post, all on the same <code>vercel.app</code> host.
+That host answers 200 with the header <code>X-Robots-Tag: noindex</code>.</p>
+<p>So the one file that tells search engines which pages exist lists none on cyberdesk.io, and the pages it does list say “do not index me”. New blog posts such as
+the AP invoice and mortgage review guides have to be found through links instead. The <code>lastmod</code> on the main pages is 2026-12-08, so the sitemap is regenerated on each deploy, with the deployment's own address.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 11 Dec 2026</th><th>www.cyberdesk.io</th><th>cyberdesk-ima9kz3v2-cyberdesk.vercel.app</th></tr><tr><td>robots.txt <code>Sitemap:</code> line</td><td>points to the vercel.app host</td><td>-</td></tr><tr><td>URLs listed in sitemap.xml</td><td><span class="pill bad">0 of 13</span></td><td>13 of 13</td></tr><tr><td>Answers</td><td>200</td><td>200 with <code>X-Robots-Tag: noindex</code></td></tr><tr><td>Canonical tag on the home page</td><td>none</td><td>-</td></tr></table></div>
+  <pre><span class="c">$ node check-sitemap.mjs https://www.cyberdesk.io     # run 11 Dec 2026</span>
+FAIL robots.txt sitemap: https://cyberdesk-ima9kz3v2-cyberdesk.vercel.app/sitemap.xml
+FAIL 0 of 13 sitemap URLs are on www.cyberdesk.io
+     e.g. https://cyberdesk-ima9kz3v2-cyberdesk.vercel.app -> 200, x-robots-tag: noindex</pre>
+<p class="note">The script is in this page's folder on GitHub (<code>fix/check-sitemap.mjs</code>, Node 18+, no dependencies). It exits 1 on failure, so it can run in CI after each deploy.</p>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Build the sitemap from the production domain.</h2>
+  <div><p>The host name <code>cyberdesk-&lt;hash&gt;-cyberdesk.vercel.app</code> has the shape of Vercel's <code>VERCEL_URL</code> variable, which is the unique address of each deployment.
+The site is a Next.js app on Vercel, so my best guess is that <code>sitemap.ts</code> and <code>robots.ts</code> build their base URL from it. I can't see your code, so treat this as the likely cause, not a certainty.</p>
+<pre><span class="c">// lib/site.ts</span>
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL            <span class="c">// set to https://www.cyberdesk.io in Vercel</span>
+  ?? "https://www.cyberdesk.io";               <span class="c">// not VERCEL_URL: that changes on every deploy</span>
+
+<span class="c">// app/robots.ts</span>
+import { SITE_URL } from "@/lib/site";
+export default function robots() {
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: `${SITE_URL}/sitemap.xml` };
+}
+
+<span class="c">// app/sitemap.ts: same import, then url: `${SITE_URL}/blog/${post.slug}` for every entry</span>
+
+<span class="c">// app/layout.tsx: resolve relative metadata URLs against the real domain</span>
+export const metadata = { metadataBase: new URL(SITE_URL) };
+<span class="c">// then give each page its own canonical in that page's metadata, e.g. alternates: { canonical: "/security" }</span></pre>
+<p>After the deploy, <code>node check-sitemap.mjs https://www.cyberdesk.io</code> should print <code>ok</code> on both lines, and it is worth resubmitting the sitemap in Search Console.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What happens when the screen is not the one you memorized?</h2>
+  <div style="margin-bottom:16px"><p>Your launch post says the agent follows memorized steps and falls back to computer-use models during <i>expected</i> popups. The cases worth testing on purpose are the unexpected ones.
+This is a working miniature of the suite I proposed. <b>ClaimDesk</b> is a fake legacy claims form. The suite opens it six ways (no drift, an unexpected popup, Save and Clear swapped,
+two fields swapped, a slow load, a renamed label) and runs two bots on each:</p>
+<ul><li><b>Memorized steps:</b> clicks and types at the screen positions recorded on the clean layout, like a replayed script.</li>
+<li><b>Label-anchored:</b> finds each field by its label, waits for it, closes the one popup it knows, and reads back the saved record.</li></ul>
+<p>Every run is graded on the record the app actually saved, not on whether the bot thinks it finished.</p></div>
+  <div class="tool"><div class="row" style="margin-bottom:12px"><button class="btn" id="cd-run">Run the full suite (12 runs, ~15 s)</button>
+<select id="cd-sc" style="width:auto"></select><button class="btn ghost" id="cd-run-one">Run this one slowly</button></div>
+<div class="note" id="cd-status" style="margin-bottom:10px">The app below is live: you can type in it, and pick a drift to see what changes.</div>
+<div id="cd-app"></div>
+<div id="cd-report" style="margin-top:16px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This is a browser replica, not Windows, and the bots are simple scripts, not your agent. The point is the grading: each run is judged on the saved record,
+so a run that 'finishes' with Date of birth in the Policy field counts as the worst outcome, not a pass. The paid-trial version would wrap a real legacy desktop app (or a WinForms replica)
+and drive your API with the same drift list, plus the cases your customers hit most.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I build agents that act on real screens, and I test them by what they change.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that click and type</h3><div class="small">I built Human Graph, a local agent that runs browser and file actions with Playwright and asks for approval on each action it takes.</div></div><div class="card"><h3>Shipping for clients</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients, including FastAPI, Next.js and Expo / React Native apps with response validation.</div></div><div class="card"><h3>Reading a site like a crawler</h3><div class="small">The sitemap issue above came from fetching robots.txt and the sitemap directly and checking every host, the same way the script on this page does.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want the sitemap fixed and the suite pointed at a real app?</h2>
+  <p>I'd be glad to do the sitemap change as a first small task, then build the paid-trial version of this suite around one of your customers' workflows.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cyberdesk%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cyberdesk">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cyberdesk. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cyberdesk.</div></footer>
+<script src="drift.js"></script>
+<script>
+
+</script>
+</body>
+</html>
