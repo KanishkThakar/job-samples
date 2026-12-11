@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wayco&#x27;s previous site still tells search engines it is the real one · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Wayco: an earlier site that still claims to be canonical, and a medical bill extraction test set that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.bill{border:1px solid #d9d6cc;background:#fffdf7;padding:10px 12px;margin-top:8px;font:12.5px/1.45 ui-monospace,Menlo,monospace}.bill table{font-size:12.5px;margin:6px 0}.bill td{padding:3px 8px;border-bottom:1px dashed #e6e2d6}.bf{color:#444}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Wayco</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Wayco</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Medical bill extraction test set · sample for Wayco</div>
+  <h1>Your earlier site still tells search engines <em>it</em> is the real Wayco.</h1>
+  <p class="lede">“Wayco AI | The future of med-legal case management” is live on wayco-ai.vercel.app and wayco-ai.kite.space, with a canonical tag, an allow-all robots.txt and a sitemap. wayco.ai has none of the three. Below that is the test set my email proposed: sample bills with the usual traps, the correct fields for each, and a script that scores every extractor release.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an extractor release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>The old site sends every “index me” signal. The new one sends none.</h2>
+  <div><p>On 11 Dec 2026 both old hosts answered 200 with the same page. It links to <code>cal.com/iqbol/law-firm-meeting</code> and to your YC company page, so it is your earlier site, not someone else's.
+Its canonical tag and <code>og:url</code> both say <code>https://wayco-ai.kite.space/</code>, its robots.txt allows everything, and its sitemap lists that address.
+wayco.ai, the site you link from YC today, has no canonical tag, and its <code>/robots.txt</code> and <code>/sitemap.xml</code> both return Vercel's 404 page.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 11 Dec 2026</th><th>wayco.ai</th><th>wayco-ai.kite.space</th><th>wayco-ai.vercel.app</th></tr><tr><td>Title</td><td>Wayco — Accident help made effortless</td><td>Wayco AI | The future of med-legal case management</td><td>same as kite.space</td></tr><tr><td>Canonical tag</td><td><span class="pill bad">none</span></td><td>itself</td><td>points to kite.space</td></tr><tr><td>robots.txt</td><td>404</td><td>200, Allow: /</td><td>200, same file</td></tr><tr><td>sitemap.xml</td><td>404</td><td>200, lists kite.space</td><td>200, same file</td></tr><tr><td>Noindex anywhere</td><td>no</td><td>no</td><td>no</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+for h in wayco.ai wayco-ai.kite.space wayco-ai.vercel.app; do
+  echo "$h  $(curl -s https://$h/ | grep -o 'rel="canonical" href="[^"]*"')"; done</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Retire the old copies and give wayco.ai its own signals.</h2>
+  <div><p>For the old site: unpublish it on Kite if you can, and in the Vercel project behind wayco-ai.vercel.app add one redirect (or delete the project):</p>
+<pre>{ "redirects": [ { "source": "/:path*", "destination": "https://wayco.ai/", "permanent": true } ] }</pre>
+<p>For wayco.ai, three small files or tags:</p>
+<pre><span class="c"># public/robots.txt</span>
+User-agent: *
+Allow: /
+Sitemap: https://wayco.ai/sitemap.xml
+
+<span class="c">&lt;!-- in the &lt;head&gt; of the home page --&gt;</span>
+&lt;link rel="canonical" href="https://wayco.ai/"&gt;</pre>
+<p>plus a <code>sitemap.xml</code> listing the public pages. If the old site can't be taken down quickly, changing its canonical to <code>https://wayco.ai/</code> is the next best step.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Are the charges and codes read right on every kind of bill?</h2>
+  <div style="margin-bottom:16px"><p>Your YC page describes “a unified data intelligence layer for medical treatment of legal cases”. That layer depends on what is read from each bill.
+These eight synthetic bills each carry one trap that causes real misreads: a page subtotal, a date range, a billing company on the letterhead, a CPT modifier, adjustments in parentheses,
+a day-first date, and a duplicate print. Each has the correct fields. Pick a release, or paste your extractor's output as JSON keyed by bill id.</p></div>
+  <div class="tool"><div id="wy-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All bills, providers, codes and amounts are invented for this page, and the two releases are synthetic. Text bills are easier than scans: the real version would use scanned and faxed pages,
+handwriting and multi-page PDFs, with each expected answer checked by two people, and would score your extractor per field per release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I build document pipelines that keep their evidence.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>OCR with evidence</h3><div class="small">I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV with FastAPI, keeping evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft on earnings adjustments keeps 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance in practice</h3><div class="small">I run finance at Soul Yatri as co-founder/CFO, so totals, balances and adjustments are daily work.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want the old site retired and real bills under test?</h2>
+  <p>Happy to send the redirect and robots changes first, then build this test set from de-identified bills as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Wayco%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/wayco">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Wayco. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wayco.</div></footer>
+<script src="../assets/scorer.js"></script><script src="bills.js"></script>
+<script>
+
+</script>
+</body>
+</html>
