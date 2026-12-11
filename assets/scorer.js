@@ -31,7 +31,7 @@
       case "num": {
         const a = parseNum(exp), b = parseNum(got); const tol = field.tol || 0;
         if (isNaN(a) && isNaN(b)) return { ok: true };
-        const ok = !isNaN(b) && Math.abs(a - b) <= tol + 1e-9; return { ok, why: ok ? "" : isNaN(b) ? "not a number" : `off by ${+(b - a).toFixed(4)}` };
+        const lim = field.tolPct ? Math.abs(a) * field.tolPct / 100 : tol; const ok = !isNaN(b) && Math.abs(a - b) <= lim + 1e-9; return { ok, why: ok ? "" : isNaN(b) ? "not a number" : `off by ${+(b - a).toFixed(4)}` };
       }
       case "date": { const ok = parseDate(exp) === parseDate(got); return { ok, why: ok ? "" : "different date" }; }
       case "set": {
