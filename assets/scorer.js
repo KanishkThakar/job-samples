@@ -38,6 +38,10 @@
         const A = asSet(exp), B = asSet(got); const miss = [...A].filter((x) => !B.has(x)), extra = [...B].filter((x) => !A.has(x));
         const ok = !miss.length && !extra.length; return { ok, why: ok ? "" : [miss.length ? "missing " + miss.join(", ") : "", extra.length ? "extra " + extra.join(", ") : ""].filter(Boolean).join("; ") };
       }
+      case "superset": {
+        const A = asSet(exp), B = asSet(got); const miss = [...A].filter((x) => !B.has(x));
+        return { ok: !miss.length, why: miss.length ? "missing " + miss.join(", ") : "" };
+      }
       case "bool": { const t = (x) => /^(true|yes|y|1)$/i.test(String(x).trim()); const ok = t(exp) === t(got); return { ok, why: ok ? "" : "flipped" }; }
       case "label": { const ok = normText(exp) === normText(got); return { ok, why: ok ? "" : "wrong label" }; }
       case "contains": { const ok = normText(got).includes(normText(exp)); return { ok, why: ok ? "" : "expected text not found" }; }
