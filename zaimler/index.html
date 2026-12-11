@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An explain API that makes graph-backed answers legible · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for zaimler&#x27;s Full Stack Engineer role: an explain API that returns every graph hop with its source, freshness and any inferred link, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for zaimler</b> · by Kanishk Thakar</span><span>Not made by or affiliated with zaimler</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Explain API for graph-backed answers · sample for zaimler</div>
+  <h1>Every answer from the graph should show <em>how it got there</em>.</h1>
+  <p class="lede">Pick a question an agent answered from a small context graph. The explain API returns the path it used, the source system and age of every fact, and which links were inferred rather than keyed, as one JSON payload and as a readable trace.</p>
+  <div class="btns"><a class="btn" href="#tool">Trace an answer</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on zaimler.ai.</h2>
+  <p>Before building the tool, I looked at zaimler.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.zaimler.ai/, title “zaimler | Operational Context Layer for Enterprise AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>31 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>28 of 28 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>28 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> none of the 31 URLs in <code>sitemap.xml</code> carries a <code>&lt;lastmod&gt;</code> date, so crawlers can't tell which posts changed. Most site builders can add it automatically.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the homepage banner's <code>/workshop</code> link redirects to <code>/lp/workshop</code>, which is <code>noindex, nofollow</code>. That's right for an ad landing page; if you also want people searching for the workshop to find it, it needs an indexable page.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Can a user see which hop to distrust?</h2>
+  <div style="margin-bottom:16px"><p>Your post says the hard part “isn't the CRUD. It's making genuinely complex system behavior legible and fast for the people using it”, and asks to “sharpen the APIs, tooling, and UI patterns so the platform stops needing explanation”. This is one small API for that. The graph is a synthetic insurer: a Zendesk ticket, two customer records joined by an inferred identity match (confidence 0.82) and a weaker competing match (0.41), policies, a claim, an adjuster, a broker and a loss-ratio metric. Move the staleness limit to change which facts are flagged as old. Raise the minimum confidence above 0.82 and the question about ticket #551 has no trustworthy path: the API says so instead of guessing.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:2;min-width:280px">Question <select id="zm-q"></select></label><label class="small" style="flex:1;min-width:180px">Stale after <b id="zm-stale-v"></b> h<input id="zm-stale" type="range" min="1" max="200" step="1" value="24" style="width:100%"></label><label class="small" style="flex:1;min-width:180px">Use links with confidence ≥ <b id="zm-min-v"></b><input id="zm-min" type="range" min="0" max="1" step="0.01" value="0" style="width:100%"></label></div><div class="grid2"><div id="zm-trace"></div><div><div class="label">The payload a UI would render</div><pre id="zm-json" style="max-height:420px;margin:0"></pre></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The graph is ten invented nodes with fixed ages, and the path search is a plain breadth-first search with confidence as a tie-breaker. A real version sits on your graph store, returns the query plan and the evidence row behind each hop, caches traces per answer, and needs a UI pattern that shows the one hop to distrust without making every answer look uncertain.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=zaimler%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zaimler">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for zaimler. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with zaimler.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

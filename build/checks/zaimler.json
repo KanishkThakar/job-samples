@@ -1,0 +1,41 @@
+{
+ "domain": "zaimler.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.zaimler.ai/, title “zaimler | Operational Context Layer for Enterprise AI”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "31 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "28 of 28 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "28 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": [
+  "none of the 31 URLs in <code>sitemap.xml</code> carries a <code>&lt;lastmod&gt;</code> date, so crawlers can't tell which posts changed. Most site builders can add it automatically.",
+  "the homepage banner's <code>/workshop</code> link redirects to <code>/lp/workshop</code>, which is <code>noindex, nofollow</code>. That's right for an ad landing page; if you also want people searching for the workshop to find it, it needs an indexable page."
+ ]
+}

@@ -37,9 +37,9 @@ def build(slug, meta):
     c = json.load(open(os.path.join(ROOT, "build", "checks", f"{slug}.json")))
     host = c["domain"]
     intro = (f"Before building the tool, I looked at {host} the way a crawler and a first-time visitor would. Everything in this table passed; "
-             "I list it so you know what was covered." + (" One thing I'd consider changing is below, as a suggestion." if c["suggestions"] else ""))
+             "I list it so you know what was covered." + ({0: "", 1: " One thing I'd consider changing is below, as a suggestion."}.get(len(c["suggestions"]), " Two things I'd consider changing are below, as suggestions.")))
     S = dict(
-        slug=slug, company=meta["company"], checked="11 Dec 2026", title=t["title"], description=t["description"], kicker=t["kicker"],
+        slug=slug, company=meta["company"], checked=meta.get("checked", "11 Dec 2026"), title=t["title"], description=t["description"], kicker=t["kicker"],
         h1=t["h1"], lede=t["lede"],
         checks=dict(h2=f"Nothing broken in the checks I ran on {host}.", intro=intro, rows=c["rows"], suggestions=c["suggestions"]),
         tool=dict(button=t["button"], h2=t["h2"], intro=t["intro"], html=t["html"], js="", limits=t["limits"]),
