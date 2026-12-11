@@ -1,0 +1,42 @@
+{
+ "domain": "silmaril.dev",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://silmaril.security/, title “Silmaril | AI security that self-improves”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "65 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 40 pages and followed 91 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "53 image and script URLs on 18 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

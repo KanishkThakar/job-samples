@@ -1,0 +1,14 @@
+{
+ "title": "A bank reconciliation test set for Bezel",
+ "description": "A browser test set of invoices, a ledger export and a bank statement with planted problems, the correct match for each bank line, and a scorer for matcher releases.",
+ "kicker": "Reconciliation test set · sample for Bezel",
+ "h1": "A reconciliation that matches the <em>wrong payment</em> looks fine until month-end close.",
+ "lede": "One invented company's invoices, ledger export and fourteen bank statement lines, with planted duplicates, partial payments, currency differences, a reference typo and a late payment. Each bank line has its correct match, and the page scores a rule baseline it computes itself plus two synthetic matcher releases, listing every wrong or missed match.",
+ "button": "Score a matcher release",
+ "h2": "Is every bank line matched to the right invoice?",
+ "intro": "<p>Your site says Bezel helps portfolio companies “Remove manual work from reporting, reconciliation, document processing, and administrative workflows.” This miniature is a reconciliation test set built to be reused across companies: eleven invoices with the booked USD value from the ledger, and a USD bank statement where most lines carry one trap. One payment covers two invoices, one invoice is paid in two halves, two foreign-currency payments arrive at a different rate than booked, the statement import repeats a line, a reference has a letter O for a zero next to a same-amount invoice, a payment lands 49 days after its invoice, a customer pays an invoice twice, and there is a bank fee. The gold answer for each line gives the invoices, a status, the FX difference and what stays open. Pick a release, or paste your matcher's output as JSON keyed by bank line.</p>",
+ "html": "<div id=\"bz-data\" style=\"margin-bottom:18px\"></div><div id=\"bz-scorer\"></div>",
+ "limits": "All companies, references, rates and amounts are invented, and one statement of fourteen lines is a sample, not a benchmark. The real version would use exports in each portfolio company's own bank and ledger formats, cover card settlements, refunds and multi-currency accounts, and score your matcher on every release with wrong and missed matches listed for review.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

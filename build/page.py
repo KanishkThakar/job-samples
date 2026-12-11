@@ -11,13 +11,39 @@ REPO = "https://github.com/KanishkThakar/job-samples"
 def render(s):
     checked = s["checked"]  # e.g. "11 Dec 2026"
     rows = "".join(
-        "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in s["finding"].get("rows", [])
+        "<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in (s.get("finding") or {}).get("rows", [])
     )
-    heads = "".join(f"<th>{E(h)}</th>" for h in s["finding"].get("heads", []))
+    heads = "".join(f"<th>{E(h)}</th>" for h in (s.get("finding") or {}).get("heads", []))
     table = f'<div class="tablewrap" style="margin-top:16px"><table><tr>{heads}</tr>{rows}</table></div>' if rows else ""
     why = "".join(f'<div class="card"><h3>{E(t)}</h3><div class="small">{b}</div></div>' for t, b in s["why"])
     scripts = "".join(f'<script src="../assets/{x}"></script>' for x in s.get("assets", ["scorer.js"]))
     scripts += "".join(f'<script src="{x}"></script>' for x in s.get("local_js", []))
+    if s.get("finding"):
+        finding_html = f"""<section id="finding">
+  <div class="label">What I found · checked {E(checked)}</div>
+  <h2>{s['finding']['h2']}</h2>
+  <div>{s['finding']['body']}</div>
+  {table}
+  {s['finding'].get('after', '')}
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>{s['fix']['h2']}</h2>
+  <div>{s['fix']['body']}</div>
+</section>"""
+    else:
+        c = s["checks"]
+        crow = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in c["rows"])
+        sug = "".join(f'<div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> {x}</div>' for x in c.get("suggestions", []))
+        finding_html = f"""<section id="finding">
+  <div class="label">What I checked · {E(checked)}</div>
+  <h2>{c['h2']}</h2>
+  <p>{c['intro']}</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on {E(checked)}</th></tr>{crow}</table></div>
+  {sug}
+</section>"""
+    btn2 = '<a class="btn ghost" href="#finding">See what I found</a>' if s.get("finding") else '<a class="btn ghost" href="#finding">What I checked</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -36,22 +62,10 @@ def render(s):
   <div class="kicker">{E(s['kicker'])}</div>
   <h1>{s['h1']}</h1>
   <p class="lede">{s['lede']}</p>
-  <div class="btns"><a class="btn" href="#tool">{E(s['tool']['button'])}</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">{E(s['tool']['button'])}</a>{btn2}</div>
 </header>
 
-<section id="finding">
-  <div class="label">What I found · checked {E(checked)}</div>
-  <h2>{s['finding']['h2']}</h2>
-  <div>{s['finding']['body']}</div>
-  {table}
-  {s['finding'].get('after', '')}
-</section>
-
-<section id="fix">
-  <div class="label">The fix</div>
-  <h2>{s['fix']['h2']}</h2>
-  <div>{s['fix']['body']}</div>
-</section>
+{finding_html}
 
 <section id="tool">
   <div class="label">For the work itself</div>

@@ -1,0 +1,26 @@
+{
+ "domain": "subvysion.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://subvysion.com/, title “SubVysion | 3D maps of what’s buried under your site”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Images and scripts",
+   "3 image and script URLs on 1 page; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

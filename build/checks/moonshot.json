@@ -1,0 +1,36 @@
+{
+ "domain": "moonshot.computer",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://moonshot.computer/, title “Luna: The Wearable Computer Shaped Like the Moon”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Sitemap",
+   "12 URLs listed; the 12 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 6 pages and followed 32 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "74 image and script URLs on 12 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "2 found; every domain has mail servers (MX)"
+  ]
+ ],
+ "suggestions": [
+  "a made-up URL such as <code>/this-page-does-not-exist-11dec</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines."
+ ]
+}

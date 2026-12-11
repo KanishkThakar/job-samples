@@ -1,0 +1,38 @@
+{
+ "domain": "ashr.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://ashr.io/, title “Ashr: The coding agent for machine learning”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "12 URLs listed; the 12 I requested all answered 200"
+  ],
+  [
+   "Images and scripts",
+   "30 image and script URLs on 12 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "2 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

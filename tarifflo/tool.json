@@ -1,0 +1,14 @@
+{
+ "title": "A tariff classification test set for Tarifflo",
+ "description": "Invoice lines with vague descriptions, mixed materials and sets, an illustrative expected HS subheading for each, and a line-by-line scorer for classification releases.",
+ "kicker": "Classification test set · sample for Tarifflo",
+ "h1": "One wrong HTS line changes <em>the duty owed</em>.",
+ "lede": "Fifteen commercial invoice lines with vague descriptions, mixed materials and sets, each with an expected 6-digit HS subheading and the rule that decides it, and two lines where the right answer is to ask. Pick a classifier release, or paste your own, and see how far off each line is.",
+ "button": "Score a classifier release",
+ "h2": "How far off is each line the release gets wrong?",
+ "intro": "<p>Your page says “Connect Claude and it prepares the whole entry.” Every entry line rests on one classification. The fifteen lines here are written the way invoices are: a blend that names cotton first but is mostly acrylic, decaf coffee without the word decaffeinated, a textile bag with leather trim, a cutlery set, a manicure set in a fitted case, and two lines nobody can classify without a spec sheet. The scorer grades every line by how far off it is (exact subheading, right heading, right chapter, wrong chapter), counts confident guesses on lines that needed a question, and lists what changed against the earlier release. The expected codes are an illustrative set at the 6-digit HS level, to be checked against the current HTSUS and CBP rulings before any real use. Pick a release, or paste your classifier's JSON keyed by line id.</p>",
+ "html": "<div class=\"tabs\" id=\"tf-tabs\"></div><div class=\"label\">Release output being scored (edit it, or paste your own JSON: {\"L1\": {\"hs\": \"6109.10\"}, ...}; use \"ask\" for a line you would query)</div><textarea id=\"tf-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin:10px 0 4px\"><button class=\"btn\" id=\"tf-go\">Score this release</button><span class=\"note\" id=\"tf-msg\"></span></div><div id=\"tf-out\" style=\"margin-top:14px\"></div>",
+ "limits": "The invoice lines, sellers and models are invented and both releases are synthetic. The expected codes stop at 6 digits and are illustrative: they have not been checked against the current HTSUS or CBP rulings, and no ruling numbers are given. The real version would carry the full 10-digit HTSUS number for each line, cite the CBP ruling from CROSS that supports it with the exact passage, be checked by a licensed customs broker, and score duty differences as well as codes.",
+ "assets": [],
+ "css": "#tf-out td{vertical-align:top}"
+}

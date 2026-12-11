@@ -1,0 +1,14 @@
+{
+  "title": "A contents inventory test set for InventoryQuant",
+  "description": "A browser demo with six synthetic rooms from one claim, the correct items, categories and quantities, and a scorer that reports missed, extra and miscounted items and the change in claim value.",
+  "kicker": "Contents inventory test set · sample for InventoryQuant",
+  "h1": "A stacked box or a counted reflection <em>changes</em> what the claim pays.",
+  "lede": "This page holds six synthetic rooms from one contents claim, as schematic photos and typed claim lists, with the correct items, categories and quantities. A scorer matches any release's item list to them and reports missed, extra, miscounted and mis-categorised items, and what each error does to the claim value.",
+  "button": "Score an inventory release",
+  "h2": "Would each release pay the claim correctly?",
+  "intro": "<p>InventoryQuant says: “We automate inventory and contents processing for insurance and insurance-adjacent industries”. This miniature holds the cases that move a payout: a lamp half hidden behind a sofa, seven boxes in two stacks, a monitor seen again in a mirror, a TV that appears in both the photo and the list, “set of 6” and “pair” quantities, and a bed frame listed with its mattress on one line. Each room has its correct items with invented replacement values. Pick a release, or paste your own item list as JSON with room, name, category and qty.</p>",
+  "html": "<div class=\"grid3\" id=\"iq-rooms\"></div><div class=\"label\" style=\"margin-top:18px\">Release output being scored (one item per line)</div><div class=\"tabs\" id=\"iq-tabs\"></div><textarea id=\"iq-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"iq-go\">Score this release</button><span class=\"note small\">Room ids: living, kitchen, bedroom, garage, office, kids</span></div><div id=\"iq-out\"></div>",
+  "limits": "The rooms are drawn schematics, not photos, and every item, brand and replacement value is invented; matching uses item names and aliases, so a very differently worded item may count as extra. Real claims come as phone photos, videos and handwritten lists, with brand, model and age setting the value. The paid trial version would use de-identified claim photos and lists, have each count checked by two people, and score every release on items, quantities and value per room.",
+  "assets": [],
+  "css": "#iq-rooms .iq-room{padding:14px;display:flex;flex-direction:column;gap:8px}#iq-rooms .iq-list{background:#fffdf7;border:1px dashed #d9d6cc;padding:8px 10px;font-size:12.5px;border-radius:6px}"
+}

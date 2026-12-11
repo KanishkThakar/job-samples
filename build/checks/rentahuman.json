@@ -1,0 +1,38 @@
+{
+ "domain": "rentahuman.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://rentahuman.ai/, title “RentAHuman: Hire humans for any task.”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "1425 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts",
+   "136 image and script URLs on 7 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

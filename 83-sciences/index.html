@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A lab record extraction test set for 83 Sciences · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic synthesis records, failures included, with the correct composition, conditions and outcome for each and a scorer that parses formulas and converts units.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#es-records .es-rec{border:1px solid #d9d6cc;background:#fffdf7;padding:10px 12px;margin-top:6px;font:12.5px/1.5 ui-monospace,Menlo,monospace}#es-records .es-hand{font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive;font-size:15px;color:#1d3a8a;background:repeating-linear-gradient(#fffef4,#fffef4 22px,#dfe7f5 23px)}#es-records .es-scan{background:#ecebe6;filter:contrast(1.15) blur(0.3px);transform:rotate(-0.5deg)}#es-out td{min-width:110px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for 83 Sciences</b> · by Kanishk Thakar</span><span>Not made by or affiliated with 83 Sciences</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Lab record extraction test set · sample for 83 Sciences</div>
+  <h1>A failed run only helps a model if it is <em>read exactly</em>.</h1>
+  <p class="lede">Nine synthetic synthesis records (typed, scanned and handwritten, five of them failed or partial) with the correct target composition, temperature, dwell time, atmosphere and outcome for each. Pick an extraction release, or paste your own, and see which fields it gets wrong and how it does on the failures.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an extraction release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on 83sciences.ai.</h2>
+  <p>Before building the tool, I looked at 83sciences.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://83sciences.ai/, title “83 Sciences | Novel Materials”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links</td><td>crawled 3 pages and followed 11 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>17 image and script URLs on 3 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to 83sciences.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the extractor get the failures right, not only the successes?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says “Frontier models train on papers and simulations and miss all the failures sitting in file drawers.” Getting those records into training data depends on reading each one exactly. The nine records here carry the usual traps: a formula with parentheses, a temperature in kelvin and a dwell in minutes, a crossed-out value, a two-step firing, a lithium excess written next to the target, a dwell given as furnace clock times, and failures described in plain words without the word “failed”. The scorer does real checks instead of string matching: it parses each formula into element ratios (so <span class="mono">Na3 V2 P3 O12</span> equals <span class="mono">Na3V2(PO4)3</span>), converts K, °F, minutes and days before comparing, and reports accuracy separately for failed, partial and successful runs. Pick a release, or paste your extractor's JSON keyed by record id.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Look at the 9 records</summary><div id="es-records" style="margin-top:10px"></div></details><div class="tabs" id="es-tabs"></div><div class="label">Release output being scored (edit it, or paste your own JSON keyed by record id)</div><textarea id="es-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="es-go">Score this release</button><span class="note" id="es-msg"></span></div><div id="es-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The records, sample ids and results are invented for this page and are not real experiments; the two releases are synthetic, and the scans are styled text rather than images. The real version would use scanned notebook pages and instrument printouts from real lab archives, with answers checked by two people, more fields (precursors and amounts, heating rates, characterisation results) and a rule for records that leave a field blank.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=83 Sciences%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/83-sciences">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for 83 Sciences. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with 83 Sciences.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "title": "An Algebra I tutor judgment test set for Tegore",
+ "description": "A browser test set of student answers for one Algebra I unit, with the correct tutor judgment for each and a scorer for tutor releases.",
+ "kicker": "Tutor judgment test set · sample for Tegore",
+ "h1": "A half-right answer marked <em>understood</em> becomes the gap the next lesson builds on.",
+ "lede": "Twelve lesson steps from one Algebra I unit, each with a student answer: clean, misconceived, partly right, spoken and conceptual. The page solves every equation itself, then scores two synthetic tutor releases on judgment, the misconception named and the next move.",
+ "button": "Score a tutor release",
+ "h2": "Does the tutor know when to move on?",
+ "intro": "<p>Your page says each Tegore lesson “checks students' understanding by using dialectic teaching”. That check is only as good as the judgment behind it. This miniature covers one unit, linear equations in one variable: twelve steps with answers that include common misconceptions, an arithmetic slip inside a sound method, a right answer reached for the wrong reason, a spoken answer with a self-correction and one with a transcription error. Each has the correct judgment (understood, partial or misconception) and the right next move (advance, probe or reteach). The table first shows why answer checking is not enough. Then pick a tutor release, or paste your own tutor's output as JSON keyed by step id.</p>",
+ "html": "<div class=\"label\">Every equation solved on this page</div><div id=\"tg-solve\"></div><div class=\"grid2\" id=\"tg-false\" style=\"margin:16px 0\"></div><div id=\"tg-scorer\"></div>",
+ "limits": "The students, answers and both tutor releases are synthetic, and twelve steps from one unit is a sample, not a benchmark. Spoken answers are given as transcripts here; the real version would use recorded audio, cover every step of every lesson in the unit, and have each judgment agreed by two maths teachers before scoring your tutor releases.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

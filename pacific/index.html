@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A site weather benchmark for Pacific · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic hourly temperature and humidity for invented candidate sites, hours above limits you set, and a chronological forecast check against naive baselines.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#pc-sites .pc-heat td,#pc-sites .pc-heat th{padding:5px 6px;text-align:center;font-size:12.5px}#pc-sites .pc-heat td:first-child{text-align:left}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Pacific</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Pacific</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site weather benchmark · sample for Pacific</div>
+  <h1>Know a site's <em>heat and humidity</em> before a pod ships there.</h1>
+  <p class="lede">Two years of hourly temperature and humidity for five invented candidate sites, with the hours each one spends above the temperature, humidity and dew point limits you set. Below that, a forecast check of daily maximum temperature 1 to 14 days ahead, scored in time order against naive baselines.</p>
+  <div class="btns"><a class="btn" href="#tool">Compare the sites</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on pacificmachines.com.</h2>
+  <p>Before building the tool, I looked at pacificmachines.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://pacificmachines.com/, title “The data center factory | Pacific”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>35 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 36 pages and followed 42 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>61 image and script URLs on 13 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to pacificmachines.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How many hours a year would each site run above your limits?</h2>
+  <div style="margin-bottom:16px"><p>Your page says your pods “use diamond wafers in the cooling system so pods run anywhere on earth, even a desert”. Each candidate site still brings its own heat and humidity. This miniature has five invented sites (hot desert, humid coast, high plateau, continental plain, tropical inland) with two years of synthetic hourly data each. Set your limits and the page counts the hours in the most recent year above each one, the longest continuous run, and the hours by month; dew point is computed from temperature and humidity with the Magnus formula. Then pick a site to see how well daily maximum temperature can be forecast: each forecast uses only earlier days, and a damped-anomaly model is placed against persistence, a 7-day mean and climatology.</p></div>
+  <div class="tool"><div class="card"><div class="grid3"><label class="small">Max temperature (°C)<input type="number" id="pc-t" value="38" step="1"></label><label class="small">Max relative humidity (%)<input type="number" id="pc-rh" value="85" step="1"></label><label class="small">Max dew point (°C)<input type="number" id="pc-dp" value="24" step="1"></label></div><div class="row" style="margin-top:12px"><label class="small" style="flex:1;min-width:220px">Site for the forecast check<select id="pc-site"></select></label><button class="btn" id="pc-go">Recount</button></div></div><div id="pc-sites" style="margin-top:14px"></div><h3 style="margin-top:22px">Forecast check: daily max temperature, 1 to 14 days ahead</h3><div id="pc-fc"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The sites and every hourly value here are synthetic, generated in the browser from a seasonal cycle, a day-night cycle and random weather; they are not real places or measurements. The real version would pull hourly temperature and humidity (T2M and RH2M) for your actual candidate coordinates from NASA POWER, check the gaps, use your pods' real operating limits, and test forecasts over several years and seasons instead of one 120-day window.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Pacific%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pacific">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Pacific. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Pacific.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

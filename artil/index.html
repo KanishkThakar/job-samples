@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An inbound email and SMS action test set for Artil · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eleven synthetic emails, texts and threads for an agent with its own inbox, the correct action for each, and a scorer that lists every wrong action per release.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ar-scorer .ar-msg{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px;background:#fbfaf6}#ar-scorer .ar-msg.sms{background:#f4f7ff}#ar-scorer .ar-h{font-size:12.5px;color:var(--muted);margin-bottom:4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Artil</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Artil</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent inbox test set · sample for Artil</div>
+  <h1>An agent that types the code from <em>1edgerpad.example</em> has just been phished.</h1>
+  <p class="lede">Eleven synthetic inbound emails, texts and threads: sign-in codes, invitations, forwarded requests, look-alike phishing and two threads with the same subject. The correct action for each (extract the code, reply, route or ignore) is worked out by a reference policy from the agent's context, and every release is scored with its wrong actions listed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on artil.ai.</h2>
+  <p>Before building the tool, I looked at artil.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://artil.ai/, title “Email inbox and SMS number for AI agents — Artil”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>17 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 18 pages and followed 43 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>11 image and script URLs on 13 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the agent take the right action on every message?</h2>
+  <div style="margin-bottom:16px"><p>Your site says an Artil agent “can send and receive messages, sign up for tools, and handle verification codes on its own.” Once it does, every message needs the right action. This miniature gives a synthetic agent a context (the time, the sign-ins it started, its teammates and what each one owns) and eleven inbound cases: a code by SMS, a resent code where only the newest works, an account-locked email from a look-alike support domain, a real-looking code nobody asked for, a domain with a 1 for an l, a teammate's calendar invite, an outside workspace invite, a forwarded contract question, a forwarded overdue invoice, two threads with the same subject, and a gift-card request from a look-alike of a teammate's domain. The expected actions are computed by the reference policy shown with each case, and they match a hand-labelled check.</p></div>
+  <div class="tool"><div class="card" id="ar-context" style="margin-bottom:14px"></div><div id="ar-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All senders, people, companies, codes and domains are invented, and the domains use the reserved .example ending. The reference policy is deliberately simple (exact known domains, a short look-alike check, a fixed owner per topic), and real inboxes add attachments, HTML tricks, display-name spoofing and replies that need drafting, not only a target. The paid version would build a few hundred cases from real message patterns, score the drafted replies as well as the action, and run every release through it before it touches a live inbox.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Artil%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/artil">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Artil. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Artil.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

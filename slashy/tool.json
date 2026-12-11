@@ -1,0 +1,14 @@
+{
+  "title": "A founder inbox triage test set for Slashy",
+  "description": "A browser demo with two synthetic founder inboxes, the correct priority, reply flag and follow-up date for each email, and a scorer that compares triage releases.",
+  "kicker": "Inbox triage test set · sample for Slashy",
+  "h1": "One buried intro or a missed follow-up can cost a founder <em>the round</em>.",
+  "lede": "This page holds 16 emails from two synthetic founder inboxes: investor, hiring, customer and noise, with the traps that fool triage. Each has the correct category, priority and reply flag, a follow-up date computed from one written rule, and a scorer that compares any release against them.",
+  "button": "Score a triage release",
+  "h2": "Does each release put the right email on top?",
+  "intro": "<p>Slashy “drafts replies in your voice from your sent mail, triages your inbox, tracks follow-ups”. This miniature tests the triage and follow-up part. The inboxes include an urgent-sounding vendor receipt, an investor newsletter, a polite churn warning from the largest account, a cc-only thread, a double opt-in intro, a phishing email, a day-first deadline, and two threads where the founder is waiting on an answer. Follow-up dates come from one rule: a deadline in the email wins, otherwise 3 business days after the founder's last unanswered message. Pick a release, or paste your own output as JSON keyed by email id.</p>",
+  "html": "<div class=\"label\">Important email ranked too low</div><div id=\"sl-buried\" style=\"margin-bottom:16px\"></div><div id=\"sl-scorer\"></div>",
+  "limits": "All senders, firms and messages are invented, each email is one short paragraph, and the two releases are synthetic outputs, not a real model. Real inboxes have long threads, attachments, several people on one deal and founder-specific habits. The paid trial version would build the set from consenting founders' redacted mail, label each email twice, and run on every release with the misses listed per category.",
+  "assets": ["scorer.js"],
+  "css": ".sl-mail{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;background:#fcfcfd}.sl-mail .sl-h{display:flex;justify-content:space-between;gap:10px;font-size:14px}.sl-mail .sl-h span{color:var(--muted);font-family:var(--mono);font-size:12.5px}"
+}

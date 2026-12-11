@@ -1,0 +1,38 @@
+{
+ "domain": "morphik.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.morphik.ai:443/, title “Morphik — Your back office, run by AI”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "16 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts",
+   "183 image and script URLs on 14 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

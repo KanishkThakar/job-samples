@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A reaction procedure extraction test set for Yoneda Labs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight synthetic reaction procedures with hand-checked conditions, and a scorer that marks each extracted field as right, wrong, missed or invented.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#yl-cases .yl-proc{font:13px/1.5 var(--mono);background:#fbfaf6;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px}#yl-out .yl-grid td{font-size:12.5px;min-width:96px}#yl-out .yl-grid .pill{font-size:11px;padding:1px 7px}#yl-out td.yl-invented{background:var(--bad-soft)}#yl-out td.yl-wrong{background:#fff6f5}#yl-out td.yl-missed{background:var(--warn-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Yoneda Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Yoneda Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Reaction extraction test set · sample for Yoneda Labs</div>
+  <h1>A yield the procedure never states is worse than <em>no yield</em>.</h1>
+  <p class="lede">Eight synthetic reaction procedures, each with the temperature, concentration, catalyst, loading, solvent and isolated yield worked out from the text. Pick an extractor release or paste your own output, and every field is marked right, wrong, missed or invented.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an extractor release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on yonedalabs.com.</h2>
+  <p>Before building the tool, I looked at yonedalabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.yonedalabs.com/, title “Yoneda Labs”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Images and scripts</td><td>38 image and script URLs on 7 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.yonedalabs.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the extractor read the conditions, or make them up?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says literature data “almost never contains the exact recipe and the ones out there are often misreported and irreproducible”. So any procedure text has to be read exactly before it trains anything. This miniature has eight procedures written for this page in the style of an experimental section, each with one trap: a yield given only as a mass, a ligand next to the catalyst, a cold addition before a room-temperature reaction, conversion next to isolated yield, a reaction with no catalyst and no yield, a 1:1 solvent pair, a lithiation at −78 °C with DMF as a reagent, and an NMR yield next to an isolated one. Concentration, catalyst loading and mass-only yields are computed in the page from the amounts in the text. Pick a release, or paste your extractor's JSON keyed by procedure id, with <code>null</code> for anything not stated.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Read the 8 procedures and their expected values</summary><div id="yl-cases" style="margin-top:10px"></div></details><div id="yl-root"><div class="tabs" id="yl-tabs"></div><div class="label">Release output (edit it, or paste your own JSON keyed by procedure id)</div><textarea id="yl-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="yl-go">Score this release</button><span class="note">Tolerances: ±2 °C, ±5% concentration, ±0.3 mol%, ±1 yield point.</span></div><div id="yl-out"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The procedures, amounts and both extractor releases are synthetic, written for this page in a plausible style; they are not taken from any publication, and the yields are not real results. Text this clean is easier than real papers: the real version would use procedures from journal supporting information and patents, with tables, footnotes and general procedures that later entries refer back to, each one checked by two chemists, and would add fields such as reaction time, equivalents and atmosphere.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Yoneda Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/yoneda-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Yoneda Labs. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Yoneda Labs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

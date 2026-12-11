@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A bad-output review benchmark for Current · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser benchmark of coding agent outputs on a small invented repo, with planted bad diffs and a scorer for how many a review surfaces.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Current</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Current</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent output review benchmark · sample for Current</div>
+  <h1>With hundreds of agents running, a bad diff has to <em>stand out</em> on its own.</h1>
+  <p class="lede">Twelve agent outputs against four issues split into sub-issues in a small invented Next.js and FastAPI repo: six known-good diffs and six with planted problems. The page scores any review release on how many bad outputs it surfaces and how many good ones it flags, next to a rule baseline that reads the diffs itself.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a review release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on joincurrent.io.</h2>
+  <p>Before building the tool, I looked at joincurrent.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://joincurrent.io/, title “Current · A shared board for humans and Bots, free on your own machine”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>55 URLs listed; none of the 15 I requested returned 404</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 56 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>19 image and script URLs on 15 pages; none returned 404</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which bad outputs get surfaced, and which slip through?</h2>
+  <div style="margin-bottom:16px"><p>Your page says “It lets you run hundreds of agents while staying in control.” Staying in control depends on the bad outputs being the ones that get attention. This miniature has an invented notes app with a FastAPI backend and a Next.js frontend, four issues broken into seven sub-issues, and twelve agent runs. Six are bad in different ways: failing tests, a deleted test that turns CI green, a skipped test, scope creep, a hard-coded credential and a no-op change that claims a fix. Six are good, including two that look suspicious on purpose. Pick a release, or paste which outputs your review flagged as JSON, for example <code>{"O4": "CI failed"}</code>.</p></div>
+  <div class="tool"><div class="grid2"><details class="card"><summary>Issues and sub-issues</summary><div id="cu-issues" style="margin-top:8px"></div></details><details class="card"><summary>The twelve agent outputs (diffs and CI)</summary><div id="cu-diffs" style="margin-top:8px"></div></details></div><div class="tabs" id="cu-tabs" style="margin-top:16px"></div><div class="label">Outputs this release flagged, with its reason (edit, or paste your own)</div><textarea id="cu-ta" spellcheck="false" style="min-height:120px"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="cu-go">Score these flags</button></div><div id="cu-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The repo, issues, diffs and both review releases are synthetic, and diffs are shown as text with CI counts rather than run. The real version would be a working repo with real test runs, many more agent outputs per problem type, labels agreed by two reviewers, and a script that reads Current's own output for each run.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Current%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/current">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Current. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Current.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A reminder test set for Moonshot · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight synthetic everyday conversations with crosstalk, noise, a misheard accent and Hindi-English mixing, the reminders each should produce, and a scorer for missed and false reminders.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ms-convos .ms-line{font-size:14px;margin:2px 0}#ms-convos .ms-amb{color:var(--muted);font-style:italic}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Moonshot</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Moonshot</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Reminder test set · sample for Moonshot</div>
+  <h1>“Parso” is the day after tomorrow. A reminder a day early is <em>still wrong</em>.</h1>
+  <p class="lede">Eight synthetic conversations written as transcripts, with crosstalk, background noise, an accent the recognizer mishears and Hindi-English mixing, and the reminders and open loops a person would expect from each. Due times are computed from each conversation's own clock, and every release is scored on what it missed, what it got at the wrong time, and what it tapped for nothing.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on moonshot.computer.</h2>
+  <p>Before building the tool, I looked at moonshot.computer the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://moonshot.computer/, title “Luna: The Wearable Computer Shaped Like the Moon”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>12 URLs listed; the 12 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 6 pages and followed 32 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>74 image and script URLs on 12 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-11dec</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which reminders does a release miss, and when does it tap for nothing?</h2>
+  <div style="margin-bottom:16px"><p>Your page says “Luna is a 27 mm steel moon you wear like jewelry, and it taps your chest for the little things.” For that to feel right, the misses and the false taps have to be counted on every release. Each of these eight conversations has one hard part: a promise made in Hinglish over a pressure cooker whistle, a cab booked at the next table, a recognizer that hears “thirsty” for Thursday, a TV ad that says “don't forget”, “parso” meaning the day after tomorrow, a meeting moved from Monday to Tuesday, a partner's own errand, and a gym plan that gets cancelled. Due times are not typed in: they are resolved from the conversation's start time. A release lists items as conversation, text, due time and kind (reminder or open loop).</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Read the 8 conversations and what each should produce</summary><div id="ms-convos" style="margin-top:10px"></div></details><div class="tabs" id="ms-tabs"></div><div class="label">Release output (edit it, or paste your own JSON array of {conv, text, due, kind})</div><textarea id="ms-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="ms-go">Score this release</button><span class="note">Due as "YYYY-MM-DD HH:MM", a date for all-day items, or null for open loops. Each reminder has its own time tolerance.</span></div><div id="ms-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The conversations are short synthetic transcripts, not recordings, so this tests understanding after speech recognition, not the recognizer itself, and nine expected items is far too few to compare releases with confidence. Matching uses keyword lists, which a real grader would replace with a judged match. The paid version would use consented recordings of real household, office and street audio with several accents and code-mixed speech, the expected reminders labelled by two people, and scores per condition for every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Moonshot%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/moonshot">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Moonshot. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Moonshot.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

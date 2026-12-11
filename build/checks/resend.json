@@ -1,0 +1,38 @@
+{
+ "domain": "resend.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://resend.com/, title “Resend · Email for developers”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "315 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 40 pages and followed 639 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "128 image and script URLs on 9 pages; none returned 404"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

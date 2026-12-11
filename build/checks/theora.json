@@ -1,0 +1,42 @@
+{
+ "domain": "theorahq.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.theorahq.com/, title “Theora | Analyst-Grade AI for Biopharma”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "5 URLs listed; the 5 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 2 pages and followed 1 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "27 image and script URLs on 4 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "2 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

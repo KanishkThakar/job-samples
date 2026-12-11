@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An accounts payable test set for Morphik · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic vendor invoices in mixed layouts and payment-matching cases, with the correct fields for each and a per-field scorer for AP releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#mk-scorer .mk-doc,#mk-gl .mk-doc{border:1px solid #d9d6cc;background:#fffdf7;padding:10px 12px;margin-top:8px;font:12.5px/1.45 ui-monospace,Menlo,monospace}#mk-scorer .mk-doc table{font-size:12.5px;margin:6px 0}#mk-scorer .mk-doc td,#mk-scorer .mk-doc th{padding:3px 8px;border-bottom:1px dashed #e6e2d6}#mk-scorer .mk-scan{background:#efeee9;transform:rotate(-0.8deg);filter:contrast(1.15) blur(0.3px);box-shadow:inset 0 0 30px rgba(0,0,0,.08)}#mk-scorer .mk-hand{font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive;font-size:14px;background:#fffef2}#mk-scorer .mk-f{color:#444;margin-top:4px}#mk-scorer .mk-h{margin-bottom:4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Morphik</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Morphik</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AP extraction and matching test set · sample for Morphik</div>
+  <h1>One misread total becomes <em>a wrong payment</em>.</h1>
+  <p class="lede">Eight synthetic vendor invoices (typed, scanned, handwritten, two-page) with the correct vendor, invoice number, dates, total and GL code, plus five payments to match against open invoices. Pick a release, or paste your own output, and see every field it gets wrong.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an AP release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on morphik.ai.</h2>
+  <p>Before building the tool, I looked at morphik.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.morphik.ai:443/, title “Morphik — Your back office, run by AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>16 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts</td><td>183 image and script URLs on 14 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each release read the invoice and settle the right one?</h2>
+  <div style="margin-bottom:16px"><p>Your page names “automating repetitive manual tasks like AP, billing and collections, nurse admin work”. In AP the costly errors are small: a page subtotal taken as the total, a factoring company booked as the vendor, a credit memo read as positive, a payment applied to the wrong one of two invoices with the same amount. Each case below carries one of those traps. The correct answers for the five payment cases are not typed in: the page computes them by searching every set of up to three open invoices (allowing an early-payment discount inside its window) and checks that exactly one set fits. GL codes come from the small synthetic chart shown here. Pick a release, or paste your agent's JSON keyed by case id.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Synthetic chart of accounts used for GL codes</div><div id="mk-gl" class="row small"></div></div><div id="mk-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every vendor, invoice, amount and GL code here is invented, and the two releases are synthetic. The scans are styled text, not real images, and the matching cases use one small ledger. The real version would use de-identified invoices from your customers' actual vendors (faxes, photos, multi-page PDFs), expected answers checked by two people, the operator's own chart of accounts, and remittance files with partial and short payments.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Morphik%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/morphik">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Morphik. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Morphik.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

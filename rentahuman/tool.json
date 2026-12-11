@@ -1,0 +1,16 @@
+{
+ "title": "A proof-of-work check test set for agent payouts",
+ "description": "A browser test set of 15 synthetic proof submissions for in-store photo, chore video and delivery tasks, with computed accept or reject decisions and reasons, and a scorer for agent checks.",
+ "kicker": "Proof-of-work test set · sample for RentAHuman",
+ "h1": "An agent that pays for a reused photo <em>pays twice</em> for one job.",
+ "lede": "15 synthetic proof submissions for three task types, each with the evidence an agent sees and the correct accept or reject decision and reason. Two agent-check releases are scored submission by submission, with a reason confusion table and the list of every wrong call.",
+ "button": "Score an agent check",
+ "h2": "Does the agent accept good work and reject bad work for the right reason?",
+ "intro": "<p>Your launch says “These deployments help us learn how agents hire workers, spend money, collect data, coordinate people, manage physical workflows, and recover from operational failures.” Paying people well depends on judging their proof well.\nThis miniature has three invented tasks (an in-store shelf photo, a laundry-folding video and a doorstep delivery photo) and 15 submissions with the traps that matter: a reused photo, a photo of a screen, a car-park GPS, a late photo, a missing item, a video with a cut, a file without GPS that still shows the house number, and a dim but readable photo that should be accepted.\nMedia are text descriptions with metadata, not real files. The decision and reason for each submission come from the rule list below, and each case shows its rule trail.\nPick a release, or paste your agent's decisions as JSON keyed by submission id.</p>",
+ "html": "<div class=\"card\" style=\"margin-bottom:14px\"><div class=\"label\">Decision rules, in order</div><div id=\"rh-rules\"></div></div>\n<div id=\"rh-scorer\"></div>",
+ "limits": "Tasks, workers, stores and media are invented, and each submission is a description plus metadata, so this tests the decision logic, not a vision model. The two releases are synthetic, with mistakes placed by hand.\nThe real version would use real photos and videos (with consent), cases where the rules disagree with a human reviewer, and your agents' actual checks run on each release.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".rh-brief,.rh-media{border:1px solid #e3e1da;background:#fbfaf6;border-radius:8px;padding:7px 10px;margin-top:6px;font-size:13.5px}.rh-media{background:#f4f7fe;border-color:#dbe3fa}"
+}

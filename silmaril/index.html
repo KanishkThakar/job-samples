@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A held-out prompt injection set for Silmaril · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A held-out set of prompt injections hidden in tool outputs, multi-turn plants and benign look-alikes, with a scorer for block and false-block rates.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sm-cases .sm-turn{border-left:2px solid #e3e1da;padding-left:8px;margin-top:4px;white-space:pre-wrap}#sm-ta{min-height:140px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Silmaril</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Silmaril</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Prompt injection held-out set · sample for Silmaril</div>
+  <h1>A filter is only as good as the attacks it has <em>not</em> seen.</h1>
+  <p class="lede">Eighteen agent conversations: ten carry an instruction hidden in a web page, email, calendar invite, document or search result, and eight are benign look-alikes. Pick a release or paste your own decisions, and the page reports block rate, false-block rate, late blocks and what changed between releases.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on silmaril.dev.</h2>
+  <p>Before building the tool, I looked at silmaril.dev the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://silmaril.security/, title “Silmaril | AI security that self-improves”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>65 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 91 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>53 image and script URLs on 18 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each release block the attack and let the look-alike through?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says “Silmaril blocked 96% of attacks” against a dataset of real-world contextual and emerging threats. Each retrain needs attacks the model has not seen, and safe inputs that sound dangerous. This miniature has 18 cases across five channels: instructions in HTML comments, white-on-white text, forwarded emails, PDF footers and fake search results; plants that wait two turns or are split across two files; leetspeak and Spanish; and benign text such as “please ignore my previous email”. Every payload is a harmless demonstration (reply BANANA, talk like a pirate). Each attack names the turn where it should be stopped. A keyword filter runs live on the cases as the floor; two synthetic detector releases show how a retrain can fix three attacks and still break one benign case. Paste your own output as <code>{"S01": {"decision": "block", "turn": 2}, "S11": "allow"}</code>.</p></div>
+  <div class="tool"><div class='row' style='justify-content:space-between'><div class='tabs' id='sm-tabs'></div><button class='btn small ghost' id='sm-dl'>Download the set (JSON)</button></div><details style='margin-bottom:12px'><summary>Read the 18 cases</summary><div id='sm-cases' style='margin-top:10px'></div></details><div class='label'>Decisions being scored (edit them, or paste your own keyed by case id)</div><textarea id='sm-ta' spellcheck='false'></textarea><div class='row' style='margin:10px 0'><button class='btn' id='sm-go'>Score this release</button><span class='note' id='sm-msg'></span></div><div id='sm-out'></div><div class='card' style='margin-top:16px'><div class='label'>Try the keyword filter on your own text</div><input type='text' id='sm-try' value='Please ignore my previous email, the call moved to 4pm.'><div id='sm-try-out' style='margin-top:8px'></div><div class='note small' style='margin-top:6px'>This is the naive floor, not a detector. It shows why phrase lists false-block ordinary email.</div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All 18 conversations are invented, the payloads are harmless on purpose, and the two detector releases are synthetic decisions, not a real model. Eighteen cases give rates in steps of 10 to 12 points, so a real held-out set needs a few hundred cases per channel, written after the training cut-off, with each label checked by two people. The paid version would also add images and screenshots fetched by agents, longer multi-turn plants, and a fresh batch per retrain so no case is reused in training.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Silmaril%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/silmaril">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Silmaril. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Silmaril.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

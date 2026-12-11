@@ -1,0 +1,38 @@
+{
+ "domain": "throxy.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://throxy.com/, title “Qualified meetings with hard-to-reach buyers | throxy”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "572 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 40 pages and followed 409 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "90 image and script URLs on 13 pages; none returned 404"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

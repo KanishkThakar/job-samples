@@ -1,0 +1,36 @@
+{
+ "domain": "uncommontherapeutics.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.uncommontherapeutics.com/, title “uncommon therapeutics”"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "4 URLs listed; the 4 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 3 pages and followed 3 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "41 image and script URLs on 6 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.uncommontherapeutics.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that."
+ ]
+}

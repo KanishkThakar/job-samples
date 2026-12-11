@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A tariff classification test set for Tarifflo · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Invoice lines with vague descriptions, mixed materials and sets, an illustrative expected HS subheading for each, and a line-by-line scorer for classification releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#tf-out td{vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Tarifflo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Tarifflo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Classification test set · sample for Tarifflo</div>
+  <h1>One wrong HTS line changes <em>the duty owed</em>.</h1>
+  <p class="lede">Fifteen commercial invoice lines with vague descriptions, mixed materials and sets, each with an expected 6-digit HS subheading and the rule that decides it, and two lines where the right answer is to ask. Pick a classifier release, or paste your own, and see how far off each line is.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a classifier release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tarifflo.com.</h2>
+  <p>Before building the tool, I looked at tarifflo.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.tarifflo.com/, title “Customs Audit, HTS Classification and ABI Filing | Tarifflo”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4825 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 46 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>54 image and script URLs on 18 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>3 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How far off is each line the release gets wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your page says “Connect Claude and it prepares the whole entry.” Every entry line rests on one classification. The fifteen lines here are written the way invoices are: a blend that names cotton first but is mostly acrylic, decaf coffee without the word decaffeinated, a textile bag with leather trim, a cutlery set, a manicure set in a fitted case, and two lines nobody can classify without a spec sheet. The scorer grades every line by how far off it is (exact subheading, right heading, right chapter, wrong chapter), counts confident guesses on lines that needed a question, and lists what changed against the earlier release. The expected codes are an illustrative set at the 6-digit HS level, to be checked against the current HTSUS and CBP rulings before any real use. Pick a release, or paste your classifier's JSON keyed by line id.</p></div>
+  <div class="tool"><div class="tabs" id="tf-tabs"></div><div class="label">Release output being scored (edit it, or paste your own JSON: {"L1": {"hs": "6109.10"}, ...}; use "ask" for a line you would query)</div><textarea id="tf-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="tf-go">Score this release</button><span class="note" id="tf-msg"></span></div><div id="tf-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The invoice lines, sellers and models are invented and both releases are synthetic. The expected codes stop at 6 digits and are illustrative: they have not been checked against the current HTSUS or CBP rulings, and no ruling numbers are given. The real version would carry the full 10-digit HTSUS number for each line, cite the CBP ruling from CROSS that supports it with the exact passage, be checked by a licensed customs broker, and score duty differences as well as codes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Tarifflo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tarifflo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Tarifflo. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Tarifflo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

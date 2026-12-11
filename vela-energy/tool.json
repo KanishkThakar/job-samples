@@ -1,0 +1,14 @@
+{
+  "title": "A datasheet extraction test set for Vela Energy",
+  "description": "Synthetic transformer and inverter datasheets and submittals with the correct ratings, a field-by-field scorer, and a check against a sample project spec.",
+  "kicker": "Datasheet extraction test set · sample for Vela Energy",
+  "h1": "One misread rating can hide a real mismatch, or <em>invent</em> one.",
+  "lede": "Ten synthetic transformer and inverter datasheets and submittals, digital and scanned, with the correct kVA, voltages, impedance and dimensions for each. Score an extractor release field by field, then see which real spec mismatches it would hide and which false ones it would raise.",
+  "button": "Score an extractor release",
+  "h2": "Are the ratings read right, and does the spec check still hold?",
+  "intro": "<p>Your page says “Vela keeps your project moving from planning to power-on, tracking changes, flagging risks, and preparing clear next steps.” Much of that depends on reading equipment ratings correctly. Each document here carries one trap: a rating in MVA, dimensions in inches, OCR that reads 0 as O and 5 as S, a decimal comma, a 2500/2800 kVA dual cooling rating, a secondary written 277/480Y, kW listed before kVA, ratings at two temperatures, and a submittal cover sheet whose Specified column repeats the spec. The first panel scores an extractor's output against the correct values (paste your own as JSON keyed by document id). The second runs a synthetic project spec on the correct values and on the release's values, so you can see the cost of each misread: in both releases the cover sheet hides an impedance of 6.50 % that is outside the spec.</p>",
+  "html": "<div id='vl-scorer'></div><div class='card' style='margin-top:18px'><div class='label'>Check against a project spec (synthetic)</div><div id='vl-spec'></div><div class='tabs' id='vl-tabs' style='margin-top:12px'></div><div id='vl-check'></div></div>",
+  "limits": "Every manufacturer, model and the project spec are invented, and the documents are short text, not real multi-page PDFs. The real version would use public manufacturer datasheets and de-identified submittals from your projects, include true scans, rotated tables and drawings, check each correct value twice, and compare against the actual spec sections, including tolerances on impedance and losses.",
+  "assets": ["scorer.js"],
+  "css": ".vl-doc{border:1px solid #d9d6cc;background:#fffdf7;padding:10px 12px;margin-top:8px;font:12.5px/1.5 ui-monospace,Menlo,monospace}.vl-doc.scan{background:#f1efe8;color:#3a3a3a;filter:contrast(.9)}.vl-doc .vl-h{font-weight:700;margin-bottom:4px}.vl-doc table{font-size:12px;margin:4px 0}.vl-doc td,.vl-doc th{padding:3px 8px}"
+}

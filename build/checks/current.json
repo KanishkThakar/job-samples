@@ -1,0 +1,38 @@
+{
+ "domain": "joincurrent.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://joincurrent.io/, title “Current · A shared board for humans and Bots, free on your own machine”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "55 URLs listed; none of the 15 I requested returned 404"
+  ],
+  [
+   "Links",
+   "crawled 40 pages and followed 56 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "19 image and script URLs on 15 pages; none returned 404"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

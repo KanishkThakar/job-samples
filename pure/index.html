@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A coin and bar scan test set, scored by condition · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser test set of 24 synthetic coin and bar scan photos across lighting, angle, phone and wear, with the correct product and year for each and a scorer for scanner releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pu-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:420px;overflow-y:auto}.pu-fig{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;font-size:12px;line-height:1.4}.pu-fig img{display:block;border-radius:6px;margin-bottom:4px;width:100%;height:auto}.pu-fig .pill{font-size:11px;padding:1px 6px;margin-top:2px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Pure</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Pure</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Coin scan test set · sample for Pure</div>
+  <h1>A misread year under a flash sends the user to <em>the wrong listing</em>.</h1>
+  <p class="lede">24 synthetic scan photos of invented coins and bars, each tagged with its lighting, angle, phone and wear, and the correct series, weight and year. Two scanner releases are scored photo by photo and condition by condition, and every misread is listed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a scanner release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on collectpure.com.</h2>
+  <p>Before building the tool, I looked at collectpure.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.collectpure.com/, title “Pure | Buy and Sell Gold, Silver, and Rare Coins”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2213 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts</td><td>219 image and script URLs on 18 pages; none returned 404</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which conditions does each scanner release misread?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says “Our coin-scanning app launch gathered over 1K+ downloads”. More users means more photos taken under bad light, at steep angles and on older phones.
+This miniature has 24 photos of seven invented products: two silver coins with similar bird designs, a gold coin made in 1/10 oz and 1 oz with the same design, a circulated 1960s coin, and a silver bar in 1 oz and 10 oz.
+The “photos” are simple canvas renders with the conditions as tags, not real photographs. Each has the correct series, weight, year and wear. The table shows how many photos each release reads fully right per condition.
+Below it, pick a release to see per-field accuracy and the list of misreads, or paste your scanner's output as JSON keyed by photo id.</p></div>
+  <div class="tool"><div class="label">The 24 test photos (synthetic renders)</div>
+<div id="pu-gallery" class="pu-gallery"></div>
+<div class="label" style="margin-top:18px">Photos read fully right, by condition</div>
+<div id="pu-cond"></div>
+<div class="label" style="margin-top:18px">Score a release</div>
+<div id="pu-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The products, years and photos are invented, and the photos are drawn shapes with labels, so they test the scoring, not a vision model. The two releases are synthetic: their mistakes come from written rules (glare, low light, steep tilt, a budget phone), chosen to show how a fix can break another condition.
+The real version would use real photos shot on several phones under each condition, two people agreeing on every expected answer, and a run of the scanner on each release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Pure%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pure">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Pure. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Pure.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

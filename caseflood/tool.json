@@ -1,0 +1,14 @@
+{
+ "title": "A phone intake test set for Caseflood.ai",
+ "description": "A browser test set of scripted law firm intake calls with the correct intake record for each and a scorer for voice agent releases.",
+ "kicker": "Phone intake test set · sample for Caseflood.ai",
+ "h1": "A misheard name or date on an intake call becomes a <em>wrong consult</em> on the calendar.",
+ "lede": "Ten scripted intake calls with spelled names, relative and corrected dates, interruptions and background noise, each with the correct intake record. The page re-derives the tricky gold values from the transcripts, then scores two synthetic voice agent releases field by field.",
+ "button": "Score a voice agent release",
+ "h2": "Does the intake record match what the caller actually said?",
+ "intro": "<p>Your launch says Caseflood built “AI agents to do phone intake, client follow-up, and keep clients updated throughout their case”. Intake is where a name, number or date first gets written down. These ten calls each carry one trap: a name spelled letter by letter, a date said relative to the call, a callback number abandoned halfway, a siren over the date, a date corrected mid-sentence, a sibling calling for the client, a work injury that is not a personal injury claim, and a digit lost to static and fixed at read-back. The self-check decodes the spellings and resolves the relative dates on this page, so the gold record is not taken on trust. Then pick a release, or paste your agent's intake records as JSON keyed by call id.</p>",
+ "html": "<div id=\"cf-self\" style=\"margin-bottom:18px\"></div><div id=\"cf-scorer\"></div>",
+ "limits": "The calls are written transcripts, not audio, and every caller, firm and number is invented; the matter types are simplified and are not legal advice. The real version would record the scripts as audio with real accents, phone-line quality and noise, cover each firm's own intake questions, and score your agent's records on every release.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

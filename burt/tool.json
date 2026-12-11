@@ -1,0 +1,14 @@
+{
+ "title": "A freight document test set for Burt",
+ "description": "Synthetic rate confirmations, bills of lading and proofs of delivery with the correct load number, rate, dates and signature status, and a per-field scorer for model releases.",
+ "kicker": "Freight document test set · sample for Burt",
+ "h1": "One wrong rate flows <em>straight into billing</em>.",
+ "lede": "Nine synthetic freight documents (rate cons, BOLs and PODs, typed, faxed and handwritten) with the correct load number, rate, dates, receipt signature status and billable detention for each. Pick a model release, or paste your own output, and see every field it gets wrong.",
+ "button": "Score a model release",
+ "h2": "Does the release read every document the way billing needs it?",
+ "intro": "<p>Your launch says “teams can build AI coworkers that follow their specific processes and work on top of their existing systems”. For a logistics team, that process starts with reading rate cons, BOLs and PODs correctly. Each document here carries one trap: fuel surcharge per mile, a revised rate con that supersedes Rev 1, a smudged load number on a fax, a handwritten exception next to a signature, a shipper signature with no receiver, a multi-stop load with a stop-off charge, a BOL dated at pickup. Rates and detention are not typed in: the page computes them from the document's own numbers (detention uses the rule printed on the document: 2 hours free from the later of arrival and appointment, then per started quarter hour). Pick a release, or paste your model's JSON keyed by document id.</p>",
+ "html": "<div id=\"bt-scorer\"></div>",
+ "limits": "Every carrier, shipper, load number and rate here is invented, the two releases are synthetic, and the scans are styled text rather than real images. Detention rules vary by contract; this page uses one rule. The real version would use de-identified documents from your customers (phone photos, multi-page faxes, rate cons from many brokers), answers checked by two people, and each customer's own detention and accessorial rules.",
+ "assets": ["scorer.js"],
+ "css": "#bt-scorer .bt-doc{border:1px solid #d9d6cc;background:#fffdf7;padding:10px 12px;margin-top:8px;font:12.5px/1.45 ui-monospace,Menlo,monospace;max-width:560px}#bt-scorer .bt-doc table{font-size:12.5px;margin:4px 0}#bt-scorer .bt-doc td{padding:2px 8px;border-bottom:1px dashed #e6e2d6}#bt-scorer .bt-k{color:#666;width:38%}#bt-scorer .bt-t{font-weight:700;letter-spacing:.06em}#bt-scorer .bt-fax{background:#ecebe6;filter:contrast(1.2) blur(0.35px);transform:rotate(0.6deg)}#bt-scorer .bt-smudge{filter:blur(1px);background:#d8d6cf}#bt-scorer .bt-sig,#bt-scorer .bt-hand .bt-sig{font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive;font-size:14.5px;color:#1d3a8a}"
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A source-linked evidence table checker for uncommon therapeutics · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Fictional placeholder studies, the correct evidence row for each with its exact passage, and a checker that scores extraction releases and verifies every quoted passage.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ut-src .ut-text{font-size:14px;margin-top:4px}#ut-src mark{background:#fdf1d8;padding:0 2px}#ut-out td{min-width:120px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for uncommon therapeutics</b> · by Kanishk Thakar</span><span>Not made by or affiliated with uncommon therapeutics</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Evidence table checker · sample for uncommon therapeutics</div>
+  <h1>Which model results <em>held up</em> elsewhere is the slow part.</h1>
+  <p class="lede">Six fictional placeholder studies, each with the correct evidence row: disease model, modality, outcome measures, result and the exact passage that supports it. Pick an extraction release, or paste your own, and the page scores every field, checks each passage word for word against its source, and shows how errors change the summary of what held up across models.</p>
+  <div class="btns"><a class="btn" href="#tool">Check an evidence table</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on uncommontherapeutics.com.</h2>
+  <p>Before building the tool, I looked at uncommontherapeutics.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.uncommontherapeutics.com/, title “uncommon therapeutics”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4 URLs listed; the 4 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 3 pages and followed 3 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>41 image and script URLs on 6 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.uncommontherapeutics.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does every row say what its source says?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We efficiently validate the best modalities in the disease models we know will translate to patient.” Knowing which results have held up in other models takes most of the reading. This miniature uses six short placeholder studies, labelled Study A to F (fictional): they are invented to show the checks and are not findings about Rett syndrome. The real table would cite real published papers with links to the exact passage. Each row is checked field by field; each linked passage must appear word for word in its source and must be the sentence that states the result. The last panel groups the rows by modality and shows how one wrong result can make a mixed record look like it held up. Below the checker is the small Python script that would pull new PubMed records each week for review.</p></div>
+  <div class="tool"><div class="callout warn" style="margin-bottom:12px">Every study on this page is a fictional placeholder. None of the results describe real experiments.</div><details style="margin-bottom:12px"><summary>Read the 6 placeholder sources (correct passage highlighted)</summary><div id="ut-src" style="margin-top:10px"></div></details><div class="tabs" id="ut-tabs"></div><div class="label">Evidence table being checked (edit it, or paste your own JSON keyed by study id)</div><textarea id="ut-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="ut-go">Check this table</button><span class="note" id="ut-msg"></span></div><div id="ut-out" style="margin-top:14px"></div><details style="margin-top:16px"><summary>The weekly PubMed script (Python, standard library only; it is not run by this page)</summary><pre>"""Weekly PubMed check: records added in the last 7 days that match the query and were not seen before.
+Uses NCBI E-utilities (esearch, then esummary) and writes new_records.csv for a person to review."""
+import csv, json, pathlib, urllib.parse, urllib.request
+
+QUERY = '"Rett syndrome"[tiab] OR MECP2[tiab]'
+BASE = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
+SEEN = pathlib.Path("seen_pmids.txt")
+CONTACT = {"tool": "rett-evidence-watch", "email": "you@example.org"}  # NCBI asks callers to identify themselves
+
+
+def get(endpoint, **params):
+    url = BASE + endpoint + "?" + urllib.parse.urlencode({**params, **CONTACT, "retmode": "json"})
+    with urllib.request.urlopen(url, timeout=30) as r:
+        return json.load(r)
+
+
+ids = get("esearch.fcgi", db="pubmed", term=QUERY, datetype="edat", reldate=7, retmax=500)["esearchresult"]["idlist"]
+seen = set(SEEN.read_text().split()) if SEEN.exists() else set()
+new = [i for i in ids if i not in seen]
+rows = []
+if new:
+    res = get("esummary.fcgi", db="pubmed", id=",".join(new))["result"]
+    for pmid in res["uids"]:
+        d = res[pmid]
+        rows.append({"pmid": pmid, "title": d.get("title", ""), "journal": d.get("source", ""), "date": d.get("pubdate", ""),
+                     "link": f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", "status": "to review"})
+with open("new_records.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=["pmid", "title", "journal", "date", "link", "status"])
+    w.writeheader()
+    w.writerows(rows)
+SEEN.write_text("\n".join(sorted(seen | set(new))))
+print(f"{len(ids)} added in the last 7 days, {len(new)} new to review, written to new_records.csv")
+</pre></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The six studies, their numbers and both releases are invented placeholders, so the table says nothing about any real therapy. Matching here is exact on short labels; real papers need a controlled vocabulary for models and outcomes and a person to judge mixed results. The real version would cite real published Rett syndrome studies with links to the exact passage, have each row checked by a second reader, and run the PubMed script weekly with its new records added to a review queue.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=uncommon therapeutics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/uncommon-therapeutics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for uncommon therapeutics. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with uncommon therapeutics.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

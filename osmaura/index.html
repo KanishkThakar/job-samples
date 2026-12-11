@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A legal-need signal test set for Osmaura · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A fictional timeline of enforcement actions, rule changes and disclosures, the legal need each one creates, and a scorer for precision, recall and days of warning.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#os-out .os-dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle}#os-events td{font-size:13.5px}#os-out .pill{white-space:nowrap}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Osmaura</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Osmaura</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Legal-need signal test set · sample for Osmaura</div>
+  <h1>A signal that fires after the need date is <em>a missed client</em>.</h1>
+  <p class="lede">A fictional 2026 timeline of 17 public events about ten fictional companies, the nine legal needs they create, and the practice group and need-by date for each. Pick an agent's flags or paste your own, move the confidence threshold, and see precision, recall and how many days of warning each flag gives.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent&#x27;s flags</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on osmaura.com.</h2>
+  <p>Before building the tool, I looked at osmaura.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://osmaura.com/, title “Osmaura | Growth engine for law firms”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links</td><td>crawled 7 pages and followed 8 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>17 image and script URLs on 5 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>3 found; every domain has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to osmaura.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the agent flag the right practice group, early enough to matter?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says “Our agents monitor companies and regulators across the web to surface early signals that a company may soon need counsel”. A useful test of that has three numbers: how many flags are real needs, how many needs get flagged, and how many days before the need date each flag arrives. Every event here is a fictional example, clearly labelled, built to look like the real kinds: a CFO resignation with an audit committee review, a label-claims inquiry, a new discharge rule, a mass layoff notice, a skipped bond payment, a merger between close rivals, a breach notification and an inspection report, plus noise such as an office opening, a keynote, an earnings beat and a rule that applies to no one on the watch list. Each flag is matched to a need by company and practice group, and counts only if it comes on or after the event that signals the need.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The 17 fictional events and the needs they create</summary><div id="os-events" style="margin-top:10px"></div></details><div class="tabs" id="os-tabs"></div><div class="label">Agent flags (edit them, or paste your own JSON array of {company, group, date, score})</div><textarea id="os-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="os-go">Score these flags</button><label class="small" style="display:flex;gap:8px;align-items:center">Confidence threshold <input type="range" id="os-th" min="0" max="1" step="0.05" value="0.5" style="width:160px"> <span class="mono" id="os-tv">0.50</span></label></div><div id="os-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every company, regulator, event and date here is fictional, and the need-by dates are simple rules of thumb (a grace period ending, a response window, a compliance date), not legal advice. Nine needs is far too few to compare agents with confidence. The paid version would use a few hundred real past events from public filings, enforcement releases and rule dockets, with the practice group and need date labelled by a lawyer and checked by a second one, and would score each release by practice group as well as overall.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Osmaura%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/osmaura">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Osmaura. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Osmaura.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

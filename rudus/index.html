@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A concrete takeoff test set for Rudus · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Two synthetic foundation plans with every footing, wall, pad, column and slab quantity computed from the drawing, and a scorer for missed elements and quantity error by type.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rd-plan svg{max-height:520px}#rd-sheets button{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Rudus</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Rudus</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Concrete takeoff test set · sample for Rudus</div>
+  <h1>Each pad footing a takeoff misses on this plan is <em>1.16 cubic yards</em> the bid never priced.</h1>
+  <p class="lede">Two synthetic foundation plans drawn from their own geometry, with the concrete in every strip footing, wall, pad, column and slab computed from that geometry, 34 elements and 101.28 cubic yards in all. Pick a takeoff release or paste your own, and it is scored on missed elements, extra elements and quantity error per element type.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a takeoff release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on rudus.ai.</h2>
+  <p>Before building the tool, I looked at rudus.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.rudus.ai/, title “Rudus”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links</td><td>crawled 2 pages and followed 2 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>20 image and script URLs on 2 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.rudus.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which elements does the takeoff miss, and how far off is each type?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says “We would also love to talk to anyone who has built computer vision models.” A vision model for takeoff needs a test set where every element and quantity is known exactly. This miniature has two plan sheets: a 40' × 28' rectangle with two interior columns, and a 48' × 36' L-shape with an interior bearing wall and three columns on pad footings. The drawing and the gold quantities come from the same geometry: walls and strip footings by the centreline method (checked against the ring area between faces), slabs as the area inside the wall faces less the interior wall. A release lists elements as sheet, type, centre in feet and cubic yards. Each one is matched to the nearest element of the same type within 3 feet.</p></div>
+  <div class="tool"><div class="tabs" id="rd-sheets"></div><div class="card" id="rd-plan" style="padding:12px"></div><details style="margin:12px 0"><summary>Gold takeoff: all 34 elements</summary><div id="rd-gold" style="margin-top:10px"></div></details><div class="tabs" id="rd-tabs"></div><div class="label">Release output (edit it, or paste your own JSON array of {sheet, type, x, y, cy})</div><textarea id="rd-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="rd-go">Score this release</button><span class="note">Types: footing, wall, pad, column, slab. Coordinates in feet from the bottom-left outside corner.</span></div><div id="rd-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Both plans and both releases are synthetic, and the plans are far simpler than real sheets: no stepped footings, thickened slab edges, openings, piers, rebar or waste factor, and slab volumes take no deduction for columns. Real releases would also be read from raster scans, not from the geometry. The paid version would use real plan sets with quantities measured by hand and checked by an estimator, cover stepped and thickened elements and sheets that refer to details elsewhere, and report missed elements and quantity error per element type for every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Rudus%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rudus">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Rudus. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Rudus.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

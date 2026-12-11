@@ -1,0 +1,32 @@
+{
+ "domain": "synapsesemi.org",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.synapsesemi.org/, title “Synapse Semiconductor”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links",
+   "crawled 2 pages and followed 2 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "3 image and script URLs on 2 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.synapsesemi.org shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that."
+ ]
+}

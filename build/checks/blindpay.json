@@ -1,0 +1,42 @@
+{
+ "domain": "blindpay.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://blindpay.com/, title “BlindPay | Stablecoin API for global payments”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "719 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 40 pages and followed 318 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "21 image and script URLs on 8 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

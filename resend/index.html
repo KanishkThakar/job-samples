@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An email template test suite for Resend · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser demo that renders seven synthetic email templates at two widths in light and dark mode, checks layout, contrast, links and images, and compares each change with the approved version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rs-detail .rs-frames{display:flex;gap:12px;flex-wrap:wrap}#rs-detail .rs-fr{padding:14px;flex:0 1 auto}#rs-detail .rs-vp{overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#fff}#rs-detail .rs-vp iframe{transform-origin:0 0;border:0;display:block;pointer-events:none}#rs-lab{position:absolute;left:-12000px;top:0;width:1px;height:1px;overflow:hidden}#rs-summary tr[data-t]:hover td{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Resend</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Resend</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Email template test suite · sample for Resend</div>
+  <h1>A template change can look fine on desktop and <em>break</em> on a phone in dark mode.</h1>
+  <p class="lede">This page renders seven synthetic transactional emails in sandboxed frames at 375 px and 800 px, in light and dark mode, and checks every render for overflow, small text and low contrast. It also checks links, images and alt text, and compares each layout with the last approved version.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the template suite</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on resend.com.</h2>
+  <p>Before building the tool, I looked at resend.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://resend.com/, title “Resend · Email for developers”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>315 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 639 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>128 image and script URLs on 9 pages; none returned 404</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would this change get past review on every screen?</h2>
+  <div style="margin-bottom:16px"><p>Resend is “designed for you to build, test, and send transactional emails at scale.” The test step is where template bugs should stop. This miniature holds seven templates for an invented notes app, each with an approved version and a changed version: a new hero image, a template variable change, a fixed-width table, a restyled stats box, a copy edit, hand-edited links, and one with no change. Each changed version is rendered four ways, checked, and compared with its approved layout. Click a row to see the four renders, edit the HTML below to try a fix, and approve it when it is clean.</p></div>
+  <div class="tool"><div id="rs-stats" style="margin-bottom:14px"></div><div id="rs-summary"></div><div class="row" style="margin:12px 0"><button class="btn small" id="rs-go">Run the suite again</button><span class="note small">Each template: 4 renders of the approved version and 4 of the changed version, in sandboxed iframes.</span></div><div class="tabs" id="rs-tabs"></div><div id="rs-detail"></div><div class="label" style="margin-top:16px">HTML of the changed version (edit it, then re-test or approve)</div><textarea id="rs-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn small" id="rs-retest">Re-test my edit</button><button class="btn small ghost" id="rs-approve">Approve this version</button><button class="btn small ghost" id="rs-reset">Reset this template</button></div><details style="margin-top:12px"><summary>Machine-readable result (what CI would read)</summary><pre id="rs-out" style="white-space:pre-wrap"></pre></details><div id="rs-lab" aria-hidden="true"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The templates, the sender and its domains are invented, and dark mode is simulated by switching on each template's own dark rules over a dark canvas; real clients such as Gmail and Outlook each change colours in their own way. The comparison uses element boxes, text and colours rather than screenshots, and links are checked against a list of known hosts without being fetched. The paid trial version would run the same checks in Playwright on your real templates, store approved screenshots per client profile, request every link, and run on each pull request.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Resend%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/resend">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Resend. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Resend.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

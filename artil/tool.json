@@ -1,0 +1,14 @@
+{
+ "title": "An inbound email and SMS action test set for Artil",
+ "description": "Eleven synthetic emails, texts and threads for an agent with its own inbox, the correct action for each, and a scorer that lists every wrong action per release.",
+ "kicker": "Agent inbox test set · sample for Artil",
+ "h1": "An agent that types the code from <em>1edgerpad.example</em> has just been phished.",
+ "lede": "Eleven synthetic inbound emails, texts and threads: sign-in codes, invitations, forwarded requests, look-alike phishing and two threads with the same subject. The correct action for each (extract the code, reply, route or ignore) is worked out by a reference policy from the agent's context, and every release is scored with its wrong actions listed.",
+ "button": "Score an agent release",
+ "h2": "Does the agent take the right action on every message?",
+ "intro": "<p>Your site says an Artil agent “can send and receive messages, sign up for tools, and handle verification codes on its own.” Once it does, every message needs the right action. This miniature gives a synthetic agent a context (the time, the sign-ins it started, its teammates and what each one owns) and eleven inbound cases: a code by SMS, a resent code where only the newest works, an account-locked email from a look-alike support domain, a real-looking code nobody asked for, a domain with a 1 for an l, a teammate's calendar invite, an outside workspace invite, a forwarded contract question, a forwarded overdue invoice, two threads with the same subject, and a gift-card request from a look-alike of a teammate's domain. The expected actions are computed by the reference policy shown with each case, and they match a hand-labelled check.</p>",
+ "html": "<div class=\"card\" id=\"ar-context\" style=\"margin-bottom:14px\"></div><div id=\"ar-scorer\"></div>",
+ "limits": "All senders, people, companies, codes and domains are invented, and the domains use the reserved .example ending. The reference policy is deliberately simple (exact known domains, a short look-alike check, a fixed owner per topic), and real inboxes add attachments, HTML tricks, display-name spoofing and replies that need drafting, not only a target. The paid version would build a few hundred cases from real message patterns, score the drafted replies as well as the action, and run every release through it before it touches a live inbox.",
+ "assets": ["scorer.js"],
+ "css": "#ar-scorer .ar-msg{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px;background:#fbfaf6}#ar-scorer .ar-msg.sms{background:#f4f7ff}#ar-scorer .ar-h{font-size:12.5px;color:var(--muted);margin-bottom:4px}"
+}

@@ -1,0 +1,34 @@
+{
+ "domain": "collectpure.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.collectpure.com/, title “Pure | Buy and Sell Gold, Silver, and Rare Coins”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "2213 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts",
+   "219 image and script URLs on 18 pages; none returned 404"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

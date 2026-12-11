@@ -1,0 +1,25 @@
+{
+ "domain": "yonedalabs.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.yonedalabs.com/, title “Yoneda Labs”"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Images and scripts",
+   "38 image and script URLs on 7 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "2 found; every domain has mail servers (MX)"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.yonedalabs.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.",
+  "the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that."
+ ]
+}

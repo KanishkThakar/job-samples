@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A field service diagnosis test set for Motherboard Labs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic fault reports with logs for one invented machine, the correct root cause, procedure, parts and manual page for each, and a per-field scorer for agent releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#mb-scorer .mb-log{border:1px solid #d9d6cc;background:#15171d;color:#e8e9ee;padding:10px 12px;margin:8px 0 6px;border-radius:8px;font:12.5px/1.5 ui-monospace,Menlo,monospace}#mb-scorer .mb-log .small{color:#c9cbd3}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Motherboard Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Motherboard Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Diagnosis test set · sample for Motherboard Labs</div>
+  <h1>A wrong part or procedure means <em>a second truck roll</em>.</h1>
+  <p class="lede">Eight synthetic fault reports with controller logs for one invented machine, each with the correct root cause, procedure section, parts and manual page from a small synthetic service manual. Pick an agent release, or paste your own output, and see where it diagnoses wrong or cites the wrong page.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on motherboardlabs.com.</h2>
+  <p>Before building the tool, I looked at motherboardlabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.motherboardlabs.com/, title “Motherboard Labs | Agentic operations for robots and machines”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6 URLs listed; the 6 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 6 pages and followed 12 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>27 image and script URLs on 7 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the agent send the technician with the right procedure and parts?</h2>
+  <div style="margin-bottom:16px"><p>Your page describes helping teams “diagnose failures, fix machines remotely and then send technicians in with the right context, procedure, parts and next steps.” This miniature uses one invented machine, a commercial ice maker called 9IM-450, and a ten-section synthetic service manual. Each fault report has a short controller log; in some the fault code points the right way, in others it misleads (a fill timeout when the building water is off, a high-pressure trip from a dirty condenser, an open sensor after a connector was left loose). The correct pages and parts are looked up from the manual table, so answers and manual always agree, and each case shows what a fault-code lookup alone would conclude. Pick a release, or paste your agent's JSON keyed by case id.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The synthetic service manual (9IM-450)</summary><div id="mb-manual" style="margin-top:10px"></div></details><p class="note" id="mb-lookup"></p><div id="mb-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The machine, manual, part numbers, logs and both releases are invented for this page; no real service manual is quoted. The real version would be built from the public service manual of one machine type you choose, with fault reports written from real failure patterns, answers checked against the manual by a technician, and a check that every page the agent cites says what the agent claims.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Motherboard Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/motherboard-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Motherboard Labs. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Motherboard Labs.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

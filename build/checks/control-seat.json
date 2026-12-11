@@ -1,0 +1,38 @@
+{
+ "domain": "controlseat.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://controlseat.com/, title “Predictive maintenance &amp; machine health | Control Seat”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "19 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 19 pages and followed 28 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Email addresses on the site",
+   "3 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

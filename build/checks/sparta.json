@@ -1,0 +1,42 @@
+{
+ "domain": "usesparta.co",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.usesparta.co/, title “Worlds by Sparta | Test AI agents before they touch money”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "223 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 40 pages and followed 132 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "99 image and script URLs on 14 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

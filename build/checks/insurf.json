@@ -1,0 +1,42 @@
+{
+ "domain": "insurf.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.insurf.io/, title “The individual market, priced to the dollar | Insurf”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "264 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 40 pages and followed 277 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "33 image and script URLs on 17 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "2 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}

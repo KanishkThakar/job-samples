@@ -1,0 +1,16 @@
+{
+ "title": "A coin and bar scan test set, scored by condition",
+ "description": "A browser test set of 24 synthetic coin and bar scan photos across lighting, angle, phone and wear, with the correct product and year for each and a scorer for scanner releases.",
+ "kicker": "Coin scan test set · sample for Pure",
+ "h1": "A misread year under a flash sends the user to <em>the wrong listing</em>.",
+ "lede": "24 synthetic scan photos of invented coins and bars, each tagged with its lighting, angle, phone and wear, and the correct series, weight and year. Two scanner releases are scored photo by photo and condition by condition, and every misread is listed.",
+ "button": "Score a scanner release",
+ "h2": "Which conditions does each scanner release misread?",
+ "intro": "<p>Your launch says “Our coin-scanning app launch gathered over 1K+ downloads”. More users means more photos taken under bad light, at steep angles and on older phones.\nThis miniature has 24 photos of seven invented products: two silver coins with similar bird designs, a gold coin made in 1/10 oz and 1 oz with the same design, a circulated 1960s coin, and a silver bar in 1 oz and 10 oz.\nThe “photos” are simple canvas renders with the conditions as tags, not real photographs. Each has the correct series, weight, year and wear. The table shows how many photos each release reads fully right per condition.\nBelow it, pick a release to see per-field accuracy and the list of misreads, or paste your scanner's output as JSON keyed by photo id.</p>",
+ "html": "<div class=\"label\">The 24 test photos (synthetic renders)</div>\n<div id=\"pu-gallery\" class=\"pu-gallery\"></div>\n<div class=\"label\" style=\"margin-top:18px\">Photos read fully right, by condition</div>\n<div id=\"pu-cond\"></div>\n<div class=\"label\" style=\"margin-top:18px\">Score a release</div>\n<div id=\"pu-scorer\"></div>",
+ "limits": "The products, years and photos are invented, and the photos are drawn shapes with labels, so they test the scoring, not a vision model. The two releases are synthetic: their mistakes come from written rules (glare, low light, steep tilt, a budget phone), chosen to show how a fix can break another condition.\nThe real version would use real photos shot on several phones under each condition, two people agreeing on every expected answer, and a run of the scanner on each release.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".pu-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:420px;overflow-y:auto}.pu-fig{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff;font-size:12px;line-height:1.4}.pu-fig img{display:block;border-radius:6px;margin-bottom:4px;width:100%;height:auto}.pu-fig .pill{font-size:11px;padding:1px 6px;margin-top:2px}"
+}

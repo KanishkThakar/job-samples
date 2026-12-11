@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A KYB document extraction test set for BlindPay · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser demo with eight fictional company documents in five languages, the correct name, registration number, address, directors and beneficial owners for each, and a per-field scorer for extraction releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.bp-doc{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}.bp-page{position:relative;flex:1 1 260px;max-width:420px;background:#fffef9;border:1px solid #d9d6cc;box-shadow:0 2px 6px rgba(0,0,0,.08);padding:12px 14px;font:12.5px/1.5 Georgia,'Times New Roman',serif;color:#222;overflow:hidden}.bp-page.scan{background:#f4f1e8 repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 1px,transparent 1px 3px);filter:contrast(1.1) blur(.25px);color:#333}.bp-wm{position:absolute;right:-30px;top:38%;transform:rotate(-24deg);font:700 22px/1 var(--sans);color:rgba(179,38,30,.13);letter-spacing:.08em;pointer-events:none;white-space:nowrap}.bp-pn{position:absolute;right:8px;top:6px;font-size:11px;color:#777}.bp-h{font-weight:700;letter-spacing:.04em;font-size:12px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-bottom:6px}.bp-l{margin:2px 0}.bp-t{font-size:12px;margin:6px 0;width:auto}.bp-t td{padding:2px 8px;border-bottom:1px dotted #ccc}.bp-ocr{font-family:'Courier New',monospace;letter-spacing:.06em}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for BlindPay</b> · by Kanishk Thakar</span><span>Not made by or affiliated with BlindPay</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">KYB document test set · sample for BlindPay</div>
+  <h1>One misread registration number or owner can <em>approve</em> the wrong business.</h1>
+  <p class="lede">This page holds eight fictional company documents in English, Spanish, Portuguese, German and French, some scanned, skewed or multi-page, with the correct legal name, registration number, registered address, directors and beneficial owners. Owners are computed from the shareholding chain, and a scorer compares any extraction release per field and lists every mismatch.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an extraction release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on blindpay.com.</h2>
+  <p>Before building the tool, I looked at blindpay.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://blindpay.com/, title “BlindPay | Stablecoin API for global payments”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>719 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 318 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>21 image and script URLs on 8 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each release read the right company and the right owners?</h2>
+  <div style="margin-bottom:16px"><p>BlindPay offers “Automated KYC, KYB, and risk monitoring backed by local regulatory coverage to scale globally.” This miniature holds the traps that turn into wrong KYB decisions: a brand printed above the legal name, a struck-out old registration number, a correspondence address next to the registered office, owners hidden behind a holding company or a fund, a 24% holder, two holders at exactly 25%, an ß on a skewed scan, and zeros that read as the letter O. Beneficial owners are computed by multiplying percentages down the chain and keeping people at 25% or more. Every company, number and person is fictional. Pick a release, or paste your extractor's output as JSON keyed by document id.</p></div>
+  <div class="tool"><div id="bp-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every document, company, registration number and person is fictional and marked as a specimen, and the documents are HTML imitations of scans rather than real images; the two releases are synthetic outputs. This set uses one owner rule, 25% or more, while the rule and the registry formats differ by country. The paid trial version would use redacted real filings per market, scanned and photographed, with each answer checked by two reviewers, the threshold set per jurisdiction, and every release scored per field with mismatches queued for review.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=BlindPay%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/blindpay">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for BlindPay. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with BlindPay.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

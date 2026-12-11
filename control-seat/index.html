@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A sensor fault detection benchmark for Control Seat · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic week of plant sensor data with labelled drift, stuck and spike faults, and a scorer for detector precision, recall and lead time.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cs-ta{min-height:110px}#cs-labels table{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Control Seat</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Control Seat</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Sensor fault benchmark · sample for Control Seat</div>
+  <h1>An alert is only useful if it comes <em>before</em> the reading misleads anyone.</h1>
+  <p class="lede">A synthetic week of two production lines: 12 sensors, a reading every 5 minutes, six labelled sensor faults and two planned events that should stay quiet. Three detector releases run in your browser and are scored on precision, recall and lead time, with a chart of every sensor and its alarms.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a detector release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on controlseat.com.</h2>
+  <p>Before building the tool, I looked at controlseat.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://controlseat.com/, title “Predictive maintenance &amp; machine health | Control Seat”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>19 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 19 pages and followed 28 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Email addresses on the site</td><td>3 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the detector catch the fault early without crying wolf?</h2>
+  <div style="margin-bottom:16px"><p>Your page says Control Seat “adds an intelligence layer that continuously watches for meaningful changes”. Plant teams act on those alerts only if false alarms stay low. In this miniature the true process value is kept next to each reading, so the moment a fault starts to mislead (the reading strays past its tolerance) is computed, and lead time is measured against it. The faults: two temperature probes that drift, a pressure transmitter that freezes while the real pressure rises, a vibration reading that freezes while a bearing wears, and two bursts of spikes. The traps: a planned +15 °C setpoint change and a planned overnight shutdown. Detector v1 is a rolling z-score; v2 adds spike, drift and flatline checks; the third tab lets v2 read the plant's work calendar. Edit the JSON to change thresholds, or paste your own alarms as <code>{"alarms": {"T1b": [300, 301]}}</code> (sample numbers, 0 to 2015).</p></div>
+  <div class="tool"><div class='tabs' id='cs-tabs'></div><div class='label'>Detector config being scored</div><textarea id='cs-ta' spellcheck='false'></textarea><div class='row' style='margin:10px 0'><button class='btn' id='cs-go'>Score this release</button><span class='note' id='cs-msg'></span></div><div id='cs-out'></div><div class='card' style='margin-top:14px'><div class='row' style='justify-content:space-between'><div class='label' style='margin:0'>Sensor history and alarms</div><select id='cs-sensor' style='width:auto'></select></div><div id='cs-chart' style='margin-top:8px'></div></div><details style='margin-top:14px'><summary>The labels: six faults and two planned events</summary><div id='cs-labels' class='tablewrap' style='margin-top:10px'></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The plant, sensors, faults and detector releases are all invented, and one week with six faults gives rates in coarse steps. Real faults are rarer, messier and often unlabelled, so the real version would label faults from maintenance records and operator notes on your customers' historian data, keep a held-out month per site, and report false alarms per sensor per week. The paid version would also score how each alert is explained, not only when it fires.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Control Seat%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/control-seat">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Control Seat. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Control Seat.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

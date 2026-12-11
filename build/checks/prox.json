@@ -1,0 +1,34 @@
+{
+ "domain": "useprox.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://useprox.com/, title “Prox”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links",
+   "crawled 1 pages and followed 5 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "24 image and script URLs on 1 page; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

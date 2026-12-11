@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A plaintiff intake test set for calls and web forms · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser test set of 15 scripted intake calls and form fills with computed case type, qualification and urgency, and a scorer for intake releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mi-doc{border:1px solid #e3e1da;background:#fbfaf6;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13.5px;line-height:1.5}.mi-doc div{margin:2px 0}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mimos</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mimos</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Intake test set · sample for Mimos</div>
+  <h1>An urgent case labelled routine is <em>ad spend lost</em>.</h1>
+  <p class="lede">15 scripted intake calls and web forms for injury, employment and other matters, each with the correct case type, qualification and urgency. Two intake releases are scored case by case, with a confusion table for urgency and a list of every case each release mishandles.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an intake release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on trymimos.com.</h2>
+  <p>Before building the tool, I looked at trymimos.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://trymimos.com/, title “Mimos | Find, sign, and develop better cases”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links</td><td>crawled 17 pages and followed 17 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>11 image and script URLs on 10 pages; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to trymimos.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each intake release qualify and prioritise the right cases?</h2>
+  <div style="margin-bottom:16px"><p>Your page says that for plaintiff firms “the path from click, call, or form fill to signed retainer is still fragmented”. Every handoff in that path depends on intake labelling the case right.
+This miniature has 10 call transcripts and 5 web forms with the traps that cause wrong labels: a form dropdown that contradicts the story, a frustrated caller, a deadline about to close, a caller already signed with another firm, a relative date, a caller in hospital and a sister calling for her brother.
+The labels are not hand-typed: each case lists its facts, and a written rule set for a demo firm (practice areas, filing windows, evidence at risk) computes the case type, qualification and urgency. Open a case to see how its labels were computed.
+Pick a release, or paste your intake output as JSON keyed by case id.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Demo firm rules used to compute the labels</div><div id="mi-rules"></div></div>
+<div id="mi-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The callers, dates and the demo firm are invented, and the filing windows (24 months for injury, 12 for employment) are made up for this test set, not the law of any state. Both releases are synthetic, with mistakes placed by hand.
+The real version would use your firm clients' actual criteria and deadlines, recorded or re-enacted calls with accents, noise and interruptions, two reviewers per label, and a run against every intake release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Operations</h3><div class="small">As Head of Operations at Go Shoonya I ran commercial execution, operations control and marketing strategy.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mimos%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mimos">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mimos. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mimos.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

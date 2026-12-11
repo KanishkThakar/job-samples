@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A contents inventory test set for InventoryQuant · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser demo with six synthetic rooms from one claim, the correct items, categories and quantities, and a scorer that reports missed, extra and miscounted items and the change in claim value.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#iq-rooms .iq-room{padding:14px;display:flex;flex-direction:column;gap:8px}#iq-rooms .iq-list{background:#fffdf7;border:1px dashed #d9d6cc;padding:8px 10px;font-size:12.5px;border-radius:6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for InventoryQuant</b> · by Kanishk Thakar</span><span>Not made by or affiliated with InventoryQuant</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Contents inventory test set · sample for InventoryQuant</div>
+  <h1>A stacked box or a counted reflection <em>changes</em> what the claim pays.</h1>
+  <p class="lede">This page holds six synthetic rooms from one contents claim, as schematic photos and typed claim lists, with the correct items, categories and quantities. A scorer matches any release's item list to them and reports missed, extra, miscounted and mis-categorised items, and what each error does to the claim value.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an inventory release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on inventoryquant.com.</h2>
+  <p>Before building the tool, I looked at inventoryquant.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.inventoryquant.com/, title “InventoryQuant | Contents Inventory for Insurance Claims”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>38 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 64 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>40 image and script URLs on 15 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.inventoryquant.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would each release pay the claim correctly?</h2>
+  <div style="margin-bottom:16px"><p>InventoryQuant says: “We automate inventory and contents processing for insurance and insurance-adjacent industries”. This miniature holds the cases that move a payout: a lamp half hidden behind a sofa, seven boxes in two stacks, a monitor seen again in a mirror, a TV that appears in both the photo and the list, “set of 6” and “pair” quantities, and a bed frame listed with its mattress on one line. Each room has its correct items with invented replacement values. Pick a release, or paste your own item list as JSON with room, name, category and qty.</p></div>
+  <div class="tool"><div class="grid3" id="iq-rooms"></div><div class="label" style="margin-top:18px">Release output being scored (one item per line)</div><div class="tabs" id="iq-tabs"></div><textarea id="iq-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="iq-go">Score this release</button><span class="note small">Room ids: living, kitchen, bedroom, garage, office, kids</span></div><div id="iq-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The rooms are drawn schematics, not photos, and every item, brand and replacement value is invented; matching uses item names and aliases, so a very differently worded item may count as extra. Real claims come as phone photos, videos and handwritten lists, with brand, model and age setting the value. The paid trial version would use de-identified claim photos and lists, have each count checked by two people, and score every release on items, quantities and value per room.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=InventoryQuant%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/inventoryquant">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for InventoryQuant. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with InventoryQuant.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "title": "A field service diagnosis test set for Motherboard Labs",
+ "description": "Synthetic fault reports with logs for one invented machine, the correct root cause, procedure, parts and manual page for each, and a per-field scorer for agent releases.",
+ "kicker": "Diagnosis test set · sample for Motherboard Labs",
+ "h1": "A wrong part or procedure means <em>a second truck roll</em>.",
+ "lede": "Eight synthetic fault reports with controller logs for one invented machine, each with the correct root cause, procedure section, parts and manual page from a small synthetic service manual. Pick an agent release, or paste your own output, and see where it diagnoses wrong or cites the wrong page.",
+ "button": "Score an agent release",
+ "h2": "Does the agent send the technician with the right procedure and parts?",
+ "intro": "<p>Your page describes helping teams “diagnose failures, fix machines remotely and then send technicians in with the right context, procedure, parts and next steps.” This miniature uses one invented machine, a commercial ice maker called 9IM-450, and a ten-section synthetic service manual. Each fault report has a short controller log; in some the fault code points the right way, in others it misleads (a fill timeout when the building water is off, a high-pressure trip from a dirty condenser, an open sensor after a connector was left loose). The correct pages and parts are looked up from the manual table, so answers and manual always agree, and each case shows what a fault-code lookup alone would conclude. Pick a release, or paste your agent's JSON keyed by case id.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The synthetic service manual (9IM-450)</summary><div id=\"mb-manual\" style=\"margin-top:10px\"></div></details><p class=\"note\" id=\"mb-lookup\"></p><div id=\"mb-scorer\"></div>",
+ "limits": "The machine, manual, part numbers, logs and both releases are invented for this page; no real service manual is quoted. The real version would be built from the public service manual of one machine type you choose, with fault reports written from real failure patterns, answers checked against the manual by a technician, and a check that every page the agent cites says what the agent claims.",
+ "assets": ["scorer.js"],
+ "css": "#mb-scorer .mb-log{border:1px solid #d9d6cc;background:#15171d;color:#e8e9ee;padding:10px 12px;margin:8px 0 6px;border-radius:8px;font:12.5px/1.5 ui-monospace,Menlo,monospace}#mb-scorer .mb-log .small{color:#c9cbd3}"
+}

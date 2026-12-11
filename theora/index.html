@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A prior authorization task set for Theora · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Nine synthetic patient charts and payer policies, the correct criteria, decision and documents for each, and a grader that names the step an agent got wrong.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#th-charts .case, #th-policies .case{font-size:14px}#th-policies ul{margin:6px 0;padding-left:18px}#th-out td{font-size:13.5px}#th-out .pill{white-space:nowrap}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Theora</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Theora</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Prior authorization task set · sample for Theora</div>
+  <h1>A prior auth agent fails on <em>one date</em> in the chart, not on the whole case.</h1>
+  <p class="lede">Nine synthetic patient charts, four synthetic payer policies, and a rule engine that works out the correct criteria, decision and documents for each request from the chart's own dates and values. Pick an agent run or paste your own, and the grader names the first step it got wrong.</p>
+  <div class="btns"><a class="btn" href="#tool">Grade an agent run</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on theorahq.com.</h2>
+  <p>Before building the tool, I looked at theorahq.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.theorahq.com/, title “Theora | Analyst-Grade AI for Biopharma”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>5 URLs listed; the 5 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 2 pages and followed 1 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>27 image and script URLs on 4 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which step does the agent get wrong, and on which chart?</h2>
+  <div style="margin-bottom:16px"><p>Your page says Theora builds “Datasets and environments to help healthcare agents succeed at complex tasks.” Prior authorization is a good test of that, because most failures come from one small detail. Each of these nine charts has one: a red flag that overrides the six-week rule, a TB test that is 421 days old, a patient one month short of 18, an AHI of 11 that still qualifies because of hypertension, a PASI score that qualifies when body surface area does not, and a cream whose name is one letter away from a biologic with its own policy. The correct answers are not typed in: they are computed by applying each policy to the chart. An agent's submission is graded in four steps (policy, criteria, decision, documents), and the grader names the first step that is wrong.</p></div>
+  <div class="tool"><div class="grid2" style="margin-bottom:12px"><details><summary>The 4 synthetic policies</summary><div id="th-policies" style="margin-top:10px"></div></details><details><summary>The 9 charts and correct answers</summary><div id="th-charts" style="margin-top:10px"></div></details></div><div class="tabs" id="th-tabs"></div><div class="label">Agent submission (edit it, or paste your own JSON keyed by case id)</div><textarea id="th-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="th-go">Grade this run</button><span class="note">Decision is one of approve, deny, pend or not_required. Documents are chart document ids; missing lists document types to request when pending.</span></div><div id="th-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Patients, charts, the plan, the Dermavex and Dermavel products and all four policies are synthetic and simplified; they are not any payer's real criteria and are not clinical guidance. Real charts are long PDFs and faxes, and real policies have exceptions, step therapy lists and renewal rules. The paid version would use de-identified or fully synthetic long-form charts, real policy text structure, and environment tasks where the agent has to search the chart and fill the payer form, graded the same way.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Theora%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/theora">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Theora. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Theora.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

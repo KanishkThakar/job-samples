@@ -1,0 +1,14 @@
+{
+  "title": "A world-model task benchmark for Superintelligence Foundry",
+  "description": "A browser demo with three small simulated systems and hidden parameters, where agents run experiments, write runnable models and predict held-out outcomes, scored on error, experiments used and unsafe requests.",
+  "kicker": "World-model task benchmark · sample for Superintelligence Foundry",
+  "h1": "A world model is only as good as its <em>held-out</em> predictions and the experiments it spent.",
+  "lede": "This page has three small simulated systems with hidden parameters: a single-server queue, a cooling object and a machine with setup times. Each agent runs experiments under a budget and a safety limit, writes a model as code, and the harness runs that code on held-out inputs and scores the error.",
+  "button": "Run the benchmark",
+  "h2": "Which agent learns the system with the fewest safe experiments?",
+  "intro": "<p>Your page describes a system that “writes a world model of the domain, generates safe experiments to resolve only what it still needs to know, and tests its predictions against reality.” This miniature scores that loop where the right answer is known. Each system has 5 hidden instances. An experiment returns one noisy measurement, or is refused if it breaks the system's safety limit (and still counts against the budget). Three reference agents take part: a lookup table with no model, a model fit on a fixed design, and a model fit that picks each experiment from its current estimate and stops once its fits agree. Pick a system and a budget; the table, the error curve and each agent's written model update.</p>",
+  "html": "<div class=\"grid2\"><div><div class=\"label\">System</div><select id=\"sf-domain\"><option value=\"queue\">Single-server queue</option><option value=\"heat\">Cooling object</option><option value=\"sched\">Machine with setup times</option></select></div><div><div class=\"label\">Experiment budget: <span id=\"sf-bv\"></span></div><input type=\"range\" id=\"sf-budget\" min=\"3\" max=\"12\" value=\"6\" style=\"width:100%\"></div></div><div id=\"sf-out\" style=\"margin-top:14px\"></div>",
+  "limits": "The three systems are textbook models (an M/M/1 queue, Newton's law of cooling, additive setup and processing times) with invented parameters, and the three agents are simple scripts, not language models. Held-out error is the mean absolute percentage error, capped at 100% per query. The paid trial version would add messier systems with model-family uncertainty, a task format your system can read and answer, and a runner that scores each release on error, experiments and safety across many seeds.",
+  "assets": [],
+  "css": ""
+}

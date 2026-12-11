@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A world-model task benchmark for Superintelligence Foundry · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser demo with three small simulated systems and hidden parameters, where agents run experiments, write runnable models and predict held-out outcomes, scored on error, experiments used and unsafe requests.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Superintelligence Foundry</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Superintelligence Foundry</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">World-model task benchmark · sample for Superintelligence Foundry</div>
+  <h1>A world model is only as good as its <em>held-out</em> predictions and the experiments it spent.</h1>
+  <p class="lede">This page has three small simulated systems with hidden parameters: a single-server queue, a cooling object and a machine with setup times. Each agent runs experiments under a budget and a safety limit, writes a model as code, and the harness runs that code on held-out inputs and scores the error.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the benchmark</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on superfoundry.dev.</h2>
+  <p>Before building the tool, I looked at superfoundry.dev the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://superfoundry.dev/, title “Superintelligence Foundry”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links</td><td>crawled 3 pages and followed 2 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>15 image and script URLs on 3 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to superfoundry.dev shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent learns the system with the fewest safe experiments?</h2>
+  <div style="margin-bottom:16px"><p>Your page describes a system that “writes a world model of the domain, generates safe experiments to resolve only what it still needs to know, and tests its predictions against reality.” This miniature scores that loop where the right answer is known. Each system has 5 hidden instances. An experiment returns one noisy measurement, or is refused if it breaks the system's safety limit (and still counts against the budget). Three reference agents take part: a lookup table with no model, a model fit on a fixed design, and a model fit that picks each experiment from its current estimate and stops once its fits agree. Pick a system and a budget; the table, the error curve and each agent's written model update.</p></div>
+  <div class="tool"><div class="grid2"><div><div class="label">System</div><select id="sf-domain"><option value="queue">Single-server queue</option><option value="heat">Cooling object</option><option value="sched">Machine with setup times</option></select></div><div><div class="label">Experiment budget: <span id="sf-bv"></span></div><input type="range" id="sf-budget" min="3" max="12" value="6" style="width:100%"></div></div><div id="sf-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The three systems are textbook models (an M/M/1 queue, Newton's law of cooling, additive setup and processing times) with invented parameters, and the three agents are simple scripts, not language models. Held-out error is the mean absolute percentage error, capped at 100% per query. The paid trial version would add messier systems with model-family uncertainty, a task format your system can read and answer, and a runner that scores each release on error, experiments and safety across many seeds.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Superintelligence Foundry%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/superintelligence-foundry">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Superintelligence Foundry. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Superintelligence Foundry.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

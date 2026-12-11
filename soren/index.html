@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A scoped document extraction module, built for Soren · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A small document field extraction module that runs in the browser, with its test suite, planted regressions and a handover checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Soren</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Soren</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Scoped client module demo · sample for Soren</div>
+  <h1>A contract module is only handed over when its <em>tests</em> say so.</h1>
+  <p class="lede">A rule-based service that reads invoice and contract text and returns structured fields, running in this page. Its test suite runs here too, you can plant a regression and watch the tests catch it, and the handover checklist is built from the live results.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the test suite</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on soren-ai.com.</h2>
+  <p>Before building the tool, I looked at soren-ai.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://soren-ai.com/, title “AI Transformation Partner for Traditional Firms | Soren AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>54 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 141 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>62 image and script URLs on 14 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does a finished, handed-over module look like?</h2>
+  <div style="margin-bottom:16px"><p>Your page says Soren helps traditional businesses “modernize legacy systems, build intelligent software, and solve complex business problems”. This is one example of a scoped module that could come out of that work: a document field extraction service. It reads six invented documents (three invoices in rupees, dollars and euros, two contracts and one document that is neither) and returns vendor, invoice number, dates, subtotal, tax, total and currency, or parties, effective date, term, notice period and governing law. The test suite checks date and amount parsing on their own, then every field of every sample document. Use the first menu to plant a regression and rerun the suite. Use the second panel to send any text through the same function an endpoint would call.</p></div>
+  <div class="tool"><div class="card"><div class="label">1 · Test suite</div><div class="row" style="margin-bottom:12px"><select id="sr-bug" style="max-width:420px"></select><button class="btn small" id="sr-run">Run tests</button></div><div id="sr-tests"></div></div><div class="grid2" style="margin-top:16px"><div class="card"><div class="label">2 · Try the module</div><select id="sr-doc" style="margin-bottom:8px"></select><textarea id="sr-in" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sr-post">POST /extract</button><span class="note">Edit the text and send it again.</span></div></div><div class="card"><div class="label">Response</div><pre id="sr-api" style="margin:0;min-height:260px;font-size:12.5px"></pre></div></div><div class="grid2" style="margin-top:16px"><div class="card"><div class="label">3 · Handover checklist</div><div id="sr-hand"></div></div><div class="card"><div class="label">The same interface in FastAPI</div><pre style="margin:0;font-size:12.5px">from fastapi import FastAPI
+from pydantic import BaseModel
+
+app = FastAPI()
+
+class Doc(BaseModel):
+    text: str
+
+@app.post("/extract")
+def extract_route(doc: Doc) -&gt; dict:
+    return extract(doc.text)  # same rules, same tests</pre></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The documents and firms are invented, the input is clean text, and the rules cover only the layouts shown here. A real module would add OCR for scans, more layouts from the client's own documents, a FastAPI or Next.js service with CI running the same tests, and a written handover note with run, deploy and rollback steps.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Soren%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/soren">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Soren. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Soren.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

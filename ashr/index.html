@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An ML evaluation trap benchmark for Ashr · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Three small ML tasks with planted leakage, a wrong split and a camera shift, and a checker that re-runs each agent run and flags evaluation mistakes.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#as-tasks table{font-size:12.5px;margin:6px 0}#as-tasks td{padding:3px 6px}#as-ta{min-height:150px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ashr</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ashr</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">ML evaluation trap benchmark · sample for Ashr</div>
+  <h1>A model can look good because the <em>evaluation</em> is wrong.</h1>
+  <p class="lede">Three small ML tasks are generated and trained in your browser: churn on a table, spot detection on 8x8 images from two cameras, and next-day demand. A checker re-runs each run config, re-measures it as it would be deployed, compares it with a known-good baseline, and flags leakage, wrong splits and untested shifts.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a set of runs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ashr.io.</h2>
+  <p>Before building the tool, I looked at ashr.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://ashr.io/, title “Ashr: The coding agent for machine learning”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>12 URLs listed; the 12 I requested all answered 200</td></tr><tr><td>Images and scripts</td><td>30 image and script URLs on 12 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would each run's score survive deployment?</h2>
+  <div style="margin-bottom:16px"><p>Your page says “Ashr is a coding agent built to train, host, and improve machine learning models.” The risk with an ML agent is a score that comes from the evaluation, not the model. Each task here has one planted trap: a churn column that the call centre logs after the customer has cancelled, a demand feature that averages three future days, a random split on a time series, and a deployment camera that is brighter and lower in contrast than the training camera. The checker trains every model itself (logistic regression and ridge regression, written in plain JavaScript), so the numbers are computed, not typed in. Build A uses the leaky column and tests on the wrong camera; build B fixes both and adds augmentation, then breaks the demand task. Edit the JSON to try your own config, for example add <code>"augment": true</code> or change <code>"split"</code>.</p></div>
+  <div class="tool"><div id='as-tasks'></div><div class='tabs' id='as-tabs' style='margin-top:16px'></div><div class='label'>Run configs being checked (task, features, split, preprocessing, reported score)</div><textarea id='as-ta' spellcheck='false'></textarea><div class='row' style='margin:10px 0'><button class='btn' id='as-go'>Check these runs</button><span class='note' id='as-msg'></span></div><div id='as-out'></div><div class='note small' style='margin-top:8px'>Columns: Reported is the run's own claim. Re-run executes the config exactly as written. As deployed drops columns not known at prediction time, uses the correct split, and tests on camera B.</div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All three datasets are synthetic and tiny, the models are simple, and the two builds are invented run configs, not Ashr output. A real benchmark would use public datasets with known pitfalls (patient-level duplicates, target-encoded IDs, look-ahead in features), real image shifts, and would read the agent's code and logs to find the split and features instead of trusting a config. The paid version would add hidden test sets the agent never sees and score every release of the agent across a fixed suite.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ashr%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ashr">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ashr. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ashr.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

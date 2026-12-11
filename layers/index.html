@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A capture quality test set for Layers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic skin and scalp images with known blur, glare, shadow, angle, exposure and skin tone, and a scorer for accept-or-retake capture checks.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ly-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}#ly-grid .case{margin:0}#ly-grid canvas.ly-img{width:100%;max-width:128px;image-rendering:pixelated;border-radius:6px;display:block;margin-bottom:6px}#ly-own canvas{max-width:220px;border-radius:8px}#ly-own>div{flex:1;min-width:220px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Layers</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Layers</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Capture quality test set · sample for Layers</div>
+  <h1>A blurred or glare-hit photo should be <em>retaken</em>, whatever the skin tone.</h1>
+  <p class="lede">Eighteen synthetic skin and scalp images are drawn pixel by pixel in your browser, each with a known flaw or none and one of six skin tones, so the right accept-or-retake decision is known. Two capture-check releases measure every image and are scored, including false retakes by tone, and you can measure a photo of your own without it leaving the page.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a capture check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on layers.bio.</h2>
+  <p>Before building the tool, I looked at layers.bio the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.layers.bio/, title “layers — Full-body health measurement in San Francisco”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>23 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 108 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>82 image and script URLs on 16 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the capture check send back the right photos?</h2>
+  <div style="margin-bottom:16px"><p>Your page offers “Clinical imaging of your skin, hair, and body in one visit, with one report and a clear next step.” A blurred or glare-hit image can change what the report says. Each image here is generated with set amounts of blur, specular glare, side shadow, camera angle and exposure, on six synthetic tones from light to deep, with a round reference sticker (cyan ring, mid-grey centre) that a check can use for angle and exposure. The correct decision comes from a written capture protocol, never from the tone. Release v1 judges sharpness and exposure on raw brightness, so it sends back good photos of deeper skin and misses shadow, angle and a missing sticker. Release v2 measures exposure on the grey patch and sharpness relative to brightness, which fixes those, but on the deepest tone sensor noise reads as detail and one blurred photo gets through. Load a photo below to see both checks measure it: it is read with FileReader and drawn on a canvas, nothing is uploaded.</p></div>
+  <div class="tool"><div class='tabs' id='ly-tabs'></div><div id='ly-stats'></div><div id='ly-grid' style='margin-top:14px'></div><div class='card' style='margin-top:16px'><div class='label'>Measure your own photo (stays in this tab)</div><input type='file' id='ly-file' accept='image/*'><div id='ly-own' class='row' style='margin-top:10px;align-items:flex-start'></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every image is synthetic: flat texture, one kind of glare and shadow, and a printed sticker that a real protocol may not use, so these thresholds would not transfer to real photos as they are. The real version would use consented captures from your own devices, labelled accept or retake by two clinicians across the full range of skin tones, hair types and body sites, and would check the analysis step too, by measuring how far each finding moves when the same area is photographed well and badly.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Layers%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/layers">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Layers. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Layers.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

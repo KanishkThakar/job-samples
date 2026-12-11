@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A datasheet extraction test set for Vela Energy · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic transformer and inverter datasheets and submittals with the correct ratings, a field-by-field scorer, and a check against a sample project spec.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.vl-doc{border:1px solid #d9d6cc;background:#fffdf7;padding:10px 12px;margin-top:8px;font:12.5px/1.5 ui-monospace,Menlo,monospace}.vl-doc.scan{background:#f1efe8;color:#3a3a3a;filter:contrast(.9)}.vl-doc .vl-h{font-weight:700;margin-bottom:4px}.vl-doc table{font-size:12px;margin:4px 0}.vl-doc td,.vl-doc th{padding:3px 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Vela Energy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Vela Energy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Datasheet extraction test set · sample for Vela Energy</div>
+  <h1>One misread rating can hide a real mismatch, or <em>invent</em> one.</h1>
+  <p class="lede">Ten synthetic transformer and inverter datasheets and submittals, digital and scanned, with the correct kVA, voltages, impedance and dimensions for each. Score an extractor release field by field, then see which real spec mismatches it would hide and which false ones it would raise.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an extractor release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on velaenergy.ai.</h2>
+  <p>Before building the tool, I looked at velaenergy.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.velaenergy.ai/, title “Vela Energy | The AI workforce for power delivery”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>47 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 40 pages and followed 76 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>170 image and script URLs on 14 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Are the ratings read right, and does the spec check still hold?</h2>
+  <div style="margin-bottom:16px"><p>Your page says “Vela keeps your project moving from planning to power-on, tracking changes, flagging risks, and preparing clear next steps.” Much of that depends on reading equipment ratings correctly. Each document here carries one trap: a rating in MVA, dimensions in inches, OCR that reads 0 as O and 5 as S, a decimal comma, a 2500/2800 kVA dual cooling rating, a secondary written 277/480Y, kW listed before kVA, ratings at two temperatures, and a submittal cover sheet whose Specified column repeats the spec. The first panel scores an extractor's output against the correct values (paste your own as JSON keyed by document id). The second runs a synthetic project spec on the correct values and on the release's values, so you can see the cost of each misread: in both releases the cover sheet hides an impedance of 6.50 % that is outside the spec.</p></div>
+  <div class="tool"><div id='vl-scorer'></div><div class='card' style='margin-top:18px'><div class='label'>Check against a project spec (synthetic)</div><div id='vl-spec'></div><div class='tabs' id='vl-tabs' style='margin-top:12px'></div><div id='vl-check'></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every manufacturer, model and the project spec are invented, and the documents are short text, not real multi-page PDFs. The real version would use public manufacturer datasheets and de-identified submittals from your projects, include true scans, rotated tables and drawings, check each correct value twice, and compare against the actual spec sections, including tolerances on impedance and losses.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Vela Energy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/vela-energy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Vela Energy. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Vela Energy.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

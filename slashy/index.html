@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A founder inbox triage test set for Slashy · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser demo with two synthetic founder inboxes, the correct priority, reply flag and follow-up date for each email, and a scorer that compares triage releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sl-mail{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;background:#fcfcfd}.sl-mail .sl-h{display:flex;justify-content:space-between;gap:10px;font-size:14px}.sl-mail .sl-h span{color:var(--muted);font-family:var(--mono);font-size:12.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Slashy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Slashy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Inbox triage test set · sample for Slashy</div>
+  <h1>One buried intro or a missed follow-up can cost a founder <em>the round</em>.</h1>
+  <p class="lede">This page holds 16 emails from two synthetic founder inboxes: investor, hiring, customer and noise, with the traps that fool triage. Each has the correct category, priority and reply flag, a follow-up date computed from one written rule, and a scorer that compares any release against them.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a triage release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on slashy.com.</h2>
+  <p>Before building the tool, I looked at slashy.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.slashy.com/, title “Slashy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>144 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts</td><td>59 image and script URLs on 12 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>2 found; every domain has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-11dec</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each release put the right email on top?</h2>
+  <div style="margin-bottom:16px"><p>Slashy “drafts replies in your voice from your sent mail, triages your inbox, tracks follow-ups”. This miniature tests the triage and follow-up part. The inboxes include an urgent-sounding vendor receipt, an investor newsletter, a polite churn warning from the largest account, a cc-only thread, a double opt-in intro, a phishing email, a day-first deadline, and two threads where the founder is waiting on an answer. Follow-up dates come from one rule: a deadline in the email wins, otherwise 3 business days after the founder's last unanswered message. Pick a release, or paste your own output as JSON keyed by email id.</p></div>
+  <div class="tool"><div class="label">Important email ranked too low</div><div id="sl-buried" style="margin-bottom:16px"></div><div id="sl-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All senders, firms and messages are invented, each email is one short paragraph, and the two releases are synthetic outputs, not a real model. Real inboxes have long threads, attachments, several people on one deal and founder-specific habits. The paid trial version would build the set from consenting founders' redacted mail, label each email twice, and run on every release with the misses listed per category.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Slashy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/slashy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Slashy. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Slashy.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

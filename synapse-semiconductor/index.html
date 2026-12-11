@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A relevance filter test set for an on-sensor video filter · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Synapse Semiconductor: synthetic clips with labelled faces, hands and grasped objects, and a scorer for how much relevant content a filter keeps versus the data it saves.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Synapse Semiconductor</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Synapse Semiconductor</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Relevance filter test set · sample for Synapse</div>
+  <h1>A filter is judged by what it <em>keeps</em>, not only by what it drops.</h1>
+  <p class="lede">Four synthetic clips with every face, hand and grasped-object pixel labelled in every frame, and simple tile filters scored on how much of that content they keep against how much data they save. Move the threshold to see where a filter starts dropping hands.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the filters</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on synapsesemi.org.</h2>
+  <p>Before building the tool, I looked at synapsesemi.org the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.synapsesemi.org/, title “Synapse Semiconductor”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links</td><td>crawled 2 pages and followed 2 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>3 image and script URLs on 2 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.synapsesemi.org shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much of what matters survives the filter?</h2>
+  <div style="margin-bottom:16px"><p>Your page says “Our chip understands and filters what it sees, sending only relevant information into the machine.” That claim can be measured: label what is relevant, run the filter, and count what was kept and what was saved. This miniature has four 64×48 clips of 90 frames (a video call, a pick and place, a kitchen with a flickering TV, and the same pick and place in low light). Each filter decides per 8×8 tile and per frame whether to send the tile. The table reports data saved, the share of labelled pixels kept per task, and how often a sent tile held nothing relevant. The frame viewer shows kept tiles bright and dropped tiles dim, with labelled pixels coloured.</p></div>
+  <div class="tool"><div class="row" style="gap:16px;margin-bottom:10px"><label class="small" style="min-width:220px">Change threshold = <b id="sy-thv"></b><input id="sy-th" type="range" min="2" max="40" step="1" value="12" style="width:100%"></label><label class="small">Task for the chart <select id="sy-task" style="width:auto"></select></label></div><div id="sy-chart"></div><div class="tablewrap" id="sy-table" style="margin-top:12px"></div><h3 style="margin-top:22px">Clip by clip, and frame by frame</h3><div class="row" style="gap:12px;margin-bottom:8px"><label class="small">Filter <select id="sy-filter" style="width:auto"></select></label><label class="small">Clip <select id="sy-clip" style="width:auto"></select></label><label class="small" style="min-width:220px">Frame <input id="sy-frame" type="range" min="0" max="89" value="40" style="width:100%"></label></div><div class="grid2"><div><canvas id="sy-cv" width="64" height="48" style="width:100%;max-width:384px;image-rendering:pixelated;border:1px solid var(--line);border-radius:8px"></canvas><div class="note small" id="sy-fv"></div></div><div class="tablewrap" id="sy-clips"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clips are tiny synthetic renders and the filters are simple tile rules, not Synapse's chip. What carries over is the measurement: labelled relevant content per frame, the share a filter keeps per task, the data it saves, and how often it sends tiles with nothing in them. The real version would label short real clips for the tasks your customers care about and run your filter's output through the same report.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Synapse Semiconductor%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/synapse-semiconductor">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Synapse Semiconductor. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Synapse Semiconductor.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

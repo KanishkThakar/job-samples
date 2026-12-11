@@ -1,0 +1,58 @@
+"""Render a tool-first page: <slug>/tool.json (tool text) + build/checks/<slug>.json ('what I checked') +
+build/auto_meta.json (company name, domain, which facts to show). Usage: python3 build/auto.py <slug> [...]"""
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from page import render
+
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+FACTS = {  # wording kept to what profile/source-of-truth.md says
+    "leafscope": ("Tested on data it hadn't seen", "I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images."),
+    "bench": ("Benchmarks with controls", "In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation."),
+    "ocr": ("Document pipelines with evidence", "I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review."),
+    "evidence": ("Source-linked records", "My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers."),
+    "humangraph": ("Agents that act", "I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals."),
+    "cpsat": ("A solver with a validator", "I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator."),
+    "voice": ("Voice prototypes", "At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory."),
+    "taiuo": ("Client delivery", "At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates."),
+    "ops": ("Operations", "As Head of Operations at Go Shoonya I ran commercial execution, operations control and marketing strategy."),
+    "rag": ("Retrieval", "I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026)."),
+    "students": ("Students", "I led counselling drives for about 500 NMIMS students."),
+    "finance": ("Finance", "As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning."),
+}
+REMOTE = ("Remote, from Mumbai", "I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.")
+KEYS = [("LeafScope", "leafscope"), ("11-model", "bench"), ("NyayaLens", "ocr"), ("1,100", "evidence"), ("Human Graph", "humangraph"), ("Timetable", "cpsat"),
+        ("Whisper", "voice"), ("voice", "voice"), ("Taiuo", "taiuo"), ("Go Shoonya", "ops"), ("RAG", "rag"), ("counselling", "students"), ("finance", "finance")]
+
+def facts_for(me):
+    out = []
+    for k, f in KEYS:
+        if k.lower() in me.lower() and f not in out: out.append(f)
+    for f in ["taiuo", "bench", "finance"]:
+        if len(out) >= 3: break
+        if f not in out: out.append(f)
+    return [FACTS[f] for f in out[:3]] + [REMOTE]
+
+def build(slug, meta):
+    t = json.load(open(os.path.join(ROOT, slug, "tool.json")))
+    c = json.load(open(os.path.join(ROOT, "build", "checks", f"{slug}.json")))
+    host = c["domain"]
+    intro = (f"Before building the tool, I looked at {host} the way a crawler and a first-time visitor would. Everything in this table passed; "
+             "I list it so you know what was covered." + (" One thing I'd consider changing is below, as a suggestion." if c["suggestions"] else ""))
+    S = dict(
+        slug=slug, company=meta["company"], checked="11 Dec 2026", title=t["title"], description=t["description"], kicker=t["kicker"],
+        h1=t["h1"], lede=t["lede"],
+        checks=dict(h2=f"Nothing broken in the checks I ran on {host}.", intro=intro, rows=c["rows"], suggestions=c["suggestions"]),
+        tool=dict(button=t["button"], h2=t["h2"], intro=t["intro"], html=t["html"], js="", limits=t["limits"]),
+        why_lede="I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.",
+        why=facts_for(meta["me"]),
+        cta_h2="Want this built on your real data?",
+        cta="Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.",
+        css=t.get("css", ""), assets=t.get("assets", []), local_js=["tool.js"],
+    )
+    open(os.path.join(ROOT, slug, "index.html"), "w").write(render(S))
+    return t
+
+if __name__ == "__main__":
+    metas = json.load(open(os.path.join(os.path.dirname(__file__), "auto_meta.json")))
+    for slug in sys.argv[1:]:
+        build(slug, metas[slug]); print("built", slug)

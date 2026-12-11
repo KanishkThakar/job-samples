@@ -1,0 +1,16 @@
+{
+ "title": "A plaintiff intake test set for calls and web forms",
+ "description": "A browser test set of 15 scripted intake calls and form fills with computed case type, qualification and urgency, and a scorer for intake releases.",
+ "kicker": "Intake test set · sample for Mimos",
+ "h1": "An urgent case labelled routine is <em>ad spend lost</em>.",
+ "lede": "15 scripted intake calls and web forms for injury, employment and other matters, each with the correct case type, qualification and urgency. Two intake releases are scored case by case, with a confusion table for urgency and a list of every case each release mishandles.",
+ "button": "Score an intake release",
+ "h2": "Does each intake release qualify and prioritise the right cases?",
+ "intro": "<p>Your page says that for plaintiff firms “the path from click, call, or form fill to signed retainer is still fragmented”. Every handoff in that path depends on intake labelling the case right.\nThis miniature has 10 call transcripts and 5 web forms with the traps that cause wrong labels: a form dropdown that contradicts the story, a frustrated caller, a deadline about to close, a caller already signed with another firm, a relative date, a caller in hospital and a sister calling for her brother.\nThe labels are not hand-typed: each case lists its facts, and a written rule set for a demo firm (practice areas, filing windows, evidence at risk) computes the case type, qualification and urgency. Open a case to see how its labels were computed.\nPick a release, or paste your intake output as JSON keyed by case id.</p>",
+ "html": "<div class=\"card\" style=\"margin-bottom:14px\"><div class=\"label\">Demo firm rules used to compute the labels</div><div id=\"mi-rules\"></div></div>\n<div id=\"mi-scorer\"></div>",
+ "limits": "The callers, dates and the demo firm are invented, and the filing windows (24 months for injury, 12 for employment) are made up for this test set, not the law of any state. Both releases are synthetic, with mistakes placed by hand.\nThe real version would use your firm clients' actual criteria and deadlines, recorded or re-enacted calls with accents, noise and interruptions, two reviewers per label, and a run against every intake release.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".mi-doc{border:1px solid #e3e1da;background:#fbfaf6;border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13.5px;line-height:1.5}.mi-doc div{margin:2px 0}"
+}

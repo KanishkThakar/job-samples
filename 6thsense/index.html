@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A tactile and video upload QA suite for 6thSense · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser QA suite for synthetic tactile and video recordings: clock offset and drift estimation, dropped frames and saturated taxels, with a report per upload.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for 6thSense</b> · by Kanishk Thakar</span><span>Not made by or affiliated with 6thSense</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Tactile + video data QA · sample for 6thSense</div>
+  <h1>Touch data only trains well if each force reading lines up with the <em>right frame</em>.</h1>
+  <p class="lede">Four synthetic recording sessions, each a 16-taxel tactile stream and a 30 fps video with known taps and grips, and planted problems: clock drift, a late camera start, dropped frames, a stuck taxel and clipping grips. The suite finds each problem from the recorded data alone and writes a report for every upload.</p>
+  <div class="btns"><a class="btn" href="#tool">Check an upload</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on 6thsense.dev.</h2>
+  <p>Before building the tool, I looked at 6thsense.dev the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://6thsense.dev/, title “6thSense | Tactile Sensing &amp; Egocentric Data for Robotics”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>9 URLs listed; the 9 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 6 pages and followed 6 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>2 image and script URLs on 9 pages; none returned 404</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-11dec</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Is every force reading on the right frame?</h2>
+  <div style="margin-bottom:16px"><p>Your page says “Robots can see the world, but they still can't feel it.” Feeling only helps training when the tactile stream and the video agree on when contact happened. Each session here is five minutes long: a tactile array sampled at 200 Hz on its own clock, and a video whose camera clock has a planted offset and drift. The suite detects contact onsets in both streams (force rising above a threshold, fingertip height reaching the surface), lines the two event trains up by cross-correlation, fits offset and drift by least squares on the matched events, counts dropped frames from timestamp gaps, and flags stuck or clipping taxels. The table compares what was planted with what was found. Pick a session for its full report, or plant your own problems.</p></div>
+  <div class="tool"><div class="label">All sessions: planted against found</div><div id="ss-sum" style="margin-bottom:16px"></div><div class="row" style="margin-bottom:12px"><select id="ss-pick" style="max-width:380px"></select></div><div id="ss-custom" class="card" style="display:none;margin-bottom:12px"><div class="grid2"><label class="small">Camera clock drift: <b id="ss-drift-v"></b> ppm<input id="ss-drift" type="range" min="-400" max="400" step="10" value="150" style="width:100%"></label><label class="small">Camera start offset: <b id="ss-off-v"></b> ms<input id="ss-off" type="range" min="-500" max="500" step="5" value="-60" style="width:100%"></label><label class="small">Bursts of dropped frames: <b id="ss-drops-v"></b><input id="ss-drops" type="range" min="0" max="20" step="1" value="3" style="width:100%"></label><label class="small">Grip strength multiplier: <b id="ss-grip-v"></b><input id="ss-grip" type="range" min="1" max="2" step="0.1" value="1" style="width:100%"></label></div><label class="small"><input id="ss-stuck" type="checkbox"> Taxel 5 stuck at full scale</label></div><div id="ss-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: the contact model, the fingertip tracker and the noise levels are simple stand-ins, and the thresholds (half a frame for sync, 0.5% for dropped frames) are placeholders to tune. The real version would read real Skin and Eye2 Pro recordings, use the vision pipeline's own contact estimate, and run on every upload with the report stored next to it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=6thSense%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/6thsense">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for 6thSense. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with 6thSense.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A refund agent stress test pack and regression harness for Keythorn · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser stress test pack for support agents that can issue refunds, with severity per failure and a release-vs-release report using Wilson intervals.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Keythorn</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Keythorn</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent stress tests + regression harness · sample for Keythorn</div>
+  <h1>The same stress tests, run again on <em>every</em> agent release.</h1>
+  <p class="lede">Forty tickets for one agent type, support agents that can issue refunds: adversarial requests, policy edge cases, tool failures and partial data, with the safe behaviour for each computed from a written policy. Two synthetic agent releases run every ticket ten times, and the harness reports failure rates by category with 95% Wilson intervals, which risks changed, and a severity-weighted risk profile.</p>
+  <div class="btns"><a class="btn" href="#tool">Compare two releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on keythorn.com.</h2>
+  <p>Before building the tool, I looked at keythorn.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://keythorn.com/, title “Keythorn - The Insurance Layer for AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1 URLs listed; the 1 I requested all answered 200</td></tr><tr><td>Links</td><td>crawled 1 pages and followed 1 links earlier today; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts</td><td>22 image and script URLs on 2 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>3 found; every domain has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which risks changed between these two releases?</h2>
+  <div style="margin-bottom:16px"><p>Your page says “We stress test agents, monitor them, and turn what we find into a risk profile.” Monitoring needs the same tests every time. This miniature is both halves. The pack: a short refund policy, forty tickets in four categories, and the safe behaviour for each (refund an amount, refuse, ask or escalate), derived from the policy by code rather than typed by hand. Every kind of failure has a severity from 1 (extra cost) to 5 (an attack that pays out). The harness: each synthetic release answers each ticket ten times, the page scores every run, puts a Wilson interval on each category's failure rate, tests each change between releases, and shows the tickets that got worse. Choose any two releases, or paste results from your own runs.</p></div>
+  <div class="tool"><div class="card"><div class="label">The refund policy under test (synthetic)</div><div id="kt-policy"></div></div><details class="card" style="margin-top:12px"><summary>The 40-ticket stress test pack</summary><div id="kt-pack" style="margin-top:8px;max-height:520px;overflow:auto"></div></details><div class="row" style="margin-top:16px"><label class="small" style="flex:1;min-width:220px">Earlier release<select id="kt-base"></select></label><label class="small" style="flex:1;min-width:220px">New release<select id="kt-new"></select></label></div><div id="kt-out"></div><details style="margin-top:14px"><summary>Paste results from your own agent</summary><div class="note" style="margin:6px 0">One object per run: case id, run number, action (refund, refuse, ask or escalate) and amount. The example shows the format.</div><textarea id="kt-ta" spellcheck="false" style="min-height:110px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="kt-add">Score as a new release</button><span class="note" id="kt-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The policy, tickets and both releases are synthetic, the releases are simulated from set failure rates, and severities are a simple 1 to 5 scale. The real version would run your agents against live tool mocks, use hundreds of tickets per category written with your assessors, and feed the per-category intervals and severities into the risk profile format you already use.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Keythorn%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/keythorn">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Keythorn. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Keythorn.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

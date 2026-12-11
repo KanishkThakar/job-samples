@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A proof-of-work check test set for agent payouts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser test set of 15 synthetic proof submissions for in-store photo, chore video and delivery tasks, with computed accept or reject decisions and reasons, and a scorer for agent checks.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.rh-brief,.rh-media{border:1px solid #e3e1da;background:#fbfaf6;border-radius:8px;padding:7px 10px;margin-top:6px;font-size:13.5px}.rh-media{background:#f4f7fe;border-color:#dbe3fa}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for RentAHuman</b> · by Kanishk Thakar</span><span>Not made by or affiliated with RentAHuman</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Proof-of-work test set · sample for RentAHuman</div>
+  <h1>An agent that pays for a reused photo <em>pays twice</em> for one job.</h1>
+  <p class="lede">15 synthetic proof submissions for three task types, each with the evidence an agent sees and the correct accept or reject decision and reason. Two agent-check releases are scored submission by submission, with a reason confusion table and the list of every wrong call.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 11 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on rentahuman.ai.</h2>
+  <p>Before building the tool, I looked at rentahuman.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 11 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://rentahuman.ai/, title “RentAHuman: Hire humans for any task.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1425 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts</td><td>136 image and script URLs on 7 pages; none returned 404</td></tr><tr><td>Email addresses on the site</td><td>1 found; every domain has mail servers (MX)</td></tr><tr><td>Structured data (JSON-LD)</td><td>parses as valid JSON</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the agent accept good work and reject bad work for the right reason?</h2>
+  <div style="margin-bottom:16px"><p>Your launch says “These deployments help us learn how agents hire workers, spend money, collect data, coordinate people, manage physical workflows, and recover from operational failures.” Paying people well depends on judging their proof well.
+This miniature has three invented tasks (an in-store shelf photo, a laundry-folding video and a doorstep delivery photo) and 15 submissions with the traps that matter: a reused photo, a photo of a screen, a car-park GPS, a late photo, a missing item, a video with a cut, a file without GPS that still shows the house number, and a dim but readable photo that should be accepted.
+Media are text descriptions with metadata, not real files. The decision and reason for each submission come from the rule list below, and each case shows its rule trail.
+Pick a release, or paste your agent's decisions as JSON keyed by submission id.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Decision rules, in order</div><div id="rh-rules"></div></div>
+<div id="rh-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Tasks, workers, stores and media are invented, and each submission is a description plus metadata, so this tests the decision logic, not a vision model. The two releases are synthetic, with mistakes placed by hand.
+The real version would use real photos and videos (with consent), cases where the rules disagree with a human reviewer, and your agents' actual checks run on each release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Operations</h3><div class="small">As Head of Operations at Go Shoonya I ran commercial execution, operations control and marketing strategy.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RentAHuman%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rentahuman">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RentAHuman. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RentAHuman.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

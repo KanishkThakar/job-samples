@@ -1,0 +1,14 @@
+{
+ "title": "An accounts payable test set for Morphik",
+ "description": "Synthetic vendor invoices in mixed layouts and payment-matching cases, with the correct fields for each and a per-field scorer for AP releases.",
+ "kicker": "AP extraction and matching test set · sample for Morphik",
+ "h1": "One misread total becomes <em>a wrong payment</em>.",
+ "lede": "Eight synthetic vendor invoices (typed, scanned, handwritten, two-page) with the correct vendor, invoice number, dates, total and GL code, plus five payments to match against open invoices. Pick a release, or paste your own output, and see every field it gets wrong.",
+ "button": "Score an AP release",
+ "h2": "Does each release read the invoice and settle the right one?",
+ "intro": "<p>Your page names “automating repetitive manual tasks like AP, billing and collections, nurse admin work”. In AP the costly errors are small: a page subtotal taken as the total, a factoring company booked as the vendor, a credit memo read as positive, a payment applied to the wrong one of two invoices with the same amount. Each case below carries one of those traps. The correct answers for the five payment cases are not typed in: the page computes them by searching every set of up to three open invoices (allowing an early-payment discount inside its window) and checks that exactly one set fits. GL codes come from the small synthetic chart shown here. Pick a release, or paste your agent's JSON keyed by case id.</p>",
+ "html": "<div class=\"card\" style=\"margin-bottom:14px\"><div class=\"label\">Synthetic chart of accounts used for GL codes</div><div id=\"mk-gl\" class=\"row small\"></div></div><div id=\"mk-scorer\"></div>",
+ "limits": "Every vendor, invoice, amount and GL code here is invented, and the two releases are synthetic. The scans are styled text, not real images, and the matching cases use one small ledger. The real version would use de-identified invoices from your customers' actual vendors (faxes, photos, multi-page PDFs), expected answers checked by two people, the operator's own chart of accounts, and remittance files with partial and short payments.",
+ "assets": ["scorer.js"],
+ "css": "#mk-scorer .mk-doc,#mk-gl .mk-doc{border:1px solid #d9d6cc;background:#fffdf7;padding:10px 12px;margin-top:8px;font:12.5px/1.45 ui-monospace,Menlo,monospace}#mk-scorer .mk-doc table{font-size:12.5px;margin:6px 0}#mk-scorer .mk-doc td,#mk-scorer .mk-doc th{padding:3px 8px;border-bottom:1px dashed #e6e2d6}#mk-scorer .mk-scan{background:#efeee9;transform:rotate(-0.8deg);filter:contrast(1.15) blur(0.3px);box-shadow:inset 0 0 30px rgba(0,0,0,.08)}#mk-scorer .mk-hand{font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive;font-size:14px;background:#fffef2}#mk-scorer .mk-f{color:#444;margin-top:4px}#mk-scorer .mk-h{margin-bottom:4px}"
+}

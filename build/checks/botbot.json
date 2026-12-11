@@ -1,0 +1,42 @@
+{
+ "domain": "botbot.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://botbot.com/, title “BotBot — Operate AI experiences at scale”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "8 URLs listed; the 8 I requested all answered 200"
+  ],
+  [
+   "Links",
+   "crawled 7 pages and followed 8 links earlier today; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts",
+   "24 image and script URLs on 9 pages; none returned 404"
+  ],
+  [
+   "Email addresses on the site",
+   "1 found; every domain has mail servers (MX)"
+  ],
+  [
+   "Structured data (JSON-LD)",
+   "parses as valid JSON"
+  ]
+ ],
+ "suggestions": []
+}
