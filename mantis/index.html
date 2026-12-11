@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mantis&#x27;s site is live on three addresses; one has the hiring link · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Mantis: three hosts serving the home page, and a wearable forecasting benchmark with baselines by horizon that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mantis</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mantis</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Wearable forecasting benchmark · sample for Mantis</div>
+  <h1>Your home page is live on <em>three addresses</em>. Only one says you're hiring.</h1>
+  <p class="lede">mantisbiotech.com, mantisbio.tech and mantisbiotech.pages.dev all serve the Mantis home page with no canonical tag. The two older copies have no “We're hiring” link, and the pages.dev copy still shows an older contact address. Below that is the benchmark my email proposed: per-person chronological splits, naive and statistical baselines, error by forecast horizon, and a candidate model placed against them.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the forecasting benchmark</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>Three copies, no canonical, and the careers link on one.</h2>
+  <div><p>I fetched the home page on each host on 11 Dec 2026. All three have the same title, “Mantis — Digital twins of human beings”, and none of them has a <code>rel="canonical"</code> tag,
+so a search engine has to pick one on its own. The older two also answer every path with the home page and status 200: <code>/careers.html</code>, <code>/manifesto.pdf</code> and made-up URLs alike.
+A careers or manifesto link shared on the old domain lands on a home page with no way to the job posts.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 11 Dec 2026</th><th>mantisbiotech.com</th><th>mantisbio.tech</th><th>mantisbiotech.pages.dev</th></tr><tr><td>Home page</td><td>200 (Vercel)</td><td>200 (Cloudflare)</td><td>200 (Cloudflare Pages)</td></tr><tr><td>“We're hiring” link to careers.html</td><td><span class="pill good">yes</span></td><td><span class="pill bad">no</span></td><td><span class="pill bad">no</span></td></tr><tr><td>Contact address in the page</td><td>georgia@mantisbiotech.com</td><td>(not in the HTML)</td><td>georgia@mantisbio.tech</td></tr><tr><td><code>/careers.html</code></td><td>the careers page</td><td>home page, 200</td><td>home page, 200</td></tr><tr><td><code>/manifesto.pdf</code></td><td>the PDF (157 KB)</td><td>home page, 200</td><td>home page, 200</td></tr><tr><td>A made-up URL</td><td><span class="pill good">404</span></td><td>home page, 200</td><td>home page, 200</td></tr><tr><td>Canonical tag</td><td>none</td><td>none</td><td>none</td></tr><tr><td>robots.txt / sitemap.xml</td><td>404 / 404</td><td>Cloudflare's AI-bot rules / home page</td><td>home page / home page</td></tr></table></div>
+  <pre><span class="c"># reproduce: same title on all three, careers link only on one</span>
+for h in mantisbiotech.com mantisbio.tech mantisbiotech.pages.dev; do
+  echo "$h $(curl -s https://$h/ | grep -c careers.html)"; done</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Send the old hosts to mantisbiotech.com and mark it canonical.</h2>
+  <div><p>Three small changes, about ten minutes in total:</p>
+<pre><span class="c"># 1. Cloudflare dashboard, zone mantisbio.tech: Rules → Redirect Rules</span>
+<span class="c">#    When hostname equals "mantisbio.tech" (and www): dynamic redirect, 301</span>
+concat("https://mantisbiotech.com", http.request.uri.path)
+
+<span class="c"># 2. The Cloudflare Pages project behind mantisbiotech.pages.dev: redeploy it with</span>
+<span class="c">#    one file, _redirects, holding this single rule (or delete the old project)</span>
+/*  https://mantisbiotech.com/:splat  301
+
+<span class="c">&lt;!-- 3. In the &lt;head&gt; of each page on mantisbiotech.com --&gt;</span>
+&lt;link rel="canonical" href="https://mantisbiotech.com/"&gt;   <span class="c">&lt;!-- careers.html: its own URL --&gt;</span></pre>
+<p>A <code>robots.txt</code> with a <code>Sitemap:</code> line and a two-URL sitemap on mantisbiotech.com would finish it. After that, <code>curl -sI https://mantisbio.tech/careers.html</code> should answer 301 to the careers page.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the new model beat the simple baselines at every horizon?</h2>
+  <div style="margin-bottom:16px"><p>Your page says Mantis forecasts people “to the horizon where a decision still has to be made”. A forecast only earns trust if it beats simple controls at that horizon.
+This benchmark generates ten synthetic people (150 days of resting heart rate or sleep, with weekly rhythm, slow drift, noise and sometimes a short illness), trains on each person's first 110 days only,
+and scores rolling forecasts 1 to 14 days ahead on the rest. Four baselines are fixed. The candidate is a seasonal exponential-smoothing model whose two settings you can move to see where it stops beating them.</p></div>
+  <div class="tool"><div class="row"><label class="small" style="min-width:220px">Signal <select id="mt-target"><option value="rhr">Resting heart rate (bpm)</option><option value="sleep">Sleep duration (hours)</option></select></label>
+<label class="small" style="flex:1;min-width:200px">Level smoothing α = <b id="mt-av"></b><input id="mt-alpha" type="range" min="0.02" max="0.95" step="0.01" value="0.25" style="width:100%"></label>
+<label class="small" style="flex:1;min-width:200px">Weekday smoothing γ = <b id="mt-gv"></b><input id="mt-gamma" type="range" min="0" max="0.9" step="0.01" value="0.10" style="width:100%"></label></div>
+<div id="mt-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The data is generated, not real, and the candidate is a small statistical model, not a digital twin. What carries over is the harness: per-person time splits with no peeking,
+fixed controls, error reported per horizon and per person, and a skill score against the best control rather than the weakest. The real version would run on a public wearable dataset
+(PMData, a published Fitbit dataset, is one candidate), add calibration of prediction intervals, and take any model as a function from history to forecasts.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. My own forecasting work taught me to put naive controls next to every model.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A forecasting benchmark I ran</h3><div class="small">In Thermal Comfort Forecasting I compared 11 models (recurrent networks, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Testing on data the model hasn&#x27;t seen</h3><div class="small">I co-authored LeafScope: 99.41% accuracy on internal data, 17.51% on external images. That gap is why this benchmark splits by time and reports per person.</div></div><div class="card"><h3>The stack</h3><div class="small">Python, PyTorch, TensorFlow / Keras, Hugging Face and SQL; FastAPI and React when results need a front end.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want the redirects done and the benchmark on real data?</h2>
+  <p>Happy to send the redirect and canonical changes first, then build this benchmark on a public wearable dataset as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mantis%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mantis">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mantis. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mantis.</div></footer>
+<script src="forecast.js"></script>
+<script>
+
+</script>
+</body>
+</html>
