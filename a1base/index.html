@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Every A1Base page loads a script from a dev endpoint that returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for A1Base: a script tag pointing at a dev API stage, group-coordination scenarios for A1Framework and an answer check for StudyArena, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for A1Base</b> · by Kanishk Thakar</span><span>Not made by or affiliated with A1Base</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">A1Framework scenarios and a StudyArena answer check · sample for A1Base</div>
+  <h1>Every page on a1base.com loads a script from a <em>dev</em> endpoint that answers 404.</h1>
+  <p class="lede">The <code>&lt;head&gt;</code> of the site includes <code>&lt;script async src="https://…/dev/collect-data?userId=…"&gt;</code> on an AWS API Gateway <code>dev</code> stage. That URL returns 404, so whatever it was meant to collect isn't being collected. Below that are the two things my emails proposed: group-coordination scenarios with a checker that names the broken constraint, and an answer check for StudyArena.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the agent runs</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>A script tag in the layout, pointing at a route that doesn't exist.</h2>
+  <div><p>On 11 Dec 2026 the server HTML of <code>a1base.com/</code> and <code>a1base.com/about</code> both contained, in <code>&lt;head&gt;</code>:</p>
+<pre>&lt;script async src="https://k3604p7013.execute-api.us-east-1.amazonaws.com/dev/collect-data?userId=67b41da7bcc196feb13c1557"&gt;&lt;/script&gt;</pre>
+<p>It is in the root layout (it also appears in the serialized React tree), so it is on every page. Requesting that URL twice returned <b>404</b> with <code>{"message":"Not Found","path":"/collect-data?userId=…"}</code> and API Gateway request ids, so the gateway is up but the route is gone.
+The stage name <code>dev</code> suggests it was meant to be swapped for a production URL. I don't know what the script does, so I'm not guessing at its purpose, only that it never loads.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 11 Dec 2026</th><th>Result</th></tr><tr><td>Script tag in <code>&lt;head&gt;</code> on / and /about</td><td>yes, same URL on both</td></tr><tr><td><code>k3604p7013.execute-api.us-east-1.amazonaws.com/dev/collect-data</code></td><td><span class="pill bad">404</span> <code>{"message":"Not Found"}</code></td></tr><tr><td>API stage in the URL</td><td><code>dev</code></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://a1base.com/ | grep -o 'execute-api[^"]*'
+curl -s -o /dev/null -w "%{http_code}\n" "https://k3604p7013.execute-api.us-east-1.amazonaws.com/dev/collect-data?userId=67b41da7bcc196feb13c1557"     <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point it at the live stage, or remove it.</h2>
+  <div><p>In the root layout (likely <code>app/layout.tsx</code>, since the tag shows up in the serialized React tree), either change the <code>src</code> to the production stage of that API, or delete the tag if the collector was retired.
+If it should stay, loading it with <code>next/script</code> and <code>strategy="afterInteractive"</code> keeps it out of the critical path, and an environment variable for the base URL stops a dev stage from shipping again:</p>
+<pre>import Script from "next/script";
+&lt;Script src={`${process.env.NEXT_PUBLIC_COLLECT_URL}/collect-data?userId=…`} strategy="afterInteractive" /&gt;</pre></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the plan work for everyone, including the person who changed their mind?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes A1Framework as evaluation for agents across consumer flows. Group plans fail quietly: one person's constraint is dropped and the plan still looks done.
+These five group chats (3 to 8 people) have conflicting days, budgets, a dietary need, a location limit and late changes. A small solver applies the later messages and finds the correct end state,
+including “no plan, ask these two people” when nothing fits. The checker scores any run and names the person and constraint it broke.</p></div>
+  <div class="tool"><div id="g-scen"></div>
+<div class="tabs" id="g-tabs" style="margin-top:12px"></div>
+<div class="label">Agent's chosen option per scenario (edit, or paste your own; "none" means no plan)</div>
+<textarea id="g-ta" spellcheck="false" style="min-height:60px"></textarea>
+<div class="row" style="margin-top:10px"><button class="btn" id="g-go">Check this run</button></div>
+<div id="g-out"></div>
+<h3 style="margin-top:30px">StudyArena: is the top-voted answer right?</h3>
+<p class="small">Votes show which answer students liked. This check compares each top-voted answer with a reference solution: numbers within tolerance, and expressions by evaluating both at several points, so <code>1+x</code> and <code>x+1</code> both count. Edit any answer to try it. <b id="s-sum"></b></p>
+<div id="s-qs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The chats, venues and answers are invented. The solver handles days, budgets, one dietary flag and a location zone; real group chats need parsing of free text, which is where agents also fail, and the scenario pack would include that.
+The answer check evaluates simple expressions only (no symbolic algebra) and treats Python questions by their printed output; the real set would have worked solutions and a marking rubric written per question.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student at NMIMS in Mumbai and co-founder/CFO of Soul Yatri. I like checkers that are separate from the thing they check.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A scheduler with its own validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator for cohort conflicts.</div></div><div class="card"><h3>Agents with receipts</h3><div class="small">I built Human Graph, an agent with action-bound approvals and artifact receipts.</div></div><div class="card"><h3>Students</h3><div class="small">I led counselling drives for about 500 NMIMS students, and I'm a student myself.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want either of these built properly?</h2>
+  <p>Happy to fix the script tag first, then build the scenario pack for A1Framework or the graded question set for StudyArena as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=A1Base%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/a1base">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for A1Base. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with A1Base.</div></footer>
+<script src="a1.js"></script>
+<script>
+
+</script>
+</body>
+</html>
