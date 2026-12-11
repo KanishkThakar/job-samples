@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anto: one dead link, and a benchmark across cohorts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Anto Biosciences: a small broken link on anto.bio, an external cohort benchmark and a drug-microbe evidence checker that run in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Anto</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Anto</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">External cohort benchmark · sample for Anto</div>
+  <h1>A model that is strong inside one study can be <em>weak on the next</em>.</h1>
+  <p class="lede">Your page says microbiome data is about 99% noise. This page shows how much a single-study score can overstate, on synthetic cohorts with batch effects, and checks predictions against a small source-linked evidence table. First, a small thing I noticed on anto.bio: the website icon on Arvid's team card points to a domain that does not exist.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the cohort benchmark</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>Arvid's website icon links to arvidgollwitzr.com.</h2>
+  <div><p>On the team section of anto.bio, Arvid's card has three icons. LinkedIn and X go to <code>arvid-gollwitzer</code> and <code>arvidgollwitzer</code>.
+The third, the website icon, links to <code>https://arvidgollwitzr.com/</code>, missing the “e”. On 11 Dec 2026 that name returned NXDOMAIN, and so did the correctly spelled <code>arvidgollwitzer.com</code>,
+so the icon opens an error page whichever spelling was meant. It is small, but it sits on the founder card that researchers and candidates click first.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 11 Dec 2026</th><th>Link on Arvid&#x27;s card</th><th>Result</th></tr><tr><td>LinkedIn icon</td><td>linkedin.com/in/arvid-gollwitzer</td><td>spelled with the e</td></tr><tr><td>X icon</td><td>x.com/arvidgollwitzer</td><td>spelled with the e</td></tr><tr><td>Website icon</td><td>arvidgollwitzr.com</td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td>(correct spelling)</td><td>arvidgollwitzer.com</td><td>NXDOMAIN too</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://anto.bio/ | grep -o 'https://arvidgollwitz[a-z]*.com/'
+dig +short arvidgollwitzr.com; dig +short arvidgollwitzer.com     <span class="c"># both empty</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the icon at a page that exists, or remove it.</h2>
+  <div><p>In Webflow, open the team section, select Arvid's website icon and change its link, for example to a Google Scholar or Broad Institute profile, or hide the icon until a personal site is live.
+A quick link check before each publish catches this class of typo: the <a href="https://github.com/KanishkThakar/job-samples/tree/main/incidentfox/fix">host checker I wrote for another sample</a> resolves every linked domain and flags the ones that do not exist.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much does a single-study score overstate?</h2>
+  <div style="margin-bottom:16px"><p>Five synthetic studies from five countries, 40 taxa each, CLR-transformed. Three taxa carry a weak case/control signal shared by every study. Each study also has three taxa that differ
+between cases and controls only there, standing in for diet, medication or sequencing confounders, and in Study 1 the cases were sequenced on a different run. A regularised logistic regression is scored two ways:
+by cross-validation inside each study, and by training on the other four and testing on the held-out one. Move the shared signal, or turn on per-study standardisation: it removes batch shifts,
+but it can't remove a signal that only exists in one study, which is why the external split has to be in the benchmark.</p></div>
+  <div class="tool"><div class="row"><label class="small" style="flex:1;min-width:240px">Shared signal strength = <b id="an-sv">1.00</b><input id="an-s" type="range" min="0.4" max="1.6" step="0.05" value="1.0" style="width:100%"></label>
+<label class="small"><input id="an-c" type="checkbox"> Standardise each taxon within each study first</label></div>
+<div id="an-out"></div>
+<h3 style="margin-top:28px">Predictions against a source-linked evidence table</h3>
+<p class="small">For the second idea (a drug and microbe evidence table): each row names the paper it comes from, and model predictions are checked against it. Disagreements and predictions with no source row are listed for review rather than counted as wrong.
+The three rows are well-known published results, cited by first author, journal and year; the real table would also carry the page or figure for each row.</p>
+<textarea id="an-pred" spellcheck="false" style="min-height:110px"></textarea>
+<div class="row" style="margin:10px 0"><button class="btn small" id="an-chk">Check predictions</button></div>
+<div id="an-ev"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The cohorts are generated, not real, and the model is a plain logistic regression, so the numbers show the shape of the problem, not Anto's models. The real benchmark would use public
+microbiome studies with their own metadata (country, sequencing platform, extraction kit), split by study, and report the gap for every model version. The evidence table here has three rows to show the checker; the real one would be built
+row by row from papers, with the page cited.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I learned the internal-versus-external gap the hard way, in my own research.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A study about exactly this gap</h3><div class="small">I co-authored LeafScope: 54,305 images, 38 classes, image classifiers at 99.41% on internal data and 17.51% on external images, with a study of domain shift and calibration.</div></div><div class="card"><h3>Source-linked evidence</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers, with reproducible analysis.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I compared 11 models with chronological evaluation and naive controls.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on real cohorts?</h2>
+  <p>Happy to build the leave-one-study-out benchmark on public microbiome studies, or start the source-linked evidence table, as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Anto%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/anto">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Anto. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Anto.</div></footer>
+<script src="cohorts.js"></script>
+<script>
+
+</script>
+</body>
+</html>
