@@ -59,7 +59,7 @@
       const v = p[src];
       if (f.required && !v) return { stopped: `required "${f.label}" is empty in the source record`, sub, log };
       if (f.check) sub[f.id] = v;
-      else if (f.upload) { if (!got) issues.push(`${f.label}: nothing uploaded`); else if (!f.upload.some((x) => v.endsWith(x))) return { stopped: `"${v}" is not an accepted type (${f.upload.join(", ")})`, sub, log }; sub[f.id] = v; }
+      else if (f.upload) { if (!f.upload.some((x) => v.endsWith(x))) return { stopped: `"${v}" is not an accepted type (${f.upload.join(", ")})`, sub, log }; sub[f.id] = v; }
       else if (f.options) { const o = f.options.includes(v) ? v : (OPT[v] || []).find((x) => f.options.includes(x)); if (!o) return { stopped: `no option for "${v}"`, sub, log }; sub[f.id] = o; }
       else if (/YYYY-MM-DD/.test(f.label)) sub[f.id] = fmtDate(v, "iso");
       else if (/MM\/DD\/YYYY/.test(f.label)) sub[f.id] = fmtDate(v, "mdy");
