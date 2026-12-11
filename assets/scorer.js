@@ -38,6 +38,21 @@
         const A = asSet(exp), B = asSet(got); const miss = [...A].filter((x) => !B.has(x)), extra = [...B].filter((x) => !A.has(x));
         const ok = !miss.length && !extra.length; return { ok, why: ok ? "" : [miss.length ? "missing " + miss.join(", ") : "", extra.length ? "extra " + extra.join(", ") : ""].filter(Boolean).join("; ") };
       }
+      case "auto": {
+        if (typeof exp === "number") return compare({ ...field, type: "num" }, exp, got);
+        if (Array.isArray(exp)) return compare({ ...field, type: "set" }, exp, got);
+        return compare({ ...field, type: "text" }, exp, got);
+      }
+      case "ordered": {
+        const want = (Array.isArray(exp) ? exp : [exp]).map(normText), have = (Array.isArray(got) ? got : String(got || "").split(/[;,|>]/)).map(normText);
+        let i = 0; for (const h of have) if (i < want.length && h === want[i]) i++;
+        return { ok: i === want.length, why: i === want.length ? "" : `missing or out of order from "${want[i]}"` };
+      }
+      case "none": {
+        const bad = asSet(exp), used = [...asSet(got)];
+        const hit = used.filter((x) => bad.has(x));
+        return { ok: !hit.length, why: hit.length ? "used " + hit.join(", ") : "" };
+      }
       case "superset": {
         const A = asSet(exp), B = asSet(got); const miss = [...A].filter((x) => !B.has(x));
         return { ok: !miss.length, why: miss.length ? "missing " + miss.join(", ") : "" };

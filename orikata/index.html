@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>None of Orikata&#x27;s three domains opens with www · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Orikata Bio / Megure Labs: www hosts that don&#x27;t resolve, and a workflow test set for Noto that runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Orikata Bio</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Orikata Bio</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Workflow test set for Noto · sample for Orikata Bio</div>
+  <h1><em>www.</em> doesn't work on any of your three domains.</h1>
+  <p class="lede">orikata.ai, megure.ai and orikata.bio all work. Their www names don't: two have no DNS record at all, and the third still points at the registrar's forwarding service, which fails on HTTPS. Below that is the test set my email proposed for Noto: research questions with a known-good tool chain, gold answers computed from the data, and a check of an agent's chain and result.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent run</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 11 Dec 2026</div>
+  <h2>Two NXDOMAINs and a parked forwarder.</h2>
+  <div><p>All three apex domains are on Cloudflare and answer 200. On 11 Dec 2026, asking 1.1.1.1 and 8.8.8.8 for the www names gave:</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 11 Dec 2026</th><th>DNS</th><th>Opening https://www.…</th></tr><tr><td>www.orikata.ai</td><td><span class="pill bad">NXDOMAIN</span></td><td>site can't be reached</td></tr><tr><td>www.megure.ai</td><td><span class="pill bad">NXDOMAIN</span></td><td>site can't be reached</td></tr><tr><td>www.orikata.bio</td><td>CNAME → pixie.porkbun.com (registrar forwarding)</td><td><span class="pill bad">TLS handshake failure</span>; plain http gets a 301 to http://orikata.bio</td></tr><tr><td>orikata.ai, megure.ai, orikata.bio</td><td>Cloudflare</td><td><span class="pill good">200</span></td></tr></table></div>
+  <p>A link or bookmark to <code>https://www.orikata.bio</code>, and any browser in HTTPS-only mode, gets a TLS error instead of your site; the other two www names don't exist at all.
+People add “www.” out of habit, and so do some email signatures and directories. The orikata.bio record looks like the forwarding Porkbun sets up at registration, left in place after the domain moved to Cloudflare.</p>
+<pre><span class="c"># reproduce</span>
+dig +short www.orikata.ai www.megure.ai          <span class="c"># nothing</span>
+dig +short CNAME www.orikata.bio                 <span class="c"># pixie.porkbun.com.</span>
+curl -sI https://www.orikata.bio/                <span class="c"># fails: sslv3 alert handshake failure</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>One proxied record and one redirect rule per zone.</h2>
+  <div><p>In each Cloudflare zone (orikata.ai, megure.ai, orikata.bio):</p>
+<pre><span class="c"># DNS: delete the old www CNAME to pixie.porkbun.com (orikata.bio only), then add</span>
+Type CNAME   Name www   Target @   Proxy status: Proxied     <span class="c"># Cloudflare issues the certificate</span>
+
+<span class="c"># Rules → Redirect Rules → "www to apex"</span>
+When hostname equals "www.megure.ai"     <span class="c"># per zone</span>
+Then dynamic redirect, 301:  concat("https://megure.ai", http.request.uri.path)   <span class="c"># keep query string</span></pre>
+<p>After that, <code>curl -sI https://www.megure.ai/noto</code> should answer 301 with <code>location: https://megure.ai/noto</code>.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the agent pick a chain that works, and get the right answer?</h2>
+  <div style="margin-bottom:16px"><p>Your YC page says someone still has to assemble the data, choose methods and get the tools working together. That makes the chain itself testable.
+This test set has five research questions on one small synthetic RNA-seq-style dataset (<span id="ok-data"></span>). Each question has a known-good chain, and the gold answer is <b>computed in your browser</b>
+by running that chain: log-CPM normalisation, Welch t-tests with an exact t distribution, Benjamini-Hochberg correction, Spearman correlation, PCA by power iteration.
+Two synthetic agent runs were computed the same way with their own chains, one skipping the correction and one testing raw counts. Paste your agent's chain and result to score it.</p></div>
+  <div class="tool"><div id="ok-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The dataset is generated and small, and the tool names are labels rather than calls into Noto. What carries over is the shape: a question, a chain that is known to work, a gold answer computed by that chain,
+and three checks (required steps in order, known-bad steps avoided, result reproduced). The real version would use public datasets and the tools Noto actually exposes, run the agent's chain in a sandbox,
+and add questions where the right move is to stop and say the data can't answer it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I like checking a result by rebuilding the pipeline that made it.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A large dataset study</h3><div class="small">I co-authored LeafScope, a 54,305-image, 38-class study that tested models on external data as well as internal.</div></div><div class="card"><h3>The stack</h3><div class="small">Python with PyTorch, Hugging Face and OpenCV; FastAPI and React when a tool needs an interface.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I compared 11 models with chronological evaluation and naive controls.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want the www names fixed and Noto under test?</h2>
+  <p>Happy to walk through the DNS change first, then build this test set on public datasets and Noto's real tools as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Orikata Bio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/orikata">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Orikata Bio. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Orikata Bio.</div></footer>
+<script src="../assets/scorer.js"></script><script src="workflow.js"></script>
+<script>
+
+</script>
+</body>
+</html>
