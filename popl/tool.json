@@ -1,0 +1,16 @@
+{
+ "title": "A badge scan test set scored per field",
+ "description": "Ten synthetic event badge photos with glare, tilt, skew and different layouts, the correct name, company and title for each, and a scorer that rates every scanner release per field.",
+ "kicker": "Badge scan test set · sample for Popl",
+ "h1": "A sponsor logo read as the company <em>sends the follow-up to the wrong firm</em>.",
+ "lede": "Ten synthetic badge photos drawn in the page: four layouts, glare, a tilted badge, a skewed low-light shot, a speaker ribbon and a sponsor footer. Every scanner release is scored on name, company and title, with a character error rate per field.",
+ "button": "Score a scanner release",
+ "h2": "Does the scanner read the right name, company and title from every badge?",
+ "intro": "<p>Your site says “Capture leads, scan badges, enrich data, and sync it all to your CRM”, at “events, conferences, and beyond.” A scan that gets the company or title wrong syncs a wrong record. This miniature draws ten synthetic badge photos in the page, each with one problem from a busy booth: glare over the company or the title, a tilted badge with a hyphenated surname, a company-first layout with the event name in the footer, a huge first name over a small surname, a SPEAKER ribbon, a sponsor footer, a skewed low-light shot where O looks like 0, and a code-first layout with the company in small print. Scanner v1 reads 2 of 10 badges fully right and takes the event name and a sponsor as companies. Scanner v2 reads 8: it fixes seven, but swaps title and company on the clean badge, and glare still cuts a company name short. Open the test cases to see each badge, or paste your own scanner output to score it.</p>",
+ "html": "<div class=\"card\" id=\"pp-cer\" style=\"margin-bottom:14px\"></div><div id=\"pp-scorer\"></div>",
+ "limits": "The badges are drawn shapes, not photos, and the people, firms, event and sponsor are invented; the square pattern is decoration, not a real QR code. Ten badges show one example of each problem, where real booths add lanyards, hands over text, motion blur, many more layouts and non-Latin names. The paid version would collect a few hundred real badge photos per event type with consent, label name, company and title by hand, and score every scanner release per field and per problem type before an event.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

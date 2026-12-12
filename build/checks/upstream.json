@@ -1,0 +1,34 @@
+{
+ "domain": "upstream.do",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.upstream.do/, title “Upstream AI Email Assistant for Gmail | Drafts in Your Voice”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "9 URLs listed; the 9 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "7 of 7 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

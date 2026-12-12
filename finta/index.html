@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A startup books test set for transaction categorization · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One synthetic month of bank, savings, card and Stripe lines with a SAFE, a payout, a refund, transfers and a vendor credit, the correct category for each, and a scorer that shows the P&amp;L each release would produce.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Finta</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Finta</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Startup books test set · sample for Finta</div>
+  <h1>A SAFE booked as revenue looks fine <em>until tax time</em>.</h1>
+  <p class="lede">Eighteen synthetic lines from a startup's bank, savings, card and Stripe accounts for one month. A reference categorizer pairs both sides of every payout and transfer, assigns each line a category, and every release is scored line by line next to the profit and loss it would produce.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a categorizer release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on finta.com.</h2>
+  <p>Before building the tool, I looked at finta.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.finta.com/, title “Finta – Startup Accounting and Taxes”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>231 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does every line land in the right category, and what does a miss do to the P&L?</h2>
+  <div style="margin-bottom:16px"><p>Your site offers “Automated bookkeeping and done-for-you tax filing for US startups and Delaware C-corps, plus real-time financials.” Real-time financials are only as right as the category on each line. This miniature is one synthetic November for a startup: three Stripe charges, the fees, a refund and the payout, the same payout arriving in the bank, a SAFE wire, a transfer to savings seen from both accounts, a card payment seen from both sides, payroll, a franchise tax payment, interest and a vendor credit. The reference categorizer first pairs both sides of every payout and transfer, then assigns categories, with its reasoning under each line. Categorizer v1 gets 12 of 18 lines right, but the four it misses turn $3,600.00 of revenue into $257,176.78 and a loss of $37,197.04 into a profit. Categorizer v2 gets 16: net income is now right, yet revenue is still $576.00 too high, because the refund went to fees and the vendor credit to revenue. Edit the categories or paste your own release to score it.</p></div>
+  <div class="tool"><div class="card" id="ft-pnl" style="margin-bottom:14px"></div><div id="ft-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The company, customers, vendors and amounts are invented, and the 2.9% + $0.30 Stripe fee is a synthetic assumption here, not a quoted rate. Revenue is booked when charged, so deferral of the annual plan and accruals are left out, and one month of 18 lines stands in for a real ledger. The paid version would build a few hundred lines from anonymised real feeds across banks, cards and Stripe, score category, pairing and period for every release, and report the effect of each miss on the P&amp;L and the tax return.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Finta%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/finta">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Finta. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Finta.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

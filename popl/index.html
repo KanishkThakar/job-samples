@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A badge scan test set scored per field · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Ten synthetic event badge photos with glare, tilt, skew and different layouts, the correct name, company and title for each, and a scorer that rates every scanner release per field.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Popl</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Popl</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Badge scan test set · sample for Popl</div>
+  <h1>A sponsor logo read as the company <em>sends the follow-up to the wrong firm</em>.</h1>
+  <p class="lede">Ten synthetic badge photos drawn in the page: four layouts, glare, a tilted badge, a skewed low-light shot, a speaker ribbon and a sponsor footer. Every scanner release is scored on name, company and title, with a character error rate per field.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a scanner release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on popl.co.</h2>
+  <p>Before building the tool, I looked at popl.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://popl.co/, title “Popl | Your AI GTM Platform for Event Lead Capture”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>567 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the scanner read the right name, company and title from every badge?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Capture leads, scan badges, enrich data, and sync it all to your CRM”, at “events, conferences, and beyond.” A scan that gets the company or title wrong syncs a wrong record. This miniature draws ten synthetic badge photos in the page, each with one problem from a busy booth: glare over the company or the title, a tilted badge with a hyphenated surname, a company-first layout with the event name in the footer, a huge first name over a small surname, a SPEAKER ribbon, a sponsor footer, a skewed low-light shot where O looks like 0, and a code-first layout with the company in small print. Scanner v1 reads 2 of 10 badges fully right and takes the event name and a sponsor as companies. Scanner v2 reads 8: it fixes seven, but swaps title and company on the clean badge, and glare still cuts a company name short. Open the test cases to see each badge, or paste your own scanner output to score it.</p></div>
+  <div class="tool"><div class="card" id="pp-cer" style="margin-bottom:14px"></div><div id="pp-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The badges are drawn shapes, not photos, and the people, firms, event and sponsor are invented; the square pattern is decoration, not a real QR code. Ten badges show one example of each problem, where real booths add lanyards, hands over text, motion blur, many more layouts and non-Latin names. The paid version would collect a few hundred real badge photos per event type with consent, label name, company and title by hand, and score every scanner release per field and per problem type before an event.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Popl%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/popl">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Popl. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Popl.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

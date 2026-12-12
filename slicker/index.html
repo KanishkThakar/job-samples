@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A failed payment test set for decline reasons and retry choices · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Slicker: twelve synthetic payment logs across two providers with decline codes, card updates and retries, the correct reason and next action for each, and a scorer for every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Slicker</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Slicker</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Failed payment test set · sample for Slicker</div>
+  <h1>The right reason, and <em>no retry on a dead card</em>.</h1>
+  <p class="lede">Twelve invented subscription payment logs from two providers, one with string decline codes and one with ISO 8583 numeric codes, with card updates, a closed card and a duplicate webhook. A small retry policy works out the reason and next action for each, and two synthetic releases are scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on slickerhq.com.</h2>
+  <p>Before building the tool, I looked at slickerhq.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.slickerhq.com/, title “AI Payment Analytics &amp; Failed Payment Recovery | Slicker”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1242 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which failed payments did each release explain or retry wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “One AI that sees every payment you process, tells you what changed and why, and wins back the recurring payments that fail.” This miniature has twelve synthetic payment logs from two invented providers: Provider A uses string decline codes, Provider B uses ISO 8583 response codes such as 05, 51 and 54. They include a decline code that changes between attempts, an expiry fixed by a card updater, a card closed after a decline, a retry limit and a webhook delivered twice. A small retry policy, shown above the scorer, gives the expected reason and next action. Payments agent v1 gets 8 of 12 right: it explains the first decline instead of the latest, ignores card updates, so it retries a closed card, and counts the duplicate webhook. Payments agent v2 gets 9 right: it fixes the first two, still counts the duplicate, and newly treats code 05 as a dead card, so a first do-not-honor is never retried. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Decline codes and the retry policy</summary><div id="sl-policy" style="margin-top:10px"></div></details><div id="sl-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The logs, customers and dates are invented, the reason categories are a short list, and the retry policy is a simple placeholder with fixed delays rather than anything tuned on real recovery data. A real version would read your actual provider events, use each provider's full code list, check retry timing against pay cycles and card network retry limits, and grow the set from every recovery a customer disputes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Slicker%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/slicker">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Slicker. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Slicker.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

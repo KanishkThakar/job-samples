@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A daily plan test set that catches overbooked days and dropped tasks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Sunsama: five sample days with calendars, task estimates, due dates and agent tasks, a reference planner, and a validator that checks every release for overbooked days, dropped due tasks and reviews planned before the agent is done.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Sunsama</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Sunsama</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Daily plan test set · sample for Sunsama</div>
+  <h1>A plan is only realistic if <em>the task due today is still in it</em>.</h1>
+  <p class="lede">Five synthetic workdays: a light day, a day full of meetings, a day that cannot fit everything due, and days with agent tasks whose review cannot start until the agent finishes. A validator that shares no code with the planner checks any plan, and two synthetic planner releases are checked the same way.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the plans</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sunsama.com.</h2>
+  <p>Before building the tool, I looked at sunsama.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.sunsama.com/, title “Sunsama — Orchestrate your entire day from a single app”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>723 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which days would this plan quietly break?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “a realistic daily plan, your agents in the tasks they serve, and weekly objectives that keep it all pointed somewhere.” A daily plan is only realistic if it fits around meetings and estimates and does not quietly drop the task due today. This miniature has five invented days, 09:00 to 18:00, with 19 tasks; five are reviews of agent work with a time the agent is done. The validator flags blocks that overlap a meeting, each other or the end of the day, tasks given only part of their estimate, reviews that start before the agent is done, and due-today tasks dropped without a warning. Wednesday has 240 minutes due and 210 free, so the plan must say what it cannot fit. The reference planner passes all 5 days. Planner v1 passes 2: it ignores a 15-minute sync and the 09:00 check-in, so 2 days are overbooked, and it schedules 3 reviews before the agent has finished. Planner v2 passes 3: it fixes both, but schedules the biggest task first and never warns, so it silently drops an agent review on Tuesday and another on Wednesday. Edit any plan and check it again.</p></div>
+  <div class="tool"><div class="tabs" id="su-tabs"></div><div id="su-stats"></div><div class="label" style="margin-top:16px">Each day: meetings (grey) and the plan's blocks by task id (red where a check fails)</div><div id="su-days"></div><details style="margin-top:16px"><summary>Edit this plan or paste your own</summary><div class="note small" style="margin:8px 0">Per day: <span class="mono">blocks</span> of {task, start, end} in HH:MM, and <span class="mono">unscheduled_due</span>, the due-today tasks the plan says it cannot fit.</div><textarea id="su-json" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="su-go">Check this plan</button><span class="note" id="su-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The days, tasks and agent finish times are invented, estimates are treated as exact, and the reference planner is a simple greedy one that splits work into pieces of at least 30 minutes. A real version would replay real calendars and task lists, add breaks, focus-time preferences and weekly objectives as checks, model agent tasks that finish late, and run the validator on every planner release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Sunsama%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sunsama">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Sunsama. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Sunsama.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

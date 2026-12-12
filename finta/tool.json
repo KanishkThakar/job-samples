@@ -1,0 +1,16 @@
+{
+ "title": "A startup books test set for transaction categorization",
+ "description": "One synthetic month of bank, savings, card and Stripe lines with a SAFE, a payout, a refund, transfers and a vendor credit, the correct category for each, and a scorer that shows the P&L each release would produce.",
+ "kicker": "Startup books test set · sample for Finta",
+ "h1": "A SAFE booked as revenue looks fine <em>until tax time</em>.",
+ "lede": "Eighteen synthetic lines from a startup's bank, savings, card and Stripe accounts for one month. A reference categorizer pairs both sides of every payout and transfer, assigns each line a category, and every release is scored line by line next to the profit and loss it would produce.",
+ "button": "Score a categorizer release",
+ "h2": "Does every line land in the right category, and what does a miss do to the P&L?",
+ "intro": "<p>Your site offers “Automated bookkeeping and done-for-you tax filing for US startups and Delaware C-corps, plus real-time financials.” Real-time financials are only as right as the category on each line. This miniature is one synthetic November for a startup: three Stripe charges, the fees, a refund and the payout, the same payout arriving in the bank, a SAFE wire, a transfer to savings seen from both accounts, a card payment seen from both sides, payroll, a franchise tax payment, interest and a vendor credit. The reference categorizer first pairs both sides of every payout and transfer, then assigns categories, with its reasoning under each line. Categorizer v1 gets 12 of 18 lines right, but the four it misses turn $3,600.00 of revenue into $257,176.78 and a loss of $37,197.04 into a profit. Categorizer v2 gets 16: net income is now right, yet revenue is still $576.00 too high, because the refund went to fees and the vendor credit to revenue. Edit the categories or paste your own release to score it.</p>",
+ "html": "<div class=\"card\" id=\"ft-pnl\" style=\"margin-bottom:14px\"></div><div id=\"ft-scorer\"></div>",
+ "limits": "The company, customers, vendors and amounts are invented, and the 2.9% + $0.30 Stripe fee is a synthetic assumption here, not a quoted rate. Revenue is booked when charged, so deferral of the annual plan and accruals are left out, and one month of 18 lines stands in for a real ledger. The paid version would build a few hundred lines from anonymised real feeds across banks, cards and Stripe, score category, pairing and period for every release, and report the effect of each miss on the P&amp;L and the tax return.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

@@ -1,0 +1,16 @@
+{
+ "title": "A CAN signal decode test set with planted faults and dropped frames",
+ "description": "A job sample for Zelos: eight synthetic battery-module CAN logs with planted dropped frames, a stopped message and out-of-range values, a reference decoder for the expected values and alerts, and two decoder releases scored on the same bytes.",
+ "kicker": "Signal decode test set · sample for Zelos",
+ "h1": "A decode bug and a real fault <em>look the same</em> on a dashboard.",
+ "lede": "Eight two-second CAN logs from an invented 8-cell battery module, generated as raw frames. A reference decoder computes the expected cell voltages, current, temperatures, missing frames and alerts; two decoder releases with realistic bugs run on the same bytes and are scored against it.",
+ "button": "Decode the logs",
+ "h2": "Which alerts are real faults, and which are the decoder?",
+ "intro": "<p>Your site says “One platform to observe, control, test, and analyze your system in real time, from prototype to production.” This miniature tests the decode step under that. The logs carry planted issues: one dropped CELLS_5_8 frame, a TEMPS_A message that stops after 1.2 s, cell 6 dipping to 2.41 V, cell 3 rising to 4.276 V, a sensor reaching 63 °C, and two charging logs where the current is negative. Decoder v1 reads current as unsigned, so a mean charging current of −45.03 A shows as 6508.58 A, and it only counts a gap as a drop above 2.5 periods, so it misses the single dropped frame. Decoder v2 fixes both but forgets the −40 °C offset on the rev B temperature message, so both rev B logs raise four over-temperature alerts each, three of them false on the log that does have a hot sensor. Pick a log to see its signals and raw frames, or paste your own decoder output below.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The synthetic message spec and limits</summary><div class=\"tablewrap\" id=\"zl-spec\" style=\"margin-top:10px\"></div></details><div class=\"card\" style=\"margin-bottom:18px\"><div class=\"row\" style=\"justify-content:space-between;margin-bottom:8px\"><div class=\"label\" style=\"margin:0\">One log, decoded three ways</div><select id=\"zl-log\" style=\"width:auto\"></select></div><div id=\"zl-view\"></div></div><div class=\"label\">Every log, scored per decoder release</div><div id=\"zl-scorer\"></div>",
+ "limits": "The message spec, limits and logs are invented and small: five message IDs, 100 ms periods, two seconds per log, no multiplexed signals, no bus errors. The releases are the same decoder with bug switches, not separate builds. A paid trial would load your real DBC files and recorded logs, plant faults by editing real traces (drops, bit flips, wrong scaling, stuck values), compute the expected values with an independent decoder, and score every release of the decode and alerting path on them.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

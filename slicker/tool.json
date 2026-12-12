@@ -1,0 +1,14 @@
+{
+ "title": "A failed payment test set for decline reasons and retry choices",
+ "description": "A job sample for Slicker: twelve synthetic payment logs across two providers with decline codes, card updates and retries, the correct reason and next action for each, and a scorer for every release.",
+ "kicker": "Failed payment test set · sample for Slicker",
+ "h1": "The right reason, and <em>no retry on a dead card</em>.",
+ "lede": "Twelve invented subscription payment logs from two providers, one with string decline codes and one with ISO 8583 numeric codes, with card updates, a closed card and a duplicate webhook. A small retry policy works out the reason and next action for each, and two synthetic releases are scored against it.",
+ "button": "Score the releases",
+ "h2": "Which failed payments did each release explain or retry wrong?",
+ "intro": "<p>Your site says “One AI that sees every payment you process, tells you what changed and why, and wins back the recurring payments that fail.” This miniature has twelve synthetic payment logs from two invented providers: Provider A uses string decline codes, Provider B uses ISO 8583 response codes such as 05, 51 and 54. They include a decline code that changes between attempts, an expiry fixed by a card updater, a card closed after a decline, a retry limit and a webhook delivered twice. A small retry policy, shown above the scorer, gives the expected reason and next action. Payments agent v1 gets 8 of 12 right: it explains the first decline instead of the latest, ignores card updates, so it retries a closed card, and counts the duplicate webhook. Payments agent v2 gets 9 right: it fixes the first two, still counts the duplicate, and newly treats code 05 as a dead card, so a first do-not-honor is never retried. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Decline codes and the retry policy</summary><div id=\"sl-policy\" style=\"margin-top:10px\"></div></details><div id=\"sl-scorer\"></div>",
+ "limits": "The logs, customers and dates are invented, the reason categories are a short list, and the retry policy is a simple placeholder with fixed delays rather than anything tuned on real recovery data. A real version would read your actual provider events, use each provider's full code list, check retry timing against pay cycles and card network retry limits, and grow the set from every recovery a customer disputes.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

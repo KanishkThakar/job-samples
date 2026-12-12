@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eight Firstbase header and footer links lead to a 404 or a host with no address · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Firstbase: thirteen founder questions about Delaware franchise tax, Wyoming annual reports and IRS Form 5472, gold deadlines and amounts computed by a small rules engine, and two assistant releases scored per field.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Firstbase</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Firstbase</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Compliance answer test set · sample for Firstbase</div>
+  <h1><em>Careers</em>, <em>VC Database</em>, <em>Sales Tax</em> and five more links on your home page go nowhere.</h1>
+  <p class="lede">Six items in the firstbase.io header menus and two visible footer links land on the “Oops.” 404 page, or on <code>tools.firstbase.io</code>, which has no address record. Below it is the compliance answer test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Seven 404s and one host that doesn't resolve.</h2>
+  <div><p>On 13 Dec 2026 I loaded www.firstbase.io and followed every link in its header menus and visible footer. These eight answered with HTTP 404 (the “The page you were looking for doesn't exist” page) or failed DNS. Several are the free founder tools that bring in search traffic, so a visitor who clicks “VC Database” or “Business Name Search” leaves on an error page. Five more footer links to the same paths are hidden with a <code>hide</code> class, so they don't show, but they are still in the HTML that search engines crawl.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on firstbase.io</th><th>Goes to</th><th>Result</th></tr><tr><td>Sales Tax (menu)</td><td>/sales-tax</td><td><span class="pill bad">404</span></td></tr><tr><td>Calculators (menu)</td><td>tools.firstbase.io</td><td><span class="pill bad">no A/AAAA/CNAME</span></td></tr><tr><td>VC Database (menu)</td><td>/vc-database</td><td><span class="pill bad">404</span></td></tr><tr><td>Business Name Search (menu)</td><td>/business-name-search</td><td><span class="pill bad">404</span></td></tr><tr><td>Business Name Generator (menu)</td><td>/business-name-generator</td><td><span class="pill bad">404</span></td></tr><tr><td>Careers (menu)</td><td>/careers</td><td><span class="pill bad">404</span></td></tr><tr><td>Firstbase Sales Tax (footer)</td><td>/sales-tax</td><td><span class="pill bad">404</span></td></tr><tr><td>Incorporation API (footer)</td><td>/api</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.firstbase.io/careers      <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.firstbase.io/vc-database  <span class="c"># 404</span>
+dig +short tools.firstbase.io                                                   <span class="c"># (empty)</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Redirect or remove the retired paths.</h2>
+  <div><p>If these pages moved, add 301 redirects from the old paths in Webflow's redirect settings (Careers could go to your jobs board, the free tools to wherever they live now); if they were retired, take them out of the menus and footer, including the hidden footer links. Either point “Calculators” at a live host or add a DNS record for <code>tools.firstbase.io</code>. A weekly crawl of the header and footer links would catch the next one.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers would make a founder miss a filing or overpay?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Firstbase helps anyone to build a US business.” This miniature covers the questions where a wrong answer is expensive: Delaware franchise tax under both methods (10,000,000 authorized shares give $85,165 under the Authorized Shares method and $400 under the Assumed Par Value Capital method for the invented company here), the Delaware LLC tax, a Wyoming first annual report, when Form 5472 applies and what it is filed with, the extension date, and a fiscal-year Form 1120 whose due date lands on a Saturday followed by Martin Luther King Jr. Day. Assistant v1 gets 7 of 13 right; v2 gets 11, still stops at the Monday holiday, and newly gives the corporation date for an LLC. Try the calculators, open the test cases, or paste your assistant's answers.</p></div>
+  <div class="tool"><div class="grid2" style="margin-bottom:16px"><div class="card"><div class="label">Delaware franchise tax, both methods</div><div class="grid2" style="gap:8px"><label class="small">Authorized shares<input id="fb-auth" type="number" min="1" value="10000000"></label><label class="small">Issued shares<input id="fb-issued" type="number" min="1" value="8000000"></label><label class="small">Total gross assets ($)<input id="fb-assets" type="number" min="0" value="250000"></label><label class="small">Par value ($)<input id="fb-par" type="number" min="0" step="0.00001" value="0.00001"></label></div><div id="fb-calc-out" style="margin-top:8px"></div></div><div class="card"><div class="label">IRS due date for a corporation</div><label class="small">Tax year ends<input id="fb-fy" type="text" value="2027-09-30"></label><div id="fb-due-out" class="small" style="margin-top:10px"></div><div class="note small" style="margin-top:8px">15th day of the 4th month after year end, moved to the next day that is not a weekend, federal holiday or DC Emancipation Day. Fiscal years ending 30 June follow a different rule and are not handled here.</div></div></div><div id="fb-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The companies are invented and the rules engine encodes only a handful of Delaware, Wyoming and IRS rules as summarised here, without state weekend rules, Wyoming asset-based tax, large corporate filers or June fiscal years; every rule must be re-checked against the official state and IRS pages before use. A real version would tie each gold answer to the official page and line it came from, re-verify the set every tax year, and score the wording of your assistant's answers as well as the date and amount.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Firstbase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/firstbase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Firstbase. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Firstbase.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

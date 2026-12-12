@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A CAN signal decode test set with planted faults and dropped frames · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Zelos: eight synthetic battery-module CAN logs with planted dropped frames, a stopped message and out-of-range values, a reference decoder for the expected values and alerts, and two decoder releases scored on the same bytes.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zelos</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zelos</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Signal decode test set · sample for Zelos</div>
+  <h1>A decode bug and a real fault <em>look the same</em> on a dashboard.</h1>
+  <p class="lede">Eight two-second CAN logs from an invented 8-cell battery module, generated as raw frames. A reference decoder computes the expected cell voltages, current, temperatures, missing frames and alerts; two decoder releases with realistic bugs run on the same bytes and are scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Decode the logs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on zeloscloud.io.</h2>
+  <p>Before building the tool, I looked at zeloscloud.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://zeloscloud.io/, title “Zelos | The data platform for hardware systems”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>48 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which alerts are real faults, and which are the decoder?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “One platform to observe, control, test, and analyze your system in real time, from prototype to production.” This miniature tests the decode step under that. The logs carry planted issues: one dropped CELLS_5_8 frame, a TEMPS_A message that stops after 1.2 s, cell 6 dipping to 2.41 V, cell 3 rising to 4.276 V, a sensor reaching 63 °C, and two charging logs where the current is negative. Decoder v1 reads current as unsigned, so a mean charging current of −45.03 A shows as 6508.58 A, and it only counts a gap as a drop above 2.5 periods, so it misses the single dropped frame. Decoder v2 fixes both but forgets the −40 °C offset on the rev B temperature message, so both rev B logs raise four over-temperature alerts each, three of them false on the log that does have a hot sensor. Pick a log to see its signals and raw frames, or paste your own decoder output below.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The synthetic message spec and limits</summary><div class="tablewrap" id="zl-spec" style="margin-top:10px"></div></details><div class="card" style="margin-bottom:18px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="label" style="margin:0">One log, decoded three ways</div><select id="zl-log" style="width:auto"></select></div><div id="zl-view"></div></div><div class="label">Every log, scored per decoder release</div><div id="zl-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The message spec, limits and logs are invented and small: five message IDs, 100 ms periods, two seconds per log, no multiplexed signals, no bus errors. The releases are the same decoder with bug switches, not separate builds. A paid trial would load your real DBC files and recorded logs, plant faults by editing real traces (drops, bit flips, wrong scaling, stuck values), compute the expected values with an independent decoder, and score every release of the decode and alerting path on them.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zelos%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zelos">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zelos. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zelos.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

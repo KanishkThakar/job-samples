@@ -1,0 +1,34 @@
+{
+ "domain": "vectorshift.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://vectorshift.ai/, title “VectorShift”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Sitemap",
+   "6342 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "12 of 12 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "5 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

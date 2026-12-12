@@ -1,0 +1,29 @@
+{
+ "title": "Eight Firstbase header and footer links lead to a 404 or a host with no address",
+ "h1": "<em>Careers</em>, <em>VC Database</em>, <em>Sales Tax</em> and five more links on your home page go nowhere.",
+ "lede": "Six items in the firstbase.io header menus and two visible footer links land on the “Oops.” 404 page, or on <code>tools.firstbase.io</code>, which has no address record. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Seven 404s and one host that doesn't resolve.",
+  "body": "<p>On 13 Dec 2026 I loaded www.firstbase.io and followed every link in its header menus and visible footer. These eight answered with HTTP 404 (the “The page you were looking for doesn't exist” page) or failed DNS. Several are the free founder tools that bring in search traffic, so a visitor who clicks “VC Database” or “Business Name Search” leaves on an error page. Five more footer links to the same paths are hidden with a <code>hide</code> class, so they don't show, but they are still in the HTML that search engines crawl.</p>",
+  "heads": [
+   "Link on firstbase.io",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   ["Sales Tax (menu)", "/sales-tax", "<span class=\"pill bad\">404</span>"],
+   ["Calculators (menu)", "tools.firstbase.io", "<span class=\"pill bad\">no A/AAAA/CNAME</span>"],
+   ["VC Database (menu)", "/vc-database", "<span class=\"pill bad\">404</span>"],
+   ["Business Name Search (menu)", "/business-name-search", "<span class=\"pill bad\">404</span>"],
+   ["Business Name Generator (menu)", "/business-name-generator", "<span class=\"pill bad\">404</span>"],
+   ["Careers (menu)", "/careers", "<span class=\"pill bad\">404</span>"],
+   ["Firstbase Sales Tax (footer)", "/sales-tax", "<span class=\"pill bad\">404</span>"],
+   ["Incorporation API (footer)", "/api", "<span class=\"pill bad\">404</span>"]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.firstbase.io/careers      <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.firstbase.io/vc-database  <span class=\"c\"># 404</span>\ndig +short tools.firstbase.io                                                   <span class=\"c\"># (empty)</span></pre>"
+ },
+ "fix": {
+  "h2": "Redirect or remove the retired paths.",
+  "body": "<p>If these pages moved, add 301 redirects from the old paths in Webflow's redirect settings (Careers could go to your jobs board, the free tools to wherever they live now); if they were retired, take them out of the menus and footer, including the hidden footer links. Either point “Calculators” at a live host or add a DNS record for <code>tools.firstbase.io</code>. A weekly crawl of the header and footer links would catch the next one.</p>"
+ }
+}
