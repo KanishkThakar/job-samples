@@ -1,0 +1,36 @@
+{
+ "title": "Union54's docs and Log In links point to hosts that don't exist",
+ "h1": "<em>Documentation</em> and <em>Log In</em> on your home page point to hosts that don't exist.",
+ "lede": "“Documentation” and “Read the docs” link to <code>docs.union54.technology</code> and “Log In” to <code>dashboard.union54.com</code>; both return NXDOMAIN. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two hosts with no DNS records.",
+  "body": "<p>On 13 Dec 2026, union54.com linked “Documentation” and “Read the docs” to <code>https://docs.union54.technology/</code> and “Log In” to <code>https://dashboard.union54.com/</code>. Public DNS returns NXDOMAIN for both names, so a developer evaluating the API and a customer trying to sign in both get “site can't be reached”.</p>",
+  "heads": [
+   "Link on union54.com",
+   "Goes to",
+   "DNS"
+  ],
+  "rows": [
+   [
+    "Documentation",
+    "docs.union54.technology",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ],
+   [
+    "Read the docs",
+    "docs.union54.technology",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ],
+   [
+    "Log In",
+    "dashboard.union54.com",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig docs.union54.technology | grep status     <span class=\"c\"># NXDOMAIN</span>\ndig dashboard.union54.com | grep status       <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Update the links, or restore the DNS records.",
+  "body": "<p>If the docs and dashboard moved, point the three links at their current addresses; if they should still live on those names, add the DNS records back. A scheduled check that resolves every linked host would flag this within a day.</p>"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "title": "An evidence link test set for multilingual interview insights",
+ "description": "A job sample for CoLoop: six synthetic interviews in English, Hindi and Gujarati, six insights with their correct supporting quotes, and a checker that scores every evidence link a release attaches.",
+ "kicker": "Evidence link test set · sample for CoLoop",
+ "h1": "Every insight should point at the <em>right person saying the right thing</em>.",
+ "lede": "Six invented interviews, two each in English, Hindi and Gujarati, with reference translations. Six insights answer three research questions, and a checker reads each evidence link a release attaches: who said it, whether the quote is verbatim, whether it supports the claim, and whether the translation kept its meaning.",
+ "button": "Check the evidence",
+ "h2": "Does each quote back the insight it is attached to?",
+ "intro": "<p>Your site says “Every insight is one click from its evidence.” This miniature has six synthetic interviews, two each in English, Hindi and Gujarati, with reference translations, three research questions and six insights with 18 supporting quotes between them. Insights v1 backs 2 of the 6: it pins a Gujarati quote on the wrong participant, rewords a Hindi quote, drops a “not” in one translation and turns eleven into ten in another. Insights v2 backs 5, but links a Hindi quote that says the opposite of its insight, because its translation lost the negation. Switch releases or paste your own links as JSON with <code>quote_id</code>, <code>participant</code>, <code>quote</code> and <code>translation</code>.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The six transcripts, the questions and the gold evidence</summary><div id=\"cl-tx\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"cl-tabs\"></div><div class=\"label\">Release evidence links per insight (edit them or paste your own)</div><textarea id=\"cl-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"cl-go\">Check these links</button></div><div id=\"cl-out\"></div>",
+ "limits": "The study, participants and lines are invented, and the Hindi and Gujarati sentences are short lines written for this demo, not real interview speech. The translation check only catches a dropped or added negation and a changed number; it cannot judge tone or idiom. A real version would use native-speaker reviewed transcripts with code-mixed speech, longer quotes cut at different points, and a model-based meaning check scored against this same labelled set.",
+ "assets": [],
+ "css": ""
+}

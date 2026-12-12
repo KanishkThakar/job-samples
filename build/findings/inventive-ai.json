@@ -1,0 +1,31 @@
+{
+ "title": "Two links on Inventive AI's home page return 404",
+ "h1": "<em>Strategic Agents</em> and <em>Media</em> on your home page lead to 404 pages.",
+ "lede": "The home page links to <code>/features/agents</code> and <code>/media</code>; both return 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two pages that aren't there.",
+  "body": "<p>On 13 Dec 2026 I followed every link on inventive.ai's home page. “Strategic Agents: Agents that plan, research &amp; respond” goes to <code>/features/agents</code> and “Media” goes to <code>/media</code>; both answer 404.</p>",
+  "heads": [
+   "Link on the home page",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Strategic Agents",
+    "/features/agents",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Media",
+    "/media",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://www.inventive.ai/features/agents     <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Publish or relink the two pages.",
+  "body": "<p>Point both links at the current pages (or add 301s from the old paths). A check that every internal link on the home page answers 200 is a one-line CI job.</p>"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "title": "A site rule test set for zoning, setbacks and unit counts",
+ "description": "A job sample for Cedar: nine synthetic parcels under two invented rulebooks standing in for Austin and San Diego, the setbacks, buildable footprint and maximum units computed with their section, and a scorer for site answers per release.",
+ "kicker": "Site rule test set · sample for Cedar",
+ "h1": "A buildable site answer needs the right number <em>and the section it came from</em>.",
+ "lede": "Nine invented parcels: corner lots, a small lot, two overlays and a split-zoned lot. A rule engine works out the zone, setbacks, buildable footprint, maximum units and controlling section for each, and two synthetic releases of site answers are scored field by field.",
+ "button": "Score the site answers",
+ "h2": "Which parcels did each release read from the wrong rule?",
+ "intro": "<p>Your site says “cedarOS is how predevelopment stops losing time.” This miniature uses two invented rulebooks, TX-demo and CA-demo, as placeholders for Austin and San Diego, and nine parcels: three plain lots, two corner lots, a small lot, two overlay lots and a split-zoned lot. For each, a rule engine computes the zone, setbacks, buildable footprint, maximum units and the section that controls the count. Site answers v1 gets 5 of 9 parcels fully right and the unit count wrong on 4: it ignores both overlays, the small-lot cap and the split zoning. Site answers v2 gets 6 right with one wrong unit count, cites the base zone instead of the overlay on one lot, and uses the other rulebook's street-side yard on a CA-demo corner lot that v1 had right. Edit the JSON or paste your own answers to score them.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The two demo rulebooks</summary><div id=\"cd-rules\" style=\"margin-top:10px\"></div></details><div id=\"cd-scorer\"></div>",
+ "limits": "Both rulebooks, their section labels and every parcel are invented placeholders shaped like a zoning code; none of the numbers come from the Austin or San Diego codes, and lots are plain rectangles. The paid-trial version would replace them with real parcels and the rules read from each city's public code, each answer tied to its section, and add height, lot coverage, parking and recent state housing laws that override local limits.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

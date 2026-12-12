@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI edit checks that flag clipped words and cuts in a click · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Tella: synthetic screen recordings with filler words, long pauses and retakes, the expected cut list for each, and a checker that flags clipped words, cuts that land in an action and pauses removed mid-sentence in every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Tella</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Tella</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI edit checks · sample for Tella</div>
+  <h1>A cut that lands in a click <em>makes the demo look broken</em>.</h1>
+  <p class="lede">Four synthetic screen recordings, reduced to word timings and on-screen actions. A rule set builds the expected cut list, two editor releases build theirs from the same timings, and one checker flags every cut that hurts the video.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the cuts</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tella.com.</h2>
+  <p>Before building the tool, I looked at tella.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.tella.com/, title “Tella | All-in-One AI Video Creation”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2464 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which cuts would a viewer notice?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Tella is AI video editing software with native screen recording.” An AI cut that removes a pause mid-sentence or lands in the middle of a click makes a demo look broken. This miniature has four invented recordings, 86.1 s in all, with fillers, two abandoned takes, thinking pauses inside sentences and pauses where the speaker is typing, dragging or scrolling. The expected cut list removes fillers and abandoned takes with a little silence kept, shortens pauses over 1 s to 0.5 s, and never cuts into an action. Editor v1 pads fillers by a fixed 0.1 s and shortens every long pause, so it clips 5 words, cuts into 5 actions and keeps both abandoned takes. Editor v2 fixes all of that but removes thinking pauses mid-sentence completely, which the checker flags 3 times. Pick a recording to see the timeline, or paste your own cut list as start and end times in seconds.</p></div>
+  <div class="tool"><div class="label">Flags over all four recordings</div><div class="tablewrap" id="tl-sum"></div><div class="card" style="margin-top:16px"><div class="row" style="gap:12px"><label class="small" style="flex:2;min-width:220px">Recording <select id="tl-rec"></select></label><label class="small" style="flex:1;min-width:200px">Cut list <select id="tl-ed"></select></label></div><div id="tl-view" style="margin-top:10px"></div><div class="label" style="margin-top:12px">Cut list being checked, as [[start, end], ...] in seconds (edit it to check your own)</div><textarea id="tl-ta" spellcheck="false" style="min-height:70px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="tl-go">Check my cut list</button></div></div><div class="note" style="margin-top:10px">A word is clipped when a cut takes more than 20 ms of it without removing all of it. An action is a click (0.1 s before to 0.3 s after) or a typing, dragging or scrolling span. A pause counts as removed mid-sentence when a gap of 0.25 s or more between two words of one sentence ends up under 0.1 s.</div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The recordings are generated word timings and action spans, not audio or video, so the checker trusts the timings it is given. The rules for the expected cuts are one reasonable house style. A real version would take word timings from your transcription and actions from your screen recorder's click and keystroke events, check real recordings from your users, and also catch cuts that land on a cursor movement or a page load.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Video editing</h3><div class="small">I have 2-3 years of video editing in Premiere Pro, DaVinci Resolve, After Effects and CapCut.</div></div><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Tella%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tella">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Tella. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Tella.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

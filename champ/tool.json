@@ -1,0 +1,14 @@
+{
+ "title": "An SDR booking test set scored on wrong times and missed opt-outs",
+ "description": "A job sample for Champ: thirteen synthetic lead replies around the March 2027 clock changes, with reschedules, out-of-office notes and opt-outs, the correct action for each, and a scorer for wrong meeting times and missed opt-outs.",
+ "kicker": "SDR booking test set · sample for Champ",
+ "h1": "A meeting an hour off, or with someone who said stop, is <em>worse than an empty slot</em>.",
+ "lede": "Thirteen invented lead replies from London, Chicago, Berlin, Sydney, Denver, Mumbai and Arizona, in the weeks when the US, Europe and Australia change their clocks. Each reply has one correct action, and every meeting time is converted with the browser's own time zone database rather than typed in.",
+ "button": "Score the bookings",
+ "h2": "Did the release book the right hour, and stop when asked?",
+ "intro": "<p>Your site says “Wake up to a full pipeline of booked meetings”. This miniature checks the bookings before they count. US clocks go forward on 14 March 2027 and European clocks on 28 March, Sydney stays on daylight time until April, Mumbai is five and a half hours ahead of UTC, and Arizona does not change at all. Three leads opt out, one of them without using any obvious keyword, and two replies are out-of-office notes. Booker v1 uses fixed standard-time offsets, so 4 meetings land an hour late, and it keeps following up with a lead who wrote “please don't email me again”. Booker v2 uses the time zone database and gets 12 of 13 right, but files Arizona under Denver time and books that meeting an hour early. Edit the release output to test your own bookings.</p>",
+ "html": "<div class=\"tabs\" id=\"ch-tabs\"></div><div class=\"grid3\" id=\"ch-stats\"></div><div class=\"label\" style=\"margin-top:16px\">Thirteen lead replies, the correct action and what the release did</div><div class=\"tablewrap\" id=\"ch-rows\"></div><div class=\"label\" style=\"margin-top:16px\">Release output: action (book, reschedule, wait, stop) and when (UTC time, or follow-up date). Edit it or paste your own.</div><textarea id=\"ch-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:8px\"><button class=\"btn\" id=\"ch-go\">Score this release</button><span class=\"note\" id=\"ch-msg\"></span></div>",
+ "limits": "The replies are short invented messages with the date and time already clear, and the release outputs are produced by two simple conversion rules rather than a model. A paid trial would build the set from real reply threads (vague dates, “next Tuesday”, times with no zone, forwarded threads), check against the rep's real calendar and the suppression list, and score every release on wrong times and missed opt-outs before it sends.",
+ "assets": [],
+ "css": ""
+}

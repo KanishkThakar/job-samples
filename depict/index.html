@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A fashion search test set scored on relevance and brand rules · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Depict: twelve search queries with misspellings, colours, materials and Swedish terms over a synthetic catalogue, graded relevance computed from product attributes, and a scorer for NDCG@5 and brand rules such as hiding sold-out items.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Depict</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Depict</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Fashion search test set · sample for Depict</div>
+  <h1>A search for a black linen shirt should not <em>open on a white one</em>.</h1>
+  <p class="lede">Sixty invented products, eleven of them sold out, and twelve queries: plain, misspelled, Swedish, by colour, by material and one with a merchandiser's pin. Relevance comes from product attributes, so the ideal order is computed, and every release is scored on NDCG@5 and on three brand rules.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on depict.ai.</h2>
+  <p>Before building the tool, I looked at depict.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://depict.ai/, title “Depict | AI merchandising for e-commerce brands”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>319 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which queries open on the wrong product?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Depict “gives you smarter collections, better search and stronger recommendations, and keeps the curation in your hands”. A search for “black linen shirt” that opens on a sold-out item or a white one is a lost sale. This miniature has a seeded catalogue of 60 invented products and 12 queries, including “blak linnen shirt”, “svart linneskjorta”, “ullkappa” and “röd klänning”. A product's grade for a query is 0 for the wrong type, then one point more for each asked colour or material it matches; sold-out items count as 0. The scorer reports NDCG@5 and three rules: no sold-out item in the top five, the asked colour first when it is in stock, and the merchandiser's pin for “linen shirt” in first place. Keyword search v1 scores 0.44, finds nothing for 4 queries, shows a sold-out item in the top five for 8 and ignores the pin. Search v2 scores 0.92, handles every misspelling and Swedish query, hides sold-out items and honours the pin, but weights colour so low that 5 of 7 colour queries open on another colour, including a white linen shirt for “black linen shirt”. Type any query to compare both rankers, or paste your own ranking.</p></div>
+  <div class="tool"><details style="margin-bottom:14px"><summary>The catalogue (60 products)</summary><div id="dp-cat" style="margin-top:10px"></div></details><div class="card" style="margin-bottom:16px"><label class="label" for="dp-q">Try a query on both rankers</label><input id="dp-q" type="text" value="svart linneskjorta"><div id="dp-try"></div></div><div class="tabs" id="dp-tabs"></div><div class="label">Rankings being scored: product ids in order, per query id (edit them, or paste your own)</div><textarea id="dp-json" spellcheck="false" style="min-height:120px"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="dp-go">Score this release</button><span class="note" id="dp-msg"></span></div><div id="dp-stats"></div><div style="margin-top:14px" id="dp-rows"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The catalogue is 60 invented products with clean attributes, the Swedish vocabulary is a few dozen words, and relevance is a rule on three attributes rather than human judgement. A real version would use your own catalogue and query logs, have merchandisers grade the top results for a few hundred real queries per language, and add the brand's own rules (stock thresholds, campaigns, hidden brands) as checks on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Depict%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/depict">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Depict. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Depict.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

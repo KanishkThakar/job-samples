@@ -1,0 +1,32 @@
+{
+ "title": "Touch and Pay's share image 404s and Become a Partner does nothing",
+ "h1": "Links to touchandpay.me share <em>without a preview image</em>, and <em>Become a Partner</em> doesn't scroll.",
+ "lede": "The page's og:image and twitter:image, <code>/og-home.png</code>, return 404, and the “Become a Partner” button links to <code>#partner</code>, which isn't on the page. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A missing image file and a missing section id.",
+  "body": "<p>On 13 Dec 2026, the home page declared <code>https://touchandpay.me/og-home.png</code> as its share image; that URL answers 404, so WhatsApp, LinkedIn and X previews show no image. In a browser, clicking “Become a Partner” only added <code>#partner</code> to the URL: no element has that id. “Learn more about Cowry” links to <code>#cowry</code>, which is also missing.</p>",
+  "heads": [
+   "Checked 13 Dec 2026",
+   "Result"
+  ],
+  "rows": [
+   [
+    "og:image / twitter:image /og-home.png",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "“Become a Partner” → #partner",
+    "<span class=\"pill bad\">no target, no scroll</span>"
+   ],
+   [
+    "“Learn more about Cowry” → #cowry",
+    "<span class=\"pill bad\">no target</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://touchandpay.me/og-home.png     <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Upload the image, add the ids.",
+  "body": "<p>Add a 1200×630 <code>og-home.png</code> at that path, and give the partner and Cowry sections <code>id=\"partner\"</code> and <code>id=\"cowry\"</code> (or point the buttons at the pages for those topics).</p>"
+ }
+}

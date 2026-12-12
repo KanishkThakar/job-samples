@@ -1,0 +1,14 @@
+{
+ "title": "A docs drift check for API changes, stale pages and llms.txt",
+ "description": "A job sample for Theneo: a synthetic API spec with planted changes, a docs set with guides, webhooks, a changelog and llms.txt, and a checker that flags stale pages and wrong Ask AI answers per release.",
+ "kicker": "Docs drift check · sample for Theneo",
+ "h1": "When the spec changes, find the page <em>nobody updated</em>.",
+ "lede": "A small invented billing API moves from 1.4.0 to 2.0.0 with five planted changes. A diff works out which docs blocks each change makes stale, and a checker re-reads any release's docs, including the llms.txt an agent would answer from.",
+ "button": "Check a docs release",
+ "h2": "Which pages still describe the old API?",
+ "intro": "<p>Your site says Theneo helps “humans and AI agents ship API docs together” with “changelogs, MCP, llms.txt, and Ask AI”. This miniature has a small invented billing API (five endpoints and one webhook) moving from 1.4.0 to 2.0.0 with five planted changes, and nine docs pages including guides, a changelog and llms.txt. On the old docs the detector finds 15 problems. Docs sync v1 rewrites the three reference pages and fixes 5 of them, but leaves llms.txt alone, so Ask AI gets 4 of 5 questions wrong. Docs sync v2 fixes 14, misses the new header in the quickstart, and renames <code>customer_id</code> in the webhook payload, which did not change; Ask AI repeats that mistake. Edit the patch JSON to fix a page and check again.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The spec diff and the v1 docs set</summary><div id=\"tn-diff\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"tn-tabs\"></div><div class=\"label\">Release patch: pages it rewrote and pages it deleted (edit it or paste your own)</div><textarea id=\"tn-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"tn-go\">Check this release</button></div><div id=\"tn-out\"></div>",
+ "limits": "The API, docs and llms.txt are invented and tiny, the spec is a cut-down OpenAPI shape, and Ask AI is stood in for by a reader that only parses llms.txt lines. A real version would diff your actual OpenAPI files, read every rendered page and code sample in each language, ask your Ask AI the same questions, and score its answers against the spec.",
+ "assets": [],
+ "css": ""
+}

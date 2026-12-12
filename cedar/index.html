@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A site rule test set for zoning, setbacks and unit counts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cedar: nine synthetic parcels under two invented rulebooks standing in for Austin and San Diego, the setbacks, buildable footprint and maximum units computed with their section, and a scorer for site answers per release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cedar</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cedar</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site rule test set · sample for Cedar</div>
+  <h1>A buildable site answer needs the right number <em>and the section it came from</em>.</h1>
+  <p class="lede">Nine invented parcels: corner lots, a small lot, two overlays and a split-zoned lot. A rule engine works out the zone, setbacks, buildable footprint, maximum units and controlling section for each, and two synthetic releases of site answers are scored field by field.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the site answers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cedar.build.</h2>
+  <p>Before building the tool, I looked at cedar.build the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.cedar.build/, title “Cedar - Better housing. Better cities.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>28 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which parcels did each release read from the wrong rule?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “cedarOS is how predevelopment stops losing time.” This miniature uses two invented rulebooks, TX-demo and CA-demo, as placeholders for Austin and San Diego, and nine parcels: three plain lots, two corner lots, a small lot, two overlay lots and a split-zoned lot. For each, a rule engine computes the zone, setbacks, buildable footprint, maximum units and the section that controls the count. Site answers v1 gets 5 of 9 parcels fully right and the unit count wrong on 4: it ignores both overlays, the small-lot cap and the split zoning. Site answers v2 gets 6 right with one wrong unit count, cites the base zone instead of the overlay on one lot, and uses the other rulebook's street-side yard on a CA-demo corner lot that v1 had right. Edit the JSON or paste your own answers to score them.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The two demo rulebooks</summary><div id="cd-rules" style="margin-top:10px"></div></details><div id="cd-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Both rulebooks, their section labels and every parcel are invented placeholders shaped like a zoning code; none of the numbers come from the Austin or San Diego codes, and lots are plain rectangles. The paid-trial version would replace them with real parcels and the rules read from each city's public code, each answer tied to its section, and add height, lot coverage, parking and recent state housing laws that override local limits.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cedar%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cedar">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cedar. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cedar.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

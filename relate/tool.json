@@ -1,0 +1,16 @@
+{
+ "title": "An activity matching test set for a sales CRM",
+ "description": "Ten synthetic inbox threads with shared domains, forwards, personal addresses, a reseller and look-alike contacts, the correct company, deal and contact action for each, and a scorer for every matcher release.",
+ "kicker": "Activity matching test set · sample for Relate",
+ "h1": "An email on the wrong deal <em>quietly breaks the pipeline view</em>.",
+ "lede": "Ten synthetic inbox threads against a small CRM: two companies on one email domain, a forwarded thread, personal addresses, a reseller writing about its customer, a renewal after a closed deal and two people with the same name. A reference matcher works out the correct company, deal and contact action, and every release is scored on matching and merges.",
+ "button": "Score a matcher release",
+ "h2": "Does each thread land on the right company, deal and contact?",
+ "intro": "<p>Your site describes “a modern sales CRM platform that lets you bring your entire team together to collaborate on sales.” That shared view is only as good as the matching behind it. This miniature has a small synthetic CRM (six companies, one of them a reseller, six contacts and seven deals) and ten inbox threads that each carry one trap: two companies on one email domain, a known contact writing from a personal address after their deal closed, an unknown personal address, a thread forwarded by a teammate, two open deals at one company, a reseller writing about its customer, the same person on a new address, and a different person with the same name. The reference matcher's reasoning is shown under each case. Matcher v1, which matches on the sender's domain, gets 3 of 10 right and creates a company called freemail.example. Matcher v2 gets 8: it fixes six threads, but now logs a pilot update to the expansion deal, and it still merges the two Dana Ortizes into one record. Edit the outputs or paste your own release to score it.</p>",
+ "html": "<div class=\"card\" id=\"rl-crm\" style=\"margin-bottom:14px\"></div><div id=\"rl-scorer\"></div>",
+ "limits": "The CRM, people, firms and domains are invented, and ten threads cover one example of each trap. The reference matcher uses exact addresses, recorded second addresses and keyword hints, where a real one also weighs signatures, calendar attendees, thread history and owner assignment. The paid version would build a few hundred threads from anonymised real patterns, score matching and merges per trap type, and run every matcher release against it before it touches live pipelines.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

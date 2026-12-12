@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Union54&#x27;s docs and Log In links point to hosts that don&#x27;t exist · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Union54: scripted sandbox flows for issue, freeze, authorization, partial reversal and settlement with planted edge cases, the expected ledger state after every event, and a runner that compares each release step by step.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Union54</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Union54</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Card lifecycle test suite · sample for Union54</div>
+  <h1><em>Documentation</em> and <em>Log In</em> on your home page point to hosts that don't exist.</h1>
+  <p class="lede">“Documentation” and “Read the docs” link to <code>docs.union54.technology</code> and “Log In” to <code>dashboard.union54.com</code>; both return NXDOMAIN. Below it is the card lifecycle test suite my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Two hosts with no DNS records.</h2>
+  <div><p>On 13 Dec 2026, union54.com linked “Documentation” and “Read the docs” to <code>https://docs.union54.technology/</code> and “Log In” to <code>https://dashboard.union54.com/</code>. Public DNS returns NXDOMAIN for both names, so a developer evaluating the API and a customer trying to sign in both get “site can't be reached”.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on union54.com</th><th>Goes to</th><th>DNS</th></tr><tr><td>Documentation</td><td>docs.union54.technology</td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td>Read the docs</td><td>docs.union54.technology</td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td>Log In</td><td>dashboard.union54.com</td><td><span class="pill bad">NXDOMAIN</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig docs.union54.technology | grep status     <span class="c"># NXDOMAIN</span>
+dig dashboard.union54.com | grep status       <span class="c"># NXDOMAIN</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Update the links, or restore the DNS records.</h2>
+  <div><p>If the docs and dashboard moved, point the three links at their current addresses; if they should still live on those names, add the DNS records back. A scheduled check that resolves every linked host would flag this within a day.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does each release leave the ledger?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “An API to issue debit cards without needing a bank or a third-party processor.” Owning the ledger means owning the partial reversal or currency mismatch that leaves it one cent off at settlement. This miniature runs seven invented flows through a reference ledger and through two synthetic engine releases, and shows the first step where each release disagrees. Engine v1 passes 4 of 7: it processes a repeated webhook twice, posts a GBP settlement against a EUR authorization, and after a EUR 74.99 authorization, a 19.99 partial reversal and a 55.00 settlement at a new rate it leaves 0.01 USD stuck in holds. Engine v2 passes 5 of 7: it fixes those three, but rejects the settlement of an earlier authorization once the card is frozen, and when a USD settlement comes in above its hold it drives the held amount to -6.00. Every flow also carries a hand-written final state as a check on the reference. Edit the flows (amounts are decimal strings, rates are USD per unit) and run them again.</p></div>
+  <div class="tool"><div class="tabs" id="u5-tabs"></div><div id="u5-bugs" style="margin-bottom:12px"></div><div class="label">Every flow against every release</div><div id="u5-matrix"></div><div class="label" style="margin-top:16px">Step by step for the selected release (a red row is where it differs from the reference)</div><div id="u5-flows"></div><details style="margin-top:16px"><summary>Edit the flows</summary><div class="note small" style="margin:8px 0">Event types: fund, issue, freeze, unfreeze, auth, reverse, settle, refund. A repeated <span class="mono">ev</span> id is a duplicate webhook. <span class="mono">expect</span> is the hand-written final state.</div><textarea id="u5-json" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="u5-go">Run the suite on these flows</button><button class="btn ghost" id="u5-reset">Reset</button><span class="note" id="u5-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The flows, amounts and FX rates are invented, the account is a single USD balance, and the two releases are one engine with known bugs switched on rather than real builds. A real version would drive your sandbox API through the same flows, replay real webhook orderings including late and out-of-order deliveries, check the ledger after each event through your own endpoints, and run on every release in CI.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Union54%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/union54">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Union54. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Union54.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

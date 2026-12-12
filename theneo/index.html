@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A docs drift check for API changes, stale pages and llms.txt · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Theneo: a synthetic API spec with planted changes, a docs set with guides, webhooks, a changelog and llms.txt, and a checker that flags stale pages and wrong Ask AI answers per release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Theneo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Theneo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Docs drift check · sample for Theneo</div>
+  <h1>When the spec changes, find the page <em>nobody updated</em>.</h1>
+  <p class="lede">A small invented billing API moves from 1.4.0 to 2.0.0 with five planted changes. A diff works out which docs blocks each change makes stale, and a checker re-reads any release's docs, including the llms.txt an agent would answer from.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a docs release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on theneo.io.</h2>
+  <p>Before building the tool, I looked at theneo.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.theneo.io/, title “Theneo - API Docs that humans and agents ship together”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>135 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which pages still describe the old API?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Theneo helps “humans and AI agents ship API docs together” with “changelogs, MCP, llms.txt, and Ask AI”. This miniature has a small invented billing API (five endpoints and one webhook) moving from 1.4.0 to 2.0.0 with five planted changes, and nine docs pages including guides, a changelog and llms.txt. On the old docs the detector finds 15 problems. Docs sync v1 rewrites the three reference pages and fixes 5 of them, but leaves llms.txt alone, so Ask AI gets 4 of 5 questions wrong. Docs sync v2 fixes 14, misses the new header in the quickstart, and renames <code>customer_id</code> in the webhook payload, which did not change; Ask AI repeats that mistake. Edit the patch JSON to fix a page and check again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The spec diff and the v1 docs set</summary><div id="tn-diff" style="margin-top:10px"></div></details><div class="tabs" id="tn-tabs"></div><div class="label">Release patch: pages it rewrote and pages it deleted (edit it or paste your own)</div><textarea id="tn-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="tn-go">Check this release</button></div><div id="tn-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The API, docs and llms.txt are invented and tiny, the spec is a cut-down OpenAPI shape, and Ask AI is stood in for by a reader that only parses llms.txt lines. A real version would diff your actual OpenAPI files, read every rendered page and code sample in each language, ask your Ask AI the same questions, and score its answers against the spec.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Theneo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/theneo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Theneo. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Theneo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "title": "A refund and returns test set for support agents",
+ "description": "Twelve synthetic support tickets with order data and two brand policies, the correct action and refund for each, and a scorer that flags every refund the policy does not allow.",
+ "kicker": "Refund and returns test set · sample for Yuma AI",
+ "h1": "A refund on a final-sale item is <em>the ticket a brand remembers</em>.",
+ "lede": "Twelve synthetic tickets across email, chat, social DMs and voice, each with the order as the helpdesk sees it and one of two brand policies. A reference policy works out the correct action and the refund to issue now, and every agent release is scored with its wrong refunds totalled in dollars.",
+ "button": "Score an agent release",
+ "h2": "Does the agent take the action the policy allows, for the right amount?",
+ "intro": "<p>Your site says the agents “resolve WISMO, returns, refunds and order changes end to end, across email, chat, social DMs and voice.” End to end means the agent issues the refund itself, so a wrong one is money out of the door. This miniature has two synthetic brands with different policies and twelve tickets: a final-sale jacket, a final-sale scarf that arrived torn, a return outside the window, damage reported past the damage window, an address change before and after shipping, a damaged item that is out of stock on a discounted order, an order that was already refunded, a cancellation and a where-is-my-order. The reference policy's reasoning is shown under each case. Release 1 gets 6 of 12 and pays out $253.95 the policy does not allow. Release 2 gets 10: it fixes five tickets, but refunds the list price instead of the discounted price on one bowl ($20.00 too much), and it still replaces a frame whose damage was reported 12 days after delivery. Edit an output or paste your own release to score it.</p>",
+ "html": "<div class=\"card\" id=\"ym-policy\" style=\"margin-bottom:14px\"></div><div class=\"card\" id=\"ym-ledger\" style=\"margin-bottom:14px\"></div><div id=\"ym-scorer\"></div>",
+ "limits": "The brands, policies, orders and customers are invented, and two short policies stand in for the long, exception-filled ones real brands have. Each ticket is a single message with clean order data, where real ones are threads with partial order lookups, store credit, exchanges and partial returns. The paid version would turn each brand's real policy into a test set of a few hundred tickets per channel, score action and amount for every release, and block a release that issues any refund the policy does not allow.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Touch and Pay&#x27;s share image 404s and Become a Partner does nothing · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Touch and Pay: two days of simulated offline card taps uploaded late, out of order and twice from drifting device clocks, the expected balances after each sync, and a checker for double charges and missing fares.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Touch and Pay</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Touch and Pay</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Offline sync test set · sample for Touch and Pay</div>
+  <h1>Links to touchandpay.me share <em>without a preview image</em>, and <em>Become a Partner</em> doesn't scroll.</h1>
+  <p class="lede">The page's og:image and twitter:image, <code>/og-home.png</code>, return 404, and the “Become a Partner” button links to <code>#partner</code>, which isn't on the page. Below it is the offline sync test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a sync release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A missing image file and a missing section id.</h2>
+  <div><p>On 13 Dec 2026, the home page declared <code>https://touchandpay.me/og-home.png</code> as its share image; that URL answers 404, so WhatsApp, LinkedIn and X previews show no image. In a browser, clicking “Become a Partner” only added <code>#partner</code> to the URL: no element has that id. “Learn more about Cowry” links to <code>#cowry</code>, which is also missing.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 13 Dec 2026</th><th>Result</th></tr><tr><td>og:image / twitter:image /og-home.png</td><td><span class="pill bad">404</span></td></tr><tr><td>“Become a Partner” → #partner</td><td><span class="pill bad">no target, no scroll</span></td></tr><tr><td>“Learn more about Cowry” → #cowry</td><td><span class="pill bad">no target</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w "%{http_code}\n" https://touchandpay.me/og-home.png     <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Upload the image, add the ids.</h2>
+  <div><p>Add a 1200×630 <code>og-home.png</code> at that path, and give the partner and Cowry sections <code>id="partner"</code> and <code>id="cowry"</code> (or point the buttons at the pages for those topics).</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did any rider pay twice, or ride for free?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “a robust, offline-capable NFC infrastructure”. This miniature replays two days of synthetic taps: 32 taps by 10 cards on four validators, in 15 uploads. One batch is sent twice after a timeout, two arrive late and after newer batches, one bus clock runs 26 minutes fast and one gate clock 9 minutes slow, and one card pays for two riders 30 seconds apart. A reference sync dedupes by device and sequence number, corrects each clock with the offset measured at upload, and applies a ₦1,500 daily cap. Sync v1 charges 2 taps twice, misses 4 fares and puts 2 taps on the wrong day, leaving 5 of 10 balances wrong. Sync v2 fixes all of that but treats two taps by one card in the same minute as a duplicate, so one fare goes missing. Switch releases, pick a card to see its balance after each upload, or paste your own ledger.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The uploads, the planted cases and the expected balances</summary><div id="tp-uploads" style="margin-top:10px"></div></details><div class="tabs" id="tp-tabs"></div><div class="label">Release ledger: one entry per charge, with the upload it came from (edit it or paste your own)</div><textarea id="tp-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="tp-go">Check this ledger</button></div><div id="tp-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The riders, devices, fares and the daily cap are invented, there are no top-ups, transfers or fare zones, and clock drift is a fixed offset per device. A real version would replay your actual tap and upload formats, add top-ups made between offline taps, partial batch uploads and device resets that restart sequence numbers, and run every release against the same replay before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Touch and Pay%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/touch-and-pay">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Touch and Pay. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Touch and Pay.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

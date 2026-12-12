@@ -1,0 +1,16 @@
+{
+ "title": "A maintenance call test set that flags missed emergencies",
+ "description": "A job sample for Haven: fourteen synthetic tenant calls with the correct urgency and dispatch action for each, a keyword baseline computed from the transcripts, and a scorer that counts missed emergencies per release.",
+ "kicker": "Maintenance call test set · sample for Haven",
+ "h1": "The call that matters most is the one that <em>does not say “gas”</em>.",
+ "lede": "Fourteen invented after-hours calls, from a dripping sink to a CO alarm, each with the time, the outdoor temperature and the correct urgency and dispatch under a stated policy. A keyword baseline and two synthetic agent releases are scored against them, with missed emergencies counted first.",
+ "button": "Score the releases",
+ "h2": "Which emergencies did each release handle like a routine ticket?",
+ "intro": "<p>Your site says “Haven trains and manages custom AI workers that answer every maintenance call and leasing lead, around the clock.” This miniature tests the calls where a wrong urgency matters. Seven of the fourteen calls are emergencies under the policy used here, and three of them never use an obvious keyword: rotten eggs, a bulging wet ceiling, sewage in the tub. Two other calls say gas or smoke and are not emergencies. Keyword rules, computed live from the transcripts, miss 4 emergencies and over-escalate 3 calls. Agent v1 misses 2 (no heat at 22 °F and the ceiling) and sends a CO alarm to the gas utility. Agent v2 fixes those and gets 13 of 14 right, but treats the rotten egg smell as routine. Look at the confusion matrix, the failures, or paste your own release output.</p>",
+ "html": "<div class=\"label\">Missed emergencies, every release at a glance</div><div class=\"tablewrap\" id=\"hv-miss\" style=\"margin-bottom:18px\"></div><div class=\"label\">Full scoring per release: urgency and dispatch action for every call</div><div id=\"hv-scorer\"></div>",
+ "limits": "The calls are short invented transcripts and the urgency policy, including the 40 °F rule for no heat, is a stated assumption for this set, not any property's real policy. The agent releases are typed outputs, not a model. A paid trial would build the set from real call recordings and each property's own escalation rules, cover accents, background noise and callers who downplay the problem, and score every release on missed emergencies before it goes live.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

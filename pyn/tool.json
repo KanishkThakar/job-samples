@@ -1,0 +1,14 @@
+{
+ "title": "An employee moment test set for an HR onboarding agent",
+ "description": "A job sample for Pyn: nine synthetic HRIS records with onboarding and offboarding edge cases, the messages each should trigger, and a checker that scores any release's message log.",
+ "kicker": "Employee moment test set · sample for Pyn",
+ "h1": "Check every onboarding message for the <em>right person on the right day</em>.",
+ "lede": "Nine invented HRIS records, each with one change that trips an agent: a moved start date, a manager change mid-onboarding, a rehired leaver, a resignation in week three. A reference run produces the messages each record should trigger, and a checker reads any release's message log against it.",
+ "button": "Check a release",
+ "h2": "Which messages went to the wrong person, on the wrong day, or not at all?",
+ "intro": "<p>Your site says “Your AI agent runs the process, end to end.” This miniature tests one slice of that process. It has nine synthetic employee records and a small playbook (welcome, IT setup, manager prep, day-one agenda, 30-day check-in, handover, start date notice, access revoke, exit survey). A reference run walks the calendar day by day, applies each HRIS change only from the day it is recorded, and produces the 47 messages that should go out. Two synthetic agent releases are scored against it: v1 gets 40 right and sends check-ins to the old manager, v2 gets 45 right but sends a rehire's welcome to her old personal email and orders her a new account. Switch between them, or paste your own message log as JSON with <code>emp</code>, <code>step</code>, <code>to</code> and <code>date</code>.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The nine HRIS records and the playbook</summary><div id=\"pn-records\" style=\"margin-top:10px\"></div></details><details style=\"margin-bottom:12px\"><summary>The <span id=\"pn-gold-n\"></span> messages the reference run expects</summary><div id=\"pn-gold\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"pn-tabs\"></div><div class=\"label\">Release message log (edit it or paste your own)</div><textarea id=\"pn-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"pn-go\">Check this log</button></div><div id=\"pn-out\"></div>",
+ "limits": "The records, people and playbook are invented, and the playbook has five onboarding steps and two offboarding steps with fixed offsets and no holidays or time zones. A real version would read your HRIS sync format and your actual playbooks, add public holidays, local send times and approval steps, and grow the set from every message a People team flags.",
+ "assets": [],
+ "css": ""
+}

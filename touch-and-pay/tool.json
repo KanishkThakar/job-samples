@@ -1,0 +1,14 @@
+{
+ "title": "An offline sync test set for tap-to-pay fares",
+ "description": "A job sample for Touch and Pay: two days of simulated offline card taps uploaded late, out of order and twice from drifting device clocks, the expected balances after each sync, and a checker for double charges and missing fares.",
+ "kicker": "Offline sync test set · sample for Touch and Pay",
+ "h1": "Every tap charged <em>once</em>, on the day it happened.",
+ "lede": "Four invented validators record taps offline and upload them in batches. Some batches arrive a day late, one arrives after a newer batch, one is sent twice, and two device clocks are wrong. A reference sync works out every fare and balance; a checker reads any release's ledger against it.",
+ "button": "Check a sync release",
+ "h2": "Did any rider pay twice, or ride for free?",
+ "intro": "<p>Your site describes “a robust, offline-capable NFC infrastructure”. This miniature replays two days of synthetic taps: 32 taps by 10 cards on four validators, in 15 uploads. One batch is sent twice after a timeout, two arrive late and after newer batches, one bus clock runs 26 minutes fast and one gate clock 9 minutes slow, and one card pays for two riders 30 seconds apart. A reference sync dedupes by device and sequence number, corrects each clock with the offset measured at upload, and applies a ₦1,500 daily cap. Sync v1 charges 2 taps twice, misses 4 fares and puts 2 taps on the wrong day, leaving 5 of 10 balances wrong. Sync v2 fixes all of that but treats two taps by one card in the same minute as a duplicate, so one fare goes missing. Switch releases, pick a card to see its balance after each upload, or paste your own ledger.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The uploads, the planted cases and the expected balances</summary><div id=\"tp-uploads\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"tp-tabs\"></div><div class=\"label\">Release ledger: one entry per charge, with the upload it came from (edit it or paste your own)</div><textarea id=\"tp-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"tp-go\">Check this ledger</button></div><div id=\"tp-out\"></div>",
+ "limits": "The riders, devices, fares and the daily cap are invented, there are no top-ups, transfers or fare zones, and clock drift is a fixed offset per device. A real version would replay your actual tap and upload formats, add top-ups made between offline taps, partial batch uploads and device resets that restart sequence numbers, and run every release against the same replay before it ships.",
+ "assets": [],
+ "css": ""
+}

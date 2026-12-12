@@ -1,0 +1,30 @@
+{
+ "domain": "usehaven.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://usehaven.ai/, title “Haven AI | AI Workers for Property Management”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "9 of 9 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "38 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

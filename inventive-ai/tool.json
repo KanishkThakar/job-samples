@@ -1,0 +1,14 @@
+{
+ "title": "An RFP answer test set where missing answers must be flagged",
+ "description": "A job sample for Inventive AI: sixteen synthetic RFP and security questionnaire questions against a twelve-entry approved library, four with no approved answer, scored for two generator releases and a BM25 baseline computed in the page.",
+ "kicker": "RFP answer test set · sample for Inventive AI",
+ "h1": "Score every release on the questions it <em>should not</em> answer.",
+ "lede": "Sixteen questions against a small approved content library for an invented vendor. Twelve have one correct source and fact; four have no approved answer and must be flagged. Two generator releases and a plain retrieval baseline are scored on flags, sources and facts.",
+ "button": "Score the releases",
+ "h2": "Which release guesses where it should flag?",
+ "intro": "<p>Your site says “Missing information is flagged, never guessed.” This miniature tests exactly that. The library has twelve invented entries (encryption, TLS, data location, backups, uptime, SSO, pen tests, incident notice, subprocessors, deletion, MFA, SOC 2). Four questions have no approved answer: ISO 27001, RPO and RTO, bring-your-own-key, and on-premises. Each one sits close to an entry that tempts a guess. Generator v1 guesses on three of them and flags an answerable breach question; v2 fixes those but still invents an RPO from the daily backups and newly states the wrong uptime. The BM25 baseline is computed here: at its best threshold it still answers the bring-your-own-key question from the encryption entry and cites the wrong source for “data breach”. Paste your own release to score it.</p>",
+ "html": "<div class=\"grid2\" style=\"margin-bottom:16px\"><details><summary>The approved content library (12 entries)</summary><div id=\"iv-lib\" style=\"margin-top:8px\"></div></details><div><div class=\"label\">Baseline: answered or flagged by BM25 score</div><div id=\"iv-sweep\"></div></div></div><div id=\"iv-scorer\"></div>",
+ "limits": "The vendor, library and questions are invented and small, the answer check only looks for one key fact, and the baseline's threshold is picked on this same set, so its score is optimistic. A real version would use your own approved library and past questionnaires, check every claim in a long answer against its cited source, and keep a held-out set for choosing thresholds.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

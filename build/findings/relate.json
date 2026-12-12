@@ -1,0 +1,34 @@
+{
+ "title": "Relate's Schedule a time buttons on /pricing go to a 404",
+ "h1": "All three <em>Schedule a time</em> buttons on your pricing page lead to a 404.",
+ "lede": "They link to <code>relate.so/cal/30m-chat</code>, which returns 404, so a buyer who wants to talk on the page where they compare plans can't book. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The booking link moved, the buttons didn't.",
+  "body": "<p>On 13 Dec 2026, relate.so/pricing had three “Schedule a time” buttons, all linking to <code>https://relate.so/cal/30m-chat</code>, which answers 404. The archived pricing page links to <code>https://app.relate.so/cal/30m-chat/</code>, which also returns 404.</p>",
+  "heads": [
+   "Page",
+   "Button",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/pricing (3 times)",
+    "Schedule a time",
+    "relate.so/cal/30m-chat",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/archive/new-pricing",
+    "booking link",
+    "app.relate.so/cal/30m-chat/",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://relate.so/cal/30m-chat     <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point the buttons at the live booking page.",
+  "body": "<p>Replace the three links with the current scheduling URL (or a 301 from <code>/cal/30m-chat</code> to it, so old links keep working). A link check on /pricing before each deploy catches this, since it is the highest-intent page on the site.</p>"
+ }
+}

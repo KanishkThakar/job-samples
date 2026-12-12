@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prompt edit checks for clipped words and caption drift · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ChatCut: four synthetic talking-head clips with word timings, one edit prompt each, the expected cuts and captions, and a checker that flags clipped words and caption drift in any release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ChatCut</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ChatCut</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Prompt edit checks · sample for ChatCut</div>
+  <h1>Find the clipped word and the late caption <em>without scrubbing</em>.</h1>
+  <p class="lede">Four invented talking-head clips with word-level timings, each with one prompt: remove the pauses, add captions, tighten to 30 seconds, cut the ums. The expected cuts and caption times are computed from the words, and a checker reads any release's edit list and captions against them.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the edits</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on chatcut.io.</h2>
+  <p>Before building the tool, I looked at chatcut.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://chatcut.io/, title “ChatCut · AI Video Editor | Edit Videos with Prompts”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>401 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the edit cut a word, or leave a caption behind?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “ChatCut is an AI video editor and generator for desktop and browser.” A prompt edit is easy to check by machine once the transcript has word timings. This miniature has four synthetic clips of 17 to 42 seconds, 20 expected cut points and 24 expected captions. Editor v1 eats 70 ms of the word after every long pause (7 clipped words) and times its captions on the source clip, so all 24 drift. Editor v2 fixes both, then meets the 30-second target by chopping the end of the clip, which clips one word and drops the closing sentence. Both leave every “uh” in. Each release is an edit list (the source ranges it keeps) plus captions on the edited timeline. The checker flags any word that is partly cut, any word cut that the prompt did not ask for, pauses or fillers left in, a missed length target, and captions further from their words than the tolerance you set. Switch releases, move the tolerance, or paste your own JSON in the same shape.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The four clips, their transcripts and the expected edit</summary><div id="cc-clips" style="margin-top:10px"></div></details><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="tabs" id="cc-tabs" style="margin:0"></div><label class="small" style="min-width:240px">Caption drift tolerance <b id="cc-tol-v"></b> ms<input id="cc-tol" type="range" min="40" max="500" step="10" value="150" style="width:100%"></label></div><div class="label" style="margin-top:12px">Release output: kept source ranges and captions per clip (edit it or paste your own)</div><textarea id="cc-ta" spellcheck="false" style="min-height:110px"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="cc-go">Check this release</button></div><div id="cc-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clips are invented scripts with generated word timings, so there is no audio and no breath or room tone to respect; the checker trusts the transcript timings. A real version would run on your own transcripts and exported edit lists, add checks on audio level at each cut and on caption reading speed, and keep a growing set of prompts that users reported as wrong.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Video editing</h3><div class="small">I have 2-3 years of video editing in Premiere Pro, DaVinci Resolve, After Effects and CapCut.</div></div><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ChatCut%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/chatcut">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ChatCut. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ChatCut.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

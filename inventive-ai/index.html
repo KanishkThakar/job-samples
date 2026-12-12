@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Two links on Inventive AI&#x27;s home page return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Inventive AI: sixteen synthetic RFP and security questionnaire questions against a twelve-entry approved library, four with no approved answer, scored for two generator releases and a BM25 baseline computed in the page.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Inventive AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Inventive AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">RFP answer test set · sample for Inventive AI</div>
+  <h1><em>Strategic Agents</em> and <em>Media</em> on your home page lead to 404 pages.</h1>
+  <p class="lede">The home page links to <code>/features/agents</code> and <code>/media</code>; both return 404. Below it is the RFP answer test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Two pages that aren't there.</h2>
+  <div><p>On 13 Dec 2026 I followed every link on inventive.ai's home page. “Strategic Agents: Agents that plan, research &amp; respond” goes to <code>/features/agents</code> and “Media” goes to <code>/media</code>; both answer 404.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on the home page</th><th>Goes to</th><th>Result</th></tr><tr><td>Strategic Agents</td><td>/features/agents</td><td><span class="pill bad">404</span></td></tr><tr><td>Media</td><td>/media</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w "%{http_code}\n" https://www.inventive.ai/features/agents     <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Publish or relink the two pages.</h2>
+  <div><p>Point both links at the current pages (or add 301s from the old paths). A check that every internal link on the home page answers 200 is a one-line CI job.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release guesses where it should flag?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Missing information is flagged, never guessed.” This miniature tests exactly that. The library has twelve invented entries (encryption, TLS, data location, backups, uptime, SSO, pen tests, incident notice, subprocessors, deletion, MFA, SOC 2). Four questions have no approved answer: ISO 27001, RPO and RTO, bring-your-own-key, and on-premises. Each one sits close to an entry that tempts a guess. Generator v1 guesses on three of them and flags an answerable breach question; v2 fixes those but still invents an RPO from the daily backups and newly states the wrong uptime. The BM25 baseline is computed here: at its best threshold it still answers the bring-your-own-key question from the encryption entry and cites the wrong source for “data breach”. Paste your own release to score it.</p></div>
+  <div class="tool"><div class="grid2" style="margin-bottom:16px"><details><summary>The approved content library (12 entries)</summary><div id="iv-lib" style="margin-top:8px"></div></details><div><div class="label">Baseline: answered or flagged by BM25 score</div><div id="iv-sweep"></div></div></div><div id="iv-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The vendor, library and questions are invented and small, the answer check only looks for one key fact, and the baseline's threshold is picked on this same set, so its score is optimistic. A real version would use your own approved library and past questionnaires, check every claim in a long answer against its cited source, and keep a held-out set for choosing thresholds.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Inventive AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/inventive-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Inventive AI. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Inventive AI.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

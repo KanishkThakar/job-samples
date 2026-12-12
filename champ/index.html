@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An SDR booking test set scored on wrong times and missed opt-outs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Champ: thirteen synthetic lead replies around the March 2027 clock changes, with reschedules, out-of-office notes and opt-outs, the correct action for each, and a scorer for wrong meeting times and missed opt-outs.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Champ</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Champ</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">SDR booking test set · sample for Champ</div>
+  <h1>A meeting an hour off, or with someone who said stop, is <em>worse than an empty slot</em>.</h1>
+  <p class="lede">Thirteen invented lead replies from London, Chicago, Berlin, Sydney, Denver, Mumbai and Arizona, in the weeks when the US, Europe and Australia change their clocks. Each reply has one correct action, and every meeting time is converted with the browser's own time zone database rather than typed in.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the bookings</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on trychamp.co.</h2>
+  <p>Before building the tool, I looked at trychamp.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://trychamp.co/, title “Champ AI SDR”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>7 URLs listed; the 7 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>7 of 7 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to trychamp.co shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the release book the right hour, and stop when asked?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Wake up to a full pipeline of booked meetings”. This miniature checks the bookings before they count. US clocks go forward on 14 March 2027 and European clocks on 28 March, Sydney stays on daylight time until April, Mumbai is five and a half hours ahead of UTC, and Arizona does not change at all. Three leads opt out, one of them without using any obvious keyword, and two replies are out-of-office notes. Booker v1 uses fixed standard-time offsets, so 4 meetings land an hour late, and it keeps following up with a lead who wrote “please don't email me again”. Booker v2 uses the time zone database and gets 12 of 13 right, but files Arizona under Denver time and books that meeting an hour early. Edit the release output to test your own bookings.</p></div>
+  <div class="tool"><div class="tabs" id="ch-tabs"></div><div class="grid3" id="ch-stats"></div><div class="label" style="margin-top:16px">Thirteen lead replies, the correct action and what the release did</div><div class="tablewrap" id="ch-rows"></div><div class="label" style="margin-top:16px">Release output: action (book, reschedule, wait, stop) and when (UTC time, or follow-up date). Edit it or paste your own.</div><textarea id="ch-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="ch-go">Score this release</button><span class="note" id="ch-msg"></span></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The replies are short invented messages with the date and time already clear, and the release outputs are produced by two simple conversion rules rather than a model. A paid trial would build the set from real reply threads (vague dates, “next Tuesday”, times with no zone, forwarded threads), check against the rep's real calendar and the suppression list, and score every release on wrong times and missed opt-outs before it sends.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Champ%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/champ">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Champ. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Champ.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
