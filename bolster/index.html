@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cut plan and hook test for trade-by-trade estimate demo videos · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A cut planner that turns a takeoff-to-estimate screen recording into a timed 30 to 60 second shot list with captions and several hook versions per trade, plus a results sheet that scores the hooks on sign-ups with Wilson 95% intervals.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bolster</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bolster</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Cut plan and hook test · sample for Bolster</div>
+  <h1>Which first <em>three seconds</em> get a contractor to sign up?</h1>
+  <p class="lede">Pick a trade and a cut length and get a timed shot list for a takeoff-to-estimate screen recording, with captions and 4 or 5 hook versions for the opening. Then score the hook versions on sign-ups per view, with a winner named only when the numbers support it.</p>
+  <div class="btns"><a class="btn" href="#tool">Plan a cut</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on bolsterbuilt.com.</h2>
+  <p>Before building the tool, I looked at bolsterbuilt.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.bolsterbuilt.com/, title “Construction Management Software for Contractors | Bolster”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>483 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>One recording per trade, several openings, and a fair way to pick one</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Estimate 5x faster, win at 2x the win rate, and get paid faster.” A contractor believes that when a job goes from takeoff to estimate on screen, in their own trade. This miniature plans those videos for three invented jobs: a roofing re-roof, an HVAC heat pump swap and a plumbing repipe. Choose a trade, a length of 30, 45 or 60 seconds and a hook version: the cut plan gives every shot an in and out time that add up to the exact length, an on-screen caption with a readability check, and a red line where the hook ends. The body footage stays the same for every hook version, so only the first 2 to 3 seconds change. The second tab is the results sheet. In the synthetic roofing numbers, the clock-on-screen hook leads after week 1 with 11.9 sign-ups per 1,000 views, but its interval still touches version C, so the sheet waits; by week 3 it clears all four others. In the HVAC sheet nothing wins even at week 3: D leads A at 8.1 against 6.0 per 1,000 views and the intervals overlap. Paste your own views and sign-ups to run the same rule.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:2;min-width:220px">Trade <select id="bo-sc"></select></label><label class="small" style="flex:1;min-width:130px">Cut length <select id="bo-len"><option value="30">30 s</option><option value="45" selected>45 s</option><option value="60">60 s</option></select></label><label class="small" style="flex:2;min-width:240px">Hook version <select id="bo-hook"></select></label></div><div class="tabs" id="bo-tabs"><button class="on" data-t="plan">1 · Cut plan</button><button data-t="res">2 · Hook results sheet</button></div><div id="bo-plan"><div id="bo-job" class="note small"></div><div id="bo-sum" class="grid3" style="margin:10px 0"></div><div id="bo-tl"></div><div class="tablewrap" style="margin-top:8px"><table id="bo-shots"></table></div><div class="label" style="margin-top:18px">Hook versions (first 2 to 3 seconds)</div><div class="tablewrap"><table id="bo-hooks"></table></div><details style="margin-top:12px"><summary>Shot list as CSV</summary><pre id="bo-csv"></pre></details></div><div id="bo-res" style="display:none"><div class="row" style="margin-bottom:10px"><span class="small">Sample sheet (synthetic):</span><span class="tabs" id="bo-round" style="margin:0"></span></div><div id="bo-verdict"></div><div class="tablewrap" style="margin-top:10px"><table id="bo-rtab"></table></div><div id="bo-plot" style="margin-top:10px"></div><div class="grid2" style="margin-top:14px"><div><div class="label">Paste my own numbers</div><textarea id="bo-paste"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="bo-run">Score my numbers</button><span id="bo-err" class="err"></span></div></div><div class="note small" id="bo-help"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The jobs, screens, captions and every number in the results sheet are invented, and the screen steps are placeholders to rename after watching the real flow; the caption check uses a rule of thumb of 3 words per second, not a standard. Requiring the leader's interval to clear every other interval is a cautious rule, and it does not adjust for versions that ran to different audiences, placements or weeks. A paid trial would cut real recordings for each trade, export every hook version, and read sign-ups per version from your tracking with the same rule.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Video editing</h3><div class="small">I have 2-3 years of video editing in Premiere Pro, DaVinci Resolve, After Effects and CapCut.</div></div><div class="card"><h3>Edited work you can watch</h3><div class="small">Soul Yatri short film <a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY">“The Weight of Silence”</a> (9:45); my most-viewed reel, <a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/">about 293k views</a>; and agency work at <a href="https://www.yatrimedia.com/">yatrimedia.com</a>.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this cut from a real job?</h2>
+  <p>Happy to cut the first trade's demo and its hook versions from your real open-a-job flow as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bolster%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bolster">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bolster. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bolster.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

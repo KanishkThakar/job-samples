@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Creator cut pack: hook versions and a redemption sheet per version · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A cut planner that turns one partner restaurant&#x27;s raw creator footage into a timed 30 to 60 second Reels and TikTok shot list with captions and several hook versions, plus a sheet that scores each version on redemptions with Wilson 95% intervals.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Upswell</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Upswell</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Creator cut pack and hook test · sample for Upswell</div>
+  <h1>Find the first two seconds that <em>fill the room</em>, not just the feed.</h1>
+  <p class="lede">Pick a partner restaurant's raw creator footage and a cut length and get a timed 9:16 shot list with captions and 4 or 5 hook versions for the opening. Then score the versions on redemptions per view, per platform, with a winner named only when the numbers support it.</p>
+  <div class="btns"><a class="btn" href="#tool">Plan a cut</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on upswell.ai.</h2>
+  <p>Before building the tool, I looked at upswell.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.upswell.ai/, title “Upswell | Make every day a Grand Opening”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>35 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.upswell.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>One creator visit, several openings, and a sheet that tracks what each one brings in</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Local creators and hyper-local ads pack your room, all tracked.” The video that fills a room usually wins in its first two seconds, and that only shows when several versions run side by side. This miniature plans those versions for three invented partner restaurants: a taqueria, a noodle bar and a brunch café, each with a description of one creator visit's raw clips. Choose a restaurant, a length of 30, 45 or 60 seconds and a hook version: the cut plan gives every clip an in and out time that add up to the exact length, an on-screen caption with a readability check, a red line where the hook ends, and an offer code unique to that version so redemptions can be split by version. The body stays the same footage for every hook, so only the opening changes. The second tab is the results sheet, per platform. In the synthetic Brasa Verde numbers after week 3, the food-first hook wins on TikTok with 5.5 redemptions per 1,000 views (95% interval 4.7 to 6.6), while on Reels the offer-first hook leads at 3.3 but its interval overlaps all four others, so the sheet names no winner there. Paste your own views and redemptions to run the same rule.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:2;min-width:220px">Partner restaurant <select id="up-sc"></select></label><label class="small" style="flex:1;min-width:130px">Cut length <select id="up-len"><option value="30">30 s</option><option value="45" selected>45 s</option><option value="60">60 s</option></select></label><label class="small" style="flex:2;min-width:240px">Hook version <select id="up-hook"></select></label></div><div class="tabs" id="up-tabs"><button class="on" data-t="plan">1 · Cut plan</button><button data-t="res">2 · Hook results sheet</button></div><div id="up-plan"><div id="up-job" class="note small"></div><div id="up-sum" class="grid3" style="margin:10px 0"></div><div id="up-tl"></div><div class="tablewrap" style="margin-top:8px"><table id="up-shots"></table></div><div class="label" style="margin-top:18px">Hook versions (first 2 to 3 seconds)</div><div class="tablewrap"><table id="up-hooks"></table></div><details style="margin-top:12px"><summary>Shot list as CSV</summary><pre id="up-csv"></pre></details></div><div id="up-res" style="display:none"><div class="row" style="margin-bottom:10px"><span class="small">Sample sheet (synthetic):</span><span class="tabs" id="up-round" style="margin:0"></span><label class="small" style="min-width:150px;margin-left:auto">Platform <select id="up-plat"></select></label></div><div id="up-verdict"></div><div class="tablewrap" style="margin-top:10px"><table id="up-rtab"></table></div><div id="up-plot" style="margin-top:10px"></div><div class="grid2" style="margin-top:14px"><div><div class="label">Paste my own numbers</div><textarea id="up-paste"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="up-run">Score my numbers</button><span id="up-err" class="err"></span></div></div><div class="note small" id="up-help"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The restaurants, footage, offers, codes and every number in the results sheet are invented; the clip list is a plan for an editor, not an edit, and the caption check uses a rule of thumb of 3 words per second rather than a standard. Requiring the leader's interval to clear every other interval is a cautious rule, and it does not adjust for versions shown to different audiences or in different weeks. A paid trial would cut a real partner's footage into the hook versions for Reels and TikTok, keep captions clear of each app's on-screen buttons, and fill this sheet from the tracked views and redemptions for each version.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Video editing</h3><div class="small">I have 2-3 years of video editing in Premiere Pro, DaVinci Resolve, After Effects and CapCut.</div></div><div class="card"><h3>Edited work you can watch</h3><div class="small">Soul Yatri short film <a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY">“The Weight of Silence”</a> (9:45); my most-viewed reel, <a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/">about 293k views</a>; and agency work at <a href="https://www.yatrimedia.com/">yatrimedia.com</a>.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this cut from real creator footage?</h2>
+  <p>Happy to cut one partner restaurant's creator footage into tracked hook versions as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Upswell%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/upswell">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Upswell. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Upswell.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
