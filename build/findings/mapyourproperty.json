@@ -1,0 +1,56 @@
+{
+ "title": "50 source links in Map Your Property's data catalogue return 404",
+ "h1": "About a quarter of the sources in your <em>Data Source Catalogue</em> return 404.",
+ "lede": "The catalogue links 178 municipal and provincial documents. On 13 Dec 2026, 50 of them returned 404 and one host no longer resolved, mostly by-laws, official plans and maps from Toronto-area municipalities. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Moved PDFs and retired pages.",
+  "body": "<p>I requested every external source link on <code>mapyourproperty.io/data-catalogue</code> with a normal browser user agent and spot-checked several in a browser. I counted only 404s and DNS failures; 28 links that blocked automated requests (403 or 462) or did not answer in time are not counted. For a product whose value is up-to-date regulatory data, a source list that points at missing documents is the first thing a careful buyer might check.</p>",
+  "heads": [
+   "Host",
+   "404s"
+  ],
+  "rows": [
+   [
+    "toronto.ca",
+    "7"
+   ],
+   [
+    "richmondhill.ca",
+    "7"
+   ],
+   [
+    "hamilton.ca",
+    "6"
+   ],
+   [
+    "eastgwillimbury.ca",
+    "6"
+   ],
+   [
+    "aurora.ca",
+    "5"
+   ],
+   [
+    "newmarket.ca, vivanext.com",
+    "3 each"
+   ],
+   [
+    "york.ca, oakville.ca, townofws.ca, metrolinx.com, gotransit.com",
+    "2 each"
+   ],
+   [
+    "statcan.gc.ca, lsrca.on.ca, lrt-mississauga.brampton.ca",
+    "1 each"
+   ],
+   [
+    "sdc.gov.on.ca",
+    "<span class=\"pill bad\">no DNS</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.hamilton.ca/city-planning/official-plan-zoning-by-law/zoning-by-law   <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.toronto.ca/wp-content/uploads/2017/11/9048-cp-official-plan-Map-10_Special-Policy-Areas_AODA.pdf  <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Re-link the moved documents and check them on a schedule.",
+  "body": "<p>Most municipalities moved these files during site redesigns, so the current versions are usually one search away; updating the 50 links is an afternoon. A weekly job that requests each source and flags 404s would also tell your data team when a by-law or plan was replaced, which is useful beyond the catalogue page.</p>"
+ }
+}

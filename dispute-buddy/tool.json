@@ -1,0 +1,16 @@
+{
+ "title": "A message evidence test set for chat exports and tone labels",
+ "description": "A job sample for Dispute Buddy: sixteen synthetic messages from three export formats with known times, edits, deletions and hand-labelled tone, and a scorer that checks every release.",
+ "kicker": "Message evidence test set · sample for Dispute Buddy",
+ "h1": "Every message on the <em>right date</em>, once, with the right tone.",
+ "lede": "Sixteen invented co-parenting messages from three export formats, with the traps that move a message to the wrong day or drop it: day-first dates, the UK clock changes, edits, a deleted message, a deleted thread and a duplicate. Two synthetic export pipelines are run on the same raw files and scored message by message.",
+ "button": "Score the releases",
+ "h2": "Which messages did each release misplace, drop or mislabel?",
+ "intro": "<p>Your site says “We’ll encrypt, analyse and export a full behavior analysis of your ex’s messages”. This miniature has 16 synthetic messages in three raw formats: a plain-text log with day/month/year local dates, a phone backup with seconds since 1 January 2001 UTC, and a JSON export with UTC times, edit history and a thread the user deleted. A reference parser works out each message's UK local time (summer time from the last Sunday of March to the last Sunday of October), its status, and whether it belongs in the export; tone is hand-labelled, with sarcasm, a quoted threat, a polite threat and an all-capitals reply as traps. Pipeline v1 gets 5 of 16 messages fully right: it reads 03/02 as 2 March, drops deleted messages and the deleted thread, dates edits by the edit, counts a duplicate and calls capitals hostile. Pipeline v2 gets 12: it fixes all of that but reads the phone backup in UTC, so four summer-time messages move back an hour, one of them to the previous day, and it newly treats “Please confirm by noon or my solicitor will deal with it” as neutral. Edit the JSON or paste your own release.</p>",
+ "html": "<div id=\"db-scorer\"></div>",
+ "limits": "The messages, people and formats are invented and much smaller than real exports, and the tone scheme has only three labels with one labeller. A real version would use anonymised exports from each supported app and phone, record time zone and clock-change edge cases per platform, have two people label tone and measure their agreement, and check the final PDF as well as the structured data.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

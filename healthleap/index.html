@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A risk score validation set split by site, unit and period · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Healthleap: a synthetic inpatient cohort from three sites that chart differently, two model releases fitted in the browser, and ranking, calibration and false flags reported per site, unit and period.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Healthleap</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Healthleap</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Risk score validation set · sample for Healthleap</div>
+  <h1>A better AUROC can still mean <em>more false flags</em> on one ward.</h1>
+  <p class="lede">5,400 invented inpatient stays from three sites and two periods, where each site charts weight, intake, albumin and supplements differently. Two model releases are fitted on development data, then checked per site, unit and period for ranking, calibration and the false flags a dietitian would see.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on healthleap.ai.</h2>
+  <p>Before building the tool, I looked at healthleap.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://healthleap.ai/, title “Healthleap | Inpatient Risk Screening”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>15 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>13 of 13 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>11 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does the score lose calibration?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Healthleap analyzes every adult inpatient's chart each day and writes a nutrition-risk score into the EHR flowsheet each morning.” This miniature has 5,400 synthetic stays from three invented sites over two half-years, with malnutrition labels everywhere and delirium labels only at the two sites that screen for it. The sites differ in charting, not in patients: Site C often has no weight, pre-ticks “eats under 50%” on its nursing template, and orders a nutrition supplement for most oncology admissions by protocol; Site B orders albumin less often in 2026. Two logistic models are fitted in your browser on the 2025 development data. Malnutrition model v1 ranks well (AUROC 0.882) but over-predicts at Site C, with 13.61 false flags per 100 stays against 7.83 at Site A. Model v2 adds a “supplement ordered” feature, lifts AUROC to 0.919 and fixes Site C's medicine and surgery wards, but on Site C oncology the expected rate is almost double the observed (O/E 0.52) and 44 of every 100 stays get a false flag at a 0.30 threshold. Change the label, release, split or threshold.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>How each synthetic site charts</summary><div id="hl-notes" style="margin-top:10px"></div></details><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:150px">Label <select id="hl-task"><option value="malnut">Malnutrition</option><option value="delirium">Delirium</option></select></label><label class="small" style="flex:1;min-width:180px">Model release <select id="hl-rel"></select></label><label class="small" style="flex:1;min-width:150px">Split by <select id="hl-group"><option value="unit">Site and unit</option><option value="site">Site</option><option value="period">Site and period</option></select></label><label class="small" style="flex:1;min-width:170px">Flag threshold <b id="hl-thr-v"></b><input id="hl-thr" type="range" min="0.05" max="0.8" step="0.05" value="0.3" style="width:100%"></label></div><div id="hl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The cohort is synthetic and the charting differences are built in on purpose, so the effects are cleaner than in real data; the models are small logistic regressions, not the production score. A real version would run on public de-identified inpatient data and your own sites' extracts, use dietitian-confirmed labels with their dates, report confidence intervals per group, and track every release's calibration per site and unit over time.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Healthleap%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/healthleap">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Healthleap. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Healthleap.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

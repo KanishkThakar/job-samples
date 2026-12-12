@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A message evidence test set for chat exports and tone labels · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Dispute Buddy: sixteen synthetic messages from three export formats with known times, edits, deletions and hand-labelled tone, and a scorer that checks every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Dispute Buddy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Dispute Buddy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Message evidence test set · sample for Dispute Buddy</div>
+  <h1>Every message on the <em>right date</em>, once, with the right tone.</h1>
+  <p class="lede">Sixteen invented co-parenting messages from three export formats, with the traps that move a message to the wrong day or drop it: day-first dates, the UK clock changes, edits, a deleted message, a deleted thread and a duplicate. Two synthetic export pipelines are run on the same raw files and scored message by message.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on disputebuddy.co.</h2>
+  <p>Before building the tool, I looked at disputebuddy.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.disputebuddy.co/, title “Dispute Buddy | Turn years of text messages into evidence”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>81 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>15 of 15 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which messages did each release misplace, drop or mislabel?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We’ll encrypt, analyse and export a full behavior analysis of your ex’s messages”. This miniature has 16 synthetic messages in three raw formats: a plain-text log with day/month/year local dates, a phone backup with seconds since 1 January 2001 UTC, and a JSON export with UTC times, edit history and a thread the user deleted. A reference parser works out each message's UK local time (summer time from the last Sunday of March to the last Sunday of October), its status, and whether it belongs in the export; tone is hand-labelled, with sarcasm, a quoted threat, a polite threat and an all-capitals reply as traps. Pipeline v1 gets 5 of 16 messages fully right: it reads 03/02 as 2 March, drops deleted messages and the deleted thread, dates edits by the edit, counts a duplicate and calls capitals hostile. Pipeline v2 gets 12: it fixes all of that but reads the phone backup in UTC, so four summer-time messages move back an hour, one of them to the previous day, and it newly treats “Please confirm by noon or my solicitor will deal with it” as neutral. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><div id="db-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The messages, people and formats are invented and much smaller than real exports, and the tone scheme has only three labels with one labeller. A real version would use anonymised exports from each supported app and phone, record time zone and clock-change edge cases per platform, have two people label tone and measure their agreement, and check the final PDF as well as the structured data.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Dispute Buddy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/dispute-buddy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Dispute Buddy. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Dispute Buddy.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

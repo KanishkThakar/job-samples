@@ -1,0 +1,16 @@
+{
+ "title": "An evidence reuse test set for stale, replaced and unsigned answers",
+ "description": "A job sample for LoneReport: fourteen questions from three synthetic questionnaires, an evidence library with expiry dates, restatements and sign-offs, the correct reusable answer for each, and a scorer for every release.",
+ "kicker": "Evidence reuse test set · sample for LoneReport",
+ "h1": "Reuse an answer only if its evidence is <em>current and signed</em>.",
+ "lede": "Fourteen invented questions from a customer security questionnaire, a supplier ESG survey and a cyber insurance form, answered from one evidence library of sixteen items. A reference engine picks the right evidence for each question on its due date, or holds the answer back for a refresh or a sign-off.",
+ "button": "Score the releases",
+ "h2": "Which answers would go out stale, wrong or unsigned?",
+ "intro": "<p>Your site says “Every number traceable to the person who signed it off.” This miniature has 16 synthetic evidence items with owners, preparation dates, expiry dates and sign-offs: two penetration tests, a certificate that expired in June, an emissions figure restated in September and not yet re-signed, two retention policies, two availability figures and look-alike items such as backup retention and health and safety training. Fourteen questions from three questionnaires with different due dates map to them; the same encryption document is valid for the 30 November questionnaire and expired for the 10 January one. Answer engine v1 copies last year's evidence: it cites the 2025 pen test, the old retention policy, the superseded emissions number and four expired documents, and gets 4 of 14 right. Answer engine v2 gets 11: it checks dates and replacements, but falls back to the old signed emissions figure when the restated one has no sign-off, and its automatic mapping sends the deletion question to backup retention and the training question to health and safety. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The evidence library and the reuse rule</summary><div id=\"lr-lib\" style=\"margin-top:10px\"></div></details><div id=\"lr-scorer\"></div>",
+ "limits": "The company, people, evidence and questionnaires are invented and much smaller than real frameworks, and topics are mapped by hand rather than by matching question text. A real version would use public framework questions, an anonymised evidence library with full sign-off history, cover partial reuse and answers built from several items, and check the exported questionnaire, not only the chosen evidence.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Nifty&#x27;s Manage Remote Learning link returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Nifty Learning: a month of synthetic employee, certificate and session records, the 19 notifications a reference engine says should go out, and a checker for any release&#x27;s list.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Nifty Learning</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Nifty Learning</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Training notification test set · sample for Nifty Learning</div>
+  <h1><em>Manage Remote Learning</em> on your product page leads to a 404.</h1>
+  <p class="lede">The link goes to <code>niftylearning.io/remote-training/</code>, which returns 404. Below it is the training notification test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>One product-page link that 404s.</h2>
+  <div><p>On 13 Dec 2026 I followed the links across niftylearning.io. Nearly all worked. On /product, the “Manage Remote Learning” link sits right after the description of scheduling, fill rates and training KPIs, where a training manager comparing tools would click, and it returns 404.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>/product</td><td>“Manage Remote Learning” → /remote-training/</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://niftylearning.io/remote-training/   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Re-point it or redirect the old path.</h2>
+  <div><p>If the remote training page moved, update the link or add a 301 from <code>/remote-training/</code> to its new address; if it was retired, remove the link. A monthly crawl for 404s would catch the next one.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Who would have been told the wrong thing, or nothing?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Smart notifications alert program coordinators, employees, trainers, and line managers of upcoming training deadlines, learning updates and new course programs.” This miniature has five employees in London, New York and Kolkata, their managers, two trainers and a coordinator; four expiring certificates (one renewed early), two sessions (one cancelled), and a mandatory course with one employee who finishes at 22:00 New York time on the due date, which is already the next day in UTC. The US clocks change on 8 March and the UK clocks on 29 March. A small written policy, shown under the records, gives 19 notifications for the month. Notifier v1 gets 9 right: it ignores summer time, uses the manager from import instead of the one on the send date, and sends reminders for the cancelled session and the renewed certificate while missing the cancellation notices. Notifier v2 gets 18 right but sends the trainer reminder at 09:00 session time instead of the trainer's, and checks the due date in UTC, so three overdue alerts go out for someone who finished on time. Edit the list or paste your own.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The policy and the records</summary><div id="nl-records" style="margin-top:10px"></div></details><div class="row" style="gap:10px;margin-bottom:8px"><label class="small" style="flex:1;min-width:240px">Release <select id="nl-rel"></select></label><button class="btn small ghost" id="nl-dl">Download test set (JSON)</button></div><div class="label">Notifications this release would send (edit, or paste your own list of {id, to, at})</div><textarea id="nl-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="nl-score">Check this release</button></div><div id="nl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The people, records and policy are invented and cover one month, and the engine handles only three time zones with their published clock-change rules. A real version would load anonymised records from your system, use your real notification rules per customer, run over a full year of clock changes and org-chart churn, and check the delivered emails and in-app messages as well as the schedule.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nifty Learning%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nifty-learning">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nifty Learning. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nifty Learning.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

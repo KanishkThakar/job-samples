@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An expense categorisation test set for self-employed VAT and quarters · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Renn: fourteen synthetic bank lines and bills with the correct category, VAT treatment, quarter and deductible amounts from a small rulebook, and a scorer for every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Renn</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Renn</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Expense categorisation test set · sample for Renn</div>
+  <h1>Right category, right VAT, <em>right quarter</em>.</h1>
+  <p class="lede">Fourteen invented bank lines and bills for a self-employed designer in Spain: foreign invoices under reverse charge, a dollar charge, split receipts, a refund, and invoices paid a quarter after their date. A short rulebook computes the correct answer for each, and two synthetic releases are scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getrenn.com.</h2>
+  <p>Before building the tool, I looked at getrenn.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getrenn.com/, title “Proactive Accounting for Freelancers in Spain | renn”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>222 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 28 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which expenses would end up in the wrong filing?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “renn handles your finances, from cashflow to tax filing, for self-employed in Spain.” This miniature has 14 synthetic bank lines, each with its bill: an Irish software subscription and a Portuguese illustrator with no VAT on the invoice, a US service charged in dollars, a coworking invoice dated March and paid in April, home electricity and a phone used partly for work, a supermarket shop paid from the business card, one receipt with printer ink and a toy, and a refund. A demo rulebook, shown above the scorer and simplified rather than real tax advice, computes the category, VAT treatment, quarter, deductible VAT and deductible expense for each. Categoriser v1 gets 4 of 14 right: it files by payment date, treats foreign invoices as having no VAT, deducts the whole phone bill, books groceries as office supplies, keeps the refund positive and does not split the mixed receipt. Categoriser v2 gets 12: it fixes all of that except the split receipt, and newly deducts the full electricity bill. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The demo rulebook</summary><div id="rn-rules" style="margin-top:10px"></div></details><div id="rn-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The suppliers, amounts and customer profile are invented, and the rulebook is a short simplification written for this demo: VAT rates and reverse charge follow the general rules, but the deductible shares are placeholders. A real version would use your tax team's rules per customer type, anonymised bank feeds and bills read from Gmail, and check every release against the quarterly return it would produce, not only line by line.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Renn%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/renn">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Renn. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Renn.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+ "domain": "niftylearning.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://niftylearning.io/, title “Nifty Learning | Corporate Training Administration Software | LMS”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "55 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "28 of 28 answered; none returned 404 or failed DNS"
+  ]
+ ],
+ "suggestions": []
+}

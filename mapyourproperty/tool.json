@@ -1,0 +1,16 @@
+{
+ "title": "A zoning lookup test set for overlays, amendments and stale layers",
+ "description": "A job sample for MapYourProperty: ten synthetic parcels with layered zoning data, the correct limits on the report date, a disagreement flag against an older open-data snapshot, and a scorer for every report release.",
+ "kicker": "Zoning lookup test set · sample for MapYourProperty",
+ "h1": "The height limit that is <em>in force today</em>, not the one in last year's layer.",
+ "lede": "Ten invented parcels with a base zone, overlays that were amended, repealed, appealed or not yet in force, and a site-specific amendment. A reference lookup gives each parcel's zone, height, density, setback and the layers in force, and flags where an older open-data snapshot disagrees.",
+ "button": "Score the releases",
+ "h2": "Which parcels would a report get wrong, and where do the datasets disagree?",
+ "intro": "<p>Your site says “Analyze more than 50 regulatory data sets in minutes”. This miniature has 10 synthetic parcels and seven invented overlays layered the way a city publishes zoning: a base zone with standard limits, an avenue height overlay amended from 20 m to 27 m in 2025, a heritage cap, a repealed interim limit, an amendment under appeal, one that only comes into force in 2027, a transit density overlay, a ravine setback and a site-specific rezoning. The rules, shown above the scorer, give the limits in force on 1 December 2026, and a second lookup at the January 2024 snapshot date marks the three parcels where the two datasets disagree. Report v1 reads the old snapshot, keeps the repealed 9 m limit and lets the last overlay win, so it gets 4 of 10 parcels fully right. Report v2 gets 9: it fixes those, but treats the appealed 25 m amendment on 60 Foundry Lane as in force. Edit the JSON or paste your own report output.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The lookup rules</summary><div id=\"mp-rules\" style=\"margin-top:10px\"></div></details><div id=\"mp-scorer\"></div>",
+ "limits": "The parcels, zones, overlays and limits are invented and the rules are a short simplification of how by-laws stack. A real version would use public by-law text and open-data layers for real addresses, record the by-law section behind every expected value, and cover holding provisions, angular planes, minor variances and appeal decisions as they change.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

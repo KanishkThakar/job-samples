@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blind Insight&#x27;s Docs links point to a domain whose DNS doesn&#x27;t answer · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Blind Insight: aggregate, filter and model queries run against plaintext and an emulated encrypted engine, with every mismatch and a modelled latency per release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Blind Insight</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Blind Insight</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Query parity test set · sample for Blind Insight</div>
+  <h1><em>Docs</em> in your header and footer leads to a name that doesn't resolve.</h1>
+  <p class="lede">Both “Docs” links on blindinsight.com go to <code>docs.blindinsight.io</code>. The name servers that <code>blindinsight.io</code> is delegated to refuse to answer for it, so every lookup fails. Below it is the query parity test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the parity check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A delegation to name servers with no zone.</h2>
+  <div><p>On 13 Dec 2026 the .io registry listed four Amazon Route 53 name servers for <code>blindinsight.io</code>. Asked directly, they answered REFUSED, which is what Route 53 does when it holds no hosted zone for a name. Public resolvers (1.1.1.1, 8.8.8.8, 9.9.9.9) therefore return SERVFAIL for <code>docs.blindinsight.io</code>, and a browser shows “site can't be reached”. A developer who clicks “Docs” to evaluate the product gets nothing.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on blindinsight.com</th><th>Goes to</th><th>Result</th></tr><tr><td>Docs (header)</td><td>docs.blindinsight.io</td><td><span class="pill bad">SERVFAIL</span></td></tr><tr><td>Docs (footer)</td><td>docs.blindinsight.io</td><td><span class="pill bad">SERVFAIL</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig NS blindinsight.io @a0.nic.io +norecurse          <span class="c"># 4 awsdns servers</span>
+dig docs.blindinsight.io @ns-520.awsdns-01.net +norecurse  <span class="c"># REFUSED</span>
+dig docs.blindinsight.io @8.8.8.8 | grep status              <span class="c"># SERVFAIL</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Re-create the zone or change the delegation.</h2>
+  <div><p>If the docs should live on <code>blindinsight.io</code>, re-create its hosted zone and set the registrar's name servers to the ones Route 53 assigns. If they moved, point both links at the new address and remove the stale delegation at the registrar. A delegation to Route 53 servers that hold no zone is also a known subdomain-takeover pattern, which is one more reason to tidy it.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which queries drift once the data is encrypted?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Blind Insight runs queries, analytics, and AI inference directly on ciphertext.” This miniature checks that claim the way a customer would. It has two synthetic datasets, 6,000 card transactions in the shape of a fraud demo and a 2,400-person study cohort in the shape of a research demo, and 19 queries: counts, sums, averages, a standard deviation, filters, group-bys, and a logistic model's mean score and flagged rows. Each query runs once in plain floating point and once through an emulated encrypted engine that reproduces four real error sources: fixed-point scale, plaintext modulus wrap, comparisons done with a polynomial sign function, and a polynomial sigmoid. Engine v1 matches 3 of 10 card queries. Engine v2 matches 7: it fixes five, including the cent-level sum, but its smaller 32-bit modulus makes the standard deviation overflow. On the cohort both get 4 of 9, and 16 rows that sit exactly on BMI 30 count as half each in either engine. Switch dataset or release, move the latency budget, or open the engine settings to try your own.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:220px">Dataset <select id="bi-ds"><option value="cards">Card transactions (fraud demo shape)</option><option value="cohort">Study cohort (research demo shape)</option></select></label><label class="small" style="flex:1;min-width:220px">Engine release <select id="bi-rel"></select></label><label class="small" style="flex:1;min-width:200px">Latency budget <b id="bi-budget-v"></b> ms<input id="bi-budget" type="range" min="100" max="5000" step="50" value="1500" style="width:100%"></label></div><details style="margin-bottom:12px"><summary>Engine settings (changing one switches to Custom)</summary><div class="grid2" style="margin-top:10px"><label class="small">Fixed-point scale: <b id="bi-digits-v"></b> decimal digits<input id="bi-digits" type="range" min="0" max="4" step="1" value="2" style="width:100%"></label><label class="small">Plaintext modulus: <b id="bi-modBits-v"></b> bits<input id="bi-modBits" type="range" min="24" max="60" step="1" value="60" style="width:100%"></label><label class="small">Sign polynomial iterations: <b id="bi-signIter-v"></b><input id="bi-signIter" type="range" min="1" max="14" step="1" value="8" style="width:100%"></label><label class="small">Sigmoid polynomial degree: <b id="bi-sigDeg-v"></b><input id="bi-sigDeg" type="range" min="1" max="11" step="2" value="7" style="width:100%"></label></div></details><div id="bi-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Both datasets and models are synthetic, the encrypted engine is an emulation of the error behaviour rather than a real homomorphic scheme, and latency comes from a simple cost model (ciphertexts, multiplications, rotations, bootstraps), not from timing. A real version would run the same query list through your actual engine and SDK against public datasets with known answers, time each query on your hardware, and keep a parity report for every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Blind Insight%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/blind-insight">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Blind Insight. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blind Insight.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

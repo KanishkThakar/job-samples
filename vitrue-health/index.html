@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Vitrue&#x27;s free-trial link on the pricing page returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Vitrue Health: 486 synthetic labelled desk frames across lighting, camera height, body width and clothing, with keypoint error, posture-score error and class agreement per condition for two releases.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Vitrue Health</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Vitrue Health</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Webcam posture benchmark · sample for Vitrue Health</div>
+  <h1>“Click here to <em>get started</em>” on your pricing page leads to a 404.</h1>
+  <p class="lede">Under “You can start a free trial today!”, the link goes to <code>resources.vitruehealth.com/start-free-trial</code>, which returns 404, on both the English and Spanish pricing pages. Below it is the webcam posture benchmark my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the benchmark</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The free-trial link on pricing.</h2>
+  <div><p>On 13 Dec 2026 I followed the links on vitruehealth.com. The pricing page is where a buyer decides to try the product, and its free-trial link does not work.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>/pricing</td><td>“get started” → resources.vitruehealth.com/start-free-trial</td><td><span class="pill bad">404</span></td></tr><tr><td>/es-es/pricing</td><td>same link</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' -L https://resources.vitruehealth.com/start-free-trial   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point it at the live trial sign-up.</h2>
+  <div><p>Change the link on both pricing pages to the current trial or demo form, or publish a page at <code>/start-free-trial</code> on the resources site. Because the Spanish page carries the same link, check the other locales too.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Under which conditions does the score drift?</h2>
+  <div style="margin-bottom:16px"><p>Your site says it “automates global DSE compliance”. This miniature tests the step that compliance rests on. Each of the 486 synthetic frames has a labelled posture (neck flexion, head tilt, shoulder tilt), the keypoints a camera would see, and a label score from an invented rubric. Release v1 is a keypoint model that struggles in dim and backlit light and puts the shoulders on the outline of a loose top, with a fixed eye-level calibration: 67.6% of keypoints land within 5% of shoulder width, the score is off by 19.6 points on average, and 86 frames are wrongly called poor. Release v2 handles light and clothing better and calibrates on each user's upright posture: 91.2% of keypoints, 14.8 points of score error and 59 wrongly poor. But it has seen fewer hooded frames, so with a hood up its score error rises from 17.8 to 19.6 and wrongly poor frames from 26 to 41. Neither release handles a laptop on the desk: from below, the head dropping barely changes the nose-to-shoulder distance, and the error stays near 19 points. Switch release or the condition to break down by.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:220px">Release <select id="vt-rel"></select></label><label class="small" style="flex:1;min-width:220px">Break down by <select id="vt-by"><option value="camera">Camera height</option><option value="lighting">Lighting</option><option value="clothing">Clothing</option><option value="body">Body width</option></select></label></div><div id="vt-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The frames are geometry, not images: a few points on a rigid head and shoulders through a pinhole camera, with the keypoint models simulated as condition-dependent noise and bias, and the scoring rubric is invented. A real version would use consented, labelled desk photos and clips with physiotherapist ratings, run your actual pose model and scoring code on them, and add skin tone, glasses, multiple monitors and camera angle to the conditions it reports.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Vitrue Health%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/vitrue-health">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Vitrue Health. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Vitrue Health.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

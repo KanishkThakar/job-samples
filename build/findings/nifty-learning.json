@@ -1,0 +1,26 @@
+{
+ "title": "Nifty's Manage Remote Learning link returns 404",
+ "h1": "<em>Manage Remote Learning</em> on your product page leads to a 404.",
+ "lede": "The link goes to <code>niftylearning.io/remote-training/</code>, which returns 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One product-page link that 404s.",
+  "body": "<p>On 13 Dec 2026 I followed the links across niftylearning.io. Nearly all worked. On /product, the “Manage Remote Learning” link sits right after the description of scheduling, fill rates and training KPIs, where a training manager comparing tools would click, and it returns 404.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/product",
+    "“Manage Remote Learning” → /remote-training/",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://niftylearning.io/remote-training/   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Re-point it or redirect the old path.",
+  "body": "<p>If the remote training page moved, update the link or add a 301 from <code>/remote-training/</code> to its new address; if it was retired, remove the link. A monthly crawl for 404s would catch the next one.</p>"
+ }
+}

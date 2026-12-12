@@ -1,0 +1,31 @@
+{
+ "title": "LoneReport's newest omnibus post can't be opened",
+ "h1": "Your blog's <em>EU Omnibus Update 12/10</em> post opens a 404.",
+ "lede": "The slash in “12/10” became part of the URL, so the card links to <code>/blog/eu-omnibus-update-12/10</code>, which returns 404; the sitemap's encoded version, <code>12%2F10</code>, does too. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A slug with a slash in it.",
+  "body": "<p>On 13 Dec 2026 I clicked the “EU Omnibus Update 12/10” card on lonereport.com/blog. The browser landed on the site's “404 Not Found” page. The other omnibus posts open normally, so the problem is specific to this slug.</p>",
+  "heads": [
+   "Where",
+   "URL",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Blog card",
+    "/blog/eu-omnibus-update-12/10",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "sitemap.xml",
+    "/blog/eu-omnibus-update-12%2F10",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.lonereport.com/blog/eu-omnibus-update-12/10     <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' 'https://www.lonereport.com/blog/eu-omnibus-update-12%2F10'  <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Change the slug.",
+  "body": "<p>In the Framer CMS, set the post's slug to something like <code>eu-omnibus-update-12-10</code> and republish; the title can keep “12/10”. Slugs generated from titles with dates are worth a quick check before publishing.</p>"
+ }
+}

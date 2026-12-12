@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LoneReport&#x27;s newest omnibus post can&#x27;t be opened · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for LoneReport: fourteen questions from three synthetic questionnaires, an evidence library with expiry dates, restatements and sign-offs, the correct reusable answer for each, and a scorer for every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for LoneReport</b> · by Kanishk Thakar</span><span>Not made by or affiliated with LoneReport</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Evidence reuse test set · sample for LoneReport</div>
+  <h1>Your blog's <em>EU Omnibus Update 12/10</em> post opens a 404.</h1>
+  <p class="lede">The slash in “12/10” became part of the URL, so the card links to <code>/blog/eu-omnibus-update-12/10</code>, which returns 404; the sitemap's encoded version, <code>12%2F10</code>, does too. Below it is the evidence reuse test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A slug with a slash in it.</h2>
+  <div><p>On 13 Dec 2026 I clicked the “EU Omnibus Update 12/10” card on lonereport.com/blog. The browser landed on the site's “404 Not Found” page. The other omnibus posts open normally, so the problem is specific to this slug.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Where</th><th>URL</th><th>Result</th></tr><tr><td>Blog card</td><td>/blog/eu-omnibus-update-12/10</td><td><span class="pill bad">404</span></td></tr><tr><td>sitemap.xml</td><td>/blog/eu-omnibus-update-12%2F10</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.lonereport.com/blog/eu-omnibus-update-12/10     <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' 'https://www.lonereport.com/blog/eu-omnibus-update-12%2F10'  <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Change the slug.</h2>
+  <div><p>In the Framer CMS, set the post's slug to something like <code>eu-omnibus-update-12-10</code> and republish; the title can keep “12/10”. Slugs generated from titles with dates are worth a quick check before publishing.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers would go out stale, wrong or unsigned?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Every number traceable to the person who signed it off.” This miniature has 16 synthetic evidence items with owners, preparation dates, expiry dates and sign-offs: two penetration tests, a certificate that expired in June, an emissions figure restated in September and not yet re-signed, two retention policies, two availability figures and look-alike items such as backup retention and health and safety training. Fourteen questions from three questionnaires with different due dates map to them; the same encryption document is valid for the 30 November questionnaire and expired for the 10 January one. Answer engine v1 copies last year's evidence: it cites the 2025 pen test, the old retention policy, the superseded emissions number and four expired documents, and gets 4 of 14 right. Answer engine v2 gets 11: it checks dates and replacements, but falls back to the old signed emissions figure when the restated one has no sign-off, and its automatic mapping sends the deletion question to backup retention and the training question to health and safety. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The evidence library and the reuse rule</summary><div id="lr-lib" style="margin-top:10px"></div></details><div id="lr-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The company, people, evidence and questionnaires are invented and much smaller than real frameworks, and topics are mapped by hand rather than by matching question text. A real version would use public framework questions, an anonymised evidence library with full sign-off history, cover partial reuse and answers built from several items, and check the exported questionnaire, not only the chosen evidence.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=LoneReport%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lonereport">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for LoneReport. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with LoneReport.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
