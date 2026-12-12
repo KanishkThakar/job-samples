@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A screening test set for agents that apply a firm&#x27;s criteria · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Paradigm: a firm&#x27;s investment criteria, sixteen synthetic companies with the correct pass or fail and the source fact for each, and a scorer for agent releases on precision, recall and citation.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Paradigm</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Paradigm</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Criteria screening test set · sample for Paradigm</div>
+  <h1>An agent that applies criteria loosely surfaces the wrong companies <em>with confident citations</em>.</h1>
+  <p class="lede">Six investment criteria, sixteen invented listed companies with numbered facts from a synthetic filing, and the correct answer per criterion computed from those facts. Each agent release is scored on precision, recall and whether its citation holds up.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on paradigmai.com.</h2>
+  <p>Before building the tool, I looked at paradigmai.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://paradigmai.com/, title “Paradigm | The Knowledge Layer for Financial Firms”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>14 URLs listed; the 14 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>27 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the agent apply the criteria, or roughly apply them?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Paradigm makes what your firm knows agent-ready, so AI agents apply your criteria across the market and surface opportunities where you have an edge.” If an agent applies a firm's criteria loosely, it surfaces companies that do not fit and misses those that do. This miniature has six criteria (B2B software, revenue of $40M to $400M, growth of at least 20%, GAAP gross margin of at least 70%, leverage of 3.0x or net cash, HQ in North America or Europe) and sixteen invented companies built on the usual traps: 19.6% growth, an adjusted margin next to the GAAP one, revenue in thousands, net cash, a Delaware company run from Singapore, values exactly on a threshold, and an older fiscal year in the same line. Agent v1 scores precision 0.56 and recall 0.71. Agent v2 reaches precision 1.00 but recall stays at 0.71, because it now drops a Toronto company incorporated in the Cayman Islands and a 70.0% margin; one of its citations points to revenue for a company that fails on leverage. Paste your own agent's output to score it.</p></div>
+  <div class="tool"><div class="label">The firm's criteria (synthetic)</div><div id="pd-crit" style="margin-bottom:12px"></div><details style="margin-bottom:10px"><summary>Correct answer per criterion, computed from the facts</summary><div class="tablewrap" id="pd-matrix" style="margin-top:10px"></div></details><details style="margin-bottom:14px"><summary>The 16 companies' source facts</summary><div id="pd-facts" style="margin-top:10px;max-height:420px;overflow:auto"></div></details><div class="tabs" id="pd-tabs"></div><div class="label">Agent output being scored: decision, cited fact id and quote per company (edit it, or paste your own)</div><textarea id="pd-json" spellcheck="false" style="min-height:120px"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="pd-go">Score this release</button><span class="note" id="pd-msg"></span></div><div id="pd-stats"></div><div class="tablewrap" id="pd-rows" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The companies, filings and numbers are invented, and each criterion is read from one clean fact line. A real version would use public filings with the firm's real criteria, keep page-level source links, include facts that conflict across documents or periods, and have an analyst confirm each expected answer.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Paradigm%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/paradigm">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Paradigm. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Paradigm.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+ "title": "Every language link on brainbaselabs.com returns 404",
+ "h1": "Every language link on brainbaselabs.com leads to a <em>404 page</em>.",
+ "lede": "The switcher's Deutsch, 日本語 and العربية links point to <code>/de/en</code>, <code>/ja/en</code> and <code>/ar/en</code>, which return 404, while <code>/de</code>, <code>/ja</code> and <code>/ar</code> work. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The switcher keeps the <code>/en</code> segment after the new locale.",
+  "body": "<p>On 12 Dec 2026 I clicked “Deutsch” in the language switcher on brainbaselabs.com in a browser and landed on “404: This page could not be found.” The links in the server HTML are <code>/de/en</code>, <code>/ja/en</code> and <code>/ar/en</code>. The same happens on inner pages: on /pricing the switcher links to <code>/de/en/pricing</code> (404), while <code>/de/pricing</code> answers 200. So the translated pages exist; only the switcher's links are wrong.</p>",
+  "heads": [
+   "Link",
+   "Goes to",
+   "Status",
+   "Working address"
+  ],
+  "rows": [
+   [
+    "Deutsch",
+    "/de/en",
+    "<span class=\"pill bad\">404</span>",
+    "/de (200)"
+   ],
+   [
+    "日本語",
+    "/ja/en",
+    "<span class=\"pill bad\">404</span>",
+    "/ja (200)"
+   ],
+   [
+    "العربية",
+    "/ar/en",
+    "<span class=\"pill bad\">404</span>",
+    "/ar (200)"
+   ],
+   [
+    "Deutsch on /pricing",
+    "/de/en/pricing",
+    "<span class=\"pill bad\">404</span>",
+    "/de/pricing (200)"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://brainbaselabs.com/ | grep -o 'href=\"/de/en\"' | head -1\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://brainbaselabs.com/de/en     <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://brainbaselabs.com/de        <span class=\"c\"># 200</span></pre>"
+ },
+ "fix": {
+  "h2": "Strip the current locale before adding the new one.",
+  "body": "<p>The site is Next.js on Vercel. Wherever the switcher builds its links, remove the current locale prefix from the path before prepending the target locale:</p><pre>const rest = pathname.replace(/^\\/(en|de|ja|ar)(?=\\/|$)/, \"\");   <span class=\"c\">// \"/en/pricing\" -> \"/pricing\"</span>\nconst href = `/${target}${rest || \"\"}`;                           <span class=\"c\">// \"/de/pricing\"</span></pre><p>If the default locale is served without a prefix, the same line works, since there is nothing to strip. A link check over the switcher on a few pages would catch a regression.</p>"
+ }
+}

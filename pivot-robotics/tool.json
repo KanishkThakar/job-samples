@@ -1,0 +1,14 @@
+{
+ "title": "A grinding-region vision test set: known parts versus new ones",
+ "description": "Synthetic casting images under clean, dusty and glare conditions, the correct regions to grind for each, and a report of how much each model release drops on new part types.",
+ "kicker": "Grinding region test set · sample for Pivot Robotics",
+ "h1": "A model that looks good on known castings can <em>miss most of the flash</em> on a new one.",
+ "lede": "Twelve small synthetic casting images, two known part types and two new ones, each clean, dusty and under glare, with the correct regions to grind marked. Two detector releases run on the pixels, and the report shows the drop from known parts to new ones and how much good metal each would grind.",
+ "button": "See the drop on new parts",
+ "h2": "How much does each release drop from known parts to new ones?",
+ "intro": "<p>Your YC page says “We are starting out with the dangerous task of metal grinding and are currently deploying our software on 10+ robots in a cast-iron foundry.” Dust, sparks and changing light change what a camera sees, and a new part type changes where the excess metal is. This miniature draws 64 by 40 pixel grayscale castings with flash strips and gate stubs, adds dust specks and a glare spot, and makes the flash on the new part types slightly duller. Release 1 is a plain brightness threshold. Release 2 matches the closest known part outline and looks for bright, locally contrasting pixels just outside it, which ignores glare and dust on known parts but has no outline for a new part. Pick an image to see what each release marks: green found, amber missed, red marked on good metal.</p>",
+ "html": "<div id=\"pv-sum\"></div><label class=\"small\" style=\"display:block;margin:18px 0 10px\">Image <select id=\"pv-img\"></select></label><div id=\"pv-view\"></div>",
+ "limits": "The images are tiny generated drawings, not photos, and both releases are simple hand-written detectors standing in for trained models. Real foundry images need labelled regions drawn by someone who grinds the parts, with sparks, motion blur, scale and part pose that this does not model. The paid version would build a labelled set from your camera images, hold out whole part types as the new-part split, and report the drop for every model release before it goes on a robot.",
+ "assets": [],
+ "css": ".pv-k{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px}"
+}

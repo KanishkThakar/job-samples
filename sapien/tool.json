@@ -1,0 +1,14 @@
+{
+ "title": "A backtest set for synthetic-population predictions",
+ "description": "A job sample for Sapien: survey questions with known results, two model releases' predicted shares, and a script that reports error, winner calls and calibration against simple baselines.",
+ "kicker": "Synthetic population backtest set · sample for Sapien",
+ "h1": "A synthetic population earns trust by <em>calling past results</em>, and by beating the obvious baselines.",
+ "lede": "24 survey questions with known results, an earlier wave of the same survey, and two model releases' predicted shares. The scorer reports error per option, winner calls and calibration, next to uniform and prior-wave baselines.",
+ "button": "Score a release",
+ "h2": "Does the model beat just reusing last wave's answer?",
+ "intro": "<p>Your site says “Predict audience choices with synthetic populations grounded in real-world data.” A buyer will trust that once it has called past decisions correctly. This miniature holds 24 consumer, media, workplace and travel questions with result shares, 21 of them with an earlier wave and 3 new topics with none. Release v1 orders options well (23 of 24 winners) but its shares are too extreme: calibration slope 0.62 and a mean error of 9.6 points, worse than reusing the earlier wave (6.6). Release v2 brings the error down to 5.4 and beats the earlier wave in every established category, but on the 3 new topics it is too keen on “Yes” and its error of 16.4 points is worse than a uniform guess (10.1). Switch releases, or paste your own shares keyed by question id.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The 24 backtest questions and their results</summary><div class=\"tablewrap\" id=\"sp-set\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"sp-tabs\"></div><div class=\"label\">Predicted shares being scored, in % per option (edit them, or paste your own keyed by question id)</div><textarea id=\"sp-json\" spellcheck=\"false\" style=\"min-height:110px\"></textarea><div class=\"row\" style=\"margin:10px 0 14px\"><button class=\"btn\" id=\"sp-go\">Score these predictions</button><span class=\"note\" id=\"sp-msg\"></span></div><div class=\"grid3\" id=\"sp-stats\"></div><div class=\"grid2\" style=\"margin-top:14px\"><div class=\"card\"><div class=\"label\">Calibration</div><div id=\"sp-cal\"></div></div><div><div class=\"tablewrap\" id=\"sp-cats\"></div></div></div><div class=\"label\" style=\"margin-top:16px\">Questions with the largest error</div><div id=\"sp-worst\"></div>",
+ "limits": "Every question, result and prediction here is synthetic, generated from a fixed seed; none is a real poll. A real version would use public survey and poll questions with published results and sample sizes, fix each prediction before the result was known, weight error by the result's own sampling error, and break scores down by audience segment.",
+ "assets": [],
+ "css": ""
+}

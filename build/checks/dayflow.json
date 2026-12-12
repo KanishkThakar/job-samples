@@ -1,0 +1,38 @@
+{
+ "domain": "dayflow.so",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.dayflow.so/, title “Dayflow: Automatic Time Tracker for Mac”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "705 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "25 of 25 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "31 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

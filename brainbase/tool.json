@@ -1,0 +1,14 @@
+{
+ "title": "Cross-model regression set for internal agent tasks",
+ "description": "Six internal agent tasks with expected tool calls and answers, run on four simulated model and harness combinations, with a diff that flags every change in actions or answers.",
+ "kicker": "Cross-model regression set · sample for Brainbase",
+ "h1": "Swap the model or the harness, then see <em>every action that changed</em>.",
+ "lede": "Six small internal tasks over a synthetic ticket tracker and on-call roster, each with the tool calls and the answer it should produce. The same tasks run on four simulated model and harness combinations, and a diff script compares every run with the baseline and with the expectation.",
+ "button": "Compare the runs",
+ "h2": "Which changes between runs are harmless, and which are regressions?",
+ "intro": "<p>Your site says Brainbase has “every primitive you need to deploy internal agents, managed by us or on-premise, across any model or harness”. Swapping either can change what an agent does without any error. In this miniature the tools really execute against a fresh copy of the data on every run, so answers come from what the agent actually called. The diff normalises arguments first (a channel written with or without a leading # counts as the same), aligns the call sequences, and then checks each run against the expected calls and the answer the data supports. That separates three cases: a change that still meets every expectation (Model B retries after sending a date in the wrong format), a change that breaks something (a dropped status filter that counts closed tickets, a harness retry that opens the same ticket twice), and a wrong action that happens to give the right answer (asking for the day after tomorrow, when the same person is on call both days). Click any cell to see the call diff and the raw trace.</p>",
+ "html": "<div id=\"bb-cfg\" class=\"callout\" style=\"margin-bottom:12px\"></div><div id=\"bb-grid\"></div><div class=\"card\" id=\"bb-diff\" style=\"margin-top:14px\"></div>",
+ "limits": "The models and harnesses are simulated by switching on known quirks, and the tasks, tools and data are invented and small. A real version would record actual runs from each model and harness you support, replay tools against a seeded sandbox, use many paraphrases per task, and keep a reviewed list of changes accepted as harmless so the same diff is not raised twice.",
+ "assets": [],
+ "css": ""
+}

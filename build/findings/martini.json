@@ -1,0 +1,36 @@
+{
+ "title": "Three model links on Martini's supported-models page return 404",
+ "h1": "Three of the model links on your supported-models page <em>return 404</em>.",
+ "lede": "martini.film/supported-models links to 25 model pages on fal.ai; on 12 Dec three of them answered 404, including the link for nano-banana-2.1. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Model pages that moved or were removed upstream.",
+  "body": "<p>I requested each of the 25 <code>fal.ai/models/…</code> links on martini.film/supported-models. 22 answered 200 and three answered 404. A valid model page such as <code>fal.ai/models/fal-ai/flux-pro</code> answers 200 to the same request, so these are real 404s, not a blocked client. They are on fal.ai's side, but a visitor clicking from your list of supported models sees a dead end.</p>",
+  "heads": [
+   "Link on /supported-models",
+   "Status"
+  ],
+  "rows": [
+   [
+    "fal.ai/models/creatify/boreal",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "fal.ai/models/fal-ai/qwen-image-3/pro/text-to-image",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "fal.ai/models/fal-ai/nano-banana-2.1",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "The other 22 fal.ai links",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://fal.ai/models/fal-ai/nano-banana-2.1     <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Update the three links, and check them on a schedule.",
+  "body": "<p>Point the three entries at the current model pages (or remove the links if the models were withdrawn). Since the list depends on another company's URLs, a weekly job that requests every outbound link on the page and opens an issue on a 404 would keep it honest.</p>"
+ }
+}

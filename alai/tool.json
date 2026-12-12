@@ -1,0 +1,14 @@
+{
+ "title": "Slide layout checks for overflow, overlap and contrast",
+ "description": "Three synthetic decks with long titles, dense bullets and images, laid out by two generator releases, and a checker that flags overflow, overlap, off-slide blocks and low contrast.",
+ "kicker": "Slide layout checks · sample for Alai",
+ "h1": "One slide with <em>overflowing text</em> is what a user remembers.",
+ "lede": "Seven slides from three synthetic decks, laid out by two generator releases. A checker wraps every text block, then flags text that overflows its box, blocks that overlap, blocks that leave the slide and text below the WCAG contrast minimum, and lists what the newer release fixed and broke.",
+ "button": "Check a release",
+ "h2": "Which slides would a user see broken?",
+ "intro": "<p>Your site says “Design and refine beautiful presentations instantly using Alai's AI presentation maker.” A deck is judged by its worst slide, so every generator release needs the same layout checks. This miniature has three invented decks with the usual stress cases: a title of more than 90 characters, a nine-item checklist, bullets next to an image, a title over a light photo and a small gray caption. Two synthetic generator releases lay them out: the second shrinks long titles, uses smaller text for long lists and adds a dark band behind photo titles, but widens the text column next to images. The checker wraps text with an estimated font metric and computes contrast with the WCAG 2 formula (4.5:1, or 3:1 for large text). Edit any block in the JSON to check your own layout.</p>",
+ "html": "<div class=\"tabs\" id=\"al-tabs\"></div><div id=\"al-out\"></div><details style=\"margin-top:16px\"><summary>Edit the layout JSON and check it</summary><textarea id=\"al-ta\" spellcheck=\"false\" style=\"min-height:220px\"></textarea><div class=\"row\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"al-go\">Check this layout</button><span class=\"note\" id=\"al-msg\"></span></div></details>",
+ "limits": "The decks are invented, the two releases are simple layout rules rather than your generator, and text width comes from an estimated per-character metric, so the drawn text can differ a little from what the checker measured. Real slides need fonts, images with their own colours, and theme rules. The paid version would render every slide of a few hundred sample decks in a headless browser, read the real boxes and colours from the page, and run these checks on every release.",
+ "assets": [],
+ "css": ""
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Every language link on brainbaselabs.com returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Six internal agent tasks with expected tool calls and answers, run on four simulated model and harness combinations, with a diff that flags every change in actions or answers.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Brainbase</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Brainbase</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Cross-model regression set · sample for Brainbase</div>
+  <h1>Every language link on brainbaselabs.com leads to a <em>404 page</em>.</h1>
+  <p class="lede">The switcher's Deutsch, 日本語 and العربية links point to <code>/de/en</code>, <code>/ja/en</code> and <code>/ar/en</code>, which return 404, while <code>/de</code>, <code>/ja</code> and <code>/ar</code> work. Below it is the cross-model regression set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Compare the runs</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 12 Dec 2026</div>
+  <h2>The switcher keeps the <code>/en</code> segment after the new locale.</h2>
+  <div><p>On 12 Dec 2026 I clicked “Deutsch” in the language switcher on brainbaselabs.com in a browser and landed on “404: This page could not be found.” The links in the server HTML are <code>/de/en</code>, <code>/ja/en</code> and <code>/ar/en</code>. The same happens on inner pages: on /pricing the switcher links to <code>/de/en/pricing</code> (404), while <code>/de/pricing</code> answers 200. So the translated pages exist; only the switcher's links are wrong.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Goes to</th><th>Status</th><th>Working address</th></tr><tr><td>Deutsch</td><td>/de/en</td><td><span class="pill bad">404</span></td><td>/de (200)</td></tr><tr><td>日本語</td><td>/ja/en</td><td><span class="pill bad">404</span></td><td>/ja (200)</td></tr><tr><td>العربية</td><td>/ar/en</td><td><span class="pill bad">404</span></td><td>/ar (200)</td></tr><tr><td>Deutsch on /pricing</td><td>/de/en/pricing</td><td><span class="pill bad">404</span></td><td>/de/pricing (200)</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://brainbaselabs.com/ | grep -o 'href="/de/en"' | head -1
+curl -s -o /dev/null -w "%{http_code}\n" https://brainbaselabs.com/de/en     <span class="c"># 404</span>
+curl -s -o /dev/null -w "%{http_code}\n" https://brainbaselabs.com/de        <span class="c"># 200</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Strip the current locale before adding the new one.</h2>
+  <div><p>The site is Next.js on Vercel. Wherever the switcher builds its links, remove the current locale prefix from the path before prepending the target locale:</p><pre>const rest = pathname.replace(/^\/(en|de|ja|ar)(?=\/|$)/, "");   <span class="c">// "/en/pricing" -> "/pricing"</span>
+const href = `/${target}${rest || ""}`;                           <span class="c">// "/de/pricing"</span></pre><p>If the default locale is served without a prefix, the same line works, since there is nothing to strip. A link check over the switcher on a few pages would catch a regression.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which changes between runs are harmless, and which are regressions?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Brainbase has “every primitive you need to deploy internal agents, managed by us or on-premise, across any model or harness”. Swapping either can change what an agent does without any error. In this miniature the tools really execute against a fresh copy of the data on every run, so answers come from what the agent actually called. The diff normalises arguments first (a channel written with or without a leading # counts as the same), aligns the call sequences, and then checks each run against the expected calls and the answer the data supports. That separates three cases: a change that still meets every expectation (Model B retries after sending a date in the wrong format), a change that breaks something (a dropped status filter that counts closed tickets, a harness retry that opens the same ticket twice), and a wrong action that happens to give the right answer (asking for the day after tomorrow, when the same person is on call both days). Click any cell to see the call diff and the raw trace.</p></div>
+  <div class="tool"><div id="bb-cfg" class="callout" style="margin-bottom:12px"></div><div id="bb-grid"></div><div class="card" id="bb-diff" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The models and harnesses are simulated by switching on known quirks, and the tasks, tools and data are invented and small. A real version would record actual runs from each model and harness you support, replay tools against a seeded sandbox, use many paraphrases per task, and keep a reviewed list of changes accepted as harmless so the same diff is not raised twice.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Brainbase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/brainbase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Brainbase. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Brainbase.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A timeline test set for local and cloud models · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Four labelled screen-recording sessions, the correct activity blocks, and a scorer that compares cloud and local model timelines on labels, block boundaries and speed.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Dayflow</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Dayflow</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Timeline test set · sample for Dayflow</div>
+  <h1>A local model should give a timeline <em>about as accurate</em> as the cloud one.</h1>
+  <p class="lede">Four labelled sessions with the correct activity blocks and times. Each model's timeline is scored on how much of the time it labels right, how many block boundaries it places within a tolerance, whether it keeps short blocks, and how long it takes per recorded hour.</p>
+  <div class="btns"><a class="btn" href="#tool">Compare the models</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on dayflow.so.</h2>
+  <p>Before building the tool, I looked at dayflow.so the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.dayflow.so/, title “Dayflow: Automatic Time Tracker for Mac”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>705 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>31 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How far behind the cloud model is each local model?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Full recordings stay on your Mac, while local or optional cloud AI creates a readable timeline.” A user who picks the local model should not get a much worse day, and each new model or quantization can change that. This miniature has four labelled sessions (270 minutes, nine activity labels) and synthetic timelines from a cloud model, an 8-bit local model and a 4-bit local model. Their errors are the usual ones: short Slack or email checks absorbed into the next block, boundaries placed late or early, similar activities swapped, and long blocks sometimes split in two. Move the tolerance to see how boundary F1 changes, pick a session to see the lanes, or paste a timeline from your own model to score it against the labels.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:2;min-width:260px">Session <select id="df-sess"></select></label><label class="small" style="flex:1;min-width:200px">Boundary counts as right within ±<b id="df-tol-v"></b> s<input id="df-tol" type="range" min="15" max="180" step="15" value="60" style="width:100%"></label></div><div class="card"><div id="df-chart"></div></div><div id="df-sess-table" style="margin-top:12px"></div><div class="label" style="margin-top:18px">All sessions</div><div id="df-all"></div><details style="margin-top:14px"><summary>Score your own model's timeline for this session</summary><p class="small">A JSON array of blocks with clock times and one of the nine labels. It starts with the 4-bit model's output so you can edit it.</p><textarea id="df-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="df-go">Score my timeline</button><span class="note" id="df-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The sessions, labels and model timelines are generated from a seed with simple error rules, and the processing speeds are placeholder numbers, not measurements. Real sessions need labelling from the screen recordings themselves, with rules for idle time and overlapping apps. The paid version would label a few dozen real recordings, run each local model and quantization and the cloud model on them, and time every run on actual Apple Silicon machines.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Dayflow%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/dayflow">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Dayflow. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Dayflow.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

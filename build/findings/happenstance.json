@@ -1,0 +1,36 @@
+{
+ "title": "A link on Happenstance's terms page goes to /happenstance.ai",
+ "h1": "The <em>happenstance.ai</em> link in your Terms goes to a 404.",
+ "lede": "On happenstance.ai/terms, the link that reads happenstance.ai has <code>href=\"happenstance.ai\"</code>, so browsers resolve it to <code>happenstance.ai/happenstance.ai</code>, which returns 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A relative link that was meant to be absolute.",
+  "body": "<p>On 12 Dec 2026 the Terms page contained <code>&lt;a href=\"happenstance.ai\" …&gt;happenstance.ai&lt;/a&gt;</code>. Without <code>https://</code>, a browser treats the href as a path relative to the current page, giving <code>https://happenstance.ai/happenstance.ai</code>, which answers 404. It is small, but it sits in the legal text that people read when they are deciding whether to trust a product.</p>",
+  "heads": [
+   "Checked 12 Dec 2026",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Link text",
+    "happenstance.ai"
+   ],
+   [
+    "href",
+    "<code>happenstance.ai</code> (no scheme)"
+   ],
+   [
+    "Where a browser goes",
+    "https://happenstance.ai/happenstance.ai"
+   ],
+   [
+    "Status",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://happenstance.ai/terms | grep -o 'href=\"happenstance.ai\"'\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://happenstance.ai/happenstance.ai     <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Add the scheme.",
+  "body": "<p>Change the link to <code>href=\"https://happenstance.ai\"</code> (or <code>/</code>). If the terms come from markdown, writing the URL as <code>&lt;https://happenstance.ai&gt;</code> makes the renderer produce an absolute link.</p>"
+ }
+}

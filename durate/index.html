@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Physician schedule checker: rules, gaps and balanced loads · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic group of eight physicians over four weeks, three generated schedules, and an independent validator that reports rule breaks, coverage gaps and unbalanced loads.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.du-grid th,.du-grid td{padding:3px 2px;text-align:center;font-size:12px;min-width:20px}.du-grid td:first-child,.du-grid th:first-child{text-align:left;padding-left:8px;white-space:nowrap}.du-we{background:#f1efe8}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Durate</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Durate</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Physician schedule checker · sample for Durate</div>
+  <h1>A schedule built in seconds still has to <em>pass every rule</em>.</h1>
+  <p class="lede">Eight synthetic physicians, four weeks of day shifts, nights and home call, coverage minimums, rest and call rules, and time-off requests. A validator that shares no code with the generator checks each schedule and reports rule breaks, coverage gaps and loads against FTE targets.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a schedule</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on durate.com.</h2>
+  <p>Before building the tool, I looked at durate.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.durate.com/, title “AI Physician Scheduling Software - Durate”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>26 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>28 of 28 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does the validator find in each generated schedule?</h2>
+  <div style="margin-bottom:16px"><p>Your site says: “Generate full, balanced schedules in seconds and catch coverage gaps early.” This miniature is the independent check for that. The group has 8 invented physicians (FTE 0.6 to 1.0), coverage minimums of 3 day shifts on weekdays and 2 on weekends plus 1 night and 1 home call every day, rest and call rules, and time-off requests that leave only 4 physicians for the 5 slots on W4 Thu. The validator reads only the schedule strings, the rules and the requests. It marks that gap as unavoidable because fewer physicians are free than slots, and compares each physician's points with an FTE target pro-rated for approved time off. Generator v1 forgets the rest day after a night (2 breaks) and balances raw counts, so the 0.6 FTE physician ends up 47% over target. Generator v2 fixes both but drops the rule against call on two days running (12 breaks). The reference greedy passes every rule and leaves only the unavoidable gap. Edit the JSON or paste your own schedule and press Check.</p></div>
+  <div class="tool"><div id="du-rules" class="callout" style="margin-bottom:12px"></div><div class="tabs" id="du-tabs"></div><details style="margin-bottom:10px"><summary>Schedule as JSON (one string per physician: D day, N night, C call, - off)</summary><textarea id="du-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="du-check">Check this schedule</button></div></details><div id="du-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The group, rules, workload points and requests are invented and small, and the generator is a greedy pass written for this page, not an optimiser. A real version would load your groups' actual rule sets (post-call rules, call pairing, holiday rotation, weekend equity across months), check schedules from every generator release against them, and track gaps and load spread over time.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Durate%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/durate">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Durate. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Durate.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Every URL in Nuanced&#x27;s sitemap redirects · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser demo with five rough feature ideas, the 21 questions a good spec should settle, a coverage check on each release&#x27;s spec and a unit test per question run on the code it built.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Nuanced</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Nuanced</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Spec-to-build test set · sample for Nuanced</div>
+  <h1>All six URLs in your sitemap answer with a <em>temporary redirect</em>.</h1>
+  <p class="lede">The sitemap and og:url use nuanced.dev, and every one of those URLs answers 307 to www.nuanced.dev. Below it is the spec-to-build test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 12 Dec 2026</div>
+  <h2>The sitemap names the host that redirects.</h2>
+  <div><p>On 12 Dec 2026, robots.txt pointed to <code>https://nuanced.dev/sitemap.xml</code>. All 6 URLs in it are on the apex domain, and each answers <b>307</b> (a temporary redirect) to the same path on www. The home page has no canonical tag, and its <code>og:url</code> says <code>https://nuanced.dev</code>, which also 307s. Search consoles report redirecting sitemap URLs as “Page with redirect”.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 12 Dec 2026</th><th>Result</th></tr><tr><td>Sitemap URLs on the apex domain</td><td>6 of 6</td></tr><tr><td>Each apex URL</td><td><span class="pill bad">307 → www</span></td></tr><tr><td>Canonical tag</td><td>none</td></tr><tr><td>og:url</td><td>https://nuanced.dev (307)</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://nuanced.dev/blog     <span class="c"># 307 https://www.nuanced.dev/blog</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Pick one host, use it everywhere, and add a canonical.</h2>
+  <div><p>The site is on Vercel. Set the base URL used for the sitemap and og:url to the host that answers 200 (<code>https://www.nuanced.dev</code>), or make the apex primary in Vercel, and use a permanent (308) redirect for the other. Adding a canonical tag on each page, from the same base URL, finishes it.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the spec cover the edge case, and did the build pass it?</h2>
+  <div style="margin-bottom:16px"><p>Your YC page says “Agents help developers turn rough ideas into clear specs, then stay connected to the work as agents build.” This miniature tests both halves together. Each feature idea has four or five questions a spec should settle, such as who gets the leftover cent, whether a reset link exactly 30 minutes old still works, or what a CSV cell starting with = does. A pattern decides whether a spec line covers each question, and a unit test checks the built function on it. Crossing the two gives four readings: covered and passing, covered but the build fails (a build bug), not in the spec and failing (a spec gap), and not in the spec but passing anyway. Release B covers more than release A, and one edge case that A passed by luck fails in B. Edit a release, or paste your own specs and code as JSON keyed by feature id.</p></div>
+  <div class="tool"><div class="tabs" id="nu-tabs"></div><div class="label">Release being scored: spec lines and built code per feature (edit, or paste your own)</div><textarea id="nu-ta" spellcheck="false"></textarea><div class="row" style="margin:8px 0 14px"><button class="btn" id="nu-go">Score this release</button><span class="note" id="nu-msg"></span></div><div id="nu-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The ideas, specs and code are invented and small, spec coverage is decided by one pattern per question rather than by a reviewer or a model, and pasted code runs in your own browser with no sandbox or time limit. The real paid trial version would take real rough ideas from your users with their permission, have engineers write the expected spec items, judge coverage with a rubric checked against human labels, and run each release's built code against hidden tests in a sandbox.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nuanced%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nuanced">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nuanced. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nuanced.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

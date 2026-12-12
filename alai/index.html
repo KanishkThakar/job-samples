@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Slide layout checks for overflow, overlap and contrast · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Three synthetic decks with long titles, dense bullets and images, laid out by two generator releases, and a checker that flags overflow, overlap, off-slide blocks and low contrast.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Alai</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Alai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Slide layout checks · sample for Alai</div>
+  <h1>One slide with <em>overflowing text</em> is what a user remembers.</h1>
+  <p class="lede">Seven slides from three synthetic decks, laid out by two generator releases. A checker wraps every text block, then flags text that overflows its box, blocks that overlap, blocks that leave the slide and text below the WCAG contrast minimum, and lists what the newer release fixed and broke.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getalai.com.</h2>
+  <p>Before building the tool, I looked at getalai.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getalai.com/, title “Create Stunning Presentations with AI | Alai”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>252 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>28 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which slides would a user see broken?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Design and refine beautiful presentations instantly using Alai's AI presentation maker.” A deck is judged by its worst slide, so every generator release needs the same layout checks. This miniature has three invented decks with the usual stress cases: a title of more than 90 characters, a nine-item checklist, bullets next to an image, a title over a light photo and a small gray caption. Two synthetic generator releases lay them out: the second shrinks long titles, uses smaller text for long lists and adds a dark band behind photo titles, but widens the text column next to images. The checker wraps text with an estimated font metric and computes contrast with the WCAG 2 formula (4.5:1, or 3:1 for large text). Edit any block in the JSON to check your own layout.</p></div>
+  <div class="tool"><div class="tabs" id="al-tabs"></div><div id="al-out"></div><details style="margin-top:16px"><summary>Edit the layout JSON and check it</summary><textarea id="al-ta" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="al-go">Check this layout</button><span class="note" id="al-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The decks are invented, the two releases are simple layout rules rather than your generator, and text width comes from an estimated per-character metric, so the drawn text can differ a little from what the checker measured. Real slides need fonts, images with their own colours, and theme rules. The paid version would render every slide of a few hundred sample decks in a headless browser, read the real boxes and colours from the page, and run these checks on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Alai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/alai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Alai. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Alai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

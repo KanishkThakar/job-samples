@@ -1,0 +1,14 @@
+{
+ "title": "Shot consistency test set: face, wardrobe and framing drift",
+ "description": "A shot consistency test set with reference frames, expected match-or-drift labels and a pixel-level checker that scores two synthetic pipeline releases.",
+ "kicker": "Shot consistency test set · sample for Martini",
+ "h1": "Catch the shot where the coat <em>changed colour</em> before the cut goes out.",
+ "lede": "Four short synthetic sequences, a reference frame for every character and location, and the expected label for each shot. A checker that sees only pixels measures face, wardrobe, framing and location drift and scores two pipeline releases against those labels.",
+ "button": "Check the shots",
+ "h2": "Which shots drift, and does the checker see the same thing?",
+ "intro": "<p>Your site calls Martini “the film set for AI videos”, where “professionals and AI agents generate, direct, cut and deliver together”. This miniature tests one thing a delivery step needs: whether each generated shot still matches its references. It has 3 invented characters, 2 locations and a shot list of 4 sequences with 6 shots each. Each release is a set of rendered shots with drift injected at known rates, so the expected label for every shot is computed from what was generated. The checker never sees those parameters: it separates the figure from the background row by row, samples skin, hair, top, trousers, sky and floor, and compares them with the reference frames in CIE Lab (ΔE*ab), then compares figure size and position with the shot list. Switch releases to see which shots started drifting, and look for the 2 shots in v1 where a value within about 1 ΔE of the limit makes the checker disagree with the label.</p>",
+ "html": "<div class=\"label\">Reference frames</div><div id=\"mt-refs\" style=\"display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px\"></div><div class=\"tabs\" id=\"mt-tabs\"></div><div id=\"mt-sum\"></div><div id=\"mt-seqs\"></div><details style=\"margin-top:12px\"><summary>Checker output as JSON</summary><pre id=\"mt-json\" style=\"max-height:360px\"></pre></details>",
+ "limits": "Every frame is a flat synthetic render on a 240×135 raster, with grain and a small exposure change, so separating the figure from the background is far easier than on real footage, and a colour shift stands in for a face that drifts. The real version would run on your actual shots, use face embeddings and garment segmentation instead of colour samples, set limits from shots your editors have already marked, and track drift per character across a whole cut.",
+ "assets": [],
+ "css": ""
+}

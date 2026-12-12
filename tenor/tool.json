@@ -1,0 +1,14 @@
+{
+ "title": "An agent action audit set with an end-to-end log checker",
+ "description": "A browser demo with eight synthetic agent run logs, planted gaps such as actions without approval, missing outcomes and duplicated steps, and a checker that reads every run end to end.",
+ "kicker": "Agent action audit set · sample for Tenor",
+ "h1": "An action without its approval or outcome <em>breaks</em> the loop.",
+ "lede": "Eight synthetic agent runs, each a log of proposals, approval decisions, executions and outcomes. Six carry planted gaps; two are traps that look wrong and are not. A checker reads each log in order against a small approval policy and reports every gap.",
+ "button": "Check the run logs",
+ "h2": "Is every action in the log approved, recorded and done once?",
+ "intro": "<p>Your YC page describes managing “the entire loop from how AI executes work to how every action, decision, and business outcome is captured and learned from.” This miniature checks that record. The synthetic policy: refunds over $200 and any credit need finance approval, external emails need a manager, CRM updates need nothing. The checker reads each run in sequence and reports an action that ran with no approval, an approval logged after the action, an approval for a smaller amount, an action that ran after a denial, an execution with no outcome, the same step run twice, and a hole in the sequence numbers. A retry after a recorded failure and a refund under the limit are traps it must not flag. A naive check that only asks whether an approval and an outcome exist somewhere in the run is scored beside it. Pick a run to see its timeline, or edit the JSON log and check it again.</p>",
+ "html": "<div id=\"tn-sum\"></div><div class=\"tabs\" id=\"tn-tabs\" style=\"margin-top:16px\"></div><div class=\"grid2\"><div class=\"card\" id=\"tn-lanes\"></div><div class=\"card\" id=\"tn-find\"></div></div><div class=\"label\" style=\"margin-top:14px\">This run's log (edit it, or paste your own array of events)</div><textarea id=\"tn-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:8px\"><button class=\"btn\" id=\"tn-go\">Check this log</button><span class=\"note\" id=\"tn-msg\"></span></div>",
+ "limits": "The runs, actions, amounts and approval policy are invented, and each run is a short single-agent log with one event per step. The real paid trial version would read your actual run records, encode your real approval rules, add cases with parallel steps, handoffs between agents and approvals that expire, and run the checker over every run so a broken record is caught before anything is learned from it.",
+ "assets": [],
+ "css": ""
+}

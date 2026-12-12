@@ -1,0 +1,16 @@
+{
+ "title": "Case fact test set: deadlines, parties and amounts with page cites",
+ "description": "Eight synthetic case files with the correct parties, response deadline and amount claimed, each with a page cite, and two extraction releases scored field by field.",
+ "kicker": "Case fact test set · sample for Parley",
+ "h1": "One wrong deadline and the <em>finished work</em> is not finished.",
+ "lede": "Eight small synthetic case files with complaints, summonses, letters and orders. For each one the test set holds the current parties, the next response deadline and the amount claimed, each with the page it comes from, and scores any extraction release against them.",
+ "button": "Score a release",
+ "h2": "Does each release get the deadline, the parties and the cite right?",
+ "intro": "<p>Your YC page says Parley “structures all of that information so that AI can actually deliver finished work”. Finished work depends on facts that are easy to pull from the wrong page. One file is clean and each of the other 7 hides one trap: a deadline that lands on a Saturday, a summons deadline replaced by a later order, an amended complaint with a new amount and a new defendant, a settlement letter with a different number, a renamed and a dismissed defendant, a period counted from entry rather than signature that ends on a court closure day, and a claim split across two counts. Gold deadlines are computed from the period in each document and a synthetic court-day rule; cites are found by locating the controlling sentence. Two synthetic releases are loaded: v1 gets 2 of 8 files fully right with 5 wrong deadlines or amounts, v2 gets 5 of 8 but newly breaks the entry-date deadline. Edit their JSON or paste your own to score it.</p>",
+ "html": "<p class=\"note small\" id=\"pf-rule\"></p><div id=\"pf-scorer\"></div>",
+ "limits": "The case files are invented and short, with one sentence per page, and the court-day rule is a simplified synthetic one, not any real jurisdiction's rule. A real version would use redacted or public filings with many pages, cover service rules that differ by method and jurisdiction, check drafted documents as well as extracted facts, and accept a cite only when the quoted text appears on that page.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".pf-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}.pf-page{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fcfbf8;font-family:Georgia,serif}"
+}

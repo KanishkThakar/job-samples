@@ -1,0 +1,36 @@
+{
+ "title": "Every URL in Nuanced's sitemap redirects",
+ "h1": "All six URLs in your sitemap answer with a <em>temporary redirect</em>.",
+ "lede": "The sitemap and og:url use nuanced.dev, and every one of those URLs answers 307 to www.nuanced.dev. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The sitemap names the host that redirects.",
+  "body": "<p>On 12 Dec 2026, robots.txt pointed to <code>https://nuanced.dev/sitemap.xml</code>. All 6 URLs in it are on the apex domain, and each answers <b>307</b> (a temporary redirect) to the same path on www. The home page has no canonical tag, and its <code>og:url</code> says <code>https://nuanced.dev</code>, which also 307s. Search consoles report redirecting sitemap URLs as “Page with redirect”.</p>",
+  "heads": [
+   "Checked 12 Dec 2026",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Sitemap URLs on the apex domain",
+    "6 of 6"
+   ],
+   [
+    "Each apex URL",
+    "<span class=\"pill bad\">307 → www</span>"
+   ],
+   [
+    "Canonical tag",
+    "none"
+   ],
+   [
+    "og:url",
+    "https://nuanced.dev (307)"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w \"%{http_code} %{redirect_url}\\n\" https://nuanced.dev/blog     <span class=\"c\"># 307 https://www.nuanced.dev/blog</span></pre>"
+ },
+ "fix": {
+  "h2": "Pick one host, use it everywhere, and add a canonical.",
+  "body": "<p>The site is on Vercel. Set the base URL used for the sitemap and og:url to the host that answers 200 (<code>https://www.nuanced.dev</code>), or make the apex primary in Vercel, and use a permanent (308) redirect for the other. Adding a canonical tag on each page, from the same base URL, finishes it.</p>"
+ }
+}

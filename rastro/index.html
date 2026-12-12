@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Supplier feed mapping test set, scored per field · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Three synthetic fastener feeds with mixed units, duplicates and gaps, the correct taxonomy node and attributes for each row, and two mapper versions scored per field.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Rastro</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Rastro</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Supplier mapping test set · sample for Rastro</div>
+  <h1>Inches read as millimetres should fail a test, <em>not a catalog</em>.</h1>
+  <p class="lede">Eighteen rows from three synthetic supplier feeds of bolts, screws, nuts, washers and anchors. Each row has the correct taxonomy node, diameter and length in mm, material and duplicate link, and two versions of a small mapper run live and are scored field by field.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the mapper</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on rastro.ai.</h2>
+  <p>Before building the tool, I looked at rastro.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.rastro.ai/, title “Rastro - AI for Catalog Operations”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>142 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>21 of 21 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>33 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which fields does each mapper release get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says: “Map messy supplier data to your taxonomy, enrich missing fields, validate quality, and deliver outputs in your exact format.” This miniature is a test set for that job. Supplier A writes metric titles (M8X40, ZP), supplier B writes inch titles (5/16"-18 x 1-1/2", #10-24), and supplier C sends columns where the unit sits in its own column and some materials are blank. The expected values come from the true product behind each row, converted at exactly 25.4 mm per inch. Mapper v1 gets 9 of 18 rows fully right, with 7 rows in the wrong node or at the wrong size. Mapper v2 reads the unit column, knows anchors and cap screws and fills blanks, so it has no node or size errors and gets 13 of 18 rows fully right, but its looser duplicate rule merges different products whose sizes round to the same millimetre, so 3 rows that v1 got right now fail. Edit the JSON or paste your own mapper output to score it.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>What differs between mapper v1 and v2</summary><div id="ra-opts" style="margin-top:10px"></div></details><div id="ra-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The feeds are 18 invented rows of one product family, and the mapper is a short rule-based parser written for this page, not a model. A real version would use your taxonomy and real supplier files with thousands of rows, check every attribute your output format needs (thread pitch, head type, pack size), score duplicate detection as pairs with precision and recall, and track each field across releases.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Rastro%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rastro">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Rastro. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Rastro.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "title": "Supplier feed mapping test set, scored per field",
+ "description": "Three synthetic fastener feeds with mixed units, duplicates and gaps, the correct taxonomy node and attributes for each row, and two mapper versions scored per field.",
+ "kicker": "Supplier mapping test set · sample for Rastro",
+ "h1": "Inches read as millimetres should fail a test, <em>not a catalog</em>.",
+ "lede": "Eighteen rows from three synthetic supplier feeds of bolts, screws, nuts, washers and anchors. Each row has the correct taxonomy node, diameter and length in mm, material and duplicate link, and two versions of a small mapper run live and are scored field by field.",
+ "button": "Score the mapper",
+ "h2": "Which fields does each mapper release get wrong?",
+ "intro": "<p>Your site says: “Map messy supplier data to your taxonomy, enrich missing fields, validate quality, and deliver outputs in your exact format.” This miniature is a test set for that job. Supplier A writes metric titles (M8X40, ZP), supplier B writes inch titles (5/16\"-18 x 1-1/2\", #10-24), and supplier C sends columns where the unit sits in its own column and some materials are blank. The expected values come from the true product behind each row, converted at exactly 25.4 mm per inch. Mapper v1 gets 9 of 18 rows fully right, with 7 rows in the wrong node or at the wrong size. Mapper v2 reads the unit column, knows anchors and cap screws and fills blanks, so it has no node or size errors and gets 13 of 18 rows fully right, but its looser duplicate rule merges different products whose sizes round to the same millimetre, so 3 rows that v1 got right now fail. Edit the JSON or paste your own mapper output to score it.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>What differs between mapper v1 and v2</summary><div id=\"ra-opts\" style=\"margin-top:10px\"></div></details><div id=\"ra-scorer\"></div>",
+ "limits": "The feeds are 18 invented rows of one product family, and the mapper is a short rule-based parser written for this page, not a model. A real version would use your taxonomy and real supplier files with thousands of rows, check every attribute your output format needs (thread pitch, head type, pack size), score duplicate detection as pairs with precision and recall, and track each field across releases.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

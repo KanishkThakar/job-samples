@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A link on Happenstance&#x27;s terms page goes to /happenstance.ai · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Happenstance: plain-language people queries over a synthetic network, graded matches for each, and a scorer for precision and NDCG across ranking releases.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Happenstance</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Happenstance</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">People search relevance set · sample for Happenstance</div>
+  <h1>The <em>happenstance.ai</em> link in your Terms goes to a 404.</h1>
+  <p class="lede">On happenstance.ai/terms, the link that reads happenstance.ai has <code>href="happenstance.ai"</code>, so browsers resolve it to <code>happenstance.ai/happenstance.ai</code>, which returns 404. Below it is the people search relevance set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the rankings</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 12 Dec 2026</div>
+  <h2>A relative link that was meant to be absolute.</h2>
+  <div><p>On 12 Dec 2026 the Terms page contained <code>&lt;a href="happenstance.ai" …&gt;happenstance.ai&lt;/a&gt;</code>. Without <code>https://</code>, a browser treats the href as a path relative to the current page, giving <code>https://happenstance.ai/happenstance.ai</code>, which answers 404. It is small, but it sits in the legal text that people read when they are deciding whether to trust a product.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 12 Dec 2026</th><th>Result</th></tr><tr><td>Link text</td><td>happenstance.ai</td></tr><tr><td>href</td><td><code>happenstance.ai</code> (no scheme)</td></tr><tr><td>Where a browser goes</td><td>https://happenstance.ai/happenstance.ai</td></tr><tr><td>Status</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://happenstance.ai/terms | grep -o 'href="happenstance.ai"'
+curl -s -o /dev/null -w "%{http_code}\n" https://happenstance.ai/happenstance.ai     <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add the scheme.</h2>
+  <div><p>Change the link to <code>href="https://happenstance.ai"</code> (or <code>/</code>). If the terms come from markdown, writing the URL as <code>&lt;https://happenstance.ai&gt;</code> makes the renderer produce an absolute link.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release puts the best match first?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Describe who you're looking for the way you'd say it out loud, and get ranked matches with the warm path to each one.” If the third match is a better fit than the first, the user may never scroll to it. This miniature has 90 invented people, 12 of them direct contacts, with profiles that use different words for the same thing (“server-side developer”, “billing and checkout”, “Bangalore”). Each query has must-haves and an “ideally” part, and a written rubric grades every person from 0 to 3. Three rankers run in the page: keyword TF-IDF scores 0.754 NDCG@10; a parsed query with a heavy warm-path boost scores 0.774 and buries a better match under rank 1 on 5 of 8 queries, because a direct contact who half fits outranks a stranger who fits exactly; a parsed query that uses warm paths only to break ties scores 0.961 but still buries the best match on 2 queries, because it ignores the “ideally” part. Paste your own top 10 per query to score it.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The synthetic network: 90 people with profiles and warm paths</summary><div class="tablewrap" id="hs-net" style="margin-top:10px;max-height:420px;overflow:auto"></div></details><div class="tablewrap" id="hs-cmp" style="margin-bottom:14px"></div><div class="tabs" id="hs-tabs"></div><div class="label">Ranking being scored: top 10 person ids per query (edit it, or paste your own)</div><textarea id="hs-json" spellcheck="false" style="min-height:90px"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="hs-go">Score this ranking</button><span class="note" id="hs-msg"></span></div><div class="grid3" id="hs-stats"></div><div class="label" style="margin-top:16px">Each query, top 10 with gold grades</div><div id="hs-per"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The people, profiles, paths and queries are invented, the grades come from a short rubric rather than human judges, and the parsed rankers are given a perfect parse of each query. A real version would grade matches with two or more human raters on real query logs, measure their agreement, and score the query parser and the warm-path ordering as separate releases.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Happenstance%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/happenstance">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Happenstance. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Happenstance.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

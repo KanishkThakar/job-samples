@@ -1,0 +1,14 @@
+{
+ "title": "A medication access packet test set with a per-field scorer",
+ "description": "A browser demo with eight synthetic referral packets, the fields three synthetic payer forms need from each, the missing items their rules imply, and a per-field scorer for extraction releases.",
+ "kicker": "Medication access packet test set · sample for Trellis",
+ "h1": "A missing lab value can <em>delay</em> a patient's therapy.",
+ "lede": "Eight synthetic referral packets: fax covers, referrals, scanned chart notes and handwritten notes. For each, the correct value of every field its payer form needs, and the items that must be flagged as missing before the packet goes out.",
+ "button": "Score an extraction release",
+ "h2": "Does each release fill the form right and flag what is missing?",
+ "intro": "<p>Trellis says it is working “to eliminate care gaps and manual administrative workflows.” This miniature tests one step of that: turning a referral packet into a complete payer form. Three synthetic payer forms ask for different things: an HbA1c or LDL-C from the last 90 days, a number of prior therapies tried, a weight in kilograms. The gold answers and the missing items are computed from those rules. The packets hold the usual traps: a newer lab only in a handwritten note, a group number printed next to the member ID, another patient's lab page in the same fax, a therapy that was discussed but never started, a weight in pounds, and a diagnosis written in words with no code, which should be flagged rather than guessed. Open the cases to see each packet, pick a release, or paste your own output as JSON keyed by packet id.</p>",
+ "html": "<div id=\"tr-scorer\"></div>",
+ "limits": "Patients, prescribers, drugs, payers and IDs are invented, the packets are HTML imitations of faxes rather than real scans, and the payer rules are three simplified synthetic forms; the ICD-10 codes and units are real. The real paid trial version would use de-identified real packets with their scan noise, the actual criteria of the payer forms you file most, answers checked by someone who prepares these packets, and every release scored per field, payer and page type.",
+ "assets": ["scorer.js"],
+ "css": ".tr-pages{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.tr-pg{position:relative;flex:1 1 220px;max-width:380px;background:#fffef9;border:1px solid #d9d6cc;padding:10px 12px;font:12.5px/1.5 Georgia,'Times New Roman',serif;color:#222}.tr-pg.scan{background:#f2efe6 repeating-linear-gradient(0deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px);filter:contrast(1.1) blur(.3px);transform:rotate(-.6deg)}.tr-pg.hand{font:15px/1.5 'Segoe Print','Bradley Hand','Comic Sans MS',cursive;color:#1d3a8a;background:#fffff4}.tr-h{font-weight:700;font-size:11.5px;border-bottom:1px solid #ccc;margin-bottom:4px;font-family:var(--sans)}.tr-pn{position:absolute;right:8px;top:4px;font:11px var(--sans);color:#888}"
+}

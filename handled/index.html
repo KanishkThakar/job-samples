@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A month-end reconciliation test set with a release scorer · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A browser demo with nine synthetic month-end packets of purchase orders, invoices, 3PL reports and payouts, the correct exception list for each, and a scorer for reconciler releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.hd-docs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.hd-doc{flex:1 1 240px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fcfcfa}.hd-h{font-weight:650;font-size:12.5px;margin-bottom:4px}.hd-t{font-size:12.5px}.hd-t th,.hd-t td{padding:3px 6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Handled</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Handled</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Reconciliation test set · sample for Handled</div>
+  <h1>One unmatched invoice can <em>change</em> the month-end numbers.</h1>
+  <p class="lede">Nine synthetic month-end packets, each with a purchase order, invoices, 3PL receiving lines, 3PL counts and marketplace payouts. Some hide short shipments, a resubmitted invoice, a wrong unit price, a count that does not tie or a short payout; others look wrong and are not.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a reconciler release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on itshandled.ai.</h2>
+  <p>Before building the tool, I looked at itshandled.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://itshandled.ai/, title “Handled — The AI teammate built for CPG”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4 URLs listed; the 4 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each release find the right exceptions, and only those?</h2>
+  <div style="margin-bottom:16px"><p>Handled describes itself as running “orders, inventory, procurement and month-end close across the tools your team already uses.” This miniature tests the close part. A reference reconciler computes the correct exceptions and the dollar amount at risk for each packet: billed units above received units, unit prices off the PO, an invoice resubmitted under a new number, a 3PL count where begin plus received minus shipped is not the end count, and a payout that is not gross minus refunds minus a 2.9% fee. Two packets are traps with no exception: a split delivery billed on two invoices, and an invoice in cases of 12 against a PO in units. The two releases are the same reconciler with different bugs switched on. Pick one, or paste your own output as JSON keyed by packet id.</p></div>
+  <div class="tool"><div id="hd-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every vendor, SKU, document and amount is invented, the documents are small tables rather than PDFs and CSV exports, and the fee rule is one flat synthetic rate. The real paid trial version would build packets from redacted real exports (ERP, 3PL, Shopify and marketplace payouts), add credit memos, partial returns, currency and landed cost, have each exception list checked by an accountant, and score every release on it before it reaches a close.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Handled%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/handled">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Handled. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Handled.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

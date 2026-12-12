@@ -1,0 +1,38 @@
+{
+ "domain": "salespatriot.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://salespatriot.com/, title “Supply Chain AI for critical enterprise | SalesPatriot”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "31 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "30 of 30 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "36 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

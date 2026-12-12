@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A perio charting test set scored site by site · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Three synthetic perio exams with the correct depth and bleeding value for every site, noisy speech transcripts, and a per-site scorer for each speech and charting release.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.av-grid th,.av-grid td{padding:5px 4px;text-align:center;font-size:12px}.av-s{display:inline-block;min-width:13px;margin:0 1px;padding:0 2px;border-radius:3px;font:600 12px var(--mono)}.av-s.ok{background:var(--good-soft);color:var(--good)}.av-s.bad{background:var(--bad);color:#fff}.av-s.warn{background:var(--warn-soft);color:var(--warn)}.av-s.empty{background:#ecebe5;color:var(--muted)}.av-s.bl{text-decoration:underline;text-decoration-color:var(--bad);text-decoration-thickness:2px}.av-miss{color:var(--muted)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Avora</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Avora</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Perio charting test set · sample for Avora</div>
+  <h1>One misheard depth can put <em>every later reading</em> on the wrong site.</h1>
+  <p class="lede">Three synthetic perio exams with the correct depth and bleeding value for every tooth site. Each release turns the dictation into a transcript and the transcript into a chart, and the scorer checks every site.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a charting release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getavora.ai.</h2>
+  <p>Before building the tool, I looked at getavora.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getavora.ai/, title “The AI platform for dental charting and coaching”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>312 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>28 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did every depth and bleeding point land on the right site?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Avora is the AI-powered clinical documentation platform for dental practices.” In a perio exam called out tooth by tooth, a dropped or misheard word does not only lose one value: in fast dictation every later number moves one site along. This miniature has three invented exams (a slow one where the clinician names each tooth, a fast one with suction and handpiece noise, and a fast lower-arch exam with self-corrections such as “two no three”), the exact words dictated, synthetic speech transcripts with homophones (to, too, for, tree) and dropped words, and two charting parsers that build the chart from the transcript. The second release fixes homophones and corrections but reads “no bleeding” as a correction. Pick an exam to see the chart site by site, or edit the transcript and chart it again.</p></div>
+  <div class="tool"><div id="av-sum"></div><div class="row" style="gap:14px;margin:18px 0 6px"><div class="tabs" id="av-tabs" style="margin:0"></div><label class="small" style="flex:1;min-width:260px">Exam <select id="av-exam"></select></label></div><div id="av-out"></div><div class="grid2" style="margin-top:14px"><div><div class="label">What the clinician said</div><div id="av-said" class="mono small card" style="max-height:220px;overflow:auto;padding:12px"></div></div><div><div class="label">What this release's speech model wrote (edit and re-chart)</div><textarea id="av-ta" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="av-go">Chart this transcript</button></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The exams, values and transcripts are generated from a seed; there is no audio, and the speech errors are simulated by rules. The site order is one fixed convention (facial pass along the arch, then lingual back), and real clinicians vary it, skip teeth and mix in recession and mobility. The paid version would use recorded sample exams with real background noise and fast dictation, a hand-checked chart for every site, and this per-site scorer run on every speech and charting release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Avora%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/avora">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Avora. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Avora.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

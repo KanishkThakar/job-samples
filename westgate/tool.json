@@ -1,0 +1,14 @@
+{
+ "title": "An RFQ line item test set scored field by field",
+ "description": "Four synthetic RFQs (email, spreadsheet, scanned fax, PDF table), the correct pipe, valve and fitting lines, and a scorer for any extraction release.",
+ "kicker": "RFQ line item test set · sample for Westgate",
+ "h1": "One misread size, schedule or class on an RFQ line is <em>a wrong quote</em>.",
+ "lede": "Four synthetic RFQs in the formats buyers send: an email, a spreadsheet, an OCR'd fax and a PDF table. The scorer matches each release's extracted lines to the correct ones, accepts equivalent notation, and counts every line that would be quoted wrong.",
+ "button": "Score an extraction release",
+ "h2": "Would this extraction release quote every line right?",
+ "intro": "<p>Your site says: “Send Westgate Supply your parts list or RFQ for industrial supply pricing and sourcing support.” Parts lists arrive in every format, and the same pipe can be written five ways. This miniature has 13 pipe, valve and fitting lines across four invented RFQs, each with a trap: DN sizes, STD and XS instead of a schedule number, 300# next to a gate valve, pipe ordered in 20-foot joints, OCR reading l2 for 12 and 4O for 40, and 1½ written with a fraction character. The scorer treats DN80 and NPS 3, STD and Sch 40 (up to NPS 10), XS and Sch 80 (up to NPS 8), and 150# and Class 150 as the same, so a release is only marked down for real errors. Pick a release, or paste your own JSON keyed by document.</p>",
+ "html": "<details style=\"margin-bottom:14px\"><summary>Look at the four RFQs and their correct lines</summary><div id=\"wg-docs\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"wg-tabs\"></div><div class=\"label\">Extracted lines per document (edit them, or paste your own)</div><textarea id=\"wg-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"wg-go\">Score this release</button></div><div id=\"wg-out\"></div>",
+ "limits": "The four RFQs, buyers and quantities are invented, and the extraction releases are hand-made outputs with typical mistakes rather than a running model. The equivalence rules cover only DN sizes, STD and XS walls, pound and class ratings, joints and common unit words. The paid version would use a few hundred real parts lists and RFQs as actual PDFs, scans, emails and spreadsheets, with lines checked by someone who quotes pipe, valves and fittings, and would score your AI's output on every release.",
+ "assets": [],
+ "css": ".wg-raw{background:#fbfaf6;color:var(--ink);border:1px solid var(--line);white-space:pre-wrap;font-size:13px}.wg-raw.scan{background:#f1f0ec;filter:contrast(.9);letter-spacing:.02em}.wg-sheet td{font-size:12.5px}"
+}

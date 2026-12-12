@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Three links in Argon AI&#x27;s Terms of Use go to /undefined · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Ten questions over a small synthetic trial registry, with answers and source trial IDs computed from the records, and two answer releases scored on both.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ag-t td,.ag-t th{font-size:13px;padding:6px 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Argon AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Argon AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Clinical trial answer test set · sample for Argon AI</div>
+  <h1>Three links in your Terms of Use go to <em>/undefined</em>.</h1>
+  <p class="lede">Two “PROHIBITED ACTIVITIES” cross-references and the privacy policy link (shown as http://www.argon-ai.com/privacy-policy) all point to <code>/undefined</code>, which returns 404. Below it is the clinical trial answer test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the answers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 12 Dec 2026</div>
+  <h2>Cross-references that lost their targets.</h2>
+  <div><p>On 12 Dec 2026, argon-ai.com/terms-of-use had three links with <code>href="/undefined"</code>. Two are the “PROHIBITED ACTIVITIES” cross-references inside the intellectual property and submissions sections; the third shows the text http://www.argon-ai.com/privacy-policy but goes to <code>/undefined</code>. <code>/privacy-policy</code> itself answers 200, so it is only the links that are wrong. This pattern usually comes from a terms template whose internal section links were not filled in when it was pasted.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link text</th><th>Goes to</th><th>Status</th></tr><tr><td>PROHIBITED ACTIVITIES (first)</td><td>/undefined</td><td><span class="pill bad">404</span></td></tr><tr><td>PROHIBITED ACTIVITIES (second)</td><td>/undefined</td><td><span class="pill bad">404</span></td></tr><tr><td>http://www.argon-ai.com/privacy-policy</td><td>/undefined</td><td><span class="pill bad">404</span></td></tr><tr><td>(the real policy) /privacy-policy</td><td>-</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://argon-ai.com/terms-of-use | grep -c 'href="/undefined"'     <span class="c"># 3</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the three links at the section and the policy.</h2>
+  <div><p>Give the Prohibited Activities heading an id (for example <code>id="prohibited-activities"</code>) and set the two cross-references to <code>#prohibited-activities</code>; set the third link to <code>/privacy-policy</code>. If the terms are rendered from a template, the variable that should hold these URLs is the one coming through as <code>undefined</code>.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each release give the right answer from the right trial?</h2>
+  <div style="margin-bottom:16px"><p>Your YC page says “We help professionals get thorough answers to questions about clinical trials, existing treatments, healthcare landscape, and the competitive market in minutes rather than months”. The test set checks the facts those answers rest on. The registry holds 16 invented trials with phase, overall status and its history, enrolment marked actual or estimated, and primary completion dates; IDs start with NCT9 so they cannot be real. Each question has a trap that shows up in real records: an actual and an estimated enrolment for the same drug, a status that changed after an older snapshot, a Phase 2/Phase 3 trial, and a not-yet-recruiting trial with an earlier date. Release v1 gets 5 of 10 fully right; v2 gets 7 of 10, still reports the stale status, and newly cites the wrong trial for a correct number. Edit the JSON or paste your own answers to score them.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The synthetic registry (16 trials, status as of 2026-12-01)</summary><div id="ag-reg" style="margin-top:10px"></div></details><div id="ag-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The registry is invented and tiny, and the questions are fixed templates with one correct answer each. A real version would use public ClinicalTrials.gov records pulled at a fixed date, keep the record version each answer was built from, include free-text questions that need several trials, and score answers given as prose by extracting the figure and the trial ID first.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Argon AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/argon-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Argon AI. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Argon AI.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

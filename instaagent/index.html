@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A persona creative check set that flags bad captions before posting · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for InstaAgent: eighteen generated captions and scripts across two briefs and four personas, with planted errors, and a checker that flags them before anything is published.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for InstaAgent</b> · by Kanishk Thakar</span><span>Not made by or affiliated with InstaAgent</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Persona creative check set · sample for InstaAgent</div>
+  <h1>Catch the wrong price, the banned claim and the <em>borrowed voice</em> before a creative goes live.</h1>
+  <p class="lede">Two synthetic briefs, four persona voice specs and eighteen generated captions and scripts, twelve of them with planted errors. A rule-based checker reads each creative against its brief and persona and says what it would hold back.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on instaagent.com.</h2>
+  <p>Before building the tool, I looked at instaagent.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://instaagent.com/, title “InstaAgent — One Campaign, Hundreds of Audiences”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6 URLs listed; the 6 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>4 of 4 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>32 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which creatives should never reach a paid channel?</h2>
+  <div style="margin-bottom:16px"><p>Your YC page says “From one brief, we create personalized creatives, distribute them through paid channels and niche social accounts”. Across many personas, one caption with the wrong offer, a restricted claim or another persona's voice can slip through. This miniature has two invented briefs (a kettlebell app and a vitamin C serum), four persona specs with their own phrase, emoji, punctuation and case rules, and eighteen creatives with 13 planted errors. The checker catches 12 of them. It misses a price written in words, and it holds back one clean caption that says “less than $100 a year”. Switch checks off to see which bad creatives would then publish, or paste your own caption at the bottom.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The two briefs and four persona specs</summary><div id="ia-specs" style="margin-top:10px"></div></details><div class="label">Checks switched on</div><div class="row small" style="margin-bottom:12px"><label><input type="checkbox" id="ia-k-offer" checked> Price, discount, code</label><label><input type="checkbox" id="ia-k-claim" checked> Restricted claims</label><label><input type="checkbox" id="ia-k-voice" checked> Persona voice</label><label><input type="checkbox" id="ia-k-disclosure" checked> #ad label</label><label><input type="checkbox" id="ia-k-brand" checked> Other brand</label></div><div class="grid3" id="ia-stats"></div><div class="tablewrap" id="ia-types" style="margin-top:14px"></div><div class="row" style="margin:16px 0 6px;justify-content:space-between"><div class="label" style="margin:0">Generated creatives and what the checker says</div><select id="ia-filter" style="width:auto"><option value="all">All 18</option><option value="bad">Only ones with planted errors</option><option value="problems">Only misses and false alarms</option></select></div><div id="ia-list"></div><div class="card" style="margin-top:16px"><div class="label">Check your own caption</div><select id="ia-pair" style="margin-bottom:8px"></select><textarea id="ia-own" style="min-height:90px" spellcheck="false"></textarea><div id="ia-own-out" style="margin-top:8px"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The briefs, personas and creatives are invented, and the checker is plain rules and regular expressions, so it misses anything phrased in a way the rules do not expect, such as a price in words. A real version would read your actual brief and persona schema, add a model-based voice and claim classifier scored against this same labelled set, and grow the set from every creative a reviewer rejects.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Operations</h3><div class="small">As Head of Operations at Go Shoonya I ran commercial execution, operations control and marketing strategy.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=InstaAgent%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/instaagent">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for InstaAgent. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with InstaAgent.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

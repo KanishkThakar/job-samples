@@ -1,0 +1,41 @@
+{
+ "title": "Three links in Argon AI's Terms of Use go to /undefined",
+ "h1": "Three links in your Terms of Use go to <em>/undefined</em>.",
+ "lede": "Two “PROHIBITED ACTIVITIES” cross-references and the privacy policy link (shown as http://www.argon-ai.com/privacy-policy) all point to <code>/undefined</code>, which returns 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Cross-references that lost their targets.",
+  "body": "<p>On 12 Dec 2026, argon-ai.com/terms-of-use had three links with <code>href=\"/undefined\"</code>. Two are the “PROHIBITED ACTIVITIES” cross-references inside the intellectual property and submissions sections; the third shows the text http://www.argon-ai.com/privacy-policy but goes to <code>/undefined</code>. <code>/privacy-policy</code> itself answers 200, so it is only the links that are wrong. This pattern usually comes from a terms template whose internal section links were not filled in when it was pasted.</p>",
+  "heads": [
+   "Link text",
+   "Goes to",
+   "Status"
+  ],
+  "rows": [
+   [
+    "PROHIBITED ACTIVITIES (first)",
+    "/undefined",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "PROHIBITED ACTIVITIES (second)",
+    "/undefined",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "http://www.argon-ai.com/privacy-policy",
+    "/undefined",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "(the real policy) /privacy-policy",
+    "-",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://argon-ai.com/terms-of-use | grep -c 'href=\"/undefined\"'     <span class=\"c\"># 3</span></pre>"
+ },
+ "fix": {
+  "h2": "Point the three links at the section and the policy.",
+  "body": "<p>Give the Prohibited Activities heading an id (for example <code>id=\"prohibited-activities\"</code>) and set the two cross-references to <code>#prohibited-activities</code>; set the third link to <code>/privacy-policy</code>. If the terms are rendered from a template, the variable that should hold these URLs is the one coming through as <code>undefined</code>.</p>"
+ }
+}

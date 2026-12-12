@@ -1,0 +1,40 @@
+{
+ "title": "Three menu links on MSPilot's pricing page do nothing",
+ "h1": "On your pricing page, <em>How it works</em>, <em>Pricing</em> and <em>FAQ</em> don't go anywhere.",
+ "lede": "A nav block on mspilot.io/pricing links to <code>#how-it-works</code>, <code>#pricing</code> and <code>#faq</code>, and no element on the page has those ids, so a click changes the URL and nothing else. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "In-page links with nothing to land on.",
+  "body": "<p>On 12 Dec 2026 I opened mspilot.io/pricing in a browser and clicked each of the three links. None scrolled the page; each only added its hash to the URL. The rendered page has no element with the id <code>how-it-works</code>, <code>pricing</code> or <code>faq</code>, and the home page doesn't have those sections either, so pointing them at <code>/#faq</code> would not help as things stand.</p>",
+  "heads": [
+   "Link on /pricing",
+   "Goes to",
+   "Target on the page",
+   "On click"
+  ],
+  "rows": [
+   [
+    "How it works",
+    "#how-it-works",
+    "<span class=\"pill bad\">none</span>",
+    "no movement"
+   ],
+   [
+    "Pricing",
+    "#pricing",
+    "<span class=\"pill bad\">none</span>",
+    "no movement"
+   ],
+   [
+    "FAQ",
+    "#faq",
+    "<span class=\"pill bad\">none</span>",
+    "no movement"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce (server HTML)</span>\ncurl -s https://www.mspilot.io/pricing | grep -o 'href=\"#[a-z-]*\"' | sort -u\ncurl -s https://www.mspilot.io/pricing | grep -c 'id=\"faq\"'     <span class=\"c\"># 0</span></pre>"
+ },
+ "fix": {
+  "h2": "Give each section an id, or link to the page that has it.",
+  "body": "<p>Either add <code>id=\"faq\"</code>, <code>id=\"how-it-works\"</code> and <code>id=\"pricing\"</code> to the matching sections (the plans on this page are the natural <code>#pricing</code> target), or change the links to the pages that hold that content, such as <code>/features</code> for how it works. A check that every <code>href=\"#x\"</code> has a matching <code>id=\"x\"</code> on the same page catches this in CI.</p>"
+ }
+}

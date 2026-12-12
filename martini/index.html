@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Three model links on Martini&#x27;s supported-models page return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A shot consistency test set with reference frames, expected match-or-drift labels and a pixel-level checker that scores two synthetic pipeline releases.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Martini</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Martini</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Shot consistency test set · sample for Martini</div>
+  <h1>Three of the model links on your supported-models page <em>return 404</em>.</h1>
+  <p class="lede">martini.film/supported-models links to 25 model pages on fal.ai; on 12 Dec three of them answered 404, including the link for nano-banana-2.1. Below it is the shot consistency test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the shots</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 12 Dec 2026</div>
+  <h2>Model pages that moved or were removed upstream.</h2>
+  <div><p>I requested each of the 25 <code>fal.ai/models/…</code> links on martini.film/supported-models. 22 answered 200 and three answered 404. A valid model page such as <code>fal.ai/models/fal-ai/flux-pro</code> answers 200 to the same request, so these are real 404s, not a blocked client. They are on fal.ai's side, but a visitor clicking from your list of supported models sees a dead end.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on /supported-models</th><th>Status</th></tr><tr><td>fal.ai/models/creatify/boreal</td><td><span class="pill bad">404</span></td></tr><tr><td>fal.ai/models/fal-ai/qwen-image-3/pro/text-to-image</td><td><span class="pill bad">404</span></td></tr><tr><td>fal.ai/models/fal-ai/nano-banana-2.1</td><td><span class="pill bad">404</span></td></tr><tr><td>The other 22 fal.ai links</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w "%{http_code}\n" https://fal.ai/models/fal-ai/nano-banana-2.1     <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Update the three links, and check them on a schedule.</h2>
+  <div><p>Point the three entries at the current model pages (or remove the links if the models were withdrawn). Since the list depends on another company's URLs, a weekly job that requests every outbound link on the page and opens an issue on a 404 would keep it honest.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which shots drift, and does the checker see the same thing?</h2>
+  <div style="margin-bottom:16px"><p>Your site calls Martini “the film set for AI videos”, where “professionals and AI agents generate, direct, cut and deliver together”. This miniature tests one thing a delivery step needs: whether each generated shot still matches its references. It has 3 invented characters, 2 locations and a shot list of 4 sequences with 6 shots each. Each release is a set of rendered shots with drift injected at known rates, so the expected label for every shot is computed from what was generated. The checker never sees those parameters: it separates the figure from the background row by row, samples skin, hair, top, trousers, sky and floor, and compares them with the reference frames in CIE Lab (ΔE*ab), then compares figure size and position with the shot list. Switch releases to see which shots started drifting, and look for the 2 shots in v1 where a value within about 1 ΔE of the limit makes the checker disagree with the label.</p></div>
+  <div class="tool"><div class="label">Reference frames</div><div id="mt-refs" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px"></div><div class="tabs" id="mt-tabs"></div><div id="mt-sum"></div><div id="mt-seqs"></div><details style="margin-top:12px"><summary>Checker output as JSON</summary><pre id="mt-json" style="max-height:360px"></pre></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every frame is a flat synthetic render on a 240×135 raster, with grain and a small exposure change, so separating the figure from the background is far easier than on real footage, and a colour shift stands in for a face that drifts. The real version would run on your actual shots, use face embeddings and garment segmentation instead of colour samples, set limits from shots your editors have already marked, and track drift per character across a whole cut.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Video editing</h3><div class="small">I have 2-3 years of video editing in Premiere Pro, DaVinci Resolve, After Effects and CapCut.</div></div><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Martini%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/martini">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Martini. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Martini.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

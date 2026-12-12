@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Case fact test set: deadlines, parties and amounts with page cites · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight synthetic case files with the correct parties, response deadline and amount claimed, each with a page cite, and two extraction releases scored field by field.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pf-docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}.pf-page{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;background:#fcfbf8;font-family:Georgia,serif}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Parley</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Parley</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Case fact test set · sample for Parley</div>
+  <h1>One wrong deadline and the <em>finished work</em> is not finished.</h1>
+  <p class="lede">Eight small synthetic case files with complaints, summonses, letters and orders. For each one the test set holds the current parties, the next response deadline and the amount claimed, each with the page it comes from, and scores any extraction release against them.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on parley.so.</h2>
+  <p>Before building the tool, I looked at parley.so the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.parley.so/, title “Parley the Legal Agent that works.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>28 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>8 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each release get the deadline, the parties and the cite right?</h2>
+  <div style="margin-bottom:16px"><p>Your YC page says Parley “structures all of that information so that AI can actually deliver finished work”. Finished work depends on facts that are easy to pull from the wrong page. One file is clean and each of the other 7 hides one trap: a deadline that lands on a Saturday, a summons deadline replaced by a later order, an amended complaint with a new amount and a new defendant, a settlement letter with a different number, a renamed and a dismissed defendant, a period counted from entry rather than signature that ends on a court closure day, and a claim split across two counts. Gold deadlines are computed from the period in each document and a synthetic court-day rule; cites are found by locating the controlling sentence. Two synthetic releases are loaded: v1 gets 2 of 8 files fully right with 5 wrong deadlines or amounts, v2 gets 5 of 8 but newly breaks the entry-date deadline. Edit their JSON or paste your own to score it.</p></div>
+  <div class="tool"><p class="note small" id="pf-rule"></p><div id="pf-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The case files are invented and short, with one sentence per page, and the court-day rule is a simplified synthetic one, not any real jurisdiction's rule. A real version would use redacted or public filings with many pages, cover service rules that differ by method and jurisdiction, check drafted documents as well as extracted facts, and accept a cite only when the quoted text appears on that page.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Parley%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/parley">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Parley. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Parley.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

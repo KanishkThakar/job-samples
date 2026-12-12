@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A quote request extraction set scored per line and per field · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SalesPatriot: synthetic email chains, spreadsheets and portal exports with the correct line items for each, and a scorer that grades every release on part number, quantity, unit and due date.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SalesPatriot</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SalesPatriot</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Quote request extraction set · sample for SalesPatriot</div>
+  <h1>One wrong part number or quantity pulled from an email chain <em>becomes a wrong quote</em>.</h1>
+  <p class="lede">Seven synthetic quote requests: email chains with corrections, a spreadsheet with a subtotal row, portal exports with day-first dates and a cancelled line, a superseded part and a due date set relative to a PO. Each has its correct line items, and each release is scored line by line and field by field.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on salespatriot.com.</h2>
+  <p>Before building the tool, I looked at salespatriot.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://salespatriot.com/, title “Supply Chain AI for critical enterprise | SalesPatriot”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>31 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>30 of 30 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>36 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which line items would have gone out wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your YC page says you “turn email chains, ERPs, websites, spreadsheets, and portals into a unified transactional layer”. One wrong part number or quantity pulled from an email chain becomes a wrong quote. This miniature has seven invented requests with 17 expected line items, built around the traps that cause those mistakes: a quantity corrected two messages later, a line dropped by a colleague, boxes of 10 quoted per each, a subtotal row, a cancelled portal line, DD/MM dates, a superseded part number, a due date three weeks after a future PO, a thousands separator and a kit that holds four tools. Extractor v1 gets 8 of 17 lines fully right and adds 4 lines nobody asked for. Extractor v2 gets 12 of 17 right with no extra lines, but it now drops two lines v1 had right, the ones after a blank spreadsheet row, and quotes a kit as 8 each. Paste your own extractor's output to score it.</p></div>
+  <div class="tool"><details style="margin-bottom:14px"><summary>The seven quote requests as they arrived</summary><div id="spt-src" style="margin-top:10px"></div></details><div class="tabs" id="spt-tabs"></div><div class="label">Extracted line items being scored, per request (edit them, or paste your own)</div><textarea id="spt-json" spellcheck="false" style="min-height:120px"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="spt-go">Score this release</button><span class="note" id="spt-msg"></span></div><div id="spt-stats"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Accuracy by field, over every expected line</div><div id="spt-fields"></div></div><div class="card"><div class="label">How lines are matched</div><div class="small">Each expected line is matched to a release line by part number, ignoring case and treating spaces as dashes. A missed line counts as wrong on every field. Quantities are compared as numbers, units as EA, FT or KT, and due dates as YYYY-MM-DD.</div></div></div><div class="label" style="margin-top:16px">Each request, expected against extracted</div><div id="spt-docs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The requests, buyers and part numbers are invented and there are only seven of them, already turned into text. A real version would run on your own email, spreadsheet and portal formats including attachments and scans, check parts against the customer's catalogue and revision history, and track every field error by source type across releases.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SalesPatriot%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/salespatriot">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SalesPatriot. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SalesPatriot.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

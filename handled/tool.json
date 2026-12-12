@@ -1,0 +1,14 @@
+{
+ "title": "A month-end reconciliation test set with a release scorer",
+ "description": "A browser demo with nine synthetic month-end packets of purchase orders, invoices, 3PL reports and payouts, the correct exception list for each, and a scorer for reconciler releases.",
+ "kicker": "Reconciliation test set · sample for Handled",
+ "h1": "One unmatched invoice can <em>change</em> the month-end numbers.",
+ "lede": "Nine synthetic month-end packets, each with a purchase order, invoices, 3PL receiving lines, 3PL counts and marketplace payouts. Some hide short shipments, a resubmitted invoice, a wrong unit price, a count that does not tie or a short payout; others look wrong and are not.",
+ "button": "Score a reconciler release",
+ "h2": "Does each release find the right exceptions, and only those?",
+ "intro": "<p>Handled describes itself as running “orders, inventory, procurement and month-end close across the tools your team already uses.” This miniature tests the close part. A reference reconciler computes the correct exceptions and the dollar amount at risk for each packet: billed units above received units, unit prices off the PO, an invoice resubmitted under a new number, a 3PL count where begin plus received minus shipped is not the end count, and a payout that is not gross minus refunds minus a 2.9% fee. Two packets are traps with no exception: a split delivery billed on two invoices, and an invoice in cases of 12 against a PO in units. The two releases are the same reconciler with different bugs switched on. Pick one, or paste your own output as JSON keyed by packet id.</p>",
+ "html": "<div id=\"hd-scorer\"></div>",
+ "limits": "Every vendor, SKU, document and amount is invented, the documents are small tables rather than PDFs and CSV exports, and the fee rule is one flat synthetic rate. The real paid trial version would build packets from redacted real exports (ERP, 3PL, Shopify and marketplace payouts), add credit memos, partial returns, currency and landed cost, have each exception list checked by an accountant, and score every release on it before it reaches a close.",
+ "assets": ["scorer.js"],
+ "css": ".hd-docs{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.hd-doc{flex:1 1 240px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fcfcfa}.hd-h{font-weight:650;font-size:12.5px;margin-bottom:4px}.hd-t{font-size:12.5px}.hd-t th,.hd-t td{padding:3px 6px}"
+}

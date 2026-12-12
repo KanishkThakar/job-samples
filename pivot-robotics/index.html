@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A grinding-region vision test set: known parts versus new ones · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic casting images under clean, dusty and glare conditions, the correct regions to grind for each, and a report of how much each model release drops on new part types.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pv-k{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:-1px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Pivot Robotics</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Pivot Robotics</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Grinding region test set · sample for Pivot Robotics</div>
+  <h1>A model that looks good on known castings can <em>miss most of the flash</em> on a new one.</h1>
+  <p class="lede">Twelve small synthetic casting images, two known part types and two new ones, each clean, dusty and under glare, with the correct regions to grind marked. Two detector releases run on the pixels, and the report shows the drop from known parts to new ones and how much good metal each would grind.</p>
+  <div class="btns"><a class="btn" href="#tool">See the drop on new parts</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on pivotrobotics.com.</h2>
+  <p>Before building the tool, I looked at pivotrobotics.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.pivotrobotics.com/, title “Pivot Robotics”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.pivotrobotics.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much does each release drop from known parts to new ones?</h2>
+  <div style="margin-bottom:16px"><p>Your YC page says “We are starting out with the dangerous task of metal grinding and are currently deploying our software on 10+ robots in a cast-iron foundry.” Dust, sparks and changing light change what a camera sees, and a new part type changes where the excess metal is. This miniature draws 64 by 40 pixel grayscale castings with flash strips and gate stubs, adds dust specks and a glare spot, and makes the flash on the new part types slightly duller. Release 1 is a plain brightness threshold. Release 2 matches the closest known part outline and looks for bright, locally contrasting pixels just outside it, which ignores glare and dust on known parts but has no outline for a new part. Pick an image to see what each release marks: green found, amber missed, red marked on good metal.</p></div>
+  <div class="tool"><div id="pv-sum"></div><label class="small" style="display:block;margin:18px 0 10px">Image <select id="pv-img"></select></label><div id="pv-view"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The images are tiny generated drawings, not photos, and both releases are simple hand-written detectors standing in for trained models. Real foundry images need labelled regions drawn by someone who grinds the parts, with sparks, motion blur, scale and part pose that this does not model. The paid version would build a labelled set from your camera images, hold out whole part types as the new-part split, and report the drop for every model release before it goes on a robot.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Pivot Robotics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pivot-robotics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Pivot Robotics. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Pivot Robotics.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

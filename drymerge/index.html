@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A CRM update test set that counts wrong writes separately · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight synthetic emails, meetings, invites and call notes, the correct CRM change for each, and a scorer that separates right writes, empty fields and wrong writes per release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for DryMerge</b> · by Kanishk Thakar</span><span>Not made by or affiliated with DryMerge</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">CRM update test set · sample for DryMerge</div>
+  <h1>A wrong deal stage is <em>worse</em> than an empty field.</h1>
+  <p class="lede">Eight synthetic emails, meeting notes, invites and call notes against a small CRM, with the correct change for each: contact, account, deal stage, next step and date, or no change at all. Every agent release is scored per field, with wrong writes counted apart from fields left empty.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 12 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on drymerge.com.</h2>
+  <p>Before building the tool, I looked at drymerge.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 12 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://drymerge.com/, title “DryMerge - AI that automatically updates your CRM”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>3 URLs listed; the 3 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust to write to the CRM?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI agents that constantly monitor your email, calendar, and calls to keep your CRM updated with every detail.” Every detail is the goal, but a wrong deal stage or a contact on the wrong account costs more than a blank. This miniature has a five-account CRM with written stage rules and eight activities, each with a trap: two accounts that both start with Northwind, “they would sign if budget is approved”, a contact who moved companies and writes from a personal address, a newsletter rumour, and a call about one customer that names another. The cautious synthetic release leaves 8 fields empty and makes 1 wrong write; the eager one fills everything and makes 5. Move the penalty to see which one ranks first, or paste your own release.</p></div>
+  <div class="tool"><div id="dm-crm" style="margin-bottom:16px"></div><div class="tabs" id="dm-tabs"></div><div class="label">CRM changes per activity ("" means the agent wrote nothing)</div><textarea id="dm-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px;gap:16px"><button class="btn" id="dm-go">Score this release</button><label class="small" style="flex:1;min-width:220px">One wrong write costs <b id="dm-pen-v"></b> right fields<input id="dm-pen" type="range" min="0" max="5" step="0.5" value="2" style="width:100%"></label></div><div id="dm-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The CRM, companies, people and activities are invented, the two releases are hand-made outputs rather than a running agent, and next steps are checked only for a key phrase. Real updates also create tasks, merge duplicate contacts and touch custom fields, and the right penalty for a wrong write is a choice your team makes. The paid version would build a few hundred cases from real email, calendar and call patterns, check the expected changes with someone who runs a pipeline, and score every agent release before it writes to a live CRM.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DryMerge%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/drymerge">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DryMerge. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DryMerge.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+ "domain": "rastro.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.rastro.ai/, title “Rastro - AI for Catalog Operations”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "142 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "21 of 21 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "33 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

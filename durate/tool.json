@@ -1,0 +1,14 @@
+{
+ "title": "Physician schedule checker: rules, gaps and balanced loads",
+ "description": "A synthetic group of eight physicians over four weeks, three generated schedules, and an independent validator that reports rule breaks, coverage gaps and unbalanced loads.",
+ "kicker": "Physician schedule checker · sample for Durate",
+ "h1": "A schedule built in seconds still has to <em>pass every rule</em>.",
+ "lede": "Eight synthetic physicians, four weeks of day shifts, nights and home call, coverage minimums, rest and call rules, and time-off requests. A validator that shares no code with the generator checks each schedule and reports rule breaks, coverage gaps and loads against FTE targets.",
+ "button": "Check a schedule",
+ "h2": "What does the validator find in each generated schedule?",
+ "intro": "<p>Your site says: “Generate full, balanced schedules in seconds and catch coverage gaps early.” This miniature is the independent check for that. The group has 8 invented physicians (FTE 0.6 to 1.0), coverage minimums of 3 day shifts on weekdays and 2 on weekends plus 1 night and 1 home call every day, rest and call rules, and time-off requests that leave only 4 physicians for the 5 slots on W4 Thu. The validator reads only the schedule strings, the rules and the requests. It marks that gap as unavoidable because fewer physicians are free than slots, and compares each physician's points with an FTE target pro-rated for approved time off. Generator v1 forgets the rest day after a night (2 breaks) and balances raw counts, so the 0.6 FTE physician ends up 47% over target. Generator v2 fixes both but drops the rule against call on two days running (12 breaks). The reference greedy passes every rule and leaves only the unavoidable gap. Edit the JSON or paste your own schedule and press Check.</p>",
+ "html": "<div id=\"du-rules\" class=\"callout\" style=\"margin-bottom:12px\"></div><div class=\"tabs\" id=\"du-tabs\"></div><details style=\"margin-bottom:10px\"><summary>Schedule as JSON (one string per physician: D day, N night, C call, - off)</summary><textarea id=\"du-ta\" spellcheck=\"false\" style=\"margin-top:8px\"></textarea><div class=\"row\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"du-check\">Check this schedule</button></div></details><div id=\"du-out\"></div>",
+ "limits": "The group, rules, workload points and requests are invented and small, and the generator is a greedy pass written for this page, not an optimiser. A real version would load your groups' actual rule sets (post-call rules, call pairing, holiday rotation, weekend equity across months), check schedules from every generator release against them, and track gaps and load spread over time.",
+ "assets": [],
+ "css": ".du-grid th,.du-grid td{padding:3px 2px;text-align:center;font-size:12px;min-width:20px}.du-grid td:first-child,.du-grid th:first-child{text-align:left;padding-left:8px;white-space:nowrap}.du-we{background:#f1efe8}"
+}

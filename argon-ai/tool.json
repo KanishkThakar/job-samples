@@ -1,0 +1,16 @@
+{
+ "title": "Clinical trial answer test set, scored on answer and source",
+ "description": "Ten questions over a small synthetic trial registry, with answers and source trial IDs computed from the records, and two answer releases scored on both.",
+ "kicker": "Clinical trial answer test set · sample for Argon AI",
+ "h1": "Every phase, enrolment figure and status should <em>match its source</em>.",
+ "lede": "A synthetic registry of 16 trials in the style of ClinicalTrials.gov records, and 10 questions whose correct answer and source trial IDs are computed from it by query code. Two synthetic answer releases are scored on the answer and on the sources they cite.",
+ "button": "Score the answers",
+ "h2": "Does each release give the right answer from the right trial?",
+ "intro": "<p>Your YC page says “We help professionals get thorough answers to questions about clinical trials, existing treatments, healthcare landscape, and the competitive market in minutes rather than months”. The test set checks the facts those answers rest on. The registry holds 16 invented trials with phase, overall status and its history, enrolment marked actual or estimated, and primary completion dates; IDs start with NCT9 so they cannot be real. Each question has a trap that shows up in real records: an actual and an estimated enrolment for the same drug, a status that changed after an older snapshot, a Phase 2/Phase 3 trial, and a not-yet-recruiting trial with an earlier date. Release v1 gets 5 of 10 fully right; v2 gets 7 of 10, still reports the stale status, and newly cites the wrong trial for a correct number. Edit the JSON or paste your own answers to score them.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The synthetic registry (16 trials, status as of 2026-12-01)</summary><div id=\"ag-reg\" style=\"margin-top:10px\"></div></details><div id=\"ag-scorer\"></div>",
+ "limits": "The registry is invented and tiny, and the questions are fixed templates with one correct answer each. A real version would use public ClinicalTrials.gov records pulled at a fixed date, keep the record version each answer was built from, include free-text questions that need several trials, and score answers given as prose by extracting the figure and the trial ID first.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".ag-t td,.ag-t th{font-size:13px;padding:6px 8px}"
+}

@@ -1,0 +1,14 @@
+{
+ "title": "A spec-to-build test set that separates spec gaps from build bugs",
+ "description": "A browser demo with five rough feature ideas, the 21 questions a good spec should settle, a coverage check on each release's spec and a unit test per question run on the code it built.",
+ "kicker": "Spec-to-build test set · sample for Nuanced",
+ "h1": "If the spec leaves out an edge case, the agent builds the <em>wrong</em> thing quickly.",
+ "lede": "Five rough feature ideas, from splitting a bill to exporting a CSV. For each, the questions a good spec should settle, a check of whether a release's spec settles them, and a unit test per question run on the code that release built.",
+ "button": "Score a release",
+ "h2": "Did the spec cover the edge case, and did the build pass it?",
+ "intro": "<p>Your YC page says “Agents help developers turn rough ideas into clear specs, then stay connected to the work as agents build.” This miniature tests both halves together. Each feature idea has four or five questions a spec should settle, such as who gets the leftover cent, whether a reset link exactly 30 minutes old still works, or what a CSV cell starting with = does. A pattern decides whether a spec line covers each question, and a unit test checks the built function on it. Crossing the two gives four readings: covered and passing, covered but the build fails (a build bug), not in the spec and failing (a spec gap), and not in the spec but passing anyway. Release B covers more than release A, and one edge case that A passed by luck fails in B. Edit a release, or paste your own specs and code as JSON keyed by feature id.</p>",
+ "html": "<div class=\"tabs\" id=\"nu-tabs\"></div><div class=\"label\">Release being scored: spec lines and built code per feature (edit, or paste your own)</div><textarea id=\"nu-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin:8px 0 14px\"><button class=\"btn\" id=\"nu-go\">Score this release</button><span class=\"note\" id=\"nu-msg\"></span></div><div id=\"nu-out\"></div>",
+ "limits": "The ideas, specs and code are invented and small, spec coverage is decided by one pattern per question rather than by a reviewer or a model, and pasted code runs in your own browser with no sandbox or time limit. The real paid trial version would take real rough ideas from your users with their permission, have engineers write the expected spec items, judge coverage with a rubric checked against human labels, and run each release's built code against hidden tests in a sandbox.",
+ "assets": [],
+ "css": ""
+}

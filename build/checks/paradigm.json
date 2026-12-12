@@ -1,0 +1,34 @@
+{
+ "domain": "paradigmai.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://paradigmai.com/, title “Paradigm | The Knowledge Layer for Financial Firms”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "14 URLs listed; the 14 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "14 of 14 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "27 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

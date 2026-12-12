@@ -1,0 +1,14 @@
+{
+ "title": "A filing answer test set that scores the number and the page",
+ "description": "Ten analyst questions on a synthetic 10-K and 10-Q, the correct figure and source page for each computed from the statements, and a scorer for every agent release.",
+ "kicker": "Filing answer test set · sample for Multiplier",
+ "h1": "A research answer is only usable when the number <em>and</em> the page are right.",
+ "lede": "Ten questions on a synthetic 10-K and 10-Q, with the correct figure and source page for each computed from the generated statements. Each agent release is scored on the answer, within 0.1%, and on the page it cites.",
+ "button": "Score an agent release",
+ "h2": "Did the agent give the right figure and cite the right page?",
+ "intro": "<p>Your site describes “AI software for asset managers, combining agent infrastructure, firm-specific workflows, automated research, data organization, and hands-on support.” Automated research is only usable if an analyst can trust the figure and find it on the cited page. This miniature generates a 10-K and a 10-Q for an invented instruments company from a fixed seed, so the gold answers are computed from the statements rather than typed. Each question carries one trap that real filings have too: a rounded revenue figure in MD&amp;A, a prior-year column, a non-GAAP free cash flow with a different definition, debt split across two lines, a segment note in thousands, and a three-month column next to a nine-month one. Browse the pages, pick a release, or paste your own answers to score them.</p>",
+ "html": "<div class=\"card\" style=\"margin-bottom:16px\"><div class=\"label\">The filing pages the agent reads (synthetic)</div><div class=\"tabs\" id=\"mx-tabs\"></div><div id=\"mx-page\"></div></div><div id=\"mx-scorer\"></div>",
+ "limits": "The company, both filings and every number are invented, and the filings are cut down to the six pages the questions need. Answers are checked within 0.1% and cited pages must match exactly, with no partial credit for a nearby page. The paid version would use real public 10-K and 10-Q filings, a few hundred questions with page and line references checked by hand, and the same scorer run on every agent release.",
+ "assets": ["scorer.js"],
+ "css": ".mx-page{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fdfcf8}.mx-page table{font-size:13.5px}.mx-ph{font-size:13px;color:var(--muted);margin-bottom:8px}"
+}

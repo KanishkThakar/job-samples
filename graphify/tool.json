@@ -1,0 +1,14 @@
+{
+ "title": "A change impact benchmark scored on recall and precision",
+ "description": "A browser demo with a small synthetic codebase, eight commits, the tests each one really breaks, and a scorer for any impact predictor's output on recall and precision.",
+ "kicker": "Breakage benchmark · sample for Graphify",
+ "h1": "The dependency the graph misses is the one that <em>ships</em> broken.",
+ "lede": "A small synthetic checkout service with 19 functions, a config key and a database column, wired by plain calls, event-registry dispatch, config reads and column reads. Eight commits change one thing each; the functions and tests that really break are computed from the true graph, and any predictor's list is scored against them.",
+ "button": "Score the predictors",
+ "h2": "Which broken tests did each predictor flag, and which did it miss?",
+ "intro": "<p>Your site says Graphify shows Claude Code, Cursor and Codex “what a change breaks”. This miniature is a benchmark for that claim. Each commit has a change type: a behaviour change spreads to every caller up the graph until it reaches a guard function that re-validates its input; a signature change or a renamed config key or column breaks every direct user and everything above it; a backward-compatible change breaks nothing. Three synthetic predictors show different blind spots: a static call graph that cannot see registry, config or column links (it finds 15 of the 36 broken tests), a same-folder rule, and a typed graph that stops at depth 2. Pick a commit to see the true and predicted impact on the graph, or paste your own predictions as JSON, keyed by commit id, listing the test names you expect to break.</p>",
+ "html": "<div id=\"gf-sum\"></div><div class=\"tabs\" id=\"gf-tabs\" style=\"margin-top:16px\"></div><label class=\"small\">Commit <select id=\"gf-commit\"></select></label><div class=\"card\" style=\"margin-top:10px\"><div id=\"gf-graph\"></div></div><div class=\"card\" id=\"gf-detail\" style=\"margin-top:10px\"></div><div id=\"gf-tests\" style=\"margin-top:12px\"></div><div class=\"label\" style=\"margin-top:14px\">Predictions being scored (commit id → test names)</div><textarea id=\"gf-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:8px\"><button class=\"btn\" id=\"gf-go\">Score these predictions</button><span class=\"note\" id=\"gf-msg\"></span></div>",
+ "limits": "The codebase, commits and tests are invented, and what breaks is decided by four propagation rules rather than by running a test suite. The real paid trial version would mine commits from open-source repositories where a change broke a test in another file, confirm each by checking out the commit and running the tests, record the files and functions that actually failed, and score real predictor output on recall and precision per language and dependency type.",
+ "assets": [],
+ "css": ""
+}

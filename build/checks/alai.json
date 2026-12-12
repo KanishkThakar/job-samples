@@ -1,0 +1,38 @@
+{
+ "domain": "getalai.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://getalai.com/, title “Create Stunning Presentations with AI | Alai”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "252 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "23 of 23 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "28 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

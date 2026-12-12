@@ -1,0 +1,40 @@
+{
+ "title": "58 links in Trellis's privacy policy point to a 404 page",
+ "h1": "58 links in your privacy policy point to a <em>page that returns 404</em>.",
+ "lede": "The table of contents and in-text references on runtrellis.com/privacy-policy link to <code>dashboard.runtrellis.com/policies/privacy-policy</code>, which answers 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The policy links to its old address on the dashboard.",
+  "body": "<p>On 12 Dec 2026, runtrellis.com/privacy-policy answered 200 and contained 58 links to <code>https://dashboard.runtrellis.com/policies/privacy-policy…</code>: the table of contents (“personal information you disclose to us”, “how we process your information”, “when and with whom we share your personal information” and so on) and the in-text references. That address returns 404. The anchors they use (<code>#toc</code>, <code>#personalinfo</code>, <code>#infouse</code>…) also don't exist as ids on the current page. The Terms page links to the policy twice at the same dashboard address, with <code>**</code> stuck to the end of the URL.</p>",
+  "heads": [
+   "Checked 12 Dec 2026",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Links on /privacy-policy to dashboard.runtrellis.com/policies/…",
+    "58"
+   ],
+   [
+    "<code>dashboard.runtrellis.com/policies/privacy-policy</code>",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Section ids such as <code>toc</code>, <code>personalinfo</code> on the current page",
+    "none found"
+   ],
+   [
+    "Links on /terms to the dashboard policy URL",
+    "2, ending in <code>**</code>"
+   ],
+   [
+    "<code>runtrellis.com/privacy-policy</code>",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://runtrellis.com/privacy-policy | grep -o 'dashboard.runtrellis.com/policies[^\"]*' | wc -l   <span class=\"c\"># 58</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://dashboard.runtrellis.com/policies/privacy-policy   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Make the links point at the page they're on.",
+  "body": "<p>The policy reads like it was exported from a policy generator with the dashboard as its address. Two small changes: replace the <code>https://dashboard.runtrellis.com/policies/privacy-policy</code> prefix with nothing, so <code>#personalinfo</code> becomes an in-page link, and give each section heading the matching id (<code>&lt;h2 id=\"personalinfo\"&gt;</code>). On /terms, change the two links to <code>/privacy-policy</code> and drop the trailing <code>**</code>.</p>"
+ }
+}

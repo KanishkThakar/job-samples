@@ -17,10 +17,12 @@ FACTS = {  # wording kept to what profile/source-of-truth.md says
     "ops": ("Operations", "As Head of Operations at Go Shoonya I ran commercial execution, operations control and marketing strategy."),
     "rag": ("Retrieval", "I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026)."),
     "students": ("Students", "I led counselling drives for about 500 NMIMS students."),
+    "video": ("Video editing", "I have 2-3 years of video editing in Premiere Pro, DaVinci Resolve, After Effects and CapCut."),
+    "yatri": ("AI UGC and video", "I work at Yatri Media, a UGC, AI UGC and video editing agency."),
     "finance": ("Finance", "As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning."),
 }
 REMOTE = ("Remote, from Mumbai", "I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.")
-KEYS = [("LeafScope", "leafscope"), ("11-model", "bench"), ("NyayaLens", "ocr"), ("1,100", "evidence"), ("Human Graph", "humangraph"), ("Timetable", "cpsat"),
+KEYS = [("video editing", "video"), ("Yatri Media", "yatri"), ("LeafScope", "leafscope"), ("11-model", "bench"), ("NyayaLens", "ocr"), ("1,100", "evidence"), ("Human Graph", "humangraph"), ("Timetable", "cpsat"),
         ("Whisper", "voice"), ("voice", "voice"), ("Taiuo", "taiuo"), ("Go Shoonya", "ops"), ("RAG", "rag"), ("counselling", "students"), ("finance", "finance")]
 
 def facts_for(me):
@@ -34,14 +36,17 @@ def facts_for(me):
 
 def build(slug, meta):
     t = json.load(open(os.path.join(ROOT, slug, "tool.json")))
-    c = json.load(open(os.path.join(ROOT, "build", "checks", f"{slug}.json")))
+    fpath = os.path.join(ROOT, "build", "findings", f"{slug}.json")
+    F = json.load(open(fpath)) if os.path.exists(fpath) else None
+    c = json.load(open(os.path.join(ROOT, "build", "checks", f"{slug}.json"))) if not F else {"domain": "", "rows": [], "suggestions": []}
     host = c["domain"]
     intro = (f"Before building the tool, I looked at {host} the way a crawler and a first-time visitor would. Everything in this table passed; "
              "I list it so you know what was covered." + ({0: "", 1: " One thing I'd consider changing is below, as a suggestion."}.get(len(c["suggestions"]), " Two things I'd consider changing are below, as suggestions.")))
     S = dict(
-        slug=slug, company=meta["company"], checked=meta.get("checked", "11 Dec 2026"), title=t["title"], description=t["description"], kicker=t["kicker"],
-        h1=t["h1"], lede=t["lede"],
-        checks=dict(h2=f"Nothing broken in the checks I ran on {host}.", intro=intro, rows=c["rows"], suggestions=c["suggestions"]),
+        slug=slug, company=meta["company"], checked=meta.get("checked", "11 Dec 2026"), title=(F or {}).get("title", t["title"]), description=t["description"], kicker=t["kicker"],
+        h1=(F or {}).get("h1", t["h1"]), lede=(F or {}).get("lede", t["lede"]),
+        checks=None if F else dict(h2=f"Nothing broken in the checks I ran on {host}.", intro=intro, rows=c["rows"], suggestions=c["suggestions"]),
+        finding=F["finding"] if F else None, fix=F["fix"] if F else None,
         tool=dict(button=t["button"], h2=t["h2"], intro=t["intro"], html=t["html"], js="", limits=t["limits"]),
         why_lede="I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.",
         why=facts_for(meta["me"]),
@@ -49,6 +54,8 @@ def build(slug, meta):
         cta="Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.",
         css=t.get("css", ""), assets=t.get("assets", []), local_js=["tool.js"],
     )
+    noun = t["kicker"].split(" · ")[0].strip(); noun = noun if (len(noun) > 1 and noun[1].isupper()) else noun[0].lower() + noun[1:]
+    S["lede"] = S["lede"].replace("{TOOL}", noun)
     open(os.path.join(ROOT, slug, "index.html"), "w").write(render(S))
     return t
 
