@@ -1,0 +1,41 @@
+{
+ "title": "Doxel's site has a full copy on framer.website that claims to be canonical",
+ "h1": "A full copy of doxel.ai at <em>doxel.framer.website</em> tells search engines it is the original.",
+ "lede": "The Framer address serves the same home page, and its canonical tag points to itself, while doxel.ai's points to doxel.ai. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two addresses, each claiming to be canonical.",
+  "body": "<p>On 13 Dec 2026, <code>https://doxel.framer.website/</code> answered 200 with the title “Doxel: Construction's most complete progress tracking”, the same as doxel.ai. Its canonical tag is <code>https://doxel.framer.website/</code> and there is no noindex, while doxel.ai's canonical is <code>https://doxel.ai</code>. Search engines see two copies, each saying it is the one to index.</p>",
+  "heads": [
+   "Checked 13 Dec 2026",
+   "doxel.ai",
+   "doxel.framer.website"
+  ],
+  "rows": [
+   [
+    "Answers",
+    "200",
+    "200"
+   ],
+   [
+    "Title",
+    "Doxel: Construction's most complete progress tracking",
+    "same"
+   ],
+   [
+    "Canonical",
+    "https://doxel.ai",
+    "<span class=\"pill bad\">https://doxel.framer.website/</span>"
+   ],
+   [
+    "noindex",
+    "no",
+    "no"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://doxel.framer.website/ | grep -o '<link[^>]*canonical[^>]*>'</pre>"
+ },
+ "fix": {
+  "h2": "Turn off or redirect the Framer subdomain.",
+  "body": "<p>In Framer's site settings, set doxel.ai as the primary domain so the framer.website address redirects to it (or disable the free subdomain). After that, <code>curl -sI https://doxel.framer.website/</code> should answer with a redirect to doxel.ai.</p>"
+ }
+}

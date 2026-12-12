@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Two links on Bidblox&#x27;s site return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic bid package with spec sections, drawing notes and two addenda, the correct scope items per trade, and a scorer that lists every missed and extra item per release and the bid gaps each release would let through.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bidblox</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bidblox</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Scope extraction test set · sample for Bidblox</div>
+  <h1>Your home page's <em>Case Study</em> link and the signup's <em>Terms of Service</em> link both 404.</h1>
+  <p class="lede">bidblox.ai links “Case Study” to <code>case-study.html</code> and the /try page links “Terms of Service” to <code>/terms</code>; both return 404. Below it is the scope extraction test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an extractor release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Two links to pages that aren't there.</h2>
+  <div><p>On 13 Dec 2026 I followed every link on the home page and /try. The home page's “Case Study” link goes to <code>https://www.bidblox.ai/case-study.html</code>, which returns 404. On /try, where people sign up, “Terms of Service” goes to <code>/terms</code>, which also returns 404, so a careful buyer can't read the terms before signing up.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Goes to</th><th>Result</th></tr><tr><td>/</td><td>Case Study</td><td>/case-study.html</td><td><span class="pill bad">404</span></td></tr><tr><td>/try</td><td>Terms of Service</td><td>/terms</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w "%{http_code}\n" https://www.bidblox.ai/case-study.html     <span class="c"># 404</span>
+curl -s -o /dev/null -w "%{http_code}\n" https://www.bidblox.ai/terms               <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Publish the two pages, or relink them.</h2>
+  <div><p>If the case study and terms exist under other paths, point the links there; if not, publish a terms page before the next signup push. The site uses <code>.html</code> paths for some pages and clean paths for others, so a quick check that every internal link answers 200 is worth adding to the deploy.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which scope items does each release miss, and what does that hide in the bids?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Then compare sub bids side-by-side to catch gaps before they become change orders.” That comparison can only find a gap if the scope list it checks against is complete. This miniature is a synthetic clinic fit-out: four spec sections, three drawing sheets and two addenda, with the usual traps. Items sit only on a drawing note, a plumbing section hands painting and core drilling to other trades, an addendum adds a Level 5 finish and another deletes the epoxy coating, and the fire alarm is marked not in contract. The correct scope, 19 items across five trades, is computed by reading the documents in order and applying the addenda. Pick a release to see its missed and extra items with the reason for each, or paste your own JSON. The last card levels three drywall sub bids: extractor v1 would flag 1 of the 3 bid gaps, v2 would flag 2.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Read the bid package (spec sections, drawing notes, addenda)</summary><div id="bb-docs" style="margin-top:10px"></div></details><details style="margin-bottom:12px"><summary>See the correct scope per trade</summary><div id="bb-gold" style="margin-top:10px"></div></details><div class="tabs" id="bb-tabs"></div><div class="label">Release output being scored: scope item text per trade (edit it, or paste your own)</div><textarea id="bb-ta" spellcheck="false" style="min-height:180px"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="bb-go">Score this release</button><span class="note" id="bb-msg"></span></div><div id="bb-out" style="margin-top:14px"></div><div class="card" id="bb-level" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The project, documents, firms and prices are invented, and the package is a few dozen lines rather than hundreds of spec pages and sheets. Items are matched by key phrases, so a real version needs a fuzzier matcher, quantities and units, and alternates and allowances. The paid version would build the test set from public bid packages for a range of project types, score each release per trade and per document type (spec, drawing, addendum), and run it before any bid is levelled.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bidblox%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bidblox">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bidblox. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bidblox.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

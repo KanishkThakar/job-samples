@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tenyks&#x27;s Try for Free button points to a host with no address · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Tenyks: twelve synthetic store clips labelled every 2 seconds, queue and unstaffed-counter events computed from the labels, and a script that scores two model releases on counts and alerts per condition.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Tenyks</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Tenyks</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Camera alert test set · sample for Tenyks</div>
+  <h1>“Try for Free” on your product page goes to <em>a host with no address</em>.</h1>
+  <p class="lede">The button links to <code>sandbox.tenyks.ai</code>, which returns no DNS address, and two “Read All” links on /enterprise-search return 404. Below it is the camera alert test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A sign-up button and two cards that dead-end.</h2>
+  <div><p>On 13 Dec 2026, the “Try for Free” button on tenyks.ai/product linked to <code>https://sandbox.tenyks.ai/</code>. Public DNS answers that name with no address record, and a request to it fails to connect. On /enterprise-search, two “Read All” cards link to a case study and a news post that both return 404. The home page also has a link to <code>/old-home-2</code>, which returns 404.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Goes to</th><th>Result</th></tr><tr><td>/product</td><td>Try for Free</td><td>https://sandbox.tenyks.ai/</td><td><span class="pill bad">no DNS address</span></td></tr><tr><td>/enterprise-search</td><td>Read All</td><td>/case-study/recycleye-enhances-its-mlops-with-tenyks</td><td><span class="pill bad">404</span></td></tr><tr><td>/enterprise-search</td><td>Read All</td><td>/news/tenyks-selected-in-forbes-under-30-technology-class-of-2023</td><td><span class="pill bad">404</span></td></tr><tr><td>/</td><td>(image link)</td><td>/old-home-2</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig +short sandbox.tenyks.ai     <span class="c"># nothing</span>
+curl -s -o /dev/null -w "%{http_code}\n" https://www.tenyks.ai/old-home-2     <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the button at the live sign-up, and relink the cards.</h2>
+  <div><p>Change “Try for Free” to the current sign-up or demo page (or restore the sandbox host's DNS record if it should still exist). Point the two cards at the current case study and news URLs, and remove the <code>/old-home-2</code> link. The site looks like Webflow, where a site-wide link check before publishing would catch these.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which conditions break the alerts?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Unlock actionable insights from surveillance camera feeds - optimize staffing, reduce wait times, and elevate customer experience with real-time, intelligent visual monitoring.” A queue or staffing alert from a store camera is only useful if it holds up at night, with glare or a crowded counter. In this miniature each clip is day, night or glare, a front or high camera, and quiet or busy. Four clips have a stretch with nobody at the counter. A queue alert fires when the count stays at or above the threshold for 20 s, and an unstaffed alert when staff stays at zero for 30 s. At a threshold of 6, Model v1 catches 1 of 7 queue alerts because missed people at night and in crowds break the run, and its glare misses fire an unstaffed alert 26 s early. Model v2 catches 5 of 7 and every unstaffed alert, but it double counts on high cameras: one busy clip gets a second, false queue alert and another fires 12 s early. Move the threshold or pick a clip to see the counts behind each alert.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:180px">Queue alert at <b id="ty-thr-v"></b> people or more<input id="ty-thr" type="range" min="4" max="8" step="1" value="6" style="width:100%"></label></div><div class="grid2" id="ty-sum"></div><div class="label" style="margin-top:16px">By condition (count error is the mean absolute error in queue length per frame)</div><div class="tablewrap" id="ty-cond"></div><div class="note" style="margin-top:6px">An alert counts as caught when the release fires the same type within 10 s of the gold time. One that fires earlier or later counts as a miss and a false alert.</div><div class="card" style="margin-top:16px"><div class="row" style="gap:12px;margin-bottom:8px"><label class="small" style="flex:2;min-width:220px">Clip <select id="ty-clip"></select></label><label class="small" style="flex:1;min-width:180px">Release <select id="ty-rel"></select></label></div><div id="ty-chart"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> There is no video here: the clips are generated label tracks, and each release is a simple error model (missed people by condition, double counts on high cameras) rather than a detector. A real version would use short clips from your own camera types with frame labels from annotators, score the actual model output per release, and add conditions such as reflections, partial occlusion by fixtures and camera shake.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Tenyks%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tenyks">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Tenyks. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Tenyks.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

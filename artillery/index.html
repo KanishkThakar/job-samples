@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A check set for tests written by coding agents · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A tiny synthetic shop app with six planted regressions, two synthetic agent-written test suites, and a script that shows which tests catch each fault and which pass while checking nothing.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Artillery</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Artillery</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent-written test check set · sample for Artillery</div>
+  <h1>A test that passes on a broken checkout <em>is worse than no test</em>.</h1>
+  <p class="lede">A tiny shop app runs in this page with six planted regressions, from a broken checkout step to a slow search endpoint. Two synthetic agent-written suites, in a Playwright-like style plus a small load test, run against the clean app and every faulty copy, and the page shows which test catches which fault.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the agent-written tests</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on artillery.io.</h2>
+  <p>Before building the tool, I looked at artillery.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.artillery.io/, title “Artillery · Full-stack performance &amp; reliability testing”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent-written tests actually catch a planted fault?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Incrementally adoptable, and built to work with coding agents.” Once an agent writes the tests, the question is which of them would fail if the app broke. This miniature runs a tiny synthetic shop in the page with six planted faults, one at a time, and runs two synthetic agent-written suites against the clean app and every faulty copy. A test counts as catching a fault only if it passes on the clean app and fails on the faulty one. Run 1 has six tests and catches 1 fault: four of its tests pass whatever breaks, and one fails on the clean app because its expected total leaves out tax. Run 2 catches 5 of 6, but its load test allows a 2,000 ms p95, and the slow search endpoint only moves p95 from 207 to 819 ms. Open any test to read the code that runs, and move the budget slider: anywhere from 250 to 800 ms catches the slow endpoint, and 200 ms fails on the clean app.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The six planted faults</summary><div id="at-faultlist" style="margin-top:8px"></div></details><div class="row" style="justify-content:space-between;gap:14px"><div class="tabs" id="at-tabs"></div><label class="small" style="min-width:240px">T10 p95 budget: <b id="at-budget-v"></b> ms<input id="at-budget" type="range" min="150" max="2000" step="50" value="2000" style="width:100%"></label></div><div class="grid3" id="at-stats"></div><div class="label" style="margin-top:14px">Each test against the clean app and each faulty copy (open a test to read its code)</div><div id="at-matrix"></div><div class="grid2" style="margin-top:14px"><div id="at-faults"></div><div class="card" id="at-lat"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The app, faults and tests are synthetic and run in a small simulated page API, not in a real browser or against real HTTP endpoints, and latency comes from a seeded model. Faults are planted one at a time, so tests that only catch a combination are not measured. The paid version would plant faults in a few real sample apps, have coding agents write the Playwright and load tests from the same prompts your users give them, run everything in CI, and report the fault catch rate and the tests that check nothing for every agent or prompt change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Artillery%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/artillery">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Artillery. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Artillery.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

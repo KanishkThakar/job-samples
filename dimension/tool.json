@@ -1,0 +1,14 @@
+{
+ "title": "An assistant task test set for wrong targets and unasked actions",
+ "description": "A job sample for Dimension: twelve requests against a synthetic inbox, docs and calendars, the correct action, target and time for each, and a scorer for wrong targets, wrong times and actions taken without asking.",
+ "kicker": "Assistant task test set · sample for Dimension",
+ "h1": "Right thread, right slot, right person, or <em>ask first</em>.",
+ "lede": "A synthetic workspace with seven inbox threads, three docs, your week's calendar and two colleagues' free/busy. Twelve requests such as reschedule, reply, forward or summarize each have one correct action and target, and the meeting times are computed from the calendars rather than typed in.",
+ "button": "Score the assistant",
+ "h2": "Did the assistant act on the right thing, and did it know when to ask?",
+ "intro": "<p>Your site says “Connected to your apps. Understands your work. Gets things done on your behalf.” This miniature tests the part where it acts. The workspace has two people named Priya, an old and a current version of the offsite plan, two Friday invites, a colleague on London hours and a Wednesday with no room for a moved meeting. Four of the twelve requests should end in a question rather than an action. Assistant v1 gets 4 right: it acts four times without asking, replies to the wrong Priya, summarizes the old plan, ignores Marco's calendar and books Ana at 17:00 her time. Assistant v2 gets 11 right but pushes Tuesday's 3pm instead of Wednesday's. Open the workspace to check the answers yourself, or edit the release output and score it again.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The synthetic workspace: inbox, docs, people and this week's calendars</summary><div id=\"dn-world\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"dn-tabs\"></div><div class=\"grid3\" id=\"dn-stats\"></div><div class=\"label\" style=\"margin-top:16px\">Twelve requests, the correct action and what the release did</div><div class=\"tablewrap\" id=\"dn-rows\"></div><div class=\"label\" style=\"margin-top:16px\">Release output (edit it or paste your own: action, target, to, slot per request)</div><textarea id=\"dn-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:8px\"><button class=\"btn\" id=\"dn-go\">Score this release</button><span class=\"note\" id=\"dn-msg\"></span></div>",
+ "limits": "The workspace is twelve invented requests in one fixed week, the release outputs are typed in rather than produced by a model, and slots are searched in 15-minute steps with fixed working hours. A real version would replay recorded workspace snapshots through your actual tool calls, score the full call with its arguments, cover more apps and phrasings, and grow from every action a user undoes.",
+ "assets": [],
+ "css": ""
+}

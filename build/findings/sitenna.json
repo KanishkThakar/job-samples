@@ -1,0 +1,56 @@
+{
+ "title": "Seven links on Sitenna's solution pages point to a local dev host",
+ "h1": "Seven buttons on your solution pages link to <em>sitenna-local.local</em>.",
+ "lede": "Buttons such as “Optimise Leasing Operations” and “Get in touch” point to <code>http://sitenna-local.local/…</code>, a development address that only exists on someone's machine, so visitors get “site can't be reached”. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Links copied from a local build.",
+  "body": "<p>On 13 Dec 2026 I fetched the four <code>/solution/</code> pages on sitenna.com. Seven links on them use the host <code>sitenna-local.local</code>, which has no public DNS record, so every one of them fails for a visitor. They look like links written while the site ran on a local WordPress install, before it moved to sitenna.com.</p>",
+  "heads": [
+   "Page",
+   "Button",
+   "Goes to"
+  ],
+  "rows": [
+   [
+    "/solution/asset-management/",
+    "View Asset Management Platform",
+    "sitenna-local.local/product/asset-management/"
+   ],
+   [
+    "/solution/commercial-operations/",
+    "Optimise Leasing Operations",
+    "sitenna-local.local/product/leasing-operations/"
+   ],
+   [
+    "/solution/commercial-operations/",
+    "Promote Sites with Asset Marketing",
+    "sitenna-local.local/product/site-marketing/"
+   ],
+   [
+    "/solution/commercial-operations/",
+    "Get in touch",
+    "sitenna-local.local/contact/"
+   ],
+   [
+    "/solution/construction-management/",
+    "See How Project Management Works",
+    "sitenna-local.local/product/project-execution/"
+   ],
+   [
+    "/solution/planning-and-development/",
+    "Explore Site Acquisition Tools",
+    "sitenna-local.local/product/site-acquisition/"
+   ],
+   [
+    "/solution/planning-and-development/",
+    "Manage Permissions with Site Control",
+    "sitenna-local.local/product/site-control/"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://sitenna.com/solution/commercial-operations/ | grep -o 'http://sitenna-local.local[^\"]*'\ndig +short sitenna-local.local     <span class=\"c\"># nothing</span></pre>"
+ },
+ "fix": {
+  "h2": "Search and replace the host.",
+  "body": "<p>Replace <code>http://sitenna-local.local</code> with <code>https://sitenna.com</code> in the page content (in WordPress, a search-replace across the database, or editing the seven buttons by hand). Then check that the target pages exist, for example <code>/product/site-control/</code>, since some may have been renamed since the local build.</p>"
+ }
+}

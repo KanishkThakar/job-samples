@@ -1,0 +1,32 @@
+{
+ "title": "Koala's Upgrade to Koala Pro link has two URLs glued together",
+ "h1": "The <em>Upgrade to Koala Pro</em> link on your price-change notice doesn't open.",
+ "lede": "On teachwithkoala.com/price-change-notice, the link is <code>https://www.teachwithkoala.comhttps://marketplace.teachwithkoala.com/profile/upgrade-plan</code>: two URLs joined, which no browser can open. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A link field that got a full URL appended to the site address.",
+  "body": "<p>On 13 Dec 2026, the “Upgrade to Koala Pro” link on the price-change notice had the href shown above. The host it names, <code>www.teachwithkoala.comhttps</code>, does not exist, so the click fails. This is the call to action on the page that explains a price change, which is where an upgrade link matters most.</p>",
+  "heads": [
+   "Checked 13 Dec 2026",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Link text",
+    "Upgrade to Koala Pro"
+   ],
+   [
+    "href",
+    "<span class=\"pill bad\">https://www.teachwithkoala.comhttps://marketplace…/profile/upgrade-plan</span>"
+   ],
+   [
+    "Intended target",
+    "https://marketplace.teachwithkoala.com/profile/upgrade-plan"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.teachwithkoala.com/price-change-notice | grep -o 'teachwithkoala.comhttps[^\"]*'</pre>"
+ },
+ "fix": {
+  "h2": "Use the marketplace URL on its own.",
+  "body": "<p>Set the link to <code>https://marketplace.teachwithkoala.com/profile/upgrade-plan</code>. The doubled form usually comes from a link field that prepends the site's base URL to whatever is typed in; entering an absolute URL in a field meant for paths causes it.</p>"
+ }
+}

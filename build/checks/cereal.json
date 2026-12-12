@@ -1,0 +1,30 @@
+{
+ "domain": "cereal.parts",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.cereal.parts/, title “cereal - From scattered supplier coordination to real-time visibility”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "6 of 6 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "16 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

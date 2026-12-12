@@ -1,0 +1,32 @@
+{
+ "title": "Every URL in Cenara's sitemap redirects",
+ "h1": "All 20 URLs in your sitemap answer with a <em>temporary redirect</em>.",
+ "lede": "The sitemap and canonical use cenara.ai, and each of those URLs answers 307 to www.cenara.ai. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The sitemap and canonical name the host that redirects.",
+  "body": "<p>On 13 Dec 2026, all 20 URLs in the sitemap were on the apex domain, and the apex answers <b>307</b> (a temporary redirect) to www. The home page's canonical says <code>https://cenara.ai</code>, which also 307s. Search consoles report sitemap URLs that redirect as “Page with redirect”.</p>",
+  "heads": [
+   "Checked 13 Dec 2026",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Sitemap URLs on the apex",
+    "20 of 20"
+   ],
+   [
+    "Each apex URL",
+    "<span class=\"pill bad\">307 → www</span>"
+   ],
+   [
+    "Canonical",
+    "https://cenara.ai (307)"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w \"%{http_code} %{redirect_url}\\n\" https://cenara.ai/product     <span class=\"c\"># 307 https://www.cenara.ai/product</span></pre>"
+ },
+ "fix": {
+  "h2": "Pick one host and use it everywhere.",
+  "body": "<p>The site is on Vercel. Set the base URL for the sitemap and canonical to <code>https://www.cenara.ai</code>, or make the apex primary, and use a permanent (308) redirect for the other host.</p>"
+ }
+}

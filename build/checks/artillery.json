@@ -1,0 +1,30 @@
+{
+ "domain": "artillery.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.artillery.io/, title “Artillery · Full-stack performance &amp; reliability testing”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "25 of 25 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "21 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

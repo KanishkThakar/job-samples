@@ -1,0 +1,16 @@
+{
+ "title": "A website agent test set for pricing, security and routing",
+ "description": "Thirteen synthetic visitor questions on pricing, security and integrations, the correct answer source, fact and route for each, and a scorer for every agent release.",
+ "kicker": "Website agent test set · sample for Storylane",
+ "h1": "A website agent that quotes the wrong price <em>loses the deal it was meant to start</em>.",
+ "lede": "Thirteen synthetic visitor questions on pricing, security and integrations, each with the visitor's company size, role and email domain. A reference policy works out the answer source, the fact the reply must contain and whether to book a meeting or route elsewhere, and every agent release is scored on answers and routing.",
+ "button": "Score an agent release",
+ "h2": "Does the agent answer from the right source and route the visitor correctly?",
+ "intro": "<p>Your site says Storylane helps teams build “conversational website agents”. An agent like that has two jobs on every question: answer from the right source, and decide whether this visitor gets a meeting. This miniature gives a synthetic product a five-entry knowledge base and a simple routing rule, then asks thirteen questions: prices that need the annual discount or an add-on worked out, a seat count that tips into a custom quote, SAML on the wrong plan, a SOC 2 report request, an integration that is not in the knowledge base, an existing customer with a broken embed, two competitors and two small teams. The correct source, fact and route for each are computed by the reference policy, with the working shown under each case. Release 1 passes 7 of 13. Release 2 passes 11: it fixes five cases but now says SAML is on Growth, and it still books a meeting for a freelancer. Edit a reply or paste your own release to score it.</p>",
+ "html": "<div class=\"card\" id=\"sl-kb\" style=\"margin-bottom:14px\"></div><div id=\"sl-scorer\"></div>",
+ "limits": "The product, prices, integrations, firms and domains are invented, and the routing rule is one line where a real one uses enrichment data and territory. Answers are checked for one required fact, so a reply that contains the fact but also says something false would still pass. The paid version would build a few hundred questions from real visitor logs, check each reply against every claim it makes, and score every release on answers, routing and handoffs before it goes live.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

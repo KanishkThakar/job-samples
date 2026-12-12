@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An activity data test set that scores quantity, unit and period · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Unravel Carbon: synthetic utility bills, fuel invoices and freight records, scanned and digital, the correct quantity, unit and period for each, and a scorer that grades a data collection agent per field and names unit errors.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.uc-scan{background:#f4f2ea;border-style:dashed}.uc-scan .mono{letter-spacing:.02em}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Unravel Carbon</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Unravel Carbon</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Activity data test set · sample for Unravel Carbon</div>
+  <h1>A misread unit on one bill <em>carries straight into the disclosure</em>.</h1>
+  <p class="lede">Ten synthetic source documents with the correct quantity, unit and activity period for each. Every release is converted to one unit per kind of activity, scored per field, and any quantity off by a known conversion factor is named as a unit error.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on unravelcarbon.com.</h2>
+  <p>Before building the tool, I looked at unravelcarbon.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.unravelcarbon.com/, title “Unravel Carbon | The AI platform for business sustainability”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>211 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>33 of 33 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which numbers came out in the wrong unit?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Unravel Carbon combines AI agents with an enterprise sustainability management platform to help organisations build enduring businesses.” An emissions figure built from a misread utility bill or the wrong unit carries straight into a disclosure. This miniature has ten invented documents: electricity bills in kWh and MWh, one with a kVA demand line next to the energy line, gas in GJ and as two meter readings in m3, a diesel invoice with two deliveries, a US fuel ticket in gallons, and freight in tonnes and km or in short tons and miles. A reported quantity is converted with exact factors before it is compared, so 38,600 kWh and 38.6 MWh both count as right. Collection agent v1 gets 3 of 10 documents fully right with 5 unit errors, among them MWh read as kWh (off by 1,000) and gallons read as litres. Agent v2 gets 7 of 10 with one unit error left, ton-miles reported as tonne-km, and it now takes the diesel period from the invoice date. Paste your own agent's output to score it.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The ten source documents</summary><div id="uc-docs" style="margin-top:10px"></div></details><div class="tabs" id="uc-tabs"></div><div class="label">Release output being scored: quantity, unit, period_start, period_end per document (edit it, or paste your own)</div><textarea id="uc-ta" spellcheck="false" style="min-height:130px"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="uc-go">Score this release</button><span class="note" id="uc-msg"></span></div><div id="uc-out"></div><div class="note" style="margin-top:8px">Units understood: kWh, MWh, MJ, GJ, m3, L, US gal, tkm, short ton-miles (ton-mi), and kVA or kW as demand. Quantities count as right within 0.5% after conversion. A unit error is a unit of the wrong kind, or a quantity off by one of the known factors: 1,000, 277.78 (GJ to kWh), 3.785 (US gallon to litre) or 1.46 (short ton-mile to tonne-km).</div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The ten documents are invented and already turned into text, so scanning only changes the layout and date style, not OCR quality. Gas in m3 is kept in m3 because the energy content depends on the supply. A real version would use your own customers' bill and invoice formats including real scans, cover more activity types and estimated reads, and track unit and period errors per supplier format and per agent release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Unravel Carbon%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/unravel-carbon">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Unravel Carbon. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Unravel Carbon.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

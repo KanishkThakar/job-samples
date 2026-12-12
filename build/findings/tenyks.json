@@ -1,0 +1,46 @@
+{
+ "title": "Tenyks's Try for Free button points to a host with no address",
+ "h1": "“Try for Free” on your product page goes to <em>a host with no address</em>.",
+ "lede": "The button links to <code>sandbox.tenyks.ai</code>, which returns no DNS address, and two “Read All” links on /enterprise-search return 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A sign-up button and two cards that dead-end.",
+  "body": "<p>On 13 Dec 2026, the “Try for Free” button on tenyks.ai/product linked to <code>https://sandbox.tenyks.ai/</code>. Public DNS answers that name with no address record, and a request to it fails to connect. On /enterprise-search, two “Read All” cards link to a case study and a news post that both return 404. The home page also has a link to <code>/old-home-2</code>, which returns 404.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/product",
+    "Try for Free",
+    "https://sandbox.tenyks.ai/",
+    "<span class=\"pill bad\">no DNS address</span>"
+   ],
+   [
+    "/enterprise-search",
+    "Read All",
+    "/case-study/recycleye-enhances-its-mlops-with-tenyks",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/enterprise-search",
+    "Read All",
+    "/news/tenyks-selected-in-forbes-under-30-technology-class-of-2023",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/",
+    "(image link)",
+    "/old-home-2",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig +short sandbox.tenyks.ai     <span class=\"c\"># nothing</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://www.tenyks.ai/old-home-2     <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point the button at the live sign-up, and relink the cards.",
+  "body": "<p>Change “Try for Free” to the current sign-up or demo page (or restore the sandbox host's DNS record if it should still exist). Point the two cards at the current case study and news URLs, and remove the <code>/old-home-2</code> link. The site looks like Webflow, where a site-wide link check before publishing would catch these.</p>"
+ }
+}

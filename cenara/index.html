@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Every URL in Cenara&#x27;s sitemap redirects · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cenara: five made-up deals with call notes, WhatsApp, Slack and email, the correct stakeholders, next step and dates for each, and a scorer that grades every release and flags facts that are not in that deal&#x27;s own sources.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cenara</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cenara</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Deal context test set · sample for Cenara</div>
+  <h1>All 20 URLs in your sitemap answer with a <em>temporary redirect</em>.</h1>
+  <p class="lede">The sitemap and canonical use cenara.ai, and each of those URLs answers 307 to www.cenara.ai. Below it is the deal context test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The sitemap and canonical name the host that redirects.</h2>
+  <div><p>On 13 Dec 2026, all 20 URLs in the sitemap were on the apex domain, and the apex answers <b>307</b> (a temporary redirect) to www. The home page's canonical says <code>https://cenara.ai</code>, which also 307s. Search consoles report sitemap URLs that redirect as “Page with redirect”.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 13 Dec 2026</th><th>Result</th></tr><tr><td>Sitemap URLs on the apex</td><td>20 of 20</td></tr><tr><td>Each apex URL</td><td><span class="pill bad">307 → www</span></td></tr><tr><td>Canonical</td><td>https://cenara.ai (307)</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://cenara.ai/product     <span class="c"># 307 https://www.cenara.ai/product</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Pick one host and use it everywhere.</h2>
+  <div><p>The site is on Vercel. Set the base URL for the sitemap and canonical to <code>https://www.cenara.ai</code>, or make the apex primary, and use a permanent (308) redirect for the other host.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which brief would a rep stop trusting?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Cenara “handles CRM housekeeping, follow-ups, meeting preps and learns from past deals”. Learning from past deals is also how a fact from one deal ends up in another deal's brief. This miniature has five invented deals with the traps that cause it: a decision date that exists only as the rep's guess in internal Slack, a contact who has left, a meeting moved a week later in a reply, two contacts called Daniel at different firms, and a start date that is not a decision date. The scorer checks four fields per deal (20 in all), then scans every brief and draft for dates, amounts, seat counts and names and traces each one back to the sources: this buyer, our own Slack only, another deal, or nowhere. Brief v1 gets 15 of 20 fields right and has 3 flagged facts. Brief v2 gets 19 of 20 and fixes those three, but copies the 40-seat pilot from Kestrel into the Orvane draft, reads Marlow's 1 Feb start date as its decision date and invents a 15 Jan signing date. Edit the JSON or paste your own release to score it.</p></div>
+  <div class="tool"><details style="margin-bottom:14px"><summary>The five deals and their 17 messages</summary><div id="cn-src" style="margin-top:10px"></div></details><div class="tabs" id="cn-tabs"></div><div class="label">Deal briefs being scored, keyed by deal id (edit them, or paste your own)</div><textarea id="cn-json" spellcheck="false"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="cn-go">Score this release</button><span class="note" id="cn-msg"></span></div><div id="cn-stats"></div><div class="label" style="margin-top:16px">Each deal, expected against the brief</div><div id="cn-deals"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The deals, people and messages are invented and there are only five of them, already as clean text. The fact scan finds dates, dollar amounts, seat and agent counts and known contact names by pattern, so a made-up person who is not in any deal, or a paraphrased commitment, would slip past it. A real version would run on your own CRM, call transcripts and chat exports, link each claim in a brief to the message it came from, and track invented and cross-deal facts per release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cenara%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cenara">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cenara. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cenara.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

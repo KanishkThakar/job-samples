@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A supplier email test set scored on order links, fields and risks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for cereal: synthetic supplier threads with moved dates, partial shipments, revised drawings and mismatched lines, the correct PO line and current values for each, and a scorer that grades every release on fields and on risk flags.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for cereal</b> · by Kanishk Thakar</span><span>Not made by or affiliated with cereal</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Supplier email test set · sample for cereal</div>
+  <h1>The current ship date is in the newest information, <em>not always the newest email</em>.</h1>
+  <p class="lede">Nine synthetic cases from eight supplier threads against nine open PO lines. Each has the correct PO line, ship date, open quantity, revision, price and risks, computed from the messages, and every release is scored on all of them.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cereal.parts.</h2>
+  <p>Before building the tool, I looked at cereal.parts the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.cereal.parts/, title “cereal - From scattered supplier coordination to real-time visibility”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which slips would a release have hidden?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “cereal’s AI turns those emails into structured, traceable work.” A delivery date taken from the older of two revision emails can hide a slip until the parts are late. This miniature has eight invented supplier threads and nine open PO lines. The traps are a newer date shown above an older confirmation, 70 of 120 shipped with the balance later, one part on two PO lines told apart only by revision, a switch to a newer drawing, a short quantity mentioned in brackets, a price change, a date pulled in, and a colleague's forward of a superseded promise. The correct values come from one rule: for each field, the fact with the latest information date wins. Risks follow from those values against the PO. Extractor v1 gets 3 of 9 cases fully right and catches 2 of 7 expected risks. Extractor v2 gets 7 of 9 and catches 6 of 7, but it still trusts the forward and now calls an earlier date a slip. Edit a release or paste your own output to score it.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The open PO lines the threads refer to</summary><div id="ce-pos" style="margin-top:10px"></div></details><div id="ce-scorer"></div><div class="card" style="margin-top:16px"><div class="label">Risk flags by type, both releases</div><div id="ce-risks"></div><div class="note" style="margin-top:8px">A risk is expected when the current value differs from the PO: a later date, a shipped quantity with a balance, another revision, another quantity or another price. A pull-in is a change but not a slip.</div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The threads, suppliers and PO lines are invented and already in plain text, nine cases in all. The gold rule assumes every fact carries a clear information date. A real version would run on your own threads with attachments, PDFs of drawings and portal notices, include threads that change several lines at once or never name the PO, and track field and risk errors by supplier and by release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=cereal%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cereal">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for cereal. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with cereal.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

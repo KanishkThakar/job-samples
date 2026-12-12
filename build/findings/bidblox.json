@@ -1,0 +1,34 @@
+{
+ "title": "Two links on Bidblox's site return 404",
+ "h1": "Your home page's <em>Case Study</em> link and the signup's <em>Terms of Service</em> link both 404.",
+ "lede": "bidblox.ai links “Case Study” to <code>case-study.html</code> and the /try page links “Terms of Service” to <code>/terms</code>; both return 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two links to pages that aren't there.",
+  "body": "<p>On 13 Dec 2026 I followed every link on the home page and /try. The home page's “Case Study” link goes to <code>https://www.bidblox.ai/case-study.html</code>, which returns 404. On /try, where people sign up, “Terms of Service” goes to <code>/terms</code>, which also returns 404, so a careful buyer can't read the terms before signing up.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/",
+    "Case Study",
+    "/case-study.html",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/try",
+    "Terms of Service",
+    "/terms",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://www.bidblox.ai/case-study.html     <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://www.bidblox.ai/terms               <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Publish the two pages, or relink them.",
+  "body": "<p>If the case study and terms exist under other paths, point the links there; if not, publish a terms page before the next signup push. The site uses <code>.html</code> paths for some pages and clean paths for others, so a quick check that every internal link answers 200 is worth adding to the deploy.</p>"
+ }
+}

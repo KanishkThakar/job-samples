@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OneSchema&#x27;s Changelog link and LinkedIn icons are broken · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for OneSchema: two sample CSV exports with duplicate accounts, broken lookups, mixed date formats and picklist mismatches, the correct value or review flag for every cell, and a scorer that grades each release on wrong fixes and missed failures.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for OneSchema</b> · by Kanishk Thakar</span><span>Not made by or affiliated with OneSchema</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Migration test set · sample for OneSchema</div>
+  <h1>Your home page's <em>Changelog</em> link returns 404.</h1>
+  <p class="lede">The home page links “Changelog” to <code>/changelog-retired</code> (404), and the LinkedIn icon on the comparison pages links to <code>#https://www.linkedin.com/…</code>, which goes nowhere. Below it is the migration test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A retired changelog and a LinkedIn link turned into an anchor.</h2>
+  <div><p>On 13 Dec 2026: the “Changelog” link on oneschema.co goes to <code>/changelog-retired</code>, which returns 404. On /oneschema-vs-competitors and the Dromo and Osmos comparison pages, the LinkedIn icon's href starts with <code>#</code> followed by the LinkedIn URL, so clicking it only changes the page's hash. The vs-competitors page also links to <code>/pipelines</code> and to a docs page, <code>docs.oneschema.co/reference/getting-started-with-your-api-1</code>, both 404.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Goes to</th><th>Result</th></tr><tr><td>/</td><td>Changelog</td><td>/changelog-retired</td><td><span class="pill bad">404</span></td></tr><tr><td>/oneschema-vs-competitors (and Dromo, Osmos)</td><td>LinkedIn icon</td><td>#https://www.linkedin.com/company/oneschema/…</td><td><span class="pill bad">goes nowhere</span></td></tr><tr><td>/oneschema-vs-competitors</td><td>link</td><td>/pipelines</td><td><span class="pill bad">404</span></td></tr><tr><td>/oneschema-vs-competitors</td><td>link</td><td>docs …/getting-started-with-your-api-1</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w "%{http_code}\n" https://www.oneschema.co/changelog-retired     <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Relink the changelog and drop the leading #.</h2>
+  <div><p>Point “Changelog” at the current changelog, remove the <code>#</code> before the LinkedIn URL in the comparison template, and update the two links on the vs-competitors page.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which rows would land on the wrong customer?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Map custom objects, resolve lookups, and turn failed rows into fixes you can review.” The dangerous fix is the one that looks fine: a lookup resolved to the wrong account. This miniature has an accounts export and an opportunities export with two true duplicate pairs, one same-domain pair that is a different legal entity, a name that matches accounts in Pune and Chennai, a legacy id that does not exist, UK, US and unknown date formats, an impossible date and stage values that are not in the mapping table. The reference fixer applies the written rules shown above the table: of 58 cells, 15 need a fix and 6 must go to review. Mapper v1 gets 49 right, with 4 wrong fixes (1 on the customer), 4 missed failures and 1 needless review. Mapper v2 gets 53 right and misses nothing, but merges the Canadian entity into its parent and guesses the broken lookup, so 3 of its 5 wrong fixes attach records to the wrong customer. Pick “Paste my own” to start from the raw values, or edit any release.</p></div>
+  <div class="tool"><details style="margin-bottom:14px"><summary>The rules the reference fixer applies</summary><div id="os-rules" style="margin-top:10px"></div></details><div class="tabs" id="os-tabs"></div><div class="label">Release output: the surviving account for each account id, and account, close_date and stage for each opportunity (a value or REVIEW)</div><textarea id="os-json" spellcheck="false"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="os-go">Score this release</button><span class="note" id="os-msg"></span></div><div id="os-stats"></div><div class="card" style="margin-top:14px"><div class="label">Every cell this release gets wrong</div><div id="os-list"></div></div><div class="label" style="margin-top:16px">Accounts.csv</div><div id="os-acc"></div><div class="label" style="margin-top:16px">Opportunities.csv (source value, then what the release wrote)</div><div id="os-opp"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The exports are invented and tiny, with two objects and three mapped fields, and the reference fixer encodes one reasonable set of rules (for example, a month-first export holding 31/12/2026 goes to review rather than being fixed). A real version would run on your own sample exports and custom objects, load the target org's picklists and record ids, and keep the expected fix for every planted failure so each release is compared cell by cell.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=OneSchema%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/oneschema">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for OneSchema. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with OneSchema.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

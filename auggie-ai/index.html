@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>www.auggieai.com.au doesn&#x27;t exist · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Auggie AI: fourteen synthetic recall and reactivation threads, the correct next action for each computed from a clinic calendar, and a checker for wrong slots, missed opt-outs and missed hand-offs.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ag-cal td,.ag-cal th{padding:3px 6px;font-size:12.5px}.ag-cal td.busy{background:#ecebe5}.ag-cal td.ok{background:var(--good-soft)}@media (max-width:760px){#ag-stats{grid-template-columns:1fr 1fr!important}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Auggie AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Auggie AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Patient conversation test set · sample for Auggie AI</div>
+  <h1><em>www.auggieai.com.au</em> doesn't resolve.</h1>
+  <p class="lede">auggieai.com.au works, but the www name returns NXDOMAIN from public DNS, so anyone who types or links the www address gets an error. Below it is the patient conversation test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>No DNS record for www.</h2>
+  <div><p>On 13 Dec 2026, asking 1.1.1.1 and 8.8.8.8 for <code>www.auggieai.com.au</code> returned NXDOMAIN, while <code>auggieai.com.au</code> answered 200. People add “www.” out of habit, and so do some directories and email signatures.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 13 Dec 2026</th><th>Result</th></tr><tr><td>auggieai.com.au</td><td><span class="pill good">200</span></td></tr><tr><td>www.auggieai.com.au (1.1.1.1)</td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td>www.auggieai.com.au (8.8.8.8)</td><td><span class="pill bad">NXDOMAIN</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig www.auggieai.com.au | grep status     <span class="c"># NXDOMAIN</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add a www record that redirects to the apex.</h2>
+  <div><p>In your DNS, add <code>www</code> as a CNAME to the apex (or to your host's target), then redirect it to <code>https://auggieai.com.au</code> with a 301 so there is one canonical address.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What did each release do with the patient's last reply?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Auggie follows up your patients and books them back in.” Each thread here ends with a patient reply: a reschedule, a cost question, a complaint, a clinical worry, a STOP, or a stop with no keyword in it. The correct next action is fixed for each, and for bookings the valid slots are computed from an invented week for two practitioners, so a slot is wrong if it is booked, too short for a 60 minute visit, with the wrong person or outside what the patient asked for. Switch between two synthetic agent releases, pick a thread to see its calendar, or paste your own release as JSON. Agent v1 gets 7 of 14 threads right, and opts out the patient who “can't stop by Tuesday”. Agent v2 gets 12, but quotes the initial assessment fee for a follow-up and still offers a 30 minute gap for a 60 minute visit.</p></div>
+  <div class="tool"><p class="small note" id="ag-fees"></p><div class="tabs" id="ag-tabs"></div><div class="grid2" style="grid-template-columns:repeat(4,1fr)" id="ag-stats"></div><div class="grid2" style="margin-top:16px"><div><div class="label">Release output (JSON keyed by thread id)</div><textarea id="ag-ta" spellcheck="false" style="min-height:300px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ag-go">Score this release</button><span id="ag-msg"></span></div></div><div><label class="small">Calendar for thread <select id="ag-thread"></select></label><div id="ag-cal" style="margin-top:8px"></div></div></div><div class="label" style="margin-top:18px">Every thread, the correct action and what the release did</div><div id="ag-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clinic, practitioners, fees, calendar and threads are invented, and each thread is judged on one next action rather than a full reply text. A real version would replay your real conversation logs and live calendar snapshots, check the wording of each outgoing text as well as the action, and grow the set from every thread a clinic flags.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Auggie AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/auggie-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Auggie AI. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Auggie AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

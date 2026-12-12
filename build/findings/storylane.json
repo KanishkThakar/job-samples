@@ -1,0 +1,28 @@
+{
+ "title": "Two links on Storylane's customer showcase return 404",
+ "h1": "Two demos on your customer showcase link to <em>pages that no longer exist</em>.",
+ "lede": "On storylane.io/customer-showcase, the Neon One and Conveyor examples link to pages on those customers' sites that now return 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Customer pages that moved after they were featured.",
+  "body": "<p>On 13 Dec 2026 I followed every link on the customer showcase. Two answered 404. Both are on customers' own sites, so they moved or were removed after they were added to the showcase, but a prospect clicking through from your page sees a dead end.</p>",
+  "heads": [
+   "Link on /customer-showcase",
+   "Result"
+  ],
+  "rows": [
+   [
+    "neonone.com/l/neon-crm-donation-form-builder-tour/",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "conveyor.com/security-questionnaire-automation-software",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w \"%{http_code}\\n\" https://www.conveyor.com/security-questionnaire-automation-software     <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Relink to the live demos, and check the showcase on a schedule.",
+  "body": "<p>Point the two cards at the customers' current demo pages, or at the Storylane demo itself. Since the showcase depends on other companies' URLs, a weekly job that requests each outbound link and flags 404s keeps it current.</p>"
+ }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seven links on Sitenna&#x27;s solution pages point to a local dev host · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Sitenna: eight synthetic site leases and pole attachment agreements, digital and scanned, with gold parties, rent, term and renewal dates computed from each lease&#x27;s terms, and two extractor releases scored per field.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.st-doc{margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}.st-doc.scan{font-family:var(--mono);font-size:12.5px;background:#f1efe8;color:#3b3a36;transform:rotate(-.4deg)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Sitenna</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Sitenna</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Lease extraction test set · sample for Sitenna</div>
+  <h1>Seven buttons on your solution pages link to <em>sitenna-local.local</em>.</h1>
+  <p class="lede">Buttons such as “Optimise Leasing Operations” and “Get in touch” point to <code>http://sitenna-local.local/…</code>, a development address that only exists on someone's machine, so visitors get “site can't be reached”. Below it is the lease extraction test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Links copied from a local build.</h2>
+  <div><p>On 13 Dec 2026 I fetched the four <code>/solution/</code> pages on sitenna.com. Seven links on them use the host <code>sitenna-local.local</code>, which has no public DNS record, so every one of them fails for a visitor. They look like links written while the site ran on a local WordPress install, before it moved to sitenna.com.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Button</th><th>Goes to</th></tr><tr><td>/solution/asset-management/</td><td>View Asset Management Platform</td><td>sitenna-local.local/product/asset-management/</td></tr><tr><td>/solution/commercial-operations/</td><td>Optimise Leasing Operations</td><td>sitenna-local.local/product/leasing-operations/</td></tr><tr><td>/solution/commercial-operations/</td><td>Promote Sites with Asset Marketing</td><td>sitenna-local.local/product/site-marketing/</td></tr><tr><td>/solution/commercial-operations/</td><td>Get in touch</td><td>sitenna-local.local/contact/</td></tr><tr><td>/solution/construction-management/</td><td>See How Project Management Works</td><td>sitenna-local.local/product/project-execution/</td></tr><tr><td>/solution/planning-and-development/</td><td>Explore Site Acquisition Tools</td><td>sitenna-local.local/product/site-acquisition/</td></tr><tr><td>/solution/planning-and-development/</td><td>Manage Permissions with Site Control</td><td>sitenna-local.local/product/site-control/</td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://sitenna.com/solution/commercial-operations/ | grep -o 'http://sitenna-local.local[^"]*'
+dig +short sitenna-local.local     <span class="c"># nothing</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Search and replace the host.</h2>
+  <div><p>Replace <code>http://sitenna-local.local</code> with <code>https://sitenna.com</code> in the page content (in WordPress, a search-replace across the database, or editing the seven buttons by hand). Then check that the target pages exist, for example <code>/product/site-control/</code>, since some may have been renamed since the local build.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which fields does each release get wrong, and on which kind of lease?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Infrastructure asset management in one place, site selection through leasing, for telecom, energy, and utility teams.” This miniature has four ground leases (one of them assigned), two rooftop leases and two pole attachment agreements, three of them scanned with OCR errors. The traps: a commencement date set by a permit stamp rather than the signature date, an amendment that replaces the rent, rent stated per year next to a monthly installment, a per-pole fee, and a tenant that changed by assignment. Gold values are computed from each lease's terms, so one misread term shows up in every field that depends on it. Extractor v1 gets 3 of 8 leases fully right; v2 gets 6 of 8, still misses the assignment, and newly misreads a scanned rent. Open the test cases to read the documents, or paste your own extractor output.</p></div>
+  <div class="tool"><div class="label">Gold values as of 1 Dec 2026, computed from each lease's terms</div><div id="st-sum" style="margin-bottom:18px"></div><div id="st-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The leases are short invented excerpts, the scans are simulated with typed OCR errors, and escalations follow the simple rules written in each lease. A real version would run on your own leases and pole attachment agreements as PDFs, add CPI-linked escalators, holdover and termination rights, and keep every gold value tied to the page and clause it came from.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Sitenna%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sitenna">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Sitenna. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Sitenna.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

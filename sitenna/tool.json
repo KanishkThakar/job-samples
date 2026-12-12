@@ -1,0 +1,16 @@
+{
+ "title": "A lease extraction test set with computed rent and renewal dates",
+ "description": "A job sample for Sitenna: eight synthetic site leases and pole attachment agreements, digital and scanned, with gold parties, rent, term and renewal dates computed from each lease's terms, and two extractor releases scored per field.",
+ "kicker": "Lease extraction test set · sample for Sitenna",
+ "h1": "A rent or renewal date read wrong today should fail a test <em>today</em>, not at renewal.",
+ "lede": "Eight synthetic leases and pole attachment agreements with the usual traps. The correct rent, term end and notice deadline for each are computed from the lease terms as of 1 December 2026, and every release is scored field by field.",
+ "button": "Score the releases",
+ "h2": "Which fields does each release get wrong, and on which kind of lease?",
+ "intro": "<p>Your site says “Infrastructure asset management in one place, site selection through leasing, for telecom, energy, and utility teams.” This miniature has four ground leases (one of them assigned), two rooftop leases and two pole attachment agreements, three of them scanned with OCR errors. The traps: a commencement date set by a permit stamp rather than the signature date, an amendment that replaces the rent, rent stated per year next to a monthly installment, a per-pole fee, and a tenant that changed by assignment. Gold values are computed from each lease's terms, so one misread term shows up in every field that depends on it. Extractor v1 gets 3 of 8 leases fully right; v2 gets 6 of 8, still misses the assignment, and newly misreads a scanned rent. Open the test cases to read the documents, or paste your own extractor output.</p>",
+ "html": "<div class=\"label\">Gold values as of 1 Dec 2026, computed from each lease's terms</div><div id=\"st-sum\" style=\"margin-bottom:18px\"></div><div id=\"st-scorer\"></div>",
+ "limits": "The leases are short invented excerpts, the scans are simulated with typed OCR errors, and escalations follow the simple rules written in each lease. A real version would run on your own leases and pole attachment agreements as PDFs, add CPI-linked escalators, holdover and termination rights, and keep every gold value tied to the page and clause it came from.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".st-doc{margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;background:#fff}.st-doc.scan{font-family:var(--mono);font-size:12.5px;background:#f1efe8;color:#3b3a36;transform:rotate(-.4deg)}"
+}

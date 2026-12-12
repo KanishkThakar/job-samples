@@ -1,0 +1,32 @@
+{
+ "title": "www.auggieai.com.au doesn't exist",
+ "h1": "<em>www.auggieai.com.au</em> doesn't resolve.",
+ "lede": "auggieai.com.au works, but the www name returns NXDOMAIN from public DNS, so anyone who types or links the www address gets an error. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "No DNS record for www.",
+  "body": "<p>On 13 Dec 2026, asking 1.1.1.1 and 8.8.8.8 for <code>www.auggieai.com.au</code> returned NXDOMAIN, while <code>auggieai.com.au</code> answered 200. People add “www.” out of habit, and so do some directories and email signatures.</p>",
+  "heads": [
+   "Checked 13 Dec 2026",
+   "Result"
+  ],
+  "rows": [
+   [
+    "auggieai.com.au",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "www.auggieai.com.au (1.1.1.1)",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ],
+   [
+    "www.auggieai.com.au (8.8.8.8)",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig www.auggieai.com.au | grep status     <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Add a www record that redirects to the apex.",
+  "body": "<p>In your DNS, add <code>www</code> as a CNAME to the apex (or to your host's target), then redirect it to <code>https://auggieai.com.au</code> with a 301 so there is one canonical address.</p>"
+ }
+}
