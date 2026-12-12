@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A contract review test set for prices, terms and invoice mismatches · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Arrakis: five synthetic supplier contracts, eleven purchase orders with invoices and planted mismatches, the correct contract, price, terms and flags for each, and a scorer for every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Arrakis</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Arrakis</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Contract review test set · sample for Arrakis</div>
+  <h1>A price clause read wrong <em>shows up in the margin</em>, so test every release on it.</h1>
+  <p class="lede">Five invented supplier contracts with a volume tier, a 4% price adjustment clause, an expired predecessor, early-payment terms and a freight threshold. Eleven orders and invoices carry planted mismatches, a reference matcher works out what is right, and two synthetic releases are scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on arrakistechnologies.ai.</h2>
+  <p>Before building the tool, I looked at arrakistechnologies.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.arrakistechnologies.ai/, title “What runs the world, runs on this | Arrakis”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>28 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>2 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which invoices would each release pass or flag wrongly?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We turn decades of operational know-how into a sovereign intelligence layer that AI acts on, so your teams build unfair execution edge.” This miniature has five synthetic contracts and eleven purchase orders with their invoices: a clean match, a large order billed at the small-order price, an order after a price adjustment date, an order under the expired contract, extra quantity, a dropped early-payment discount, freight above and below the threshold, a different currency, a duplicate invoice and an item with no contract. For each, the expected answer is the contract that applies, its unit price and terms, the mismatches to flag and the amount overcharged. Contract agent v1 gets 7 of 11 right: it ignores the volume tier and the price adjustment, matches an old order to the newest contract and misses the duplicate, so it misses EUR 4,440 of overcharges and raises a false EUR 100. Contract agent v2 gets 9 right: it fixes the prices and contract dates, still misses the duplicate, and newly lets EUR 45 of freight through because it never checks the threshold. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The five contracts</summary><div id="ak-contracts" style="margin-top:10px"></div></details><div id="ak-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The contracts, suppliers, SKUs and prices are invented, each contract has one item, and the clauses are given here in clean structured form, so this tests matching and arithmetic, not reading scanned PDFs. A real version would start from your actual contracts, requisitions and invoices, score clause extraction separately from matching, and add index-linked prices, rebates, partial deliveries and credit notes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arrakis%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arrakis">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arrakis. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arrakis.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

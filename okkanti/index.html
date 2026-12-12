@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Okkanti&#x27;s Request more information button points to https://member · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Okkanti: three small synthetic doula practice spreadsheets of clients, visits and payments with duplicate names, missing dates and mismatched amounts, the correct outcome for every row, and a scorer for every import release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Okkanti</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Okkanti</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Practice record check set · sample for Okkanti</div>
+  <h1><em>Request more information</em> in your doula software post goes nowhere.</h1>
+  <p class="lede">The button's link is <code>https://member</code>, which isn't a real address, so the browser can't open it. Below it is the practice record check set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the imports</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>An incomplete link on a call to action.</h2>
+  <div><p>On 13 Dec 2026 I followed the links on okkanti.com. In the post “Do you need software to manage your doula practice?”, the button a reader would press after deciding they do links to <code>https://member</code>. There is no such host, so the click fails.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Post</th><th>Button</th><th>Result</th></tr><tr><td>Do you need software to manage your doula practice?</td><td>“Request more information” → https://member</td><td><span class="pill bad">no such host</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://www.okkanti.com/blog/80l405qjha7xnv8g50d26yxgo0uslw | grep -o 'href="https://member"'</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Finish the URL.</h2>
+  <div><p>Edit the button block in Squarespace and paste the full address of your contact or membership page. Searching the site's buttons for links without a dot in the host would find any others.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which rows did each import drop, merge wrongly or leave unflagged?</h2>
+  <div style="margin-bottom:16px"><p>Your site says doulas and perinatal providers “are left juggling spreadsheets, texts, and payment apps just to keep their practice moving.” This miniature has three synthetic sheets: seven client rows, six visit rows and six payment rows. They include the same client typed twice in different formats, two clients who share a name but not a birth date, a client whose surname changed, a missing birth date, a visit with no date, a copied visit row, a payment of 1,100 against a 1,200 fee, a payment with no reference and one that matches nobody. The rules for the expected outcome are listed above the scorer. Import v1 gets 11 of 19 rows right: it merges clients by name alone, so the two Bea Castells become one and the renamed client becomes two, it drops the undated visit and flags neither the missing birth date nor the short payment. Import v2 gets 17 right: it fixes the client matching and the undated visit, still misses the short payment, and newly imports the copied visit row, which bills that visit twice. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The three sheets and the reconciliation rules</summary><div id="ok-sheets" style="margin-top:10px"></div></details><div id="ok-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clients, visits and payments are invented and tiny, and the matching rules are simple ones for this demo rather than anything a practice has agreed to. A real version would run on exports from the spreadsheets, payment apps and messages a practice actually uses, cover insurance claims, packages and deposits, ask a person before any merge it is unsure of, and grow from every record a practice fixes after import.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Okkanti%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/okkanti">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Okkanti. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Okkanti.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

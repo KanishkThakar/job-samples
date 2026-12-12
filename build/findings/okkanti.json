@@ -1,0 +1,26 @@
+{
+ "title": "Okkanti's Request more information button points to https://member",
+ "h1": "<em>Request more information</em> in your doula software post goes nowhere.",
+ "lede": "The button's link is <code>https://member</code>, which isn't a real address, so the browser can't open it. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "An incomplete link on a call to action.",
+  "body": "<p>On 13 Dec 2026 I followed the links on okkanti.com. In the post “Do you need software to manage your doula practice?”, the button a reader would press after deciding they do links to <code>https://member</code>. There is no such host, so the click fails.</p>",
+  "heads": [
+   "Post",
+   "Button",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Do you need software to manage your doula practice?",
+    "“Request more information” → https://member",
+    "<span class=\"pill bad\">no such host</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.okkanti.com/blog/80l405qjha7xnv8g50d26yxgo0uslw | grep -o 'href=\"https://member\"'</pre>"
+ },
+ "fix": {
+  "h2": "Finish the URL.",
+  "body": "<p>Edit the button block in Squarespace and paste the full address of your contact or membership page. Searching the site's buttons for links without a dot in the host would find any others.</p>"
+ }
+}

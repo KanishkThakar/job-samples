@@ -1,0 +1,14 @@
+{
+ "title": "A care request test set for wrong details and missed hand-offs",
+ "description": "A job sample for Arul Health: twelve synthetic caregiver text threads asking to reschedule, appeal a bill, request records or book a ride, the correct next step and fields for each, and a scorer for every assistant release.",
+ "kicker": "Care request test set · sample for Arul Health",
+ "h1": "The right appointment, the right plan, and <em>a yes before anything is sent</em>.",
+ "lede": "Twelve invented text threads from a daughter handling her mother's care: a moved appointment, a weekday that does not match the date, a bill from before a plan change, a ride from a temporary address and a symptom mentioned in passing. A small rule set works out what should happen next and which details should be sent, and two synthetic assistant releases are scored against it.",
+ "button": "Score the releases",
+ "h2": "Which threads would put a wrong detail on the family?",
+ "intro": "<p>Your site says “Appointments, financial aid, records, rides, paperwork, Arul handles the details of getting care, so you and your family can focus on what matters.” This miniature has one invented family profile (two insurance plans, a temporary address, four appointments, three denied bills, records releases on file) and twelve threads. For each, the expected answer gives the request type, the next step (send, confirm first, ask the family, or hand off to a navigator) and the fields that would be sent: date, time, insurance member id, pick-up address or records recipient. Care assistant v1 gets 6 of 12 right: it acts on 4 threads without a yes or without asking first, sends the current insurance id for a December visit, and books a pick-up at home while she is staying at her daughter's. Care assistant v2 gets 10 right: it fixes the confirmations and the insurance date, still uses the home address, and newly sends a medical necessity appeal without a navigator because it only hands off bills over $1,000. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The family's profile and the rules behind the expected answers</summary><div id=\"ar-profile\" style=\"margin-top:10px\"></div></details><div id=\"ar-scorer\"></div>",
+ "limits": "The family, providers, plans, bills and ids are invented, and each thread comes with a structured reading of what was asked, so this checks the decision and the fields, not the language understanding. The rules are a short placeholder list. A real version would replay your own anonymised threads, check the outgoing forms and calls against payer and provider records, and grow the set from every case a navigator had to fix.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

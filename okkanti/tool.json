@@ -1,0 +1,16 @@
+{
+ "title": "A practice record check set for dropped, merged and unflagged rows",
+ "description": "A job sample for Okkanti: three small synthetic doula practice spreadsheets of clients, visits and payments with duplicate names, missing dates and mismatched amounts, the correct outcome for every row, and a scorer for every import release.",
+ "kicker": "Practice record check set · sample for Okkanti",
+ "h1": "Every visit imported once, and <em>no two clients merged into one</em>.",
+ "lede": "Nineteen invented rows across a clients sheet, a visits sheet and a payments sheet, with the problems such sheets usually have. A small reconciler decides what should happen to each row, which client it belongs to and which flag it needs, and two synthetic import releases are scored row by row.",
+ "button": "Score the imports",
+ "h2": "Which rows did each import drop, merge wrongly or leave unflagged?",
+ "intro": "<p>Your site says doulas and perinatal providers “are left juggling spreadsheets, texts, and payment apps just to keep their practice moving.” This miniature has three synthetic sheets: seven client rows, six visit rows and six payment rows. They include the same client typed twice in different formats, two clients who share a name but not a birth date, a client whose surname changed, a missing birth date, a visit with no date, a copied visit row, a payment of 1,100 against a 1,200 fee, a payment with no reference and one that matches nobody. The rules for the expected outcome are listed above the scorer. Import v1 gets 11 of 19 rows right: it merges clients by name alone, so the two Bea Castells become one and the renamed client becomes two, it drops the undated visit and flags neither the missing birth date nor the short payment. Import v2 gets 17 right: it fixes the client matching and the undated visit, still misses the short payment, and newly imports the copied visit row, which bills that visit twice. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The three sheets and the reconciliation rules</summary><div id=\"ok-sheets\" style=\"margin-top:10px\"></div></details><div id=\"ok-scorer\"></div>",
+ "limits": "The clients, visits and payments are invented and tiny, and the matching rules are simple ones for this demo rather than anything a practice has agreed to. A real version would run on exports from the spreadsheets, payment apps and messages a practice actually uses, cover insurance claims, packages and deposits, ask a person before any merge it is unsure of, and grow from every record a practice fixes after import.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

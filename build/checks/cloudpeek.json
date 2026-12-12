@@ -1,0 +1,34 @@
+{
+ "domain": "cloudpeek.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.cloudpeek.io/, title “CloudPeek — Sovereign agentic security operations”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "23 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "20 of 20 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "22 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

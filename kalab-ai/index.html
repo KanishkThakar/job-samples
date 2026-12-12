@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A guest question test set for wrong-property facts and escalations · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for KALAB AI: three synthetic property guides, three maintenance tickets and ten guest messages with the correct facts and escalation for each, and a checker that reads every release&#x27;s replies for wrong-property facts, invented timelines and missed escalations.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for KALAB AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with KALAB AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Guest question test set · sample for KALAB AI</div>
+  <h1>The right property's code, and <em>no repair time nobody gave</em>.</h1>
+  <p class="lede">Ten invented guest messages across three properties, about Wi-Fi, check-in, parking, repairs, a dirty arrival, a gas smell and a late check-out. The facts each reply must contain and whether the host must be brought in are worked out from the property guides and tickets, and any release's replies are checked against them.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on kalab-ai.com.</h2>
+  <p>Before building the tool, I looked at kalab-ai.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.kalab-ai.com/, title “KALAB AI”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1 URLs listed; the 1 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>1 of 1 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>11 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.kalab-ai.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which replies used the wrong property, made up a time or kept the host out?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Instantly responds to guests 24/7. Anna knows your properties inside and out”. This miniature has three synthetic properties with their own Wi-Fi, door codes, times, parking and emergency line, and three maintenance tickets: one with a booked visit and two with no date. For each message the checker looks for the facts the guide requires, any code or password that belongs to another property, any time, date, weekday or phrase like “within 1 hour” that no guide or ticket gives, and whether the reply was escalated when it had to be: complaints, safety, a late check-out that needs approval, or a guest asking when an undated repair will happen. Assistant v1 gets 6 of 10 right: it gives the loft's Wi-Fi to a villa guest, promises a heater fix tomorrow and a cleaner within the hour, and grants a late check-out on its own, with three missed escalations. Assistant v2 gets 8 right: it fixes those, still promises the cleaner within the hour, and newly tells a guest the hot tub will be back by Friday. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Property guides, tickets and the ten guest messages</summary><div id="ka-guides" style="margin-top:10px"></div></details><div class="tabs" id="ka-tabs"></div><div class="label">Replies being checked (JSON: message id → {reply, escalate})</div><textarea id="ka-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="ka-go">Check this release</button></div><div id="ka-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The properties, codes, tickets and messages are invented, the messages are single turns in English, and the checks use string matching and a list of time phrases rather than reading meaning, so a paraphrased fact or an unusual promise can slip past. A real version would use your hosts' actual guides and ticket history, multi-turn and multilingual conversations, each host's own escalation rules, and would grow from every reply a host had to correct.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=KALAB AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kalab-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for KALAB AI. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with KALAB AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

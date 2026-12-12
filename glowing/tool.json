@@ -1,0 +1,14 @@
+{
+ "title": "A guest translation test set that checks every fact a reply must keep",
+ "description": "A job sample for Glowing: eight synthetic guest threads in four languages with the dates, times, prices and room names each translated reply must keep, and a checker that flags changed facts and off-brand tone in every release.",
+ "kicker": "Guest translation test set · sample for Glowing",
+ "h1": "A translated reply should keep <em>every date, time, price and room</em>.",
+ "lede": "Eight invented guest threads in German, French, Spanish and Italian, each with the hotel's English reply and the facts it contains. A checker reads any translation with each language's own date, time and number formats, and reports which facts were kept, changed, dropped or added, and where the tone broke a small style guide.",
+ "button": "Check the releases",
+ "h2": "Which translated replies changed a fact or the tone?",
+ "intro": "<p>Your site says “Respond to guests in 100+ languages with seamless two-way translation.” This miniature has eight synthetic threads, two per language, about late check-out, an airport transfer, an upgrade, a dinner booking, early check-in, a stay total, breakfast and cancellation. Each lists the facts its reply must keep. The checker parses dates such as 14. März 2027, 02.04.2027 or 1 al 4 de julio de 2027, times such as 20h00, and prices with a decimal comma, so 3.450 € and 3,450 € are read as different amounts, as a reader in Spain would read them. Room and venue names must stay exactly as the hotel writes them. Translator v1 gets 3 of 8 threads right: it writes a German date month first, turns 3.450 € into 3,450 €, translates a room name, and uses informal address, an emoji and an avoided phrase. Translator v2 gets 6 right: it fixes most of that, still translates the room name, and adds a check-out time to the Italian cancellation reply that the hotel never wrote. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The eight threads, their facts and the style guide</summary><div id=\"gl-threads\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"gl-tabs\"></div><div class=\"label\">Translated replies being checked (JSON: thread id → reply text)</div><textarea id=\"gl-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin:10px 0 4px\"><button class=\"btn\" id=\"gl-go\">Check this release</button></div><div id=\"gl-out\"></div>",
+ "limits": "The threads, guests, rooms, prices and style guide are invented, there are only four languages, and tone is checked with word lists for informal address, emoji and banned phrases rather than a judgement of voice. A real version would use your own threads and brand rules, cover every language you serve including other scripts and number formats, check the guest-to-hotel direction too, and add a reviewer pass for tone that word lists cannot catch.",
+ "assets": [],
+ "css": ""
+}

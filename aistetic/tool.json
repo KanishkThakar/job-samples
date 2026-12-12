@@ -1,0 +1,14 @@
+{
+ "title": "A listing accuracy test set for brand, size, material and condition",
+ "description": "A job sample for Aistetic: twelve synthetic resale items across eBay, Vinted and Depop with worn labels, poor light and cropped tags, the correct listing for each, and a scorer for every model release.",
+ "kicker": "Listing accuracy test set · sample for Aistetic",
+ "h1": "The right size, the right fibre, and <em>no hidden hole</em>.",
+ "lede": "Twelve invented second-hand clothing items, four each for eBay, Vinted and Depop, described photo by photo with worn labels, dim light and cut-off tags. Small rules work out the correct brand, size, material, condition, condition label and price, and two synthetic model releases are scored per field and per marketplace.",
+ "button": "Score the releases",
+ "h2": "Which listings did each release get wrong, and on which marketplace?",
+ "intro": "<p>Your site says “It reads the label, judges the condition and prices it for buyers in your country.” This miniature has twelve synthetic items: three with a clean label, three with a worn label, three shot in poor light with a stain or hole that is hard to see, and three with a tag cut off at the edge of the photo. The expected listing comes from rules shown above the scorer: a fibre under 95% makes a blend, defects add up to a condition grade, each marketplace gets its own condition label, and the price is the median of recent sales scaled by condition. Listing model v1 gets 2 of 12 right: it calls every blend by its largest fibre, misreads worn and cropped sizes, misses defects in dim photos and takes the retailer group for the brand. Listing model v2 gets 6 right: it fixes most of that, still misreads the three worn labels, and newly uses eBay condition labels on all four Depop items. The pass rates by case type show both the photo problem and the marketplace. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Rules and condition labels behind the expected listings</summary><div id=\"as-rules\" style=\"margin-top:10px\"></div></details><div id=\"as-scorer\"></div>",
+ "limits": "The items, brands, sales prices and defect points are invented, the photos are described in text rather than shown, and the per-marketplace condition labels are a simplified stand-in rather than each site's current list. A real version would use your own item photos with checked labels, each marketplace's actual condition and size rules, real comparable sales per country, and would grow from every listing a reseller corrects or a buyer returns.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

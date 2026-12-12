@@ -1,0 +1,38 @@
+{
+ "domain": "eneryield.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://eneryield.com/, title “AI Fault Prediction &amp; Analytics for Power Grids | Eneryield”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "37 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "20 of 20 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "7 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

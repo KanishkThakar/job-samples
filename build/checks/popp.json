@@ -1,0 +1,34 @@
+{
+ "domain": "joinpopp.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://joinpopp.com/, title “Popp – Powering candidate conversations in staffing”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "13 URLs listed; the 13 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "10 of 10 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "5 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

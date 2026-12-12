@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>18 of the 28 URLs in Send AI&#x27;s sitemap return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Send AI: ten synthetic transport orders, emails and EDI-style messages with forwarded older emails, conflicting updates and near-duplicate customer sites, and a scorer that checks every release per field and on entity matches.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sa-doc{font-size:12px;white-space:pre-wrap;margin:6px 0 0;max-height:260px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Send AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Send AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Freight document test set · sample for Send AI</div>
+  <h1>Most of the pages your <em>sitemap</em> lists return 404.</h1>
+  <p class="lede"><code>sitemap-0.xml</code> lists paths like <code>/pricing</code> and <code>/industry/finance</code>, which now return 404 because the live pages mostly sit under <code>/en/</code>. Below it is the freight document test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The sitemap predates the /en/ prefix.</h2>
+  <div><p>On 13 Dec 2026 I requested every URL in send.ai's sitemap. 10 answered 200 (the home page, company, contact and legal pages). The other 18 returned 404. For 13 of them the same path under <code>/en/</code> returns 200; the five news posts return 404 under <code>/en/</code> as well. The home page's canonical is also <code>https://www.send.ai/</code>, which answers 307 to <code>/en</code>.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Sitemap URL</th><th>Result</th><th>Same path under /en/</th></tr><tr><td>/pricing</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>/mission</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>/industry/finance (and 5 more industries)</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>/platform/ai-inbox</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>/resources/news</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>5 news posts (e.g. the Gradient Ventures funding post)</td><td><span class="pill bad">404</span></td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://www.send.ai/sitemap-0.xml | grep -c '&lt;loc&gt;'                     <span class="c"># 28</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.send.ai/pricing      <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.send.ai/en/pricing   <span class="c"># 200</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Generate the sitemap from the localized routes.</h2>
+  <div><p>Have the sitemap generator emit the <code>/en/…</code> URLs and drop news posts that no longer exist (plus <code>hreflang</code> alternates if you add locales), or redirect the unprefixed paths to <code>/en/</code>. Setting the canonical to <code>https://www.send.ai/en</code> would make it match the page people actually land on.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which dates, weights and sites did each release get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Transform any document with near-deterministic precision”. This miniature has ten synthetic documents and a location master of eight invented sites, three of them called Brightwell Foods and two Varo Plastics plants on the same street. The expected answer comes from rules shown above the scorer: the latest message wins, a REPLACE message supersedes the original, LBR means pounds, a per-pallet weight is multiplied out, and sites are matched on postcode, street and house number, with the name used only to break ties. Extractor v1 gets 3 of 10 documents right: it reads the forwarded or original message instead of the latest, copies pounds and a per-pallet weight as the total, and matches sites by name, so a cross-dock address and a site in another city both become the Rotterdam DC. Extractor v2 gets 8 right: it fixes the dates and the name matching, still copies pounds as kilograms, and newly drops the letter in house number 3a, sending a pickup to the wrong plant. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The location master and the reading rules</summary><div id="sa-sites" style="margin-top:10px"></div></details><div id="sa-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The companies, sites, addresses and loads are invented, the EDI messages use a simplified made-up layout rather than a real EDIFACT or X12 standard, and the matcher only handles a few address spellings. A real version would use your customers' actual documents and location masters, real EDI message types, time windows and references per stop, fuzzy addresses with geocodes, and would grow from every correction an operator makes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Send AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/send-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Send AI. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Send AI.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An incident summary grounding test set for cites and sources · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CloudPeek: six synthetic incident bundles with a known root cause and known relevant sources, and a checker that flags wrong conclusions, claims their cite does not back, and missed sources, per release and model choice.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CloudPeek</b> · by Kanishk Thakar</span><span>Not made by or affiliated with CloudPeek</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Incident summary grounding test set · sample for CloudPeek</div>
+  <h1>A summary is only as good as <em>the sources it actually read</em>.</h1>
+  <p class="lede">Six invented incidents, each an alert plus log extracts, with a known root cause and the sources that matter, including the one that rules out the obvious story. A checker reads any summary and two releases run with two model choices are checked the same way.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the summaries</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cloudpeek.io.</h2>
+  <p>Before building the tool, I looked at cloudpeek.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.cloudpeek.io/, title “CloudPeek — Sovereign agentic security operations”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>23 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>22 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which summaries cite a log that does not say what they claim?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The incident summary states the conclusion and lists the data sources behind it.” This miniature has six synthetic incidents: a bad deploy, a dropped index, a credential stuffing burst with one successful login, a log node filling up, an expired certificate and a night-time transfer that is really the backup. Each needs a conclusion from a fixed list, claims with cites, and a source list. The checker marks a claim unsupported when a number, time, version, IP or `identifier` in it is not in the sources it cites, or when it cites a source that is not in the bundle, and it lists needed sources left out. Release r41 with model A is clean on 3 of 6 incidents and calls two of them wrong after ignoring the source that disagrees; with model B it is clean on 4 and gets every conclusion right, but cites a log it never received and leaves out the flat log volume behind an uncited claim. Release r42 with model A is clean on 5 of 6, with one claim cited to the wrong log; with model B on 4, because it still cites the missing log and newly drops the successful login and says the WAF stopped the attack. Edit a run or paste your own summaries.</p></div>
+  <div class="tool"><div class="label">Every release and model choice</div><div id="cp-matrix"></div><div class="label" style="margin-top:18px">Look at one run</div><div class="tabs" id="cp-tabs"></div><div id="cp-out"></div><details style="margin-top:14px"><summary>Edit this run or paste your own summaries</summary><div class="note small" style="margin:8px 0">Per incident: <span class="mono">conclusion</span> (one of: <span id="cp-causes"></span>), <span class="mono">claims</span> as {text, cites} and <span class="mono">sources</span>. Put identifiers in backticks so they are checked.</div><textarea id="cp-json" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="cp-go">Check these summaries</button><span class="note" id="cp-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The incidents, hosts and logs are invented and short, and the IPs come from documentation ranges. The claim check is literal: it only verifies numbers, times, versions, IPs and backticked identifiers against the cited text, so a claim with none of these, such as “the WAF blocked the attack”, is marked not checkable rather than wrong. A real version would run on your own past incidents with analyst-confirmed causes, use an entailment check for plain-language claims, and report results per model choice on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CloudPeek%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cloudpeek">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CloudPeek. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CloudPeek.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

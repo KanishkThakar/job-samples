@@ -1,0 +1,14 @@
+{
+ "title": "A freight document test set for dates, weights and site matches",
+ "description": "A job sample for Send AI: ten synthetic transport orders, emails and EDI-style messages with forwarded older emails, conflicting updates and near-duplicate customer sites, and a scorer that checks every release per field and on entity matches.",
+ "kicker": "Freight document test set · sample for Send AI",
+ "h1": "The latest pickup date, and <em>the right customer site</em>.",
+ "lede": "Ten invented freight documents: transport orders, email threads and EDI-style messages, with an older email forwarded under a new one, a replacement message, weights in pounds or per pallet, and sites that differ by one house number or one city. An address matcher and a few reading rules give the correct answer, and two synthetic releases are scored per field and on site matches.",
+ "button": "Score the releases",
+ "h2": "Which dates, weights and sites did each release get wrong?",
+ "intro": "<p>Your site says “Transform any document with near-deterministic precision”. This miniature has ten synthetic documents and a location master of eight invented sites, three of them called Brightwell Foods and two Varo Plastics plants on the same street. The expected answer comes from rules shown above the scorer: the latest message wins, a REPLACE message supersedes the original, LBR means pounds, a per-pallet weight is multiplied out, and sites are matched on postcode, street and house number, with the name used only to break ties. Extractor v1 gets 3 of 10 documents right: it reads the forwarded or original message instead of the latest, copies pounds and a per-pallet weight as the total, and matches sites by name, so a cross-dock address and a site in another city both become the Rotterdam DC. Extractor v2 gets 8 right: it fixes the dates and the name matching, still copies pounds as kilograms, and newly drops the letter in house number 3a, sending a pickup to the wrong plant. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The location master and the reading rules</summary><div id=\"sa-sites\" style=\"margin-top:10px\"></div></details><div id=\"sa-scorer\"></div>",
+ "limits": "The companies, sites, addresses and loads are invented, the EDI messages use a simplified made-up layout rather than a real EDIFACT or X12 standard, and the matcher only handles a few address spellings. A real version would use your customers' actual documents and location masters, real EDI message types, time windows and references per stop, fuzzy addresses with geocodes, and would grow from every correction an operator makes.",
+ "assets": ["scorer.js"],
+ "css": ".sa-doc{font-size:12px;white-space:pre-wrap;margin:6px 0 0;max-height:260px}"
+}

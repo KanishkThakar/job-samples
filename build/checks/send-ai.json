@@ -1,0 +1,30 @@
+{
+ "domain": "send.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.send.ai/en, title “Email, Document &amp; EDI Processing for Supply Chain | Send AI”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "17 of 17 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

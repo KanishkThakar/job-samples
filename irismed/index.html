@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A report fill test set for wrong values, visits and pronouns · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for IrisMed: seven synthetic patient charts with several visits, intake answers, exam values and pronouns, the correct filled report for each, and a checker that sorts every release&#x27;s mistakes into wrong values, wrong visits and wrong pronouns.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for IrisMed</b> · by Kanishk Thakar</span><span>Not made by or affiliated with IrisMed</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Report fill test set · sample for IrisMed</div>
+  <h1>Every value from the right visit, and <em>the child's own pronouns</em>.</h1>
+  <p class="lede">Seven invented charts with two to four visits each, including a cancelled visit, an amended value, rows imported newest first, a pronoun change in a visit note and an intake signed by a parent with her own pronouns. The correct report is computed from each chart, and any release's filled slots are checked and shown in the report itself.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on irismed.co.</h2>
+  <p>Before building the tool, I looked at irismed.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.irismed.co/, title “IrisMed | EMR for Optometry and Vision Therapy Practices”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1598 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 19 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which reports took a value from the wrong visit, or the wrong pronoun?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Write a report once. IrisMed fills in the intake answers, exam values and pronouns.” This miniature has one short progress report template with eight slots: pronouns, the intake concern, first and latest visit dates, a reading rate at the first and latest visit, the change, and the latest attention task errors. The correct fill follows four rules: only completed visits count, a pronoun request in a visit note replaces the intake, an amended value replaces the original, and first and latest go by date, not by row order. The checker marks a wrong slot as a wrong visit when the value or date belongs to another visit of the same child, a wrong value when it is in no visit or is the original of an amended value, and a wrong pronoun when the pronouns are not the child's current ones. Report filler v1 gets 3 of 7 reports right: it trusts row order, so one report has six slots from the wrong visits, dates another from a cancelled visit, keeps an amended-away value and ignores a pronoun change. Report filler v2 gets 5 right: it fixes the visit and value errors, still ignores the pronoun change, and newly takes the mother's pronouns from the intake's completed-by line for her son. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The seven charts and their correct reports</summary><div id="ir-charts" style="margin-top:10px"></div></details><div class="tabs" id="ir-tabs"></div><div class="label">Filled slots being checked (JSON: chart id → slot values)</div><textarea id="ir-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="ir-go">Check this release</button></div><div id="ir-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The children, parents, visits and values are invented, the two exam measures are generic stand-ins rather than any clinic's real tests, and the template has only eight slots in English. A real version would use a clinic's own report templates, exam fields and intake forms, check the whole rendered report including pronouns inside free text, cover other languages and pronoun sets, and grow from every report a clinician corrects before it goes out.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=IrisMed%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/irismed">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for IrisMed. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with IrisMed.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

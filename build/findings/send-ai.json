@@ -1,0 +1,51 @@
+{
+ "title": "18 of the 28 URLs in Send AI's sitemap return 404",
+ "h1": "Most of the pages your <em>sitemap</em> lists return 404.",
+ "lede": "<code>sitemap-0.xml</code> lists paths like <code>/pricing</code> and <code>/industry/finance</code>, which now return 404 because the live pages mostly sit under <code>/en/</code>. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The sitemap predates the /en/ prefix.",
+  "body": "<p>On 13 Dec 2026 I requested every URL in send.ai's sitemap. 10 answered 200 (the home page, company, contact and legal pages). The other 18 returned 404. For 13 of them the same path under <code>/en/</code> returns 200; the five news posts return 404 under <code>/en/</code> as well. The home page's canonical is also <code>https://www.send.ai/</code>, which answers 307 to <code>/en</code>.</p>",
+  "heads": [
+   "Sitemap URL",
+   "Result",
+   "Same path under /en/"
+  ],
+  "rows": [
+   [
+    "/pricing",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "/mission",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "/industry/finance (and 5 more industries)",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "/platform/ai-inbox",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "/resources/news",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "5 news posts (e.g. the Gradient Ventures funding post)",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.send.ai/sitemap-0.xml | grep -c '&lt;loc&gt;'                     <span class=\"c\"># 28</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.send.ai/pricing      <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.send.ai/en/pricing   <span class=\"c\"># 200</span></pre>"
+ },
+ "fix": {
+  "h2": "Generate the sitemap from the localized routes.",
+  "body": "<p>Have the sitemap generator emit the <code>/en/…</code> URLs and drop news posts that no longer exist (plus <code>hreflang</code> alternates if you add locales), or redirect the unprefixed paths to <code>/en/</code>. Setting the canonical to <code>https://www.send.ai/en</code> would make it match the page people actually land on.</p>"
+ }
+}

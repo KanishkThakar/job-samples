@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A candidate conversation test set for screens, documents and bookings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Popp: ten synthetic screening threads with tricky answers, right-to-work documents with expiry and name problems and competing interview requests, the correct outcome for each, and a check for wrong screens, missed document issues and double bookings.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Popp</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Popp</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Candidate conversation test set · sample for Popp</div>
+  <h1>A lapsed licence, a document that expires next week and <em>two candidates in one slot</em>.</h1>
+  <p class="lede">Ten invented screening threads for a night-shift warehouse role. A reference policy works out each screen result, document issue and interview slot, processing the threads in order so bookings stack up, and two synthetic releases are scored against it, with a calendar that shows every double booking.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on joinpopp.com.</h2>
+  <p>Before building the tool, I looked at joinpopp.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://joinpopp.com/, title “Popp – Powering candidate conversations in staffing”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>13 URLs listed; the 13 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>10 of 10 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>5 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which candidates would each release screen, check or book wrongly?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Popp screens with precision, requests and validates documents, answers candidate questions, and schedules your interviews – all through intelligent, customisable conversations.” This miniature has one synthetic role (forklift licence, nights Sunday to Thursday, 18 or over, a right-to-work document valid on the first shift) and ten threads: a licence that lapsed last October, a document that expired, one that expires five days before the start, a different surname, a middle name that is fine, nights with an exception, a candidate who turns 18 three days before the start, and five people who want the same Tuesday and Wednesday slots. Screening agent v1 gets 4 of 10 right: it reads the lapsed licence as a yes, misses the surname, passes the partial nights and never counts its own bookings, so it double-books two slots, one of them three times. Screening agent v2 gets 8 right with no double bookings, but checks document expiry against today instead of the start date and checks age today, so it books a candidate whose document lapses before the first shift and fails one who is old enough. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><div id="pp-cal"></div><details style="margin:12px 0"><summary>The policy behind the expected outcomes</summary><div id="pp-policy" style="margin-top:10px"></div></details><div id="pp-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Candidates, documents and the role are invented, documents arrive as clean structured fields, and the right-to-work rule is reduced to an expiry date and a name check, which is far simpler than real document checks. A real version would replay anonymised campaign conversations, check document reads against what a recruiter confirmed, test reschedules and cancellations, and run the double-booking check against the real interview calendar on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Popp%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/popp">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Popp. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Popp.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

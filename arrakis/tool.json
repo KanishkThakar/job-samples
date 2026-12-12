@@ -1,0 +1,14 @@
+{
+ "title": "A contract review test set for prices, terms and invoice mismatches",
+ "description": "A job sample for Arrakis: five synthetic supplier contracts, eleven purchase orders with invoices and planted mismatches, the correct contract, price, terms and flags for each, and a scorer for every release.",
+ "kicker": "Contract review test set · sample for Arrakis",
+ "h1": "A price clause read wrong <em>shows up in the margin</em>, so test every release on it.",
+ "lede": "Five invented supplier contracts with a volume tier, a 4% price adjustment clause, an expired predecessor, early-payment terms and a freight threshold. Eleven orders and invoices carry planted mismatches, a reference matcher works out what is right, and two synthetic releases are scored against it.",
+ "button": "Score the releases",
+ "h2": "Which invoices would each release pass or flag wrongly?",
+ "intro": "<p>Your site says “We turn decades of operational know-how into a sovereign intelligence layer that AI acts on, so your teams build unfair execution edge.” This miniature has five synthetic contracts and eleven purchase orders with their invoices: a clean match, a large order billed at the small-order price, an order after a price adjustment date, an order under the expired contract, extra quantity, a dropped early-payment discount, freight above and below the threshold, a different currency, a duplicate invoice and an item with no contract. For each, the expected answer is the contract that applies, its unit price and terms, the mismatches to flag and the amount overcharged. Contract agent v1 gets 7 of 11 right: it ignores the volume tier and the price adjustment, matches an old order to the newest contract and misses the duplicate, so it misses EUR 4,440 of overcharges and raises a false EUR 100. Contract agent v2 gets 9 right: it fixes the prices and contract dates, still misses the duplicate, and newly lets EUR 45 of freight through because it never checks the threshold. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The five contracts</summary><div id=\"ak-contracts\" style=\"margin-top:10px\"></div></details><div id=\"ak-scorer\"></div>",
+ "limits": "The contracts, suppliers, SKUs and prices are invented, each contract has one item, and the clauses are given here in clean structured form, so this tests matching and arithmetic, not reading scanned PDFs. A real version would start from your actual contracts, requisitions and invoices, score clause extraction separately from matching, and add index-linked prices, rebates, partial deliveries and credit notes.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

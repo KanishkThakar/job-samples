@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A care request test set for wrong details and missed hand-offs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Arul Health: twelve synthetic caregiver text threads asking to reschedule, appeal a bill, request records or book a ride, the correct next step and fields for each, and a scorer for every assistant release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Arul Health</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Arul Health</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Care request test set · sample for Arul Health</div>
+  <h1>The right appointment, the right plan, and <em>a yes before anything is sent</em>.</h1>
+  <p class="lede">Twelve invented text threads from a daughter handling her mother's care: a moved appointment, a weekday that does not match the date, a bill from before a plan change, a ride from a temporary address and a symptom mentioned in passing. A small rule set works out what should happen next and which details should be sent, and two synthetic assistant releases are scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on arulhealth.com.</h2>
+  <p>Before building the tool, I looked at arulhealth.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://arulhealth.com/, title “Arul Health · Help with appointments, medical bills and paperwork”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>92 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 13 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>6 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which threads would put a wrong detail on the family?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Appointments, financial aid, records, rides, paperwork, Arul handles the details of getting care, so you and your family can focus on what matters.” This miniature has one invented family profile (two insurance plans, a temporary address, four appointments, three denied bills, records releases on file) and twelve threads. For each, the expected answer gives the request type, the next step (send, confirm first, ask the family, or hand off to a navigator) and the fields that would be sent: date, time, insurance member id, pick-up address or records recipient. Care assistant v1 gets 6 of 12 right: it acts on 4 threads without a yes or without asking first, sends the current insurance id for a December visit, and books a pick-up at home while she is staying at her daughter's. Care assistant v2 gets 10 right: it fixes the confirmations and the insurance date, still uses the home address, and newly sends a medical necessity appeal without a navigator because it only hands off bills over $1,000. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The family's profile and the rules behind the expected answers</summary><div id="ar-profile" style="margin-top:10px"></div></details><div id="ar-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The family, providers, plans, bills and ids are invented, and each thread comes with a structured reading of what was asked, so this checks the decision and the fields, not the language understanding. The rules are a short placeholder list. A real version would replay your own anonymised threads, check the outgoing forms and calls against payer and provider records, and grow the set from every case a navigator had to fix.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arul Health%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arul-health">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arul Health. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arul Health.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

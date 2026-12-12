@@ -1,0 +1,14 @@
+{
+ "title": "A candidate conversation test set for screens, documents and bookings",
+ "description": "A job sample for Popp: ten synthetic screening threads with tricky answers, right-to-work documents with expiry and name problems and competing interview requests, the correct outcome for each, and a check for wrong screens, missed document issues and double bookings.",
+ "kicker": "Candidate conversation test set · sample for Popp",
+ "h1": "A lapsed licence, a document that expires next week and <em>two candidates in one slot</em>.",
+ "lede": "Ten invented screening threads for a night-shift warehouse role. A reference policy works out each screen result, document issue and interview slot, processing the threads in order so bookings stack up, and two synthetic releases are scored against it, with a calendar that shows every double booking.",
+ "button": "Score the releases",
+ "h2": "Which candidates would each release screen, check or book wrongly?",
+ "intro": "<p>Your site says “Popp screens with precision, requests and validates documents, answers candidate questions, and schedules your interviews – all through intelligent, customisable conversations.” This miniature has one synthetic role (forklift licence, nights Sunday to Thursday, 18 or over, a right-to-work document valid on the first shift) and ten threads: a licence that lapsed last October, a document that expired, one that expires five days before the start, a different surname, a middle name that is fine, nights with an exception, a candidate who turns 18 three days before the start, and five people who want the same Tuesday and Wednesday slots. Screening agent v1 gets 4 of 10 right: it reads the lapsed licence as a yes, misses the surname, passes the partial nights and never counts its own bookings, so it double-books two slots, one of them three times. Screening agent v2 gets 8 right with no double bookings, but checks document expiry against today instead of the start date and checks age today, so it books a candidate whose document lapses before the first shift and fails one who is old enough. Edit the JSON or paste your own release.</p>",
+ "html": "<div id=\"pp-cal\"></div><details style=\"margin:12px 0\"><summary>The policy behind the expected outcomes</summary><div id=\"pp-policy\" style=\"margin-top:10px\"></div></details><div id=\"pp-scorer\"></div>",
+ "limits": "Candidates, documents and the role are invented, documents arrive as clean structured fields, and the right-to-work rule is reduced to an expiry date and a name check, which is far simpler than real document checks. A real version would replay anonymised campaign conversations, check document reads against what a recruiter confirmed, test reschedules and cancellations, and run the double-booking check against the real interview calendar on every release.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

@@ -1,0 +1,34 @@
+{
+ "domain": "okkanti.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.okkanti.com/, title “Okkanti - Supporting Providers, Supporting Parents, Supporting Positive Outcomes”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "36 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "10 of 10 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "38 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

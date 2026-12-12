@@ -1,0 +1,30 @@
+{
+ "domain": "gentleneuro.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://gentleneuro.com/, title “gentle — Your companion for feeling better”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "1 of 1 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "29 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

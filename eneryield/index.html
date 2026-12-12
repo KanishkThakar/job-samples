@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A fault classification benchmark with held-out substations · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Eneryield: synthetic disturbance recordings from ten substations, scored on a random split, on held-out substations and on a later period, with precision, recall and warning lead time per asset type for each model release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Eneryield</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Eneryield</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Fault classification benchmark · sample for Eneryield</div>
+  <h1>Two releases that tie on a random split <em>come apart on a substation they have never seen</em>.</h1>
+  <p class="lede">2,630 synthetic disturbance recordings from ten substations over two years: external events, and the precursor events before 54 cable, transformer and breaker failures. Every model is scored three ways, with precision, recall and warning lead time per asset type.</p>
+  <div class="btns"><a class="btn" href="#tool">See the benchmark</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on eneryield.com.</h2>
+  <p>Before building the tool, I looked at eneryield.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://eneryield.com/, title “AI Fault Prediction &amp; Analytics for Power Grids | Eneryield”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>37 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>7 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much of the score comes from having seen the substation?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Eneryield IntelliView® reads the disturbance recordings your digital substations already produce — and tells you which asset is failing, why, and when.” This miniature generates recordings with five features (sag depth, duration, THD, zero-sequence ratio and recent event count). Each substation's sensors read slightly differently, and each failing asset has its own signature, which is exactly what leaks through a random split. Four models are scored on a random 70/30 split, on three held-out substations and on the last eight months: a model that always says external, fixed threshold rules, Release 1 (k-NN on raw features) and Release 2 (k-NN on features normalised per substation without labels). On the random split the releases score a macro F1 of 0.79 and 0.80. On held-out substations Release 1 falls to 0.66, with transformer precision of 0.50, while Release 2 holds 0.74. Pick a model to see each asset type's precision, recall, failures warned and median days of warning.</p></div>
+  <div class="tool"><div id="ey-data"></div><div class="card" style="margin-top:14px"><div class="label">Macro F1 over cable, transformer and breaker faults, by split</div><div id="ey-chart"></div></div><div class="row" style="margin:16px 0 10px"><label class="small" style="min-width:320px">Model <select id="ey-model"></select></label></div><div id="ey-table"></div><div class="note small" style="margin-top:8px">A failure counts as warned when the model labels at least one of that asset's test recordings with the right fault type within 90 days before it fails. Lead time is days from the first such warning to the failure.</div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The recordings are generated features, not waveforms, and the failure physics is a placeholder: each fault type simply pulls the features toward its own pattern as failure nears. The models are deliberately simple, and the benchmark is enriched with far more failures than a real fleet has. The real version would use public and customer disturbance recordings (COMTRADE files) grouped by substation and time, add your models and baselines, and report the same per-asset-type table for every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Eneryield%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eneryield">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Eneryield. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Eneryield.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

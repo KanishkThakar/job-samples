@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A guest translation test set that checks every fact a reply must keep · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Glowing: eight synthetic guest threads in four languages with the dates, times, prices and room names each translated reply must keep, and a checker that flags changed facts and off-brand tone in every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Glowing</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Glowing</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Guest translation test set · sample for Glowing</div>
+  <h1>A translated reply should keep <em>every date, time, price and room</em>.</h1>
+  <p class="lede">Eight invented guest threads in German, French, Spanish and Italian, each with the hotel's English reply and the facts it contains. A checker reads any translation with each language's own date, time and number formats, and reports which facts were kept, changed, dropped or added, and where the tone broke a small style guide.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on glowing.io.</h2>
+  <p>Before building the tool, I looked at glowing.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://glowing.io/, title “glowing.io”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to glowing.io shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which translated replies changed a fact or the tone?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Respond to guests in 100+ languages with seamless two-way translation.” This miniature has eight synthetic threads, two per language, about late check-out, an airport transfer, an upgrade, a dinner booking, early check-in, a stay total, breakfast and cancellation. Each lists the facts its reply must keep. The checker parses dates such as 14. März 2027, 02.04.2027 or 1 al 4 de julio de 2027, times such as 20h00, and prices with a decimal comma, so 3.450 € and 3,450 € are read as different amounts, as a reader in Spain would read them. Room and venue names must stay exactly as the hotel writes them. Translator v1 gets 3 of 8 threads right: it writes a German date month first, turns 3.450 € into 3,450 €, translates a room name, and uses informal address, an emoji and an avoided phrase. Translator v2 gets 6 right: it fixes most of that, still translates the room name, and adds a check-out time to the Italian cancellation reply that the hotel never wrote. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The eight threads, their facts and the style guide</summary><div id="gl-threads" style="margin-top:10px"></div></details><div class="tabs" id="gl-tabs"></div><div class="label">Translated replies being checked (JSON: thread id → reply text)</div><textarea id="gl-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="gl-go">Check this release</button></div><div id="gl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The threads, guests, rooms, prices and style guide are invented, there are only four languages, and tone is checked with word lists for informal address, emoji and banned phrases rather than a judgement of voice. A real version would use your own threads and brand rules, cover every language you serve including other scripts and number formats, check the guest-to-hotel direction too, and add a reviewer pass for tone that word lists cannot catch.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Glowing%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/glowing">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Glowing. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Glowing.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

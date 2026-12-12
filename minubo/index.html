@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A metric answer test set for returns, discounts and margins · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for minubo: a synthetic shop with returns, vouchers and shipping costs, eight business questions answered from a defined metric logic, and a checker that separates wrong numbers from answers that skipped a definition.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for minubo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with minubo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Metric answer test set · sample for minubo</div>
+  <h1>The same revenue question has one right number <em>once returns and discounts are defined</em>.</h1>
+  <p class="lede">640 invented orders from July to September 2027 in Germany and Austria, with vouchers, shipping fees, three channels and returns that arrive up to 25 days later. Eight questions are answered from an example definition set, and every agent answer is checked: right, a definition skipped, or simply wrong.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the answers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on minubo.com.</h2>
+  <p>Before building the tool, I looked at minubo.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.minubo.com/de/, title “minubo – Datenplattform für KI-Analyse &amp; Automatisierung im E-Commerce”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>149 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>36 of 36 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.minubo.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers look plausible but skip a definition?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Ohne definierte Logik für Retouren, Rabatte oder Deckungsbeiträge liefert die KI scheinbar plausible, aber faktisch falsche Zahlen.” This miniature makes that testable. The shop data is synthetic and the definitions below are an example set standing in for a customer's own logic: net revenue without VAT, discounts and returns, returns booked to the order month, value-based return rate, DB I and DB II with shipping, return handling, payment fees and marketplace commission. For each question the checker also computes the answer with each single rule skipped, so a wrong answer can be traced to the rule it ignored. Metrics agent v1 gets 3 of 8 right and skips a definition on the other 5: returns, VAT, counting returned items instead of value, cost of returned goods and the marketplace commission. Metrics agent v2 gets 6 right: it has one plain arithmetic error on DB I and newly books September's late returns in October, which overstates September net revenue by EUR 604.79. Edit the answers or paste your own.</p></div>
+  <div class="tool"><div class="grid2"><div class="card"><div class="label">The shop, Q3 2027: gross sales to DB II</div><div id="mn-data"></div></div><div class="card"><div class="label">Example definitions used for the answers</div><div id="mn-defs"></div></div></div><div class="label" style="margin-top:18px">Agent answers</div><div class="tabs" id="mn-tabs"></div><div id="mn-out"></div><details style="margin-top:12px"><summary class="small">Edit these answers or paste your own</summary><div class="note small" style="margin:8px 0">One number per question id; euros for amounts, percent for rates.</div><textarea id="mn-json" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="mn-go">Check these answers</button><span class="note" id="mn-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The shop, prices, costs and fee rates are invented, every item is a single unit, and returns are whole items refunded at the price paid. The definitions are one reasonable example set, not anyone's actual logic, and only one skipped rule at a time is detected. A real version would load a customer's own definitions and data model, generate questions from the metrics people actually ask about, and run every agent release against the same answers, including follow-up questions and period comparisons.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=minubo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/minubo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for minubo. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with minubo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

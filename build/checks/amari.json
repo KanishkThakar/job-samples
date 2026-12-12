@@ -1,0 +1,30 @@
+{
+ "domain": "amari.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://amari.ai/, title “Global trade. Made lighter. | Amari”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "16 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "13 of 13 answered; none returned 404 or failed DNS"
+  ]
+ ],
+ "suggestions": []
+}

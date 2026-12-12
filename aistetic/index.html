@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A listing accuracy test set for brand, size, material and condition · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Aistetic: twelve synthetic resale items across eBay, Vinted and Depop with worn labels, poor light and cropped tags, the correct listing for each, and a scorer for every model release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Aistetic</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Aistetic</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Listing accuracy test set · sample for Aistetic</div>
+  <h1>The right size, the right fibre, and <em>no hidden hole</em>.</h1>
+  <p class="lede">Twelve invented second-hand clothing items, four each for eBay, Vinted and Depop, described photo by photo with worn labels, dim light and cut-off tags. Small rules work out the correct brand, size, material, condition, condition label and price, and two synthetic model releases are scored per field and per marketplace.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on aistetic.com.</h2>
+  <p>Before building the tool, I looked at aistetic.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.aistetic.com/, title “Aistetic — Upload Photos. Get Live Listings. | AI Listing Tool for Resellers”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>120 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 26 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>32 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which listings did each release get wrong, and on which marketplace?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “It reads the label, judges the condition and prices it for buyers in your country.” This miniature has twelve synthetic items: three with a clean label, three with a worn label, three shot in poor light with a stain or hole that is hard to see, and three with a tag cut off at the edge of the photo. The expected listing comes from rules shown above the scorer: a fibre under 95% makes a blend, defects add up to a condition grade, each marketplace gets its own condition label, and the price is the median of recent sales scaled by condition. Listing model v1 gets 2 of 12 right: it calls every blend by its largest fibre, misreads worn and cropped sizes, misses defects in dim photos and takes the retailer group for the brand. Listing model v2 gets 6 right: it fixes most of that, still misreads the three worn labels, and newly uses eBay condition labels on all four Depop items. The pass rates by case type show both the photo problem and the marketplace. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Rules and condition labels behind the expected listings</summary><div id="as-rules" style="margin-top:10px"></div></details><div id="as-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The items, brands, sales prices and defect points are invented, the photos are described in text rather than shown, and the per-marketplace condition labels are a simplified stand-in rather than each site's current list. A real version would use your own item photos with checked labels, each marketplace's actual condition and size rules, real comparable sales per country, and would grow from every listing a reseller corrects or a buyer returns.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Aistetic%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/aistetic">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Aistetic. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Aistetic.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
