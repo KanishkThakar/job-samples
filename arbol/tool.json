@@ -1,0 +1,14 @@
+{
+ "title": "A student aid guidance test set for aid types, amounts and deadlines",
+ "description": "A job sample for Arbol: nine synthetic aid offers with account statements and to-do lists, the correct totals, balance and next deadline for each, and two guidance releases scored field by field.",
+ "kicker": "Student aid guidance test set · sample for Arbol",
+ "h1": "A loan is not a grant, and <em>the next deadline</em> is not the last one on the list.",
+ "lede": "Nine invented fall-term aid offers, each with an account statement and a to-do list: grants, scholarships, federal and parent loans, work-study, a verification hold, a revised offer and a refund. The right totals, balance and next deadline are computed from each case, and two synthetic guidance releases are scored against them.",
+ "button": "Score the releases",
+ "h2": "Which offers did each release explain wrong?",
+ "intro": "<p>Your site names the problem as “A confusing aid offer.” This test set holds the confusions that cost students money or a deadline. A subsidized loan sits next to the Pell Grant, work-study is counted in the offer total, a parent loan is offered but not approved, a declined loan is still printed, a revised offer replaces a loan amount, aid exceeds the bill, and a verification hold sits behind a later payment date. For each case the expected answer is computed: grants and scholarships, loans by name, work-study kept out of the balance, the balance after aid that is accepted, and the earliest open deadline from today (12 July 2027 in the cases). Aid guide v1 gets 2 of 9 right: it reads “Subsidized” as a grant, subtracts work-study from the bill, counts a declined loan, uses the original loan amount, and takes deadlines in list order, including one already done, so it misses the verification deadline. Aid guide v2 gets 7 of 9: it fixes those, but newly subtracts a parent loan that is only offered, and like v1 shows a refund as a zero balance. Open the cases, edit the JSON, or paste your own release.</p>",
+ "html": "<div id=\"ar-scorer\"></div>",
+ "limits": "Schools, students and amounts are invented, all amounts are for one term, and the cases leave out cost of attendance, disbursement dates and enrolment-level changes. A real version would use sample offers in the formats schools actually send, score the written explanation as well as the extracted fields, and add cases for satisfactory academic progress, returned aid after withdrawal and holds that are not about aid.",
+ "assets": ["scorer.js"],
+ "css": ".ar-t{font-size:13px}.ar-t td{padding:4px 6px}"
+}

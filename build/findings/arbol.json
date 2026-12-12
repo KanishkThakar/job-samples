@@ -1,0 +1,31 @@
+{
+ "title": "Arbol's Talk to an Arbol expert button returns 404",
+ "h1": "<em>Talk to an Arbol expert</em> on the orientation playbook leads to a 404.",
+ "lede": "The button goes to <code>/clarity-book-a-demo</code>, which returns 404, and a blog post's author card links to <code>growarbol.com</code> without <code>https://</code>, so it opens a 404 inside the post's folder. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A demo button and an author link that 404.",
+  "body": "<p>On 13 Dec 2026 I followed the links across growarbol.com. Your other “Book a Demo” buttons go to <code>/book-a-demo</code> and work. The orientation playbook's button points somewhere else and fails, and the author card's website icon is written as a relative link.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/orientation-playbook",
+    "“Talk to an Arbol expert” → /clarity-book-a-demo?hsLang=en",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Blog post on the Marquette and UNC-Charlotte partnership",
+    "author website icon → growarbol.com (relative)",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' 'https://growarbol.com/clarity-book-a-demo?hsLang=en'   <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://growarbol.com/zero-balance-higher-yield/growarbol.com  <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Use the working demo link and a full URL.",
+  "body": "<p>Point the playbook button at <code>/book-a-demo</code> (or restore the Clarity demo page), and set the author's website field in HubSpot to <code>https://growarbol.com</code>. Since that field is per author, it probably affects every post by the same author.</p>"
+ }
+}

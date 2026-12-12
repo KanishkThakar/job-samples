@@ -1,0 +1,41 @@
+{
+ "title": "Electrokare's ECG Interpretation menu item doesn't go anywhere",
+ "h1": "<em>ECG Interpretation</em> in your Clinical menu doesn't open its page.",
+ "lede": "Its link is written <code>#https://electrokare-clinical.webflow.io/products/kalia</code>, so a click only adds a fragment to the URL and the visitor stays on the home page. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A stray # in one menu link.",
+  "body": "<p>On 13 Dec 2026 I opened the Clinical menu on electrokare.com and clicked each item. Overview, Cardiac Screening and Acute Care open their pages. ECG Interpretation changes the address to <code>electrokare.com/#https://…/products/kalia</code> and nothing else happens. The page it should open exists: without the leading <code>#</code> it returns 200.</p>",
+  "heads": [
+   "Clinical menu item",
+   "href",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Overview",
+    "electrokare-clinical.webflow.io/",
+    "<span class=\"pill good\">opens</span>"
+   ],
+   [
+    "Cardiac Screening",
+    "…/products/systole",
+    "<span class=\"pill good\">opens</span>"
+   ],
+   [
+    "Acute Care",
+    "…/products/frame",
+    "<span class=\"pill good\">opens</span>"
+   ],
+   [
+    "ECG Interpretation",
+    "#https://…/products/kalia",
+    "<span class=\"pill bad\">stays on home</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.electrokare.com/ | grep -o 'href=\"#https[^\"]*\"'\ncurl -s -o /dev/null -w '%{http_code}\\n' https://electrokare-clinical.webflow.io/products/kalia  <span class=\"c\"># 200</span></pre>"
+ },
+ "fix": {
+  "h2": "Remove the # from that link.",
+  "body": "<p>In the Webflow navbar, set ECG Interpretation's link to <code>https://electrokare-clinical.webflow.io/products/kalia</code>. Separately, and only as a suggestion: the whole Clinical menu points at a <code>*.webflow.io</code> address, so moving that site onto your own domain (for example a subdomain of electrokare.com) would keep visitors and search engines on one brand.</p>"
+ }
+}

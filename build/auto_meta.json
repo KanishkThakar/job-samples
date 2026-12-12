@@ -883,5 +883,401 @@
    "M473"
   ],
   "checked": "13 Dec 2026"
+ },
+ "arul-health": {
+  "company": "Arul Health",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, a voice agent with action-bound approvals, cancellation and artifact receipts, on Ollama, Python, TypeScript and Playwright.",
+  "entries": [
+   "M480"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "approveit": {
+  "company": "Approveit",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT that models cohort conflicts and time windows, paired with an independent validator, and Human Graph, an agent with action-bound approvals and artifact receipts.",
+  "entries": [
+   "M481"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "aistetic": {
+  "company": "Aistetic",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built photo-quality gates with local vision models at Taiuo Tech.",
+  "entries": [
+   "M482"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "captain": {
+  "company": "Captain",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT that models cohort conflicts and time windows, paired with an independent validator, and Human Graph, an agent with action-bound approvals and artifact receipts.",
+  "entries": [
+   "M483"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "blind-insight": {
+  "company": "Blind Insight",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. My research draft holds 1,100 source-linked evidence entries across five issuers, and I built an exam timetable generator on OR-Tools CP-SAT that models constraints and checks its output with an independent validator.",
+  "entries": [
+   "M484"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "bucephalus": {
+  "company": "Bucephalus",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M485"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "cloudpeek": {
+  "company": "CloudPeek",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M486"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "bioledger": {
+  "company": "Bioledger",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M487"
+  ],
+  "checked": "13 Dec 2026",
+  "facts": [
+   "sheets",
+   "cpsat",
+   "finance"
+  ]
+ },
+ "glowing": {
+  "company": "Glowing",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built speech-to-speech prototypes in English, Hindi and Gujarati, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M488"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "captains-eye": {
+  "company": "Captain's Eye",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built photo-quality gates with local vision models at Taiuo Tech.",
+  "entries": [
+   "M490"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "dispute-buddy": {
+  "company": "Dispute Buddy",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M491"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "basking": {
+  "company": "Basking",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and I am researching source-linked extraction from takeover documents with open-source LLMs.",
+  "entries": [
+   "M492"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "eneryield": {
+  "company": "Eneryield",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M493"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "etiq-ai": {
+  "company": "Etiq AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, a voice agent with action-bound approvals, cancellation and artifact receipts, on Ollama, Python, TypeScript and Playwright, and I hold a RAG Systems and Agentic Workflows certification (Board Infinity).",
+  "entries": [
+   "M494"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "amari": {
+  "company": "Amari",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M495"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "arrow": {
+  "company": "Arrow",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, a voice agent with action-bound approvals, cancellation and artifact receipts, on Ollama, Python, TypeScript and Playwright.",
+  "entries": [
+   "M496"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "nifty-learning": {
+  "company": "Nifty Learning",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT that models cohort conflicts and time windows, paired with an independent validator, and Human Graph, an agent with action-bound approvals and artifact receipts.",
+  "entries": [
+   "M497"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "arbol": {
+  "company": "Arbol",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M498"
+  ],
+  "checked": "13 Dec 2026",
+  "facts": [
+   "sheets",
+   "cpsat",
+   "finance"
+  ]
+ },
+ "gentle": {
+  "company": "gentle",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. Soul Yatri is an AI mental-health and wellness platform, and I ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M499"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "listen-labs": {
+  "company": "Listen Labs",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built speech-to-speech prototypes in English, Hindi and Gujarati, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M500"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "send-ai": {
+  "company": "Send AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M501"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "halophase": {
+  "company": "Halophase",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M502"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "renn": {
+  "company": "Renn",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I work in Python, FastAPI and PostgreSQL, and my research draft holds 1,100 source-linked evidence entries across five issuers, with Bloomberg Market Concepts completed.",
+  "entries": [
+   "M503"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "electrokare": {
+  "company": "Electrokare",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built photo-quality gates with local vision models at Taiuo Tech.",
+  "entries": [
+   "M504"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "arrakis": {
+  "company": "Arrakis",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and I am researching source-linked extraction from takeover documents with open-source LLMs.",
+  "entries": [
+   "M505"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "mark-labs": {
+  "company": "Mark Labs",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. My research draft holds 1,100 source-linked evidence entries across five issuers, and I built an exam timetable generator on OR-Tools CP-SAT that models constraints and checks its output with an independent validator.",
+  "entries": [
+   "M506"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "goscore": {
+  "company": "Goscore",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M507"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "case-status": {
+  "company": "Case Status",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, a voice agent with action-bound approvals, cancellation and artifact receipts, on Ollama, Python, TypeScript and Playwright.",
+  "entries": [
+   "M508"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "mapyourproperty": {
+  "company": "MapYourProperty",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and I am researching source-linked extraction from takeover documents with open-source LLMs.",
+  "entries": [
+   "M509"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "warrant": {
+  "company": "Warrant",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, a voice agent with action-bound approvals, cancellation and artifact receipts, on Ollama, Python, TypeScript and Playwright, and I hold a RAG Systems and Agentic Workflows certification (Board Infinity).",
+  "entries": [
+   "M510"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "minubo": {
+  "company": "minubo",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M511"
+  ],
+  "checked": "13 Dec 2026",
+  "facts": [
+   "sheets",
+   "cpsat",
+   "finance"
+  ]
+ },
+ "montra": {
+  "company": "Montra",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built local voice prototypes on streaming Whisper, Qwen and Kokoro with turn detection and interruption handling, and Human Graph, a voice agent with action-bound approvals and artifact receipts.",
+  "entries": [
+   "M512"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "kalab-ai": {
+  "company": "KALAB AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, a voice agent with action-bound approvals, cancellation and artifact receipts, on Ollama, Python, TypeScript and Playwright.",
+  "entries": [
+   "M513"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "digital-iron": {
+  "company": "Digital Iron",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M514"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "healthleap": {
+  "company": "Healthleap",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built photo-quality gates with local vision models at Taiuo Tech.",
+  "entries": [
+   "M515"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "primitive": {
+  "company": "Primitive",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I use Claude Code, Cursor, GitHub Copilot and Codex daily, and built Human Graph in Python and TypeScript with Playwright browser workflows.",
+  "entries": [
+   "M516"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "popp": {
+  "company": "Popp",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built local voice prototypes on streaming Whisper, Qwen and Kokoro with turn detection and interruption handling, and Human Graph, a voice agent with action-bound approvals and artifact receipts.",
+  "entries": [
+   "M517"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "intellectible": {
+  "company": "Intellectible",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and I am researching source-linked extraction from takeover documents with open-source LLMs.",
+  "entries": [
+   "M518"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "irismed": {
+  "company": "IrisMed",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I build in React, Next.js and TypeScript, used Playwright for browser workflows in Human Graph, and built web and mobile products for multiple US clients at Taiuo Tech.",
+  "entries": [
+   "M519"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "iroko-analytics": {
+  "company": "Iroko Analytics",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M520"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "vitrue-health": {
+  "company": "Vitrue Health",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built photo-quality gates with local vision models at Taiuo Tech.",
+  "entries": [
+   "M521"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "eisen": {
+  "company": "Eisen",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT that models cohort conflicts and time windows, paired with an independent validator, and Human Graph, an agent with action-bound approvals and artifact receipts.",
+  "entries": [
+   "M522"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "leasemagnets": {
+  "company": "LeaseMagnets",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, a voice agent with action-bound approvals, cancellation and artifact receipts, on Ollama, Python, TypeScript and Playwright.",
+  "entries": [
+   "M523"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "nyad-ai": {
+  "company": "Nyad AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built photo-quality gates with local vision models at Taiuo Tech.",
+  "entries": [
+   "M524"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "okkanti": {
+  "company": "Okkanti",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M525"
+  ],
+  "checked": "13 Dec 2026",
+  "facts": [
+   "sheets",
+   "cpsat",
+   "finance"
+  ]
+ },
+ "x1-wealth": {
+  "company": "X1 Wealth",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M526"
+  ],
+  "checked": "13 Dec 2026"
+ },
+ "lonereport": {
+  "company": "LoneReport",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. My research draft holds 1,100 source-linked evidence entries across five issuers, and I built an exam timetable generator on OR-Tools CP-SAT that models constraints and checks its output with an independent validator.",
+  "entries": [
+   "M527"
+  ],
+  "checked": "13 Dec 2026"
  }
 }

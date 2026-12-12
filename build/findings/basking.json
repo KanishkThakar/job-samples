@@ -1,0 +1,26 @@
+{
+ "title": "Basking's privacy policy links to an Impressum page that returns 404",
+ "h1": "The contact link in your <em>privacy policy</em> leads to a 404.",
+ "lede": "The sentence telling readers how to exercise their data rights links to <code>basking.io/impressum/</code>, which returns 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One link, in the place people look for contact details.",
+  "body": "<p>On 13 Dec 2026 I followed the links across basking.io. Almost all worked. In the privacy policy's Contact section, “you can contact us at any time … here” points to <code>/impressum/</code>, which returns 404.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/privacy-policy/",
+    "“here” → /impressum/",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://basking.io/impressum/   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Publish the page or link the contact details directly.",
+  "body": "<p>Either restore the Impressum page or change the link to your contact page or a privacy email address. Since this is the route for data-subject requests, it's worth checking that the address it ends up on is monitored.</p>"
+ }
+}

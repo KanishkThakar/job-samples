@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arbol&#x27;s Talk to an Arbol expert button returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Arbol: nine synthetic aid offers with account statements and to-do lists, the correct totals, balance and next deadline for each, and two guidance releases scored field by field.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ar-t{font-size:13px}.ar-t td{padding:4px 6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Arbol</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Arbol</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Student aid guidance test set · sample for Arbol</div>
+  <h1><em>Talk to an Arbol expert</em> on the orientation playbook leads to a 404.</h1>
+  <p class="lede">The button goes to <code>/clarity-book-a-demo</code>, which returns 404, and a blog post's author card links to <code>growarbol.com</code> without <code>https://</code>, so it opens a 404 inside the post's folder. Below it is the student aid guidance test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A demo button and an author link that 404.</h2>
+  <div><p>On 13 Dec 2026 I followed the links across growarbol.com. Your other “Book a Demo” buttons go to <code>/book-a-demo</code> and work. The orientation playbook's button points somewhere else and fails, and the author card's website icon is written as a relative link.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>/orientation-playbook</td><td>“Talk to an Arbol expert” → /clarity-book-a-demo?hsLang=en</td><td><span class="pill bad">404</span></td></tr><tr><td>Blog post on the Marquette and UNC-Charlotte partnership</td><td>author website icon → growarbol.com (relative)</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' 'https://growarbol.com/clarity-book-a-demo?hsLang=en'   <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://growarbol.com/zero-balance-higher-yield/growarbol.com  <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Use the working demo link and a full URL.</h2>
+  <div><p>Point the playbook button at <code>/book-a-demo</code> (or restore the Clarity demo page), and set the author's website field in HubSpot to <code>https://growarbol.com</code>. Since that field is per author, it probably affects every post by the same author.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which offers did each release explain wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site names the problem as “A confusing aid offer.” This test set holds the confusions that cost students money or a deadline. A subsidized loan sits next to the Pell Grant, work-study is counted in the offer total, a parent loan is offered but not approved, a declined loan is still printed, a revised offer replaces a loan amount, aid exceeds the bill, and a verification hold sits behind a later payment date. For each case the expected answer is computed: grants and scholarships, loans by name, work-study kept out of the balance, the balance after aid that is accepted, and the earliest open deadline from today (12 July 2027 in the cases). Aid guide v1 gets 2 of 9 right: it reads “Subsidized” as a grant, subtracts work-study from the bill, counts a declined loan, uses the original loan amount, and takes deadlines in list order, including one already done, so it misses the verification deadline. Aid guide v2 gets 7 of 9: it fixes those, but newly subtracts a parent loan that is only offered, and like v1 shows a refund as a zero balance. Open the cases, edit the JSON, or paste your own release.</p></div>
+  <div class="tool"><div id="ar-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Schools, students and amounts are invented, all amounts are for one term, and the cases leave out cost of attendance, disbursement dates and enrolment-level changes. A real version would use sample offers in the formats schools actually send, score the written explanation as well as the extracted fields, and add cases for satisfactory academic progress, returned aid after withdrawal and holds that are not about aid.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arbol%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arbol">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arbol. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arbol.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

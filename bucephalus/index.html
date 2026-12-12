@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bucephalus menus link to six retired industry pages and one dead item · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Bucephalus: three years of synthetic weekly sales for 24 SKUs with prices and promotions, a chronological rolling-origin split, two baselines and two model releases, with error by SKU group, promotion week and horizon.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bucephalus</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bucephalus</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Demand forecast benchmark · sample for Bucephalus</div>
+  <h1>The <em>Industries</em> menu on your About, Contact and Blog pages leads to six 404s.</h1>
+  <p class="lede">Those pages still link to <code>/industries/old-ai-inventory-management-for-…</code>, which return 404, while the home page uses the current URLs. “Sustainable Planning” in the features menu is written <code>#https://…</code>, so it doesn't open anything. Below it is the demand forecast benchmark my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">See the benchmark</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>An older copy of the menu on three pages.</h2>
+  <div><p>On 13 Dec 2026 I compared the navigation across bucephalus.tech. The home page's Industries links go to <code>/industries/ai-inventory-management-for-clothing</code> and similar, which work. On /about, /contact and /blog the same menu points at the old slugs below, which all return 404. On the home page and feature pages, the “Sustainable Planning” menu item only adds <code>#https://www.bucephalus.tech/features/auditing-and-track-changes</code> to the address.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Menu item (on /about, /contact, /blog)</th><th>Goes to</th><th>Result</th></tr><tr><td>Clothing and Fashion</td><td>/industries/old-ai-inventory-management-for-clothing</td><td><span class="pill bad">404</span></td></tr><tr><td>Food & Beverage</td><td>/industries/old-…-for-food-and-beverages</td><td><span class="pill bad">404</span></td></tr><tr><td>Beauty & Cosmetics</td><td>/industries/old-…-for-beauty-cosmetics</td><td><span class="pill bad">404</span></td></tr><tr><td>Household Goods & Appliances</td><td>/industries/old-…-for-household-goods-appliances</td><td><span class="pill bad">404</span></td></tr><tr><td>Consumer Electronics</td><td>/industries/old-…-for-consumer-electronics</td><td><span class="pill bad">404</span></td></tr><tr><td>Jewelry</td><td>/industries/old-…-for-jewelry</td><td><span class="pill bad">404</span></td></tr><tr><td>Sustainable Planning (home, features)</td><td>#https://…/features/auditing-and-track-changes</td><td><span class="pill bad">no navigation</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://www.bucephalus.tech/about | grep -c '/industries/old-'   <span class="c"># 1+ (menu)</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.bucephalus.tech/industries/old-ai-inventory-management-for-clothing  <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Sync the menu and add redirects.</h2>
+  <div><p>The About, Contact and Blog pages look like they use a separate copy of the navbar instead of the shared symbol; swapping in the home page's menu fixes all six links. Adding 301 redirects from each <code>/industries/old-…</code> path to its current page also catches old bookmarks and backlinks. Remove the <code>#</code> from the Sustainable Planning link (or point it at a sustainability page if that is what it should open).</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does each release lose units?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI demand forecasting that captures market dynamics, trends, seasonality, price, and promotional impacts.” This benchmark checks the last two of those separately from the average. The data is generated in the page: 24 SKUs over 156 weeks, each with its own level, trend and price, a yearly season per group, promotions every few weeks at 15 to 30% off, and a dip in the week after a promotion. The first 104 weeks are history only; from each of the 52 weeks of the last year, every model is refit on everything before it and forecasts 1 to 8 weeks ahead. Release v1 (trend and seasonality) beats both baselines overall, 28.1% WAPE against 38.9% for last week's sales, but on promotion weeks it is no better than the baselines (50.7% WAPE against 49.1% and 51.6%) and under-forecasts by half. Release v2 adds price and a promotion flag and gets promotion weeks to 14.1%, but with no term for the week after it over-forecasts those weeks by 17.8%. Pick a SKU to see its one-week-ahead forecasts against actual sales.</p></div>
+  <div class="tool"><div class="label">Error by week type (WAPE, all SKUs, horizons 1-8)</div><div id="bc-table"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">WAPE by horizon</div><div id="bc-h"></div></div><div class="card"><div class="label">WAPE by SKU group</div><div id="bc-groups"></div></div></div><div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="label" style="margin:0">One SKU, one week ahead</div><label class="small" style="min-width:240px"><select id="bc-sku"></select></label></div><div id="bc-skuchart"></div></div><details style="margin-top:14px"><summary>The report a release run would save (JSON)</summary><pre id="bc-json" style="max-height:360px"></pre></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The sales are generated from a simple multiplicative model with invented elasticities and promotion effects, so the true drivers are known and the releases are plain ridge regressions on log sales. A real benchmark would use a public retail dataset with prices and promotions plus your own history, add stockout-censored weeks, cannibalisation and holiday calendars, and run the same report on every model release you ship.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bucephalus%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bucephalus">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bucephalus. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bucephalus.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

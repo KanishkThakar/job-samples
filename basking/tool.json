@@ -1,0 +1,14 @@
+{
+ "title": "A lease extraction test set with amendments that override the lease",
+ "description": "A job sample for Basking: nine synthetic leases with amendments, a side letter and an unsigned draft, key dates computed from the terms, and two extraction releases scored per field.",
+ "kicker": "Lease extraction test set · sample for Basking",
+ "h1": "The break date that matters is the one <em>after the amendments</em>.",
+ "lede": "Nine invented leases with deeds of variation, a side letter, a surrender of part and an unsigned draft. Expiry, break, the last day to serve break notice and rent review dates are computed from the lease terms with the signed amendments applied, and two synthetic extraction releases are scored field by field.",
+ "button": "Score the releases",
+ "h2": "Which dates did each release read wrong?",
+ "intro": "<p>Your site says “Basking continuously scans your leases and occupancy — and surfaces what's worth your attention before you ask.” An alert is only as good as the date it is built on, so this test set checks the dates. Each case is a short lease, and some carry later documents: a deed that extends the term, an agreement that deletes the break, a side letter that moves the break and a later deed that extends the term, a surrender of part that changes no date, and a draft that was never signed. The expected answers are computed from the terms using the rules above, with calendar months clamped at month end. Lease reader v1 gets 4 of 9 right: it applies only the first amendment, treats the unsigned draft as binding and misses renewal options. Lease reader v2 gets 7 of 9: it fixes those, but newly counts six months back from 31 August with plain date rollover and gets 3 March instead of 28 February. Both list the surrender of part as an override. Open the cases to read each lease, edit the JSON, or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>How the expected dates are worked out</summary><div id=\"bk-rules\" style=\"margin-top:10px\"></div></details><div id=\"bk-scorer\"></div>",
+ "limits": "The leases are invented, short and clean, and the date rules follow one common drafting style; real leases differ on whether a term ends on or before the anniversary, on conditional breaks and on notice served by a set date. A real version would use public sample leases and amendments with dates labelled by a second reader, score the clause cited for each date, and test scanned and redlined documents as well as clean text.",
+ "assets": ["scorer.js"],
+ "css": ".bk-doc{border:1px solid var(--line);border-radius:8px;padding:6px 12px;margin:8px 0;font-size:13.5px;background:#fcfbf8}.bk-doc p{margin:4px 0}.bk-draft{border-style:dashed;background:#fff;color:var(--muted)}"
+}

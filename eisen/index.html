@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eisen&#x27;s Compliance card on Get Started returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Eisen: twelve synthetic accounts with address history, activity of different kinds and outreach, a made-up four-state rule table, the correct dormancy and report dates, and two releases scored on early, late and missed reports.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#es-accts td,#es-rules td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Eisen</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Eisen</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Dormancy rule test set · sample for Eisen</div>
+  <h1>The <em>Compliance</em> card on your Get Started page leads to a 404.</h1>
+  <p class="lede">It links to <code>/accuracy-guarantee</code>, which returns 404. Below it is the dormancy rule test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>One solution card that 404s.</h2>
+  <div><p>On 13 Dec 2026 I followed the links across witheisen.com. On /get-started, the card that reads “Compliance teams love that Eisen takes the heavy lift…” is the one a compliance buyer would click, and it goes to a missing page.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>/get-started</td><td>“Compliance” card → /accuracy-guarantee</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.witheisen.com/accuracy-guarantee   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Publish the page or re-point the card.</h2>
+  <div><p>If the accuracy guarantee page was unpublished in Webflow, republish it; otherwise link the card to the current compliance page and add a 301 from <code>/accuracy-guarantee</code>.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which accounts does each release report early, late or never?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Eisen “proactively manages escheatment, disbursement, and tax reporting for all types of regulated financial accounts.” Every one of those reports starts from a dormancy date, so this test set checks that date and the report it lands in. The rule table is invented for four made-up states and is not any state's law, but it has the kinds of differences that cause errors: different periods by account type, a login that counts in some states and not in others, activity on another account that counts in one state, report cutoffs of 30 June or 31 December, and the owner's current address deciding the state. Dormancy engine v1 reports 5 of 12 on time: it counts interest, dividends and CD renewals as owner activity and counts logins everywhere (4 late), uses the state where the account was opened (one late, one early), and skips payroll cards (1 missed). Dormancy engine v2 gets 10 of 12: it fixes those, but newly ignores the owner's reply to an outreach letter, which reports one account three years early, and it still starts the CD's clock from the last renewal. Edit the JSON or paste your own dates.</p></div>
+  <div class="tool"><details style="margin-bottom:8px"><summary>The synthetic rule table</summary><div id="es-rules" style="margin-top:10px"></div></details><details style="margin-bottom:12px"><summary>The 12 accounts and their expected dates</summary><div id="es-accts" style="margin-top:10px"></div></details><div class="tabs" id="es-tabs"></div><div class="label">Release output (dormancy, report and letter dates, keyed by account id)</div><textarea id="es-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="es-go">Score these dates</button></div><div id="es-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The states, rules, owners and accounts are invented, and the rules leave out much of what real statutes and reporting guides contain, such as aggregate reporting thresholds, holder-type differences, exemptions and returned-mail triggers. A real version would encode each state's published rules with a source for every value, build cases from anonymised account histories at the edges of each rule, and run every release against them before a reporting cycle.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Eisen%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eisen">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Eisen. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Eisen.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

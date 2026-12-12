@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A decision adherence test set for agent diffs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Primitive: seven recorded decisions in two synthetic repos, sixteen agent diffs that follow or break them, and two checker releases scored on what they flag and miss per decision type.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pv-diff{font:12.5px/1.45 var(--mono);border:1px solid var(--line);border-radius:8px;margin:6px 0;overflow-x:auto;background:#fcfbf8}.pv-diff>div{padding:0 10px;white-space:pre}.pv-diff>.pv-path{background:#f0eee8;color:var(--muted);padding:3px 10px}.pv-add{background:var(--good-soft)}.pv-del{background:var(--bad-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Primitive</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Primitive</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Decision adherence test set · sample for Primitive</div>
+  <h1>Holding an agent to a decision means catching <em>the diff that quietly breaks it</em>.</h1>
+  <p class="lede">Two invented repos with seven recorded decisions, from “no new runtime dependencies” to “retries go through the shared helper”, and sixteen agent diffs. Nine break a decision; seven follow every decision but look as if they might. Two rule-based checker releases are run on the diffs and scored on catches, misses and false flags.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the checkers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getprimitive.ai.</h2>
+  <p>Before building the tool, I looked at getprimitive.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getprimitive.ai/, title “Primitive | Decision infrastructure for AI agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>5 of 5 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which broken decisions does each release catch?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Primitive captures your decisions as you build, shares them with your team, and holds your agents to them.” This test set measures the holding part. The decisions cover five types: dependencies, layering, logging, an API contract and secrets. The breaking diffs add a package (one of them in a nested workspace), query the database from a handler, log with console.log, rename a v1 response field, hard-code a key and write a hand-rolled retry loop. The following diffs are built to look risky: a version bump, a dev dependency, SQL in a migration, a log line in a test, a new response field, the shared retry helper and a key read from the environment. Decision checker v1 matches line patterns: it catches 7 of 10 broken decisions but flags 4 of the 7 diffs that follow every decision. Decision checker v2 reads manifest sections, paths and removed lines: 8 of 10 with no false flags, but it only reads the root package.json, so it newly misses the dependency added in the nested workspace, and neither release catches the retry loop. Edit the JSON or paste your own flags.</p></div>
+  <div class="tool"><details style="margin-bottom:8px"><summary>The 7 recorded decisions</summary><div id="pv-dec" style="margin-top:10px"></div></details><details style="margin-bottom:12px"><summary>The 16 agent diffs and what each one breaks</summary><div id="pv-diffs" style="margin-top:10px"></div></details><div class="tabs" id="pv-tabs"></div><div class="label">Decisions flagged per diff (keyed by diff id)</div><textarea id="pv-ta" spellcheck="false" style="min-height:110px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="pv-go">Score these flags</button></div><div id="pv-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The repos, decisions and diffs are invented and each diff is a few lines, and both checkers are simple rules written for this page rather than a model. A real version would build the set from sample repos with decisions recorded the way teams record them, use full agent diffs across many files, label which decision each diff breaks with a second reviewer, and report misses per decision type for every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>AI coding tools</h3><div class="small">I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Primitive%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/primitive">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Primitive. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Primitive.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

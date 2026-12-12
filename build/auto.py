@@ -21,10 +21,17 @@ FACTS = {  # wording kept to what profile/source-of-truth.md says
     "yatri": ("AI UGC and video", "I work at Yatri Media, a UGC, AI UGC and video editing agency."),
     "videolinks": ("Edited work you can watch", 'Soul Yatri short film <a href="https://www.youtube.com/watch?v=7b4ZFWC1UiY">“The Weight of Silence”</a> (9:45); my most-viewed reel, <a href="https://www.instagram.com/lucknowiinjapan/reel/DfFcSYVTnlg/">about 293k views</a>; and agency work at <a href="https://www.yatrimedia.com/">yatrimedia.com</a>.'),
     "finance": ("Finance", "As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning."),
+    "diploma": ("Engineering background", "I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A)."),
+    "aitools": ("AI coding tools", "I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day."),
+    "stack": ("Backend stack", "I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js."),
+    "bloomberg": ("Markets", "I completed Bloomberg Market Concepts (Aug 2025)."),
+    "sheets": ("Messy spreadsheets in", "For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs."),
+    "soulyatri": ("Mental-health product", "Soul Yatri, where I am co-founder/CFO, is an AI mental-health and wellness platform for Bharat."),
 }
 REMOTE = ("Remote, from Mumbai", "I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.")
 KEYS = [("video editing", "video"), ("Yatri Media", "yatri"), ("LeafScope", "leafscope"), ("11-model", "bench"), ("NyayaLens", "ocr"), ("1,100", "evidence"), ("Human Graph", "humangraph"), ("Timetable", "cpsat"),
-        ("Whisper", "voice"), ("voice", "voice"), ("Taiuo", "taiuo"), ("Go Shoonya", "ops"), ("RAG", "rag"), ("counselling", "students"), ("finance", "finance")]
+        ("Whisper", "voice"), ("voice", "voice"), ("Taiuo", "taiuo"), ("Go Shoonya", "ops"), ("RAG", "rag"), ("counselling", "students"), ("finance", "finance"),
+        ("speech-to-speech", "voice"), ("Electrical", "diploma"), ("Copilot", "aitools"), ("PostgreSQL", "stack"), ("Bloomberg", "bloomberg"), ("mental-health", "soulyatri")]
 
 def facts_for(me, force=None):
     if force: return [FACTS[f] for f in force] + [REMOTE]

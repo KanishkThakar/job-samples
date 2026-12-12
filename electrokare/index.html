@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Electrokare&#x27;s ECG Interpretation menu item doesn&#x27;t go anywhere · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Electrokare: synthetic ECG records from four sources with a fixed split by source, and discrimination and calibration per source and per subgroup for two model releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ek-src td,#ek-src th,#ek-sub td,#ek-sub th{font-size:13px;padding:6px 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Electrokare</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Electrokare</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">ECG external validation report · sample for Electrokare</div>
+  <h1><em>ECG Interpretation</em> in your Clinical menu doesn't open its page.</h1>
+  <p class="lede">Its link is written <code>#https://electrokare-clinical.webflow.io/products/kalia</code>, so a click only adds a fragment to the URL and the visitor stays on the home page. Below it is the ECG external validation report my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the report</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A stray # in one menu link.</h2>
+  <div><p>On 13 Dec 2026 I opened the Clinical menu on electrokare.com and clicked each item. Overview, Cardiac Screening and Acute Care open their pages. ECG Interpretation changes the address to <code>electrokare.com/#https://…/products/kalia</code> and nothing else happens. The page it should open exists: without the leading <code>#</code> it returns 200.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Clinical menu item</th><th>href</th><th>Result</th></tr><tr><td>Overview</td><td>electrokare-clinical.webflow.io/</td><td><span class="pill good">opens</span></td></tr><tr><td>Cardiac Screening</td><td>…/products/systole</td><td><span class="pill good">opens</span></td></tr><tr><td>Acute Care</td><td>…/products/frame</td><td><span class="pill good">opens</span></td></tr><tr><td>ECG Interpretation</td><td>#https://…/products/kalia</td><td><span class="pill bad">stays on home</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://www.electrokare.com/ | grep -o 'href="#https[^"]*"'
+curl -s -o /dev/null -w '%{http_code}\n' https://electrokare-clinical.webflow.io/products/kalia  <span class="c"># 200</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Remove the # from that link.</h2>
+  <div><p>In the Webflow navbar, set ECG Interpretation's link to <code>https://electrokare-clinical.webflow.io/products/kalia</code>. Separately, and only as a suggestion: the whole Clinical menu points at a <code>*.webflow.io</code> address, so moving that site onto your own domain (for example a subdomain of electrokare.com) would keep visitors and search engines on one brand.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does each release lose accuracy or calibration?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI that reads the body from a signal it already produces.” The same signal looks different on another device, lead setup or population, so this report splits by source, not by record. The records and model scores are simulated: each source has its own prevalence, age mix and device offset, and both releases turn scores into risks using the development site's calibration. Model v1 reaches AUROC 0.956 on held-out development patients, but 0.870 on the single-lead patch, where it predicts a 4% rate against 10% observed and catches 23% of positives at a 0.5 threshold. On the other 12-lead device it over-predicts (20% against 13%), and in the older clinic it under-predicts (16% against 22%). Model v2, retrained with patch data, brings the patch to 0.941 with calibration error 0.021, but the clinic drops from 0.950 to 0.900 and its patients aged 65 and over from 0.943 to 0.880. Switch releases and move the threshold to see every number change.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:2;min-width:260px">Release <select id="ek-rel"></select></label><label class="small" style="flex:1;min-width:200px">Decision threshold <b id="ek-tv"></b><input id="ek-t" type="range" min="0.05" max="0.95" step="0.05" value="0.5" style="width:100%"></label></div><div class="label">Per source (fixed split: no source is used for both training and testing)</div><div id="ek-src"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Reliability diagram</div><div id="ek-rd"></div></div><div class="card"><div class="label">AUROC and sensitivity by subgroup</div><div id="ek-sub"></div><div class="note" style="margin-top:6px">Red: AUROC more than 0.05 below site A overall. Grey: fewer than 15 positives, too few to read.</div></div></div><div class="label" style="margin-top:14px">Against the other release</div><div id="ek-cmp"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The records and the model scores are simulated from set class separations and device offsets, so the shifts are known in advance; nothing here is a real ECG or a real model. A real version would load public ECG datasets from different devices and countries, keep the split fixed by source and by patient, report intervals from bootstrapping, and add subgroups such as pacing, conduction disease and signal quality.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Electrokare%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/electrokare">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Electrokare. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Electrokare.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

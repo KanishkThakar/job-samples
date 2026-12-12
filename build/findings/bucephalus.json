@@ -1,0 +1,56 @@
+{
+ "title": "Bucephalus menus link to six retired industry pages and one dead item",
+ "h1": "The <em>Industries</em> menu on your About, Contact and Blog pages leads to six 404s.",
+ "lede": "Those pages still link to <code>/industries/old-ai-inventory-management-for-…</code>, which return 404, while the home page uses the current URLs. “Sustainable Planning” in the features menu is written <code>#https://…</code>, so it doesn't open anything. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "An older copy of the menu on three pages.",
+  "body": "<p>On 13 Dec 2026 I compared the navigation across bucephalus.tech. The home page's Industries links go to <code>/industries/ai-inventory-management-for-clothing</code> and similar, which work. On /about, /contact and /blog the same menu points at the old slugs below, which all return 404. On the home page and feature pages, the “Sustainable Planning” menu item only adds <code>#https://www.bucephalus.tech/features/auditing-and-track-changes</code> to the address.</p>",
+  "heads": [
+   "Menu item (on /about, /contact, /blog)",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Clothing and Fashion",
+    "/industries/old-ai-inventory-management-for-clothing",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Food & Beverage",
+    "/industries/old-…-for-food-and-beverages",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Beauty & Cosmetics",
+    "/industries/old-…-for-beauty-cosmetics",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Household Goods & Appliances",
+    "/industries/old-…-for-household-goods-appliances",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Consumer Electronics",
+    "/industries/old-…-for-consumer-electronics",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Jewelry",
+    "/industries/old-…-for-jewelry",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Sustainable Planning (home, features)",
+    "#https://…/features/auditing-and-track-changes",
+    "<span class=\"pill bad\">no navigation</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.bucephalus.tech/about | grep -c '/industries/old-'   <span class=\"c\"># 1+ (menu)</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.bucephalus.tech/industries/old-ai-inventory-management-for-clothing  <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Sync the menu and add redirects.",
+  "body": "<p>The About, Contact and Blog pages look like they use a separate copy of the navbar instead of the shared symbol; swapping in the home page's menu fixes all six links. Adding 301 redirects from each <code>/industries/old-…</code> path to its current page also catches old bookmarks and backlinks. Remove the <code>#</code> from the Sustainable Planning link (or point it at a sustainability page if that is what it should open).</p>"
+ }
+}

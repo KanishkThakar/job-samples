@@ -1,0 +1,26 @@
+{
+ "title": "Eisen's Compliance card on Get Started returns 404",
+ "h1": "The <em>Compliance</em> card on your Get Started page leads to a 404.",
+ "lede": "It links to <code>/accuracy-guarantee</code>, which returns 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One solution card that 404s.",
+  "body": "<p>On 13 Dec 2026 I followed the links across witheisen.com. On /get-started, the card that reads “Compliance teams love that Eisen takes the heavy lift…” is the one a compliance buyer would click, and it goes to a missing page.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/get-started",
+    "“Compliance” card → /accuracy-guarantee",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.witheisen.com/accuracy-guarantee   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Publish the page or re-point the card.",
+  "body": "<p>If the accuracy guarantee page was unpublished in Webflow, republish it; otherwise link the card to the current compliance page and add a 301 from <code>/accuracy-guarantee</code>.</p>"
+ }
+}
