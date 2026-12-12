@@ -1,0 +1,31 @@
+{
+ "title": "Arrow's ROI calculator link and an AMA citation return 404",
+ "h1": "“Try it out at <em>arrowhq.com/roi</em>” leads to a 404.",
+ "lede": "The denial-prevention savings calculator post ends by sending readers to <code>arrowhq.com/roi</code>, which returns 404, and a denials post cites the AMA with a one-slash link that resolves to a page on your own site. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two blog links that 404.",
+  "body": "<p>On 13 Dec 2026 I followed the links in arrowhq.com's blog posts. Most worked. These two did not: the first is the call to action of a post about the calculator itself, and the second is written <code>https:/www.ama-assn.org/</code> (one slash), so the browser treats it as a path on arrowhq.com.</p>",
+  "heads": [
+   "Post",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Denial prevention savings calculator",
+    "“arrowhq.com/roi” → http://arrowhq.com/roi",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Combatting automated health insurance denials with AI",
+    "“A 2023 report by the AMA” → https:/www.ama-assn.org/",
+    "<span class=\"pill bad\">404 (arrowhq.com/www.ama-assn.org/)</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' -L http://arrowhq.com/roi                  <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://arrowhq.com/www.ama-assn.org/   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point the calculator link at its live page and add the missing slash.",
+  "body": "<p>Link “arrowhq.com/roi” to wherever the calculator lives now (or redirect <code>/roi</code> there), and change the AMA link to <code>https://www.ama-assn.org/</code>, ideally to the specific report. A link check in the Framer publish step would catch both kinds.</p>"
+ }
+}

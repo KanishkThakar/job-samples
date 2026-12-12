@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A site screening check set that flags disagreeing data sources · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Iroko Analytics: eighteen synthetic candidate sites in Kenya and Cameroon screened rule by rule against two land-cover maps, a tree-cover layer and two rainfall products, with disagreements flagged and a rerun when a map edition changes.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Iroko Analytics</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Iroko Analytics</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site screening check set · sample for Iroko Analytics</div>
+  <h1>A site is only screened when <em>every source agrees</em> on it.</h1>
+  <p class="lede">Eighteen invented candidate sites, nine in Kenya and nine in Cameroon, each with values from two land-cover maps, a tree-cover layer and two rainfall products, and the answer a field check gave. Every rule is checked against every source that can answer it, and swapping in a new map edition reruns the whole screen.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the screen</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on irokoanalytics.com.</h2>
+  <p>Before building the tool, I looked at irokoanalytics.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://irokoanalytics.com/, title “Iroko Analytics | Bankable forests for Africa”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>9 of 9 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>4 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to irokoanalytics.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which sites pass on one map and fail on another?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We treat ARR like infrastructure, not craftwork: standardised, auditable and financeable from day one.” This miniature screens 18 synthetic sites with a placeholder rule: not forest, wetland or built-up at baseline, canopy below 10%, no tree-cover loss in the 10 years before 2026, and at least 600 mm of rain a year. A rule that passes on one source and fails on another sends the site to review instead of picking a winner. With the 2019 edition of land-cover map B the screen gives 7 eligible, 3 to review and 8 ineligible, and one definite answer contradicts the field check: KE-906 passes, but housing was built there after 2020. Tick the 2023 edition and the screen reruns: KE-902 is cleared, KE-906 and CM-906 move to review, and no definite answer contradicts the field check. Move the canopy, loss and rainfall limits to see which sites sit on an edge.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Screen settings (placeholder rule)</div><div class="grid3"><label class="small">Forest if canopy is at least <b id="ir-canopy-v"></b>%<input id="ir-canopy" type="range" min="5" max="30" step="1" value="10" style="width:100%"></label><label class="small">No tree loss in the last <b id="ir-look-v"></b> years<input id="ir-look" type="range" min="0" max="15" step="1" value="10" style="width:100%"></label><label class="small">Rainfall at least <b id="ir-rain-v"></b> mm/yr<input id="ir-rain" type="range" min="300" max="1000" step="20" value="600" style="width:100%"></label></div><div class="row" style="margin-top:10px;justify-content:space-between"><label class="small"><input id="ir-ed" type="checkbox"> Use the updated land-cover map B (2023 edition instead of 2019)</label><button class="btn small ghost" id="ir-dl">Download the check set (JSON)</button></div></div><div id="ir-stats"></div><div id="ir-chart"></div><div id="ir-table"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every site, coordinate and data value here is synthetic, the two land-cover maps and rainfall products are unnamed stand-ins, and the rule is a placeholder rather than any standard's eligibility test. A real version would pull public layers such as ESA WorldCover, Global Forest Change and CHIRPS for each site polygon rather than a single point, apply the rules of the standard the project uses, and keep a dated log of each rerun so a rater can see what changed and why.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Iroko Analytics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/iroko-analytics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Iroko Analytics. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Iroko Analytics.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

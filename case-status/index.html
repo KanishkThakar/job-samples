@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A client update test set for automated case messages · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Case Status: twelve synthetic injury case timelines, the stage, confirmed dates and routing each client update should have, and a scorer that reads every date out of each release&#x27;s messages.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Case Status</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Case Status</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Client update test set · sample for Case Status</div>
+  <h1>An automated update should never <em>promise a date the firm never gave</em>.</h1>
+  <p class="lede">Twelve invented personal injury timelines with stage changes, delays, an offer, a denial and settlement steps. Rules set the stage each client should be told, the only dates that may be promised, and which cases go to a person; two synthetic releases are scored on the messages they would send.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the updates</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on casestatus.com.</h2>
+  <p>Before building the tool, I looked at casestatus.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.casestatus.com/, title “Legal Client Engagement Software Portal for Law Firms | Case Status”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>528 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which updates would make a client pick up the phone?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Automate client updates to reduce calls and keep them informed.” This miniature has twelve synthetic case timelines dated up to 10 December 2026. Each scheduled date records who set it, so a mediation the firm confirmed can be promised but an adjuster's estimate or opposing counsel's proposed trial date cannot. The scorer reads every date out of each message and counts future dates the firm did not confirm. Update writer v1 gets 8 of 12 right: it promises the adjuster's December 20 estimate, tells a client whose case went back to treatment that the demand is with the insurer, and sends automated notes about an offer and to an upset client. Update writer v2 gets 10 right: it fixes the date, the stage and the offer, still writes to the upset client, and newly presents the proposed trial date as set. Read the messages above the scorer, edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The rules that set the expected update</summary><div id="cs-rules" style="margin-top:10px"></div></details><details style="margin-bottom:12px"><summary>Read the messages each release would send</summary><div style="margin-top:10px"><div class="tabs" id="cs-msgtabs"></div><div id="cs-msgs"></div></div></details><div id="cs-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The timelines, clients and messages are invented and the rules cover only stage, promised dates and routing; tone, legal accuracy and wording are not scored. A real version would build cases from your own case management events, check each message against the firm's confirmed calendar, and grow the set from every update that led to a client call.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Case Status%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/case-status">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Case Status. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Case Status.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

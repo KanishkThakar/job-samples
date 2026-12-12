@@ -1,0 +1,14 @@
+{
+ "title": "An engagement extraction test set that flags wrong-company matches",
+ "description": "A job sample for Mark Labs: three synthetic stewardship report excerpts with ten known engagements, and a scorer that matches any release's extractions by evidence, scores company, topic and status, and flags wrong-company matches.",
+ "kicker": "Engagement extraction test set · sample for Mark Labs",
+ "h1": "An engagement logged against <em>the wrong company</em> should never reach a report.",
+ "lede": "Three invented stewardship report excerpts hold ten known engagements, with traps: look-alike company names, a subsidiary named next to its parent, two companies in one sentence, a later sentence that changes a status, and company mentions that are not engagements. Two synthetic extractor releases are scored against them.",
+ "button": "Score the releases",
+ "h2": "Which engagements did each release get wrong, and for which company?",
+ "intro": "<p>Your site says “Identify ongoing corporate engagements across your portfolio or market-wide.” This miniature checks that an extractor puts each engagement on the right company, topic and status. Every release entry cites a phrase from the report; the scorer finds that sentence, matches it to the gold engagement there, and compares the fields, so an entry that names Norvale Foods for a sentence about Norvale Logistics is caught as a wrong-company match rather than counted as a new engagement. Extractor v1 (synthetic) gets 5 of 10 fully right: it puts two engagements on the wrong company (a parent instead of its subsidiary, and the look-alike name), misses the second company in a shared sentence, logs Tessaro Energy twice, and invents engagements from a portfolio note and a press mention. Extractor v2 (synthetic) gets 9 of 10 but now puts a Norvale Foods engagement on Norvale Logistics. The two count panels show how that makes one company look busier and another look idle. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The three report excerpts and the gold engagements</summary><div id=\"ml-reports\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"ml-tabs\"></div><div class=\"label\">Engagements extracted by this release (JSON array of {report, company, topic, status, evidence})</div><textarea id=\"ml-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"ml-go\">Score this release</button></div><div id=\"ml-out\"></div>",
+ "limits": "The reports, asset managers and companies are invented, the excerpts are a few sentences each, and company names are resolved with a small alias table. A real version would use full public stewardship reports with engagements labelled by two people, resolve companies to identifiers such as LEIs with parent and subsidiary links, and track the same engagement across reports and years.",
+ "assets": [],
+ "css": ""
+}

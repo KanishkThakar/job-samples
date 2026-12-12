@@ -1,0 +1,16 @@
+{
+ "title": "A service record answer test set for traceable fleet answers",
+ "description": "A job sample for Digital Iron: a year of synthetic job cards for six machines, twelve questions whose answers, machines and source cards are computed from the records, and a scorer for every release.",
+ "kicker": "Service record answer test set · sample for Digital Iron",
+ "h1": "Every number in an aftersales answer should <em>trace to a job card</em>.",
+ "lede": "Thirty-four invented job cards for six machines, with look-alike serial numbers, a cancelled card and two re-opened repairs. Twelve questions about counts, repair times, parts and root causes get their correct answers from the records, and two synthetic answerers with different bugs run on the same records.",
+ "button": "Score the answers",
+ "h2": "Which answers count wrong, name the wrong machine or cite nothing?",
+ "intro": "<p>Your site says “Digital Iron is a specialized AI platform built for heavy machinery aftersales”. This miniature has 34 synthetic job cards for six machines, including serials 9EX350-0412 and 9EX350-0421, a cancelled hose job and two repairs that were re-opened a few days later. The expected answer, machine and source cards for each of the twelve questions are computed from the records with three rules: a cancelled card is not an event, a re-opened card belongs to its parent repair, and a labour quote is the average of all completed repairs of that kind on that model. Service answers v1 matches serials on their first nine characters, counts re-opens as new failures and quotes the last job, so it gets 2 of 12 right: for a DZ-90 injector it quotes 9.5 hours where the average is 5.7. Service answers v2 runs the same lookups correctly and gets every answer right, but three parts answers come back without source cards, so it passes 9. Open the records, edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The service records the answers come from</summary><div id=\"di-records\" style=\"margin-top:10px\"></div></details><div id=\"di-scorer\"></div>",
+ "limits": "The fleet, job cards, part numbers and hours are invented and the questions come from a fixed list of seven kinds. A real version would run on your service history, parts and job card exports, include free-text technician notes and warranty claims, and check that each cited record actually contains the number the answer uses.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

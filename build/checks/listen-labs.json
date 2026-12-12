@@ -1,0 +1,26 @@
+{
+ "domain": "listenlabs.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://listenlabs.ai/, title “Listen Labs • Trusted AI Research for Leading Brands”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "210 URLs listed; the 15 I requested all answered 200"
+  ]
+ ],
+ "suggestions": []
+}

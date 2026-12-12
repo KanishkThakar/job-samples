@@ -1,0 +1,31 @@
+{
+ "title": "Captain's home page canonical points at a redirect",
+ "h1": "Your home page tells search engines its address is one that <em>redirects</em>.",
+ "lede": "The canonical tag on www.captain.ai says <code>https://captain.ai/</code>, and that address answers 308 back to www. It's a small thing, but it's a mixed signal on your most important page. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Canonical and redirect point in opposite directions.",
+  "body": "<p>On 13 Dec 2026 the home page at <code>https://www.captain.ai/</code> carried <code>&lt;link rel=\"canonical\" href=\"https://captain.ai/\"&gt;</code>, while <code>https://captain.ai/</code> returned 308 to <code>https://www.captain.ai/</code>. Search engines usually work this out, but they are being told two different things about which address is the real one.</p>",
+  "heads": [
+   "Check",
+   "Value",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Canonical on www.captain.ai",
+    "https://captain.ai/",
+    "<span class=\"pill bad\">redirects</span>"
+   ],
+   [
+    "https://captain.ai/",
+    "308 → https://www.captain.ai/",
+    "<span class=\"pill warn\">mixed signal</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.captain.ai/ | grep -o '&lt;link rel=\"canonical\"[^&gt;]*&gt;'\ncurl -sI https://captain.ai/ | grep -iE '^(HTTP|location)'   <span class=\"c\"># 308 → www</span></pre>"
+ },
+ "fix": {
+  "h2": "Make the canonical match the final URL.",
+  "body": "<p>In the Next.js metadata, set the canonical base to <code>https://www.captain.ai</code> (or flip the redirect so the apex is final). Doing it in the shared layout fixes every page at once.</p>"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "domain": "arrowhq.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://arrowhq.com/, title “Arrow: Collaborative AI for Healthcare RCM”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "513 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "6 of 6 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "22 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

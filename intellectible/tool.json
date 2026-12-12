@@ -1,0 +1,14 @@
+{
+ "title": "A solicitation requirement test set with a limit-changing amendment",
+ "description": "A job sample for Intellectible: a synthetic solicitation and amendment generated from a structured requirement list, the gold list after the amendment, and a scorer for missed, invented, deleted and stale requirements in every release.",
+ "kicker": "Solicitation requirement test set · sample for Intellectible",
+ "h1": "The amendment changed the page limit. <em>Did the extractor notice?</em>",
+ "lede": "A short invented solicitation with a statement of work, instructions and evaluation criteria, plus one amendment that cuts a page limit, moves the deadline, deletes a requirement, adds one and reorders the evaluation factors. The gold list is computed by applying the amendment, and two synthetic releases are scored against it.",
+ "button": "Score the releases",
+ "h2": "Which requirements did each release miss, invent or leave at the old value?",
+ "intro": "<p>Your site says “From solicitation drop to a versioned final draft.” Everything after the drop depends on the requirement list being right after every amendment. In this miniature the solicitation text and Amendment 0001 are both generated from one structured list, so the gold list is computed, not typed: 12 requirements, 7 of them marked as able to get a proposal set aside unread. Extractor v1 (synthetic) read the base solicitation only: 7 of 12 right, 3 left at their pre-amendment values (the technical page limit, the due date and the evaluation order), the added transition plan and the 300 dpi scanning requirement buried in the statement of work missed, plus an invented cover letter limit and the deleted PMP requirement, for 5 disqualification risks. Extractor v2 (synthetic) applies the amendment and gets 11 of 12, but copies the new 20-page limit onto the past performance volume. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The solicitation, the amendment and the computed gold list</summary><div id=\"in-doc\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"in-tabs\"></div><div class=\"label\">Requirements from this release (JSON array of {ref, kind, value})</div><textarea id=\"in-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"in-go\">Score this release</button></div><div id=\"in-out\"></div>",
+ "limits": "The solicitation is invented and short, there is one amendment, and releases are matched to requirements by paragraph reference with exact values. A real version would use public government solicitations and their amendments with requirement lists built by hand, match requirements that releases word or number differently, and cover attachments, clauses incorporated by reference and several amendments in sequence.",
+ "assets": [],
+ "css": ""
+}

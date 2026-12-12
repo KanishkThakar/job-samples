@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arrow&#x27;s ROI calculator link and an AMA citation return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Arrow: fourteen synthetic denied claims with CARC and remark codes, payer notes and facts on file, the correct root cause, fix and routing for each, and a scorer for every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Arrow</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Arrow</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Denial root cause test set · sample for Arrow</div>
+  <h1>“Try it out at <em>arrowhq.com/roi</em>” leads to a 404.</h1>
+  <p class="lede">The denial-prevention savings calculator post ends by sending readers to <code>arrowhq.com/roi</code>, which returns 404, and a denials post cites the AMA with a one-slash link that resolves to a page on your own site. Below it is the denial root cause test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Two blog links that 404.</h2>
+  <div><p>On 13 Dec 2026 I followed the links in arrowhq.com's blog posts. Most worked. These two did not: the first is the call to action of a post about the calculator itself, and the second is written <code>https:/www.ama-assn.org/</code> (one slash), so the browser treats it as a path on arrowhq.com.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Post</th><th>Link</th><th>Result</th></tr><tr><td>Denial prevention savings calculator</td><td>“arrowhq.com/roi” → http://arrowhq.com/roi</td><td><span class="pill bad">404</span></td></tr><tr><td>Combatting automated health insurance denials with AI</td><td>“A 2023 report by the AMA” → https:/www.ama-assn.org/</td><td><span class="pill bad">404 (arrowhq.com/www.ama-assn.org/)</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' -L http://arrowhq.com/roi                  <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://arrowhq.com/www.ama-assn.org/   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the calculator link at its live page and add the missing slash.</h2>
+  <div><p>Link “arrowhq.com/roi” to wherever the calculator lives now (or redirect <code>/roi</code> there), and change the AMA link to <code>https://www.ama-assn.org/</code>, ideally to the specific report. A link check in the Framer publish step would catch both kinds.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which denials did each release diagnose or route wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Arrow handles denials end-to-end: identifying root causes, fixing claims, calling payers, resubmitting.” This miniature has fourteen synthetic denials. In several the code alone points the wrong way: a CARC 197 where the authorization is on file but was left off the claim, a CARC 29 where the clearinghouse accepted the claim 62 days after service, inside the 90-day limit, a CARC 18 that is really a repeat X-ray, and two coordination-of-benefits denials that need different fixes. The expected answers come from the rulebook shown above the scorer. Denials agent v1 reads only the code and gets 9 of 14 right, with 5 wrong causes or fixes and a medical necessity denial resubmitted without a person. Denials agent v2 gets 12 right: it checks the facts on file, but still confuses the two coordination-of-benefits claims and newly sends a terminated-coverage claim back to the same payer automatically. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The rulebook that sets the expected answers</summary><div id="ar-rules" style="margin-top:10px"></div></details><div id="ar-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The claims, payers and rulebook are synthetic, the code descriptions are shortened, and the rules cover only the fourteen situations here rather than any payer's real policies. A real version would draw on your remittance (835) data and payer-specific rules, check the corrected claim itself and not only the label, and grow the set from every denial that came back twice.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arrow%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arrow">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arrow. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arrow.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An interview theme test set that checks every quote behind a theme · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Listen Labs: eight synthetic interview transcripts coded by theme, and a checker that verifies each quote a release cites and reports unsupported themes, misattributed quotes and missed minority views.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Listen Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Listen Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Interview theme test set · sample for Listen Labs</div>
+  <h1>Every theme should survive <em>a brand team checking the quotes</em>.</h1>
+  <p class="lede">Eight invented interviews about cancelling a grocery delivery subscription, with each answer coded by theme, including answers that argue against a theme and two views held by a single participant. A checker looks up every quote a release cites and says whether it holds up.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the themes</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on listenlabs.ai.</h2>
+  <p>Before building the tool, I looked at listenlabs.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://listenlabs.ai/, title “Listen Labs • Trusted AI Research for Leading Brands”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>210 URLs listed; the 15 I requested all answered 200</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which themes hold up, and which quotes would a brand team reject?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “What people think, why they think it, and what to do about it. From real, human interviews.” This miniature tests the “why” part: whether each theme a release reports is backed by quotes that were really said, by that participant, in support of that theme. The eight transcripts are coded answer by answer, so the checker can tell a misattributed quote, an interviewer's question passed off as an answer, a quote that says the opposite of its theme, and a quote nobody said. Two of the five coded themes are minority views from one participant each: the participant aged 65+ who cannot read the app, and the rural participant who wants to pick produce in person. Theme release 1 (synthetic) finds 3 of 5 themes, reports a loyalty programme theme built on the interviewer's own question, fails 3 of its 8 quotes and misses both minority views. Release 2 (synthetic) fixes the attribution and finds the 65+ view, but paraphrases both substitution quotes, so that theme has no real support. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:12px"><div class="label">Human coding: who supports or argues against each theme</div><div id="ll-matrix"></div></div><details style="margin-bottom:12px"><summary>Read the eight transcripts</summary><div id="ll-transcripts" style="margin-top:10px"></div></details><div class="tabs" id="ll-tabs"></div><div class="label">Themes from this release (JSON array of {theme, quotes:[{pid, text}]})</div><textarea id="ll-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="ll-go">Check these themes</button></div><div id="ll-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The transcripts are short and invented, release themes are matched to coded themes by keywords, and quotes must be verbatim to count. A real version would use longer transcripts with two human coders and an agreement score, match themes by meaning rather than keywords, allow trimmed quotes while checking the words around them, and weight minority views by segment so a small group is not averaged away.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Listen Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/listen-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Listen Labs. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Listen Labs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

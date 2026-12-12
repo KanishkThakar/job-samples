@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Captain&#x27;s home page canonical points at a redirect · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Captain: three synthetic order days replayed minute by minute under each dispatch release, with a constraint validator and counts of late deliveries, cold food, over-batching and idle drivers.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Captain</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Captain</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Dispatch replay benchmark · sample for Captain</div>
+  <h1>Your home page tells search engines its address is one that <em>redirects</em>.</h1>
+  <p class="lede">The canonical tag on www.captain.ai says <code>https://captain.ai/</code>, and that address answers 308 back to www. It's a small thing, but it's a mixed signal on your most important page. Below it is the dispatch replay benchmark my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Canonical and redirect point in opposite directions.</h2>
+  <div><p>On 13 Dec 2026 the home page at <code>https://www.captain.ai/</code> carried <code>&lt;link rel="canonical" href="https://captain.ai/"&gt;</code>, while <code>https://captain.ai/</code> returned 308 to <code>https://www.captain.ai/</code>. Search engines usually work this out, but they are being told two different things about which address is the real one.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Check</th><th>Value</th><th>Result</th></tr><tr><td>Canonical on www.captain.ai</td><td>https://captain.ai/</td><td><span class="pill bad">redirects</span></td></tr><tr><td>https://captain.ai/</td><td>308 → https://www.captain.ai/</td><td><span class="pill warn">mixed signal</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://www.captain.ai/ | grep -o '&lt;link rel="canonical"[^&gt;]*&gt;'
+curl -sI https://captain.ai/ | grep -iE '^(HTTP|location)'   <span class="c"># 308 → www</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Make the canonical match the final URL.</h2>
+  <div><p>In the Next.js metadata, set the canonical base to <code>https://www.captain.ai</code> (or flip the redirect so the apex is final). Doing it in the shared layout fixes every page at once.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release makes Friday late, and why?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Gain true visibility, automate dispatch decisions, and decrease delivery times all while delighting customers”. This miniature replays two synthetic releases of the dispatch rules, plus your own settings, on a quiet Tuesday (55 orders), a busy Friday (118 orders) and a rainy Saturday (77 orders, roads 25% slower, quoted time 55 minutes instead of 45). Rules v1 allows a fourth order in the bag when six or more are waiting: on Friday that breaks the three-per-bag constraint 4 times, 30 orders arrive late (25%) and 16 orders are late or cold only because they were batched. Rules v2 drops the surge bag and adds an on-time check before batching: Friday falls to 19 late with no constraint breaks, but it calls 20 third-party couriers instead of 6. Move the sliders to try your own rules, pick a day for the chart, and open the trip log to see each bag.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:6px"><div class="tabs" id="cp-tabs" style="margin:0"></div><label class="small" style="min-width:200px">Day for the chart <select id="cp-day"></select></label></div><div class="card" style="margin-bottom:14px"><div class="label">Your rules (the third release)</div><div class="grid3"><label class="small">Max orders per bag <b id="cp-batch-v"></b><input id="cp-batch" type="range" min="1" max="4" step="1" value="2" style="width:100%"></label><label class="small">Hold ready food up to <b id="cp-hold-v"></b> min for a batch partner<input id="cp-hold" type="range" min="0" max="10" step="1" value="3" style="width:100%"></label><label class="small">Batch zones up to <b id="cp-gap-v"></b> apart<input id="cp-gap" type="range" min="0" max="3" step="1" value="1" style="width:100%"></label><label class="small">Call a third-party courier after <b id="cp-third-v"></b> min unassigned<input id="cp-third" type="range" min="2" max="20" step="1" value="8" style="width:100%"></label><label class="small"><input id="cp-check" type="checkbox" checked> Only add an order to a bag if every order in it stays on time and warm</label></div></div><div id="cp-table"></div><div id="cp-detail"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Orders, drivers, prep times and zones are synthetic, travel is a fixed table on six zones along a line, and each third-party courier takes one order after a fixed wait. A real version would replay your logged order days with real routing times, model courier acceptance and cost, and run as a regression gate so a release that adds late or cold orders on the worst day is held back.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Captain%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/captain">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Captain. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Captain.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

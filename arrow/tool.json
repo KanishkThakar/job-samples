@@ -1,0 +1,16 @@
+{
+ "title": "A denial root cause test set for claim-fixing releases",
+ "description": "A job sample for Arrow: fourteen synthetic denied claims with CARC and remark codes, payer notes and facts on file, the correct root cause, fix and routing for each, and a scorer for every release.",
+ "kicker": "Denial root cause test set · sample for Arrow",
+ "h1": "The denial code is where the diagnosis starts, <em>not where it ends</em>.",
+ "lede": "Fourteen invented denied claims with their reason and remark codes, the payer's note and what is already on file. A short written rulebook sets the right cause, fix, next action and whether a person must decide, and two synthetic releases are scored against it.",
+ "button": "Score the releases",
+ "h2": "Which denials did each release diagnose or route wrong?",
+ "intro": "<p>Your site says “Arrow handles denials end-to-end: identifying root causes, fixing claims, calling payers, resubmitting.” This miniature has fourteen synthetic denials. In several the code alone points the wrong way: a CARC 197 where the authorization is on file but was left off the claim, a CARC 29 where the clearinghouse accepted the claim 62 days after service, inside the 90-day limit, a CARC 18 that is really a repeat X-ray, and two coordination-of-benefits denials that need different fixes. The expected answers come from the rulebook shown above the scorer. Denials agent v1 reads only the code and gets 9 of 14 right, with 5 wrong causes or fixes and a medical necessity denial resubmitted without a person. Denials agent v2 gets 12 right: it checks the facts on file, but still confuses the two coordination-of-benefits claims and newly sends a terminated-coverage claim back to the same payer automatically. Edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The rulebook that sets the expected answers</summary><div id=\"ar-rules\" style=\"margin-top:10px\"></div></details><div id=\"ar-scorer\"></div>",
+ "limits": "The claims, payers and rulebook are synthetic, the code descriptions are shortened, and the rules cover only the fourteen situations here rather than any payer's real policies. A real version would draw on your remittance (835) data and payer-specific rules, check the corrected claim itself and not only the label, and grow the set from every denial that came back twice.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

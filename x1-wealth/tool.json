@@ -1,0 +1,16 @@
+{
+ "title": "A family document test set for entities, amounts and due dates",
+ "description": "A job sample for X1 Wealth: eleven synthetic capital call notices, K-1s, trust letters and statements for one invented family, with the owning entity, amount and due date computed from each document's terms and a scorer for every release.",
+ "kicker": "Family document test set · sample for X1 Wealth",
+ "h1": "Every paper filed under <em>the right name, amount and date</em>.",
+ "lede": "Eleven invented documents for one family's LLC, two trusts and a foundation: capital calls, an amended call, a K-1, a trust distribution letter, a brokerage statement and a distribution notice. The expected owner, amount and due date are computed from each document's own terms, and two synthetic releases are scored against them.",
+ "button": "Score the releases",
+ "h2": "Which documents did each release file wrong, or date late?",
+ "intro": "<p>Your site says “Link an account or add a few papers, and you have your own version of this: everything you own and whose name each piece is in.” This miniature has eleven synthetic documents with the traps that cause those errors: a call mailed care of the LLC but owed by the trust, a call worked out as 15% of a commitment that a side letter raised from $250,000 to $400,000, a due date counted as 10 business days from the notice, a day-first date from an overseas administrator, an amended call that replaces an earlier one, and a distribution notice that needs no payment. Document reader v1 gets 5 of 11 right: it files two documents under the wrong owner, computes the call from the old commitment ($37,500 instead of $60,000), reads 01.12.2026 as 12 January, treats the replaced call as live and takes the beginning balance. Document reader v2 gets 9 right: it fixes all but the balance and newly treats the distribution notice as a payment due. Edit the JSON or paste your own release.</p>",
+ "html": "<div id=\"xw-entities\" style=\"margin-bottom:12px\"></div><div id=\"xw-scorer\"></div>",
+ "limits": "The family, entities, funds and figures are invented, holidays are left out of the business-day count, and only five fields per document are checked. A real version would use your own document intake, check amounts against each entity's ledger and commitment history, and grow the set from every document a family member had to correct.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

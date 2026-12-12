@@ -1,0 +1,16 @@
+{
+ "title": "An approval routing test set for thresholds, leave and self-approval",
+ "description": "A job sample for Approveit: twelve synthetic purchase orders, invoices and contracts that each hit a routing edge case, the approver chain and record each must produce, and a scorer for every release, including AI-drafted workflows.",
+ "kicker": "Approval routing test set · sample for Approveit",
+ "h1": "Every request reaches <em>the right approvers</em>, and the record shows why.",
+ "lede": "Twelve invented requests in a small invented company, each built to hit one edge case: a threshold amount, an approver on leave, a budget owner buying from her own budget, an invoice edited after approval. A reference router computes the chain and record each should produce, and two synthetic releases are scored against it.",
+ "button": "Score the releases",
+ "h2": "Which requests did each release route or record wrong?",
+ "intro": "<p>Your site says “Automatically route every request to the right approvers and keep a complete record of decisions, comments, attachments, changes, and timestamps.” This miniature tests exactly that promise on twelve synthetic requests. The policy, people and leave calendar are shown first; the expected chain, record entries and re-approval flag for each request are computed from them by a reference router, so changing a rule changes the answers. Rules engine v1 gets 6 of 12 right: it treats “more than €10,000” as “at least”, ignores the leave calendar, and drops an invoice edit made after approval, so the invoice is never sent back. The AI-drafted workflow gets 9 right: it fixes those three, but it left out the new-vendor condition, lets a budget owner approve her own purchase, and drops an attachment added after submission. Edit the JSON or paste your own release to score it.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Policy, people and leave calendar</summary><div id=\"ap-policy\" style=\"margin-top:10px\"></div></details><div id=\"ap-scorer\"></div>",
+ "limits": "The company, people, amounts and dates are invented, there are only three workflow types and one leave calendar, and approvals are modelled as a single first-approval time per request. A real version would read your actual workflow definitions and audit logs, generate requests around every threshold and condition automatically, cover parallel and any-of approval steps, and run each new or AI-drafted workflow through the set before it goes live.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

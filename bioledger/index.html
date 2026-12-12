@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A mass balance check set with planted double counting · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Bioledger: one synthetic quarter of rapeseed collections, crushing runs and oil sales with eight planted errors, a reference checker, and a scorer for missed and false flags in every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bioledger</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bioledger</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Mass balance check set · sample for Bioledger</div>
+  <h1>Catch the consignment <em>counted twice</em> before the auditor does.</h1>
+  <p class="lede">One invented quarter for an invented oilseed crusher: 24 collection records, six crushing runs and 12 oil sales with sustainability declarations. Eight errors are planted, a reference checker computes the flags and the running balance, and two synthetic checker releases are scored for what they miss and what they flag wrongly.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on bioledger.io.</h2>
+  <p>Before building the tool, I looked at bioledger.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.bioledger.io/, title “BioLedger”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.bioledger.io shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which planted errors did each checker release miss?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Bioledger automates complex processes, making them safer and faster, while remaining fully compliant with EU requirements.” This miniature is a check set for the mass balance part of that. The quarter has three double-counted deliveries (two booked again under a trader's certificate, one keyed twice), two declarations that do not match their sale or batch, two out-of-period entries, and a last sale 8 t larger than the real balance. The chart shows why that last one is easy to miss: if the duplicates are counted, the balance looks big enough. Checker v1 catches 4 of 8: it only finds duplicates within one certificate, checks declared tonnes but not origin, and treats 30 September as outside the period, so it raises one false flag and misses the oversold sale. Checker v2 catches all 8 but compares declared tonnes with no rounding tolerance, so it raises 2 false flags. Edit the flags as JSON, or paste your own, to score them.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The quarter's records</summary><div id="bl-records" style="margin-top:10px"></div></details><div class="card" style="margin-bottom:14px"><div class="label">Sustainable oil balance, tonnes</div><div id="bl-chart"></div></div><details style="margin-bottom:12px"><summary>Expected flags from the reference checker</summary><div id="bl-gold" style="margin-top:10px"></div></details><div class="tabs" id="bl-tabs"></div><div class="label">Flags raised by this release (JSON array of {record, type}; types: double, mismatch, period, over)</div><textarea id="bl-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="bl-go">Score these flags</button></div><div id="bl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The firms, certificates, tonnages, the 0.4 yield factor and the 0.05 t rounding rule are invented, and the balance is one product at one site for one quarter. A real version would follow the scheme rules you certify against, carry balances between periods and sites, handle several products and conversion steps, and plant errors drawn from real audit findings.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bioledger%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bioledger">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bioledger. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bioledger.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "title": "A planted error test set for checking AI work output",
+ "description": "A job sample for Etiq AI: 36 synthetic AI answers to report, email and spreadsheet tasks, 24 with planted errors, and a scorer that measures what a verifier catches and misses per task type, error type and assistant.",
+ "kicker": "Planted error test set · sample for Etiq AI",
+ "h1": "Measure the catch rate on <em>the errors people actually make</em> with AI.",
+ "lede": "Eighteen invented work tasks, each answered by two invented assistants, with wrong numbers, invented facts, made-up sources and missing caveats planted in 24 of the 36 answers. A rule-based checker runs in the page as a baseline, and two synthetic verifier releases are scored the same way.",
+ "button": "See what gets caught",
+ "h2": "Which planted errors does each verifier catch, and where does it cry wolf?",
+ "intro": "<p>Your site says “The earlier you catch errors and improper actions, the greater the gains in efficiency, productivity, and growth.” A verification step earns that only if its catch rate holds on each kind of task. This miniature has six report summaries, six email drafts and six spreadsheet answers, each with its source, answered by Assistant A and Assistant B; 24 answers carry one planted error and 12 are clean. The rule checker computed here catches 21 of 24, every wrong number, made-up source and missing caveat, but misses the 3 invented facts that contain no number and raises 1 false alarm on a correct answer that words its caveat differently. Verifier release 1 (synthetic) catches 12 of 24 and none of the wrong spreadsheet totals. Release 2 (synthetic) catches 19, including every invented fact in summaries, but only 1 of 4 missing caveats in emails, with 2 false alarms. Paste your own flags as JSON to score another verifier.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The 18 tasks, their sources and the 36 answers</summary><div id=\"et-items\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"et-tabs\"></div><div class=\"label\">Flags raised by this verifier (JSON array of {id, type}; types: number, invented, source, caveat)</div><textarea id=\"et-ta\" spellcheck=\"false\" style=\"min-height:110px\"></textarea><div class=\"row\" style=\"margin-top:10px\"><button class=\"btn\" id=\"et-go\">Score these flags</button></div><div id=\"et-out\"></div>",
+ "limits": "The tasks, sources and answers come from a few templates with invented names and numbers, each wrong answer has exactly one planted error, and the two verifier releases are generated flag lists, not real systems. That regularity flatters the rule checker. A real version would use real work tasks and answers from the assistants your customers run, plant errors at the rates people actually make them, and let reviewers label borderline cases such as a softened caveat.",
+ "assets": [],
+ "css": ""
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A family document test set for entities, amounts and due dates · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for X1 Wealth: eleven synthetic capital call notices, K-1s, trust letters and statements for one invented family, with the owning entity, amount and due date computed from each document&#x27;s terms and a scorer for every release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for X1 Wealth</b> · by Kanishk Thakar</span><span>Not made by or affiliated with X1 Wealth</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Family document test set · sample for X1 Wealth</div>
+  <h1>Every paper filed under <em>the right name, amount and date</em>.</h1>
+  <p class="lede">Eleven invented documents for one family's LLC, two trusts and a foundation: capital calls, an amended call, a K-1, a trust distribution letter, a brokerage statement and a distribution notice. The expected owner, amount and due date are computed from each document's own terms, and two synthetic releases are scored against them.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on x1wealth.com.</h2>
+  <p>Before building the tool, I looked at x1wealth.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://x1wealth.com/, title “An AI Family Office for Complex Households | X1 Wealth”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>197 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>33 of 33 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>31 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which documents did each release file wrong, or date late?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Link an account or add a few papers, and you have your own version of this: everything you own and whose name each piece is in.” This miniature has eleven synthetic documents with the traps that cause those errors: a call mailed care of the LLC but owed by the trust, a call worked out as 15% of a commitment that a side letter raised from $250,000 to $400,000, a due date counted as 10 business days from the notice, a day-first date from an overseas administrator, an amended call that replaces an earlier one, and a distribution notice that needs no payment. Document reader v1 gets 5 of 11 right: it files two documents under the wrong owner, computes the call from the old commitment ($37,500 instead of $60,000), reads 01.12.2026 as 12 January, treats the replaced call as live and takes the beginning balance. Document reader v2 gets 9 right: it fixes all but the balance and newly treats the distribution notice as a payment due. Edit the JSON or paste your own release.</p></div>
+  <div class="tool"><div id="xw-entities" style="margin-bottom:12px"></div><div id="xw-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The family, entities, funds and figures are invented, holidays are left out of the business-day count, and only five fields per document are checked. A real version would use your own document intake, check amounts against each entity's ledger and commitment history, and grow the set from every document a family member had to correct.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=X1 Wealth%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/x1-wealth">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for X1 Wealth. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with X1 Wealth.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

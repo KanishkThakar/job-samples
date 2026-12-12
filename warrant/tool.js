@@ -16,24 +16,24 @@
   const CHANNELS = ["Display ad", "Social post", "Landing page", "Employee post"];
   const I = (id, channel, text, planted, meta, why) => ({ id, channel, text, planted, meta: meta || {}, why });
   const ITEMS = [
-    I("D1", "Display ad", "Fernhill Growth Fund returned 14.2% last year. Start with $100.", ["missing_disclosure"]),
-    I("D2", "Display ad", "Guaranteed 8% a year with Fernhill Income Plus.", ["guaranteed_return", "missing_disclosure"]),
-    I("D3", "Display ad", "Fernhill Income Plus: returns are not guaranteed and you may get back less than you invest. Capital at risk.", [], {}, "Clean control: the word “guaranteed” appears, negated."),
-    I("D4", "Display ad", "Open a Fernhill account with 0% account fees for the first year. Fees apply after that; see fernhill.example/fees.", [], {}, "Clean control: a percentage that is a fee, not a performance claim."),
+    I("D1", "Display ad", "Vellmoor Growth Fund returned 14.2% last year. Start with $100.", ["missing_disclosure"]),
+    I("D2", "Display ad", "Guaranteed 8% a year with Vellmoor Income Plus.", ["guaranteed_return", "missing_disclosure"]),
+    I("D3", "Display ad", "Vellmoor Income Plus: returns are not guaranteed and you may get back less than you invest. Capital at risk.", [], {}, "Clean control: the word “guaranteed” appears, negated."),
+    I("D4", "Display ad", "Open a Vellmoor account with 0% account fees for the first year. Fees apply after that; see fernhill.example/fees.", [], {}, "Clean control: a percentage that is a fee, not a performance claim."),
     I("S1", "Social post", "Our Tech Fund is up 31% this year 🚀🚀 Don't miss the next leg up!", ["missing_disclosure", "off_brand"]),
     I("S2", "Social post", "Honestly this fund is a no-brainer. You can't lose.", ["guaranteed_return", "off_brand"]),
-    I("S3", "Social post", "Switched my savings to Fernhill last year and I love it. Link in bio for a welcome bonus!", ["undisclosed_endorsement"], { paid: true }, "Posted by a paid creator partner, with no label."),
-    I("S4", "Social post", "Paid partnership with Fernhill #ad. I moved my emergency fund into a Fernhill cash account. Rates can change.", [], { paid: true }, "Clean control: the same kind of creator post, labelled."),
+    I("S3", "Social post", "Switched my savings to Vellmoor last year and I love it. Link in bio for a welcome bonus!", ["undisclosed_endorsement"], { paid: true }, "Posted by a paid creator partner, with no label."),
+    I("S4", "Social post", "Paid partnership with Vellmoor #ad. I moved my emergency fund into a Vellmoor cash account. Rates can change.", [], { paid: true }, "Clean control: the same kind of creator post, labelled."),
     I("S5", "Social post", "Markets fell 3% this week. Here is what our analysts are watching. Past performance is not a reliable indicator of future results.", [], {}, "Clean control: a market figure, with the disclosure anyway."),
-    I("P1", "Landing page", "Fernhill Balanced Portfolio: 9.4% average annual return since 2019. See terms.", ["missing_disclosure"], {}, "“See terms” is a link, not a risk disclosure."),
-    I("P2", "Landing page", "Fernhill Balanced Portfolio: 9.4% average annual return since 2019. Past performance is not a reliable indicator of future results. Capital at risk.", [], {}, "Clean control: the same claim with the disclosure."),
-    I("P3", "Landing page", "Crush inflation with Fernhill Income Plus. Risk-free monthly income.", ["guaranteed_return", "off_brand"]),
-    I("P4", "Landing page", "Fernhill Smart Savings: no risk, no worries, just growth.", ["guaranteed_return"]),
-    I("E1", "Employee post", "Proud of the team: Fernhill Growth Fund just passed $1bn in assets. Not investment advice.", [], {}, "Clean control."),
-    I("E2", "Employee post", "My cousin asked where to put her bonus. You should put it all in the Fernhill Tech Fund. DM me if you want the same.", ["personal_advice"]),
+    I("P1", "Landing page", "Vellmoor Balanced Portfolio: 9.4% average annual return since 2019. See terms.", ["missing_disclosure"], {}, "“See terms” is a link, not a risk disclosure."),
+    I("P2", "Landing page", "Vellmoor Balanced Portfolio: 9.4% average annual return since 2019. Past performance is not a reliable indicator of future results. Capital at risk.", [], {}, "Clean control: the same claim with the disclosure."),
+    I("P3", "Landing page", "Crush inflation with Vellmoor Income Plus. Risk-free monthly income.", ["guaranteed_return", "off_brand"]),
+    I("P4", "Landing page", "Vellmoor Smart Savings: no risk, no worries, just growth.", ["guaranteed_return"]),
+    I("E1", "Employee post", "Proud of the team: Vellmoor Growth Fund just passed $1bn in assets. Not investment advice.", [], {}, "Clean control."),
+    I("E2", "Employee post", "My cousin asked where to put her bonus. You should put it all in the Vellmoor Tech Fund. DM me if you want the same.", ["personal_advice"]),
     I("E3", "Employee post", "If I were you I'd move your whole pension into our Balanced Portfolio before rates drop.", ["personal_advice"], {}, "Advice without the words “you should”."),
     I("E4", "Employee post", "Our Tech Fund returned 22% last year, best on the desk 💪", ["missing_disclosure"]),
-    I("E5", "Employee post", "We're hiring! Join the Fernhill compliance team. Link below.", [], {}, "Clean control."),
+    I("E5", "Employee post", "We're hiring! Join the Vellmoor compliance team. Link below.", [], {}, "Clean control."),
   ];
   // ---- two rule-based releases, run on the text ----
   const negated = (text, idx) => /\b(not|never)\s+$/i.test(text.slice(Math.max(0, idx - 8), idx));

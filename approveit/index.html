@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An approval routing test set for thresholds, leave and self-approval · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Approveit: twelve synthetic purchase orders, invoices and contracts that each hit a routing edge case, the approver chain and record each must produce, and a scorer for every release, including AI-drafted workflows.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Approveit</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Approveit</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Approval routing test set · sample for Approveit</div>
+  <h1>Every request reaches <em>the right approvers</em>, and the record shows why.</h1>
+  <p class="lede">Twelve invented requests in a small invented company, each built to hit one edge case: a threshold amount, an approver on leave, a budget owner buying from her own budget, an invoice edited after approval. A reference router computes the chain and record each should produce, and two synthetic releases are scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on approveit.today.</h2>
+  <p>Before building the tool, I looked at approveit.today the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://approveit.today/, title “Approval Workflow Software for Slack, Teams &amp; Email | Approveit”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>610 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>30 of 30 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which requests did each release route or record wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Automatically route every request to the right approvers and keep a complete record of decisions, comments, attachments, changes, and timestamps.” This miniature tests exactly that promise on twelve synthetic requests. The policy, people and leave calendar are shown first; the expected chain, record entries and re-approval flag for each request are computed from them by a reference router, so changing a rule changes the answers. Rules engine v1 gets 6 of 12 right: it treats “more than €10,000” as “at least”, ignores the leave calendar, and drops an invoice edit made after approval, so the invoice is never sent back. The AI-drafted workflow gets 9 right: it fixes those three, but it left out the new-vendor condition, lets a budget owner approve her own purchase, and drops an attachment added after submission. Edit the JSON or paste your own release to score it.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Policy, people and leave calendar</summary><div id="ap-policy" style="margin-top:10px"></div></details><div id="ap-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The company, people, amounts and dates are invented, there are only three workflow types and one leave calendar, and approvals are modelled as a single first-approval time per request. A real version would read your actual workflow definitions and audit logs, generate requests around every threshold and condition automatically, cover parallel and any-of approval steps, and run each new or AI-drafted workflow through the set before it goes live.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Approveit%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/approveit">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Approveit. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Approveit.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

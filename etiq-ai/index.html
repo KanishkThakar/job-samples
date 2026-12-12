@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A planted error test set for checking AI work output · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Etiq AI: 36 synthetic AI answers to report, email and spreadsheet tasks, 24 with planted errors, and a scorer that measures what a verifier catches and misses per task type, error type and assistant.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Etiq AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Etiq AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Planted error test set · sample for Etiq AI</div>
+  <h1>Measure the catch rate on <em>the errors people actually make</em> with AI.</h1>
+  <p class="lede">Eighteen invented work tasks, each answered by two invented assistants, with wrong numbers, invented facts, made-up sources and missing caveats planted in 24 of the 36 answers. A rule-based checker runs in the page as a baseline, and two synthetic verifier releases are scored the same way.</p>
+  <div class="btns"><a class="btn" href="#tool">See what gets caught</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on etiq.ai.</h2>
+  <p>Before building the tool, I looked at etiq.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.etiq.ai/, title “Etiq AI | Verify AI at Work and Turn It Into Real Gains”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>68 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.etiq.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which planted errors does each verifier catch, and where does it cry wolf?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The earlier you catch errors and improper actions, the greater the gains in efficiency, productivity, and growth.” A verification step earns that only if its catch rate holds on each kind of task. This miniature has six report summaries, six email drafts and six spreadsheet answers, each with its source, answered by Assistant A and Assistant B; 24 answers carry one planted error and 12 are clean. The rule checker computed here catches 21 of 24, every wrong number, made-up source and missing caveat, but misses the 3 invented facts that contain no number and raises 1 false alarm on a correct answer that words its caveat differently. Verifier release 1 (synthetic) catches 12 of 24 and none of the wrong spreadsheet totals. Release 2 (synthetic) catches 19, including every invented fact in summaries, but only 1 of 4 missing caveats in emails, with 2 false alarms. Paste your own flags as JSON to score another verifier.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The 18 tasks, their sources and the 36 answers</summary><div id="et-items" style="margin-top:10px"></div></details><div class="tabs" id="et-tabs"></div><div class="label">Flags raised by this verifier (JSON array of {id, type}; types: number, invented, source, caveat)</div><textarea id="et-ta" spellcheck="false" style="min-height:110px"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="et-go">Score these flags</button></div><div id="et-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The tasks, sources and answers come from a few templates with invented names and numbers, each wrong answer has exactly one planted error, and the two verifier releases are generated flag lists, not real systems. That regularity flatters the rule checker. A real version would use real work tasks and answers from the assistants your customers run, plant errors at the rates people actually make them, and let reviewers label borderline cases such as a softened caveat.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Etiq AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/etiq-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Etiq AI. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Etiq AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

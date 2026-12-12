@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A hazard detection benchmark split by condition and camera · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Captain&#x27;s Eye: 160 labelled synthetic CCTV clips of smoke, open doors and people in restricted areas, with misses and false alarms per lighting condition and camera type for each detector release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Captain&#x27;s Eye</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Captain&#x27;s Eye</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Hazard detection benchmark · sample for Captain&#x27;s Eye</div>
+  <h1>A detector that improves at night can <em>get worse in glare</em>.</h1>
+  <p class="lede">160 invented one-minute CCTV clips, labelled with the hazard and the second it starts, across day, night, glare and rain on four camera types. Alerts from two synthetic detector releases are matched to the labels by hazard and time, so a late smoke alert counts as a miss.</p>
+  <div class="btns"><a class="btn" href="#tool">Compare the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on captain-eye.com.</h2>
+  <p>Before building the tool, I looked at captain-eye.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.captain-eye.com/, title “Captain&#x27;s Eye”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>20 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>21 of 24 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.captain-eye.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does each release miss a fire or raise a false alarm?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the system should “Identify risks such as fires, unauthorized access, and equipment failures as they happen.” This miniature has 160 synthetic clips, stored as labels rather than video: 100 contain one event (34 smoke, plus open doors and people in restricted areas) and 60 contain nothing. An alert counts only if it names the right hazard within 10 seconds of onset for smoke and people, 20 seconds for doors; anything else at or above the threshold is a false alarm. At a threshold of 0.50, Detector v1 misses 18 of 100 events, 8 of them smoke, with 14 false alarms. Detector v2 was made better at night (misses fall from 9 to 4 of 21) but on glare it misses 11 of 24 instead of 6 and raises 11 false alarms instead of 2, so its total looks only a little worse while one condition got much worse. Move the threshold, filter to smoke, open the missed events, or paste alerts from your own model.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;gap:14px;margin-bottom:6px"><div class="tabs" id="ce-tabs" style="margin:0"></div><button class="btn small ghost" id="ce-dl">Download clip labels (JSON)</button></div><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:220px">Alert threshold <b id="ce-thr-v"></b><input id="ce-thr" type="range" min="0.2" max="0.9" step="0.05" value="0.5" style="width:100%"></label><label class="small" style="flex:1;min-width:200px">Misses for <select id="ce-haz"></select></label></div><div id="ce-stats"></div><div id="ce-grids"></div><div id="ce-list"></div><details style="margin-top:12px"><summary>Score your own alerts</summary><div class="note" style="margin:8px 0">One object per alert: clip id, hazard (smoke, door or person), seconds from clip start, score.</div><textarea id="ce-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ce-go">Score these alerts</button><span class="note" id="ce-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clips are labels without footage and both releases' alerts are generated from made-up detection and false-alarm rates, so the numbers show how the benchmark reports, not how any real model performs. A real version would use your labelled clips per vessel and camera, score bounding boxes and track continuity as well as alert timing, and gate each release on missed fires per condition rather than one overall rate.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Captain&#x27;s Eye%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/captains-eye">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Captain&#x27;s Eye. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Captain&#x27;s Eye.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

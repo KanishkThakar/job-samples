@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A thermal anomaly benchmark for lead time and false alarms · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Halophase: sixteen synthetic assets with planted slow faults under changing weather and load, two baselines and two detector releases, scored on lead time before failure and false alarm rate per asset type.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Halophase</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Halophase</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Thermal anomaly benchmark · sample for Halophase</div>
+  <h1>How early is the fault flagged, and <em>what does it cost in false alarms</em>?</h1>
+  <p class="lede">Sixty days of hourly temperatures for sixteen invented assets of four types, driven by shared weather with a heat wave and by each asset's load, some with a sudden 30% load step. Half the assets develop a slow resistive fault. Every detector runs on the same data and is scored on lead time and false alarms.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the benchmark</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on halophase.com.</h2>
+  <p>Before building the tool, I looked at halophase.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://halophase.com/, title “Halophase — 4D Thermal Intelligence with Zero Blind Spots”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>3 of 3 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>5 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which detector warns earliest without crying wolf?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Anomalies become statistically detectable long before failure.” This miniature generates the data in the browser: a site temperature with fronts and a heat wave on days 31 to 37, and for each asset a daily and weekly load cycle and a temperature rise that grows faster than load squared and worsens in heat, which the models do not know about. Eight assets get a fault that grows over 10 to 15 days to failure. Both model releases fit rise over ambient against load on the first ten days; v1 alarms on a 24-hour mean residual and v2 on a CUSUM of the residual. At the default threshold of 3, a fixed temperature limit catches 3 of 8 faults with 21 false alarms, 10 of them in the heat wave. Model v1 catches all 8 with a median lead of 5.0 days and 8 false alarms; Model v2 catches all 8 at 6.2 days but raises 13. Lower the threshold to 2 and heat-wave false alarms jump to 12 for v1. Pick any asset to see its series, the fault window and every alarm.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Alarm threshold for Model v1 and v2: <b id="hp-z-v"></b> (lower alarms earlier)<input id="hp-z" type="range" min="1" max="6" step="0.5" value="3" style="width:100%"></label><label class="small" style="flex:1;min-width:220px">Asset for the chart <select id="hp-asset"></select></label><label class="small" style="flex:1;min-width:200px">Detector for the chart <select id="hp-det"></select></label></div><div id="hp-table"></div><div id="hp-chart"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The temperatures, faults, weather and loads are generated from simple formulas, and one temperature per asset per hour stands in for a full 3D thermal field. A real version would replay your recorded assets with confirmed fault histories, score lead time against the maintenance record, and report false alarms per asset type, season and load regime for every release before it reaches a customer.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Halophase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/halophase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Halophase. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Halophase.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

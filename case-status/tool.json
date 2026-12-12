@@ -1,0 +1,16 @@
+{
+ "title": "A client update test set for automated case messages",
+ "description": "A job sample for Case Status: twelve synthetic injury case timelines, the stage, confirmed dates and routing each client update should have, and a scorer that reads every date out of each release's messages.",
+ "kicker": "Client update test set · sample for Case Status",
+ "h1": "An automated update should never <em>promise a date the firm never gave</em>.",
+ "lede": "Twelve invented personal injury timelines with stage changes, delays, an offer, a denial and settlement steps. Rules set the stage each client should be told, the only dates that may be promised, and which cases go to a person; two synthetic releases are scored on the messages they would send.",
+ "button": "Score the updates",
+ "h2": "Which updates would make a client pick up the phone?",
+ "intro": "<p>Your site says “Automate client updates to reduce calls and keep them informed.” This miniature has twelve synthetic case timelines dated up to 10 December 2026. Each scheduled date records who set it, so a mediation the firm confirmed can be promised but an adjuster's estimate or opposing counsel's proposed trial date cannot. The scorer reads every date out of each message and counts future dates the firm did not confirm. Update writer v1 gets 8 of 12 right: it promises the adjuster's December 20 estimate, tells a client whose case went back to treatment that the demand is with the insurer, and sends automated notes about an offer and to an upset client. Update writer v2 gets 10 right: it fixes the date, the stage and the offer, still writes to the upset client, and newly presents the proposed trial date as set. Read the messages above the scorer, edit the JSON or paste your own release.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The rules that set the expected update</summary><div id=\"cs-rules\" style=\"margin-top:10px\"></div></details><details style=\"margin-bottom:12px\"><summary>Read the messages each release would send</summary><div style=\"margin-top:10px\"><div class=\"tabs\" id=\"cs-msgtabs\"></div><div id=\"cs-msgs\"></div></div></details><div id=\"cs-scorer\"></div>",
+ "limits": "The timelines, clients and messages are invented and the rules cover only stage, promised dates and routing; tone, legal accuracy and wording are not scored. A real version would build cases from your own case management events, check each message against the firm's confirmed calendar, and grow the set from every update that led to a client call.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}
