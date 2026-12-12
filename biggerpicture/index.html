@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Two BiggerPicture blog links, including the ROI calculator, return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for BiggerPicture: fifteen synthetic booking emails, portal rows and confirmations for ten dock appointments, the single correct record for each computed by a reference resolver, and two matcher releases scored per field.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for BiggerPicture</b> · by Kanishk Thakar</span><span>Not made by or affiliated with BiggerPicture</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Appointment record test set · sample for BiggerPicture</div>
+  <h1>The <em>ROI calculator</em> link in your blog leads to a 404.</h1>
+  <p class="lede">A post that ends with “Check out our ROI calculator” links to <code>/roiwarehouse</code>, which returns 404, and a second post links to <code>/Warehouse-Dock-Manager/</code>, which only works in lower case. Below it is the appointment record test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Two in-article links that 404.</h2>
+  <div><p>On 13 Dec 2026 I crawled the pages in biggerpicture.co's sitemap and followed their links, then opened both posts in a browser. Most links worked. These two did not, and both are the sentence where the post points the reader to the product.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Post</th><th>Link</th><th>Result</th></tr><tr><td>Breaking the Barrier (static dock scheduling)</td><td>“ROI calculator” → www.biggerpicture.co/roiwarehouse</td><td><span class="pill bad">404</span></td></tr><tr><td>Expanding Beyond WMS</td><td>“BiggerPicture” → /Warehouse-Dock-Manager/</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' -L https://www.biggerpicture.co/roiwarehouse          <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' -L https://biggerpicture.co/Warehouse-Dock-Manager/   <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{url_effective}\n' -L https://biggerpicture.co/warehouse-dock-manager/ <span class="c"># …/facilities/</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Lower-case one link and re-point the other.</h2>
+  <div><p>The lower-case <code>/warehouse-dock-manager/</code> already redirects to <code>/facilities/</code>, so changing the case in the second post fixes it. I couldn't find an ROI calculator page in the sitemap, so the first link either needs the calculator's current address or a redirect from <code>/roiwarehouse</code> to the closest page, such as the ROI of appointment scheduling post. A broken-link check in the WordPress publishing step would catch the next one.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which appointments does each release send to the wrong gate or hour?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “One connection gives carriers, shippers, and facilities access to 45,000+ verified locations, and a single source of truth across every appointment.” This miniature has the messages that make one record hard: a carrier quoting Eastern time for a Dallas dock, a PO replaced after booking, an Annex with a near-identical name to the main DC (same door number, same hour), a Los Angeles carrier quoting Pacific time for Phoenix, a reschedule, two real overlaps on one door, a cancellation that frees a door, and one booking sent twice under two facility names. Matcher v1 reads time zone labels as site time, keeps the first PO, matches facilities on their first word and ignores cancellations: 4 of 10 records fully right, with four false dock conflicts. Matcher v2 fixes those but treats Arizona as Pacific and splits the duplicate booking, which then shows up as a false conflict with itself: 7 of 10. Open the test cases to read the messages, or paste your own matcher output.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Facility master (5 invented facilities)</summary><div id="bp-fac" style="margin-top:8px"></div></details><div class="card" style="margin-bottom:16px"><div class="label">Correct records by door</div><div id="bp-time"></div></div><div id="bp-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The facilities, carriers, POs and messages are invented and already split into fields, so the test covers matching and merging rather than reading free text, and every slot is assumed to last one hour. A real version would start from raw emails, PDFs and portal exports, use your verified location records and real dock schedules with slot lengths, and handle dates that cross a daylight saving change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=BiggerPicture%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/biggerpicture">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for BiggerPicture. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with BiggerPicture.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

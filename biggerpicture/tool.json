@@ -1,0 +1,16 @@
+{
+ "title": "An appointment record test set for time zones and dock conflicts",
+ "description": "A job sample for BiggerPicture: fifteen synthetic booking emails, portal rows and confirmations for ten dock appointments, the single correct record for each computed by a reference resolver, and two matcher releases scored per field.",
+ "kicker": "Appointment record test set · sample for BiggerPicture",
+ "h1": "One booking, many messages, and exactly <em>one</em> correct record.",
+ "lede": "Fifteen synthetic messages about ten dock appointments at five invented facilities. A reference resolver turns them into one record each, with the facility, dock, latest PO, local and UTC start, status and any dock conflict, and every release is scored against it.",
+ "button": "Score the releases",
+ "h2": "Which appointments does each release send to the wrong gate or hour?",
+ "intro": "<p>Your site says “One connection gives carriers, shippers, and facilities access to 45,000+ verified locations, and a single source of truth across every appointment.” This miniature has the messages that make one record hard: a carrier quoting Eastern time for a Dallas dock, a PO replaced after booking, an Annex with a near-identical name to the main DC (same door number, same hour), a Los Angeles carrier quoting Pacific time for Phoenix, a reschedule, two real overlaps on one door, a cancellation that frees a door, and one booking sent twice under two facility names. Matcher v1 reads time zone labels as site time, keeps the first PO, matches facilities on their first word and ignores cancellations: 4 of 10 records fully right, with four false dock conflicts. Matcher v2 fixes those but treats Arizona as Pacific and splits the duplicate booking, which then shows up as a false conflict with itself: 7 of 10. Open the test cases to read the messages, or paste your own matcher output.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Facility master (5 invented facilities)</summary><div id=\"bp-fac\" style=\"margin-top:8px\"></div></details><div class=\"card\" style=\"margin-bottom:16px\"><div class=\"label\">Correct records by door</div><div id=\"bp-time\"></div></div><div id=\"bp-scorer\"></div>",
+ "limits": "The facilities, carriers, POs and messages are invented and already split into fields, so the test covers matching and merging rather than reading free text, and every slot is assumed to last one hour. A real version would start from raw emails, PDFs and portal exports, use your verified location records and real dock schedules with slot lengths, and handle dates that cross a daylight saving change.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

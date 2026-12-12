@@ -1,0 +1,23 @@
+{
+ "title": "Two BiggerPicture blog links, including the ROI calculator, return 404",
+ "h1": "The <em>ROI calculator</em> link in your blog leads to a 404.",
+ "lede": "A post that ends with “Check out our ROI calculator” links to <code>/roiwarehouse</code>, which returns 404, and a second post links to <code>/Warehouse-Dock-Manager/</code>, which only works in lower case. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two in-article links that 404.",
+  "body": "<p>On 13 Dec 2026 I crawled the pages in biggerpicture.co's sitemap and followed their links, then opened both posts in a browser. Most links worked. These two did not, and both are the sentence where the post points the reader to the product.</p>",
+  "heads": [
+   "Post",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   ["Breaking the Barrier (static dock scheduling)", "“ROI calculator” → www.biggerpicture.co/roiwarehouse", "<span class=\"pill bad\">404</span>"],
+   ["Expanding Beyond WMS", "“BiggerPicture” → /Warehouse-Dock-Manager/", "<span class=\"pill bad\">404</span>"]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' -L https://www.biggerpicture.co/roiwarehouse          <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' -L https://biggerpicture.co/Warehouse-Dock-Manager/   <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{url_effective}\\n' -L https://biggerpicture.co/warehouse-dock-manager/ <span class=\"c\"># …/facilities/</span></pre>"
+ },
+ "fix": {
+  "h2": "Lower-case one link and re-point the other.",
+  "body": "<p>The lower-case <code>/warehouse-dock-manager/</code> already redirects to <code>/facilities/</code>, so changing the case in the second post fixes it. I couldn't find an ROI calculator page in the sitemap, so the first link either needs the calculator's current address or a redirect from <code>/roiwarehouse</code> to the closest page, such as the ROI of appointment scheduling post. A broken-link check in the WordPress publishing step would catch the next one.</p>"
+ }
+}
