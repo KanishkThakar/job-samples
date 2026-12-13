@@ -1,0 +1,16 @@
+{
+ "title": "Service call test set for a lift company call agent",
+ "description": "A job sample for Mainteny: German and English lift service calls labelled with the job, urgency, site, asset and callback that should be logged, and a script that checks call agent versions against them.",
+ "kicker": "Service call test set · sample for Mainteny",
+ "h1": "A trapped person must never be <em>logged as a routine repair</em>.",
+ "lede": "15 invented German and English calls to a lift company: people trapped, breakdowns, noise complaints, inspection bookings and wrong numbers. Each is labelled with the job type, urgency, site, asset and callback details that should be logged, and every call agent version is checked against them.",
+ "button": "Check the call agent",
+ "h2": "Which calls would a call agent version log wrongly?",
+ "intro": "<p>Your site says the mission is “to make SMEs more competitive in order to tackle the shortage of skilled labour”, and a call agent saves a lift company time only if every call becomes the right job. This miniature has 15 invented calls in German and English with the traps that cause wrong jobs: a neighbour calling for someone trapped, a calm caller whose driver cannot get out, a call that mentions last week's entrapment but is about a noise, two car parks with nearly the same name in different towns, a callback number that is not the caller ID, a broken call from the in-car emergency phone and a caller who wants building management. The table on top runs the checks that matter most on each version. Call agent v1 gets 9 of 15 calls fully right and misses 2 emergencies; v2 gets 13 right, fixing both emergencies and 3 other calls, but misses the emergency-phone call, which the scorer marks as newly broken. A keyword baseline that runs on the transcripts in your browser also gets 9 right and misses that same call. Edit any version's JSON or paste your own below to score it field by field.</p>",
+ "html": "<div class=\"label\">Checks across versions</div><div class=\"tablewrap\" id=\"mn-sum\"></div><details style=\"margin:12px 0\"><summary>Site and asset register the calls refer to</summary><div class=\"tablewrap\" id=\"mn-reg\" style=\"margin-top:8px\"></div></details><details style=\"margin:0 0 16px\"><summary>Keyword baseline output (copy it into Paste my own to see its failures)</summary><pre id=\"mn-base\" style=\"max-height:300px\"></pre></details><div class=\"label\">Field-by-field scoring</div><div id=\"mn-scorer\"></div>",
+ "limits": "The calls, callers, sites and assets are invented and written as text; real calls arrive as audio, so a real test set would also need transcription errors, dialects, background noise and callers who switch language. Urgency labels follow a simple rule set written for this page, not any company's dispatch policy. A paid trial would build the set from your anonymised call logs and asset register, have dispatchers confirm every label, and run each Call Agent version against it before release, with missed emergencies as a hard stop.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

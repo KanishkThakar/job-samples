@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Service call test set for a lift company call agent · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Mainteny: German and English lift service calls labelled with the job, urgency, site, asset and callback that should be logged, and a script that checks call agent versions against them.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mainteny</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mainteny</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Service call test set · sample for Mainteny</div>
+  <h1>A trapped person must never be <em>logged as a routine repair</em>.</h1>
+  <p class="lede">15 invented German and English calls to a lift company: people trapped, breakdowns, noise complaints, inspection bookings and wrong numbers. Each is labelled with the job type, urgency, site, asset and callback details that should be logged, and every call agent version is checked against them.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the call agent</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on mainteny.com.</h2>
+  <p>Before building the tool, I looked at mainteny.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.mainteny.com/, title “Mainteny | The all-in-one software for maintenance companies”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>100 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>37 of 37 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which calls would a call agent version log wrongly?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the mission is “to make SMEs more competitive in order to tackle the shortage of skilled labour”, and a call agent saves a lift company time only if every call becomes the right job. This miniature has 15 invented calls in German and English with the traps that cause wrong jobs: a neighbour calling for someone trapped, a calm caller whose driver cannot get out, a call that mentions last week's entrapment but is about a noise, two car parks with nearly the same name in different towns, a callback number that is not the caller ID, a broken call from the in-car emergency phone and a caller who wants building management. The table on top runs the checks that matter most on each version. Call agent v1 gets 9 of 15 calls fully right and misses 2 emergencies; v2 gets 13 right, fixing both emergencies and 3 other calls, but misses the emergency-phone call, which the scorer marks as newly broken. A keyword baseline that runs on the transcripts in your browser also gets 9 right and misses that same call. Edit any version's JSON or paste your own below to score it field by field.</p></div>
+  <div class="tool"><div class="label">Checks across versions</div><div class="tablewrap" id="mn-sum"></div><details style="margin:12px 0"><summary>Site and asset register the calls refer to</summary><div class="tablewrap" id="mn-reg" style="margin-top:8px"></div></details><details style="margin:0 0 16px"><summary>Keyword baseline output (copy it into Paste my own to see its failures)</summary><pre id="mn-base" style="max-height:300px"></pre></details><div class="label">Field-by-field scoring</div><div id="mn-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The calls, callers, sites and assets are invented and written as text; real calls arrive as audio, so a real test set would also need transcription errors, dialects, background noise and callers who switch language. Urgency labels follow a simple rule set written for this page, not any company's dispatch policy. A paid trial would build the set from your anonymised call logs and asset register, have dispatchers confirm every label, and run each Call Agent version against it before release, with missed emergencies as a hard stop.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mainteny%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mainteny">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mainteny. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mainteny.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

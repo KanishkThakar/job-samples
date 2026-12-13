@@ -1,0 +1,31 @@
+{
+ "title": "The “Security” link in Awake.AI's footer ends on a 404",
+ "h1": "The <em>Security</em> link in your footer redirects to a page that returns 404.",
+ "lede": "On awake.ai, the footer link “Security” goes to <code>/security</code>, which redirects to <code>/securityold</code>, and that returns 404. For port and logistics buyers who check security pages before a call, that's a dead end. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A redirect sends /security to an old page that no longer exists.",
+  "body": "<p>On 13 Dec 2026 I clicked the footer links on www.awake.ai. “Security” links to <code>https://www.awake.ai/security</code>; the server answers 301 to <code>/securityold</code>, and that address returns 404. I saw the same result in curl and in a browser. It looks like a redirect left over from replacing the security page.</p>",
+  "heads": [
+   "Step",
+   "URL",
+   "Result"
+  ],
+  "rows": [
+   [
+    "footer “Security”",
+    "/security",
+    "<span class=\"pill warn\">301</span>"
+   ],
+   [
+    "redirect target",
+    "/securityold",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' https://www.awake.ai/security   <span class=\"c\"># 404 …/securityold</span></pre>"
+ },
+ "fix": {
+  "h2": "Remove the stale redirect or restore the page.",
+  "body": "<p>Delete the <code>/security</code> → <code>/securityold</code> redirect if the current security page lives at <code>/security</code>, or point the footer link at wherever it lives now.</p>"
+ }
+}

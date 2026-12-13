@@ -1,0 +1,14 @@
+{
+ "title": "Departure readiness replay for depot charging planners",
+ "description": "A job sample for Fount: recorded depot nights replayed against each charging planner version, reporting vehicles that would have left short, minutes over the site power limit and cost against charge-on-arrival.",
+ "kicker": "Departure readiness replay · sample for Fount",
+ "h1": "A cheaper night only counts if <em>every vehicle leaves ready</em>.",
+ "lede": "Each recorded night holds the real arrivals, state of charge, departures, spot prices, site limit and what the morning routes actually used. Replaying a planner version against those nights shows who would have left short, when the site went over its limit, and what the energy cost.",
+ "button": "Replay the nights",
+ "h2": "Which nights would this planner version have got wrong?",
+ "intro": "<p>Your site says Fount “schedules charging around electricity prices, capacity and departure times”. This replay checks a planner version against nights that already happened. The miniature has three invented depots (buses, vans and a mixed yard, 37 vehicles) and five recorded nights each: a normal night, late arrivals, a cold morning, a charger fault at 01:00 and a cold night with a late arrival. Charge-on-arrival leaves no vehicle short but spends 2,055 minutes over the site limits. Planner v1 plans once from the timetable: it pays 48% less per MWh, but leaves 24 departures short because it never sees late arrivals, the fault or a lower charge than the timetable expected, and goes over the limit for 1,050 minutes on cold nights because it assumed a mild-night building load. Planner v2 replans every 15 minutes, never exceeds the limit and handles the late arrivals and the fault, but its 5% energy buffer is too thin for cold mornings: 74 departures short, all on the two cold nights. Pick a depot and night to see the site load and each vehicle's charge at departure.</p>",
+ "html": "<p class=\"small\" id=\"fo-sum\"></p><div id=\"fo-cards\" style=\"margin-bottom:14px\"></div><div class=\"row\" style=\"gap:14px;margin-bottom:10px\"><label class=\"small\" style=\"flex:1;min-width:220px\">Depot <select id=\"fo-depot\"></select></label><label class=\"small\" style=\"flex:1;min-width:220px\">Night <select id=\"fo-night\"></select></label></div><div id=\"fo-night-out\"></div><div id=\"fo-table\" style=\"margin-top:16px\"></div>",
+ "limits": "Depots, vehicles, prices, temperatures and the cold-weather consumption factor (1% more energy per degree below 10 °C) are synthetic, and charging is modelled without battery taper or charger losses. The planners are simple greedy allocators written for this demo, not yours. A paid trial would load your recorded depot nights and telemetry, call each planner build through its real interface, and add per-charger limits, taper curves and grid tariff components to the cost.",
+ "assets": [],
+ "css": ""
+}

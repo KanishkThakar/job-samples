@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Clinical translation safety test set: negation, doses, sides, terms · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Care to Translate: short clinical sentences with checked Spanish, French and German translations, and a checker that flags negation flips, changed numbers and doses, swapped body sides and lost medical terms per engine version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Care to Translate</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Care to Translate</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Clinical translation safety test set · sample for Care to Translate</div>
+  <h1>Catch the small translation errors that <em>change the meaning</em>.</h1>
+  <p class="lede">Sixteen short clinical sentences from ambulance, post-op, radiology and women's health conversations, each with a checked translation in Spanish, French and German. A checker compares every engine output with the reference on negation, numbers and units, body side and key medical terms, and scores each version by language and care area.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the engines</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on caretotranslate.com.</h2>
+  <p>Before building the tool, I looked at caretotranslate.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.caretotranslate.com/, title “Digital medical translator | Care to Translate”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>678 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which translations would be unsafe to rely on?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Care to Translate “helps bridge language barriers when interpreters are unavailable”, and in that moment the errors that matter are small. This miniature has 16 English sentences, 48 checked translations and a checker that reads facts rather than wording: it counts negations (including French ne and pas), reads numbers with their units (0,4 mg is 0.4 mg, six is 6, and mg against g is a change), keeps left and right in order so a swap is caught, and looks for each sentence’s key medical terms. Rewordings that keep the facts pass. Engine v1 is safe on 39 of 48 translations; Engine v2 is safe on 43 but newly breaks four, among them a dropped German nicht and a folic acid dose turned from mg into g. Switch versions, show all sentences with word-level differences, or paste your own engine output to score it.</p></div>
+  <div class="tool"><div class="tabs" id="ct-tabs"></div><div id="ct-sum"></div><div class="row" style="justify-content:space-between;margin-top:18px"><div class="label" style="margin:0">Translations the checker flags</div><label class="small"><input type="checkbox" id="ct-all"> show all 48, not only flagged ones</label></div><div id="ct-list"></div><details style="margin-top:14px"><summary>Score your own engine output</summary><p class="note small">JSON keyed by sentence id, then es, fr and de. It starts as the selected version’s output; edit a sentence or paste a full set.</p><textarea id="ct-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ct-go">Score this output</button><span class="note" id="ct-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The sentences are invented test material, not clinical guidance, and both engine versions are hand-made edits of the references rather than output from a real engine. Three languages and 16 sentences show the method only, and the checker uses small hand-written word lists, so a fluent paraphrase it does not know can raise a false flag. A paid trial would use the languages your users ask for most, sentences written with clinicians for each care area, native-speaker checks of every reference, the real engine versions run through the test set, and a reviewer queue for anything flagged.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Care to Translate%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/care-to-translate">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Care to Translate. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Care to Translate.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

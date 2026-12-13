@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Completeness checks for ambulance patient records · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Bliksund: a checker that reads anonymised ambulance patient records, flags missing fields, implausible or inconsistent vital signs, medications without dose or time, out-of-order timestamps and incomplete handovers, and builds a monthly quality report per service.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bliksund</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bliksund</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Patient record completeness checks · sample for Bliksund</div>
+  <h1>Find the gaps in a patient record <em>before the auditor does</em>.</h1>
+  <p class="lede">Every record is checked for required fields, plausible and consistent vital signs, medication dose and time, timestamps in order, and handovers sent before they were complete. The results roll up into a monthly report per service and station that a clinical audit can start from.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the monthly report</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on bliksund.com.</h2>
+  <p>Before building the tool, I looked at bliksund.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://bliksund.com/, title “Bliksund: EmergencyTech software for emergency services”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>241 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>24 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to bliksund.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How complete were this service's records this month?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes EmergencyTech as the software emergency services run on “from the call to the hospital”, and the patient record is what travels that whole way. This miniature runs the checks on 560 synthetic records from three invented services, September to November 2026. Defects were planted in 121 of them, and a self-test confirms the checker finds all 195 planted issues and flags nothing else. Pick a service and month: Quessly Ambulance Service rises from 68.8% of records complete and consistent in September to 86.4% in November, while Ardvennick EMS falls from 85.5% to 73.9%. Each flagged record shows its issues and the record itself, and you can paste any record in the same JSON shape to check it.</p></div>
+  <div class="tool"><p class="small" id="bk-self"></p><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:220px">Service <select id="bk-svc"></select></label><label class="small" style="flex:1;min-width:180px">Month <select id="bk-month"></select></label><button class="btn small ghost" id="bk-dl-csv">Download issues (CSV)</button><button class="btn small ghost" id="bk-dl-json">Download records (JSON)</button></div><div id="bk-out"></div><div class="card" style="margin-top:16px"><div class="label">Check one record</div><textarea id="bk-own" spellcheck="false"></textarea><div class="row" style="margin:10px 0"><button class="btn" id="bk-own-go">Check this record</button></div><div id="bk-own-out"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All services, stations and records are synthetic, and the plausibility limits and AVPU and GCS consistency rule are illustrative settings, not clinical guidance; the checker does not judge whether a dose was appropriate. Required fields here are a short invented list. A paid trial would map the checks to your record schema and each customer's own required-field rules, run them on anonymised exports, and agree the limits and report layout with a clinical lead.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bliksund%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bliksund">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bliksund. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bliksund.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

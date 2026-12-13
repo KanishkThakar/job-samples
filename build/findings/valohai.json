@@ -1,0 +1,31 @@
+{
+ "title": "The “Read the docs” link in Valohai's LLM evaluations section returns 404",
+ "h1": "The <em>Read the docs →</em> link on your home page goes to a 404.",
+ "lede": "In the “One platform. Every model.” section of valohai.com, the LLM evaluations card ends with “Read the docs →”, which links to <code>/llm/evaluations/</code>, and that page returns 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The evaluations card points at a page that isn't there.",
+  "body": "<p>On 13 Dec 2026 I followed the links on valohai.com. The card that describes multi-model comparison, <code>pip install valohai-llm</code> and tracing with Langfuse ends in “Read the docs →”, linking to <code>https://valohai.com/llm/evaluations/</code>. The server answers 404 for that address, in curl and in a browser, so a reader who wants the evaluation docs right after reading the pitch lands on an error page.</p>",
+  "heads": [
+   "Link",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“Read the docs →” (home, LLM evaluations card)",
+    "/llm/evaluations/",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "home page",
+    "/",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://valohai.com/llm/evaluations/   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point the link at the evaluation docs.",
+  "body": "<p>Link “Read the docs →” to wherever the valohai-llm evaluation docs live now, or publish a page at <code>/llm/evaluations/</code> (or a redirect from it) so the card's link works.</p>"
+ }
+}

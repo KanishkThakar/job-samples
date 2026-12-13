@@ -1,0 +1,31 @@
+{
+ "title": "The series link in Eperoto's decision analysis intro article returns 404",
+ "h1": "The <em>other articles here</em> link in your intro article goes to a 404.",
+ "lede": "“Decision Analysis for Corporate Counsel - Intro” says “You can find the other articles here”, but “here” links to <code>/articles/dispute-analysis-for-corporate-counsel-from-concept-to-practice/</code>, which returns 404. The article it means is live at <code>/dispute-analysis-for-corporate-counsel</code>. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The link uses an old path for an article that moved.",
+  "body": "<p>On 13 Dec 2026 I followed the links in eperoto.com/an-introduction-to-decision-analysis-for-corporate-counsel. Its opening line, “This is the first article in our series on Decision Analysis for Corporate Counsel”, links “here” to a path under <code>/articles/</code> that returns 404, in curl and in a browser. Your sitemap lists the article “Dispute Analysis for Corporate Counsel: From Concept to Practice” at <code>/dispute-analysis-for-corporate-counsel</code>, which loads.</p>",
+  "heads": [
+   "Link",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“here” (intro article)",
+    "/articles/dispute-analysis-for-corporate-counsel-from-concept-to-practice/",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "the article itself",
+    "/dispute-analysis-for-corporate-counsel",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://eperoto.com/articles/dispute-analysis-for-corporate-counsel-from-concept-to-practice/   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Update one link, and redirect the old path.",
+  "body": "<p>Point “here” at <code>/dispute-analysis-for-corporate-counsel</code> (or at the articles index if you mean the whole series), and add a 301 from the old <code>/articles/…</code> path in case it is linked elsewhere.</p>"
+ }
+}

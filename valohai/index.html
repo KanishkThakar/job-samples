@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The “Read the docs” link in Valohai&#x27;s LLM evaluations section returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Valohai: a miniature support-ticket pipeline with versioned data, a golden set, per-category and per-cost regression checks, and a promotion gate that names the change behind a block.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Valohai</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Valohai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Regression testing example project · sample for Valohai</div>
+  <h1>The <em>Read the docs →</em> link on your home page goes to a 404.</h1>
+  <p class="lede">In the “One platform. Every model.” section of valohai.com, the LLM evaluations card ends with “Read the docs →”, which links to <code>/llm/evaluations/</code>, and that page returns 404. Below it is the regression testing example project my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the gate</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The evaluations card points at a page that isn't there.</h2>
+  <div><p>On 13 Dec 2026 I followed the links on valohai.com. The card that describes multi-model comparison, <code>pip install valohai-llm</code> and tracing with Langfuse ends in “Read the docs →”, linking to <code>https://valohai.com/llm/evaluations/</code>. The server answers 404 for that address, in curl and in a browser, so a reader who wants the evaluation docs right after reading the pitch lands on an error page.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Target</th><th>Result</th></tr><tr><td>“Read the docs →” (home, LLM evaluations card)</td><td>/llm/evaluations/</td><td><span class="pill bad">404</span></td></tr><tr><td>home page</td><td>/</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://valohai.com/llm/evaluations/   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the link at the evaluation docs.</h2>
+  <div><p>Link “Read the docs →” to wherever the valohai-llm evaluation docs live now, or publish a page at <code>/llm/evaluations/</code> (or a redirect from it) so the card's link works.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would this run be promoted?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Your AI product needs a context pipeline, specialized models, and a way to know if it's giving the right answers.” This is a miniature of the example project for the last part. Dataset v3 holds 1,200 synthetic email tickets in six categories; v4 adds 400 tickets from a chat import whose script mapped the chat tag ‘refund’ to billing; v5 is the same import with the mapping fixed. Each run trains a naive Bayes classifier in your browser, sends tickets below its confidence threshold to a stand-in LLM step, and is scored on a fixed 360-ticket golden set. The default candidate (v4 with the production code) loses only 0.8 points of overall accuracy, inside a 1-point limit, but refund recall falls 12.9 points, so the gate blocks it and the lineage shows that none of the 400 added rows is labelled refund. Pick v3 with code b7c21d4 for a run that is more accurate but blocked on cost (+141%), v3 with c40d8e2 for one that is cheaper but loses billing and refund recall, or v5 with the production code for one that is promoted, and move the limits to see where each run would pass.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:260px">Training data version <select id="vh-data"></select></label><label class="small" style="flex:1;min-width:260px">Code version <select id="vh-code"></select></label></div><div class="row" style="gap:14px;margin-bottom:14px"><label class="small" style="flex:1;min-width:180px">Max overall accuracy drop <b id="vh-gacc-v"></b> pts<input id="vh-gacc" type="range" min="0" max="5" step="0.5" value="1" style="width:100%"></label><label class="small" style="flex:1;min-width:180px">Max drop in any category <b id="vh-gcat-v"></b> pts<input id="vh-gcat" type="range" min="0" max="20" step="0.5" value="3" style="width:100%"></label><label class="small" style="flex:1;min-width:180px">Max cost increase <b id="vh-gcost-v"></b>%<input id="vh-gcost" type="range" min="0" max="300" step="5" value="15" style="width:100%"></label></div><div id="vh-verdict"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Recall per category on the golden set</div><div id="vh-chart"></div></div><div class="tablewrap" id="vh-table"></div></div><div class="card" style="margin-top:14px"><div class="label">Lineage</div><div id="vh-lineage"></div></div><div id="vh-ex" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The tickets are built from short phrase templates, the classifier is naive Bayes on word counts, and the LLM step is a stand-in that is right on a fixed 94% of the tickets it receives at a made-up price, so the numbers show how the gate behaves, not how a real model performs. Everything runs inside this page. A paid trial would build it as a real project on Valohai with realistic ticket data, a trained specialized model and a real LLM call as pipeline steps, the golden set as a versioned dataset, the checks and gate as a step that stops promotion, and a written tutorial your team can edit and publish.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Valohai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/valohai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Valohai. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Valohai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

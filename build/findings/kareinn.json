@@ -1,0 +1,36 @@
+{
+ "title": "www.kareinn.com doesn't answer; only kareinn.com works",
+ "h1": "Anyone who types <em>www.kareinn.com</em> gets a timeout.",
+ "lede": "kareinn.com loads, but www.kareinn.com resolves to a different server that never answers, over https or http, so visitors who add “www” see the browser give up. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The www record points at an old server.",
+  "body": "<p>On 13 Dec 2026 three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) gave the same answers: <code>kareinn.com</code> → 51.104.28.83 and <code>www.kareinn.com</code> → 109.73.127.86. The apex returns 200 in about two seconds. The www address timed out after 30 seconds on every try, four with curl (two https, two http) and one in a browser, which reported that the site didn't answer in time.</p>",
+  "heads": [
+   "Address",
+   "Resolves to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "https://kareinn.com/",
+    "51.104.28.83",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "https://www.kareinn.com/",
+    "109.73.127.86",
+    "<span class=\"pill bad\">timeout</span>"
+   ],
+   [
+    "http://www.kareinn.com/",
+    "109.73.127.86",
+    "<span class=\"pill bad\">timeout</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig +short www.kareinn.com   <span class=\"c\"># 109.73.127.86</span>\ncurl -s -o /dev/null -m 30 -w '%{http_code}\\n' https://www.kareinn.com/   <span class=\"c\"># 000 (timeout)</span></pre>"
+ },
+ "fix": {
+  "h2": "Point www at the live site and redirect it.",
+  "body": "<p>Change the <code>www</code> DNS record to the server that hosts kareinn.com (or a CNAME to the apex) and add a 301 from www to the apex, with a certificate that covers both names.</p>"
+ }
+}

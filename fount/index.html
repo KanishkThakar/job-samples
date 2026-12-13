@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Departure readiness replay for depot charging planners · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Fount: recorded depot nights replayed against each charging planner version, reporting vehicles that would have left short, minutes over the site power limit and cost against charge-on-arrival.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Fount</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Fount</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Departure readiness replay · sample for Fount</div>
+  <h1>A cheaper night only counts if <em>every vehicle leaves ready</em>.</h1>
+  <p class="lede">Each recorded night holds the real arrivals, state of charge, departures, spot prices, site limit and what the morning routes actually used. Replaying a planner version against those nights shows who would have left short, when the site went over its limit, and what the energy cost.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the nights</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on fount.energy.</h2>
+  <p>Before building the tool, I looked at fount.energy the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fount.energy/, title “Fount | Én plattform for hele ladedriften”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>69 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>19 of 19 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>24 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which nights would this planner version have got wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Fount “schedules charging around electricity prices, capacity and departure times”. This replay checks a planner version against nights that already happened. The miniature has three invented depots (buses, vans and a mixed yard, 37 vehicles) and five recorded nights each: a normal night, late arrivals, a cold morning, a charger fault at 01:00 and a cold night with a late arrival. Charge-on-arrival leaves no vehicle short but spends 2,055 minutes over the site limits. Planner v1 plans once from the timetable: it pays 48% less per MWh, but leaves 24 departures short because it never sees late arrivals, the fault or a lower charge than the timetable expected, and goes over the limit for 1,050 minutes on cold nights because it assumed a mild-night building load. Planner v2 replans every 15 minutes, never exceeds the limit and handles the late arrivals and the fault, but its 5% energy buffer is too thin for cold mornings: 74 departures short, all on the two cold nights. Pick a depot and night to see the site load and each vehicle's charge at departure.</p></div>
+  <div class="tool"><p class="small" id="fo-sum"></p><div id="fo-cards" style="margin-bottom:14px"></div><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:220px">Depot <select id="fo-depot"></select></label><label class="small" style="flex:1;min-width:220px">Night <select id="fo-night"></select></label></div><div id="fo-night-out"></div><div id="fo-table" style="margin-top:16px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Depots, vehicles, prices, temperatures and the cold-weather consumption factor (1% more energy per degree below 10 °C) are synthetic, and charging is modelled without battery taper or charger losses. The planners are simple greedy allocators written for this demo, not yours. A paid trial would load your recorded depot nights and telemetry, call each planner build through its real interface, and add per-charger limits, taper curves and grid tariff components to the cost.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fount%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fount">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Fount. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fount.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

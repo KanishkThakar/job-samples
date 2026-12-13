@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Container event checks with a weekly review report per fleet · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Balder: checks that read a week of container tracker events, flag door openings away from ports and depots, impossible position jumps, impacts outside normal port handling and changed reporting patterns, and build a weekly review report per customer fleet.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Balder</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Balder</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Container event checks · sample for Balder</div>
+  <h1>Check the events a customer will act on <em>before</em> the alert goes out.</h1>
+  <p class="lede">One synthetic week from 24 trackers in three customer fleets, with 11 problems planted in it. The checks read only the reports, separate routine crane impacts from the ones worth a look, and hand each fleet a short list to review.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on balder.co.</h2>
+  <p>Before building the tool, I looked at balder.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.balder.co/, title “Dry Container Tracking &amp; Monitoring | Balder”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>19 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>17 of 17 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of this week's events need a person?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the tracker reports “its real-time position, door openings, and impacts.” This miniature runs four checks over a synthetic stream of those reports on a flat invented chart with five ports and three depots. A door opening more than the set radius from any port or depot is held. Two consecutive fixes that imply more than the set speed are a single bad fix if the next one is back on track, and a jump to review if not. An impact inside a port within an hour of a loading or discharge read from the track, and below the g limit, is routine handling. A device whose median gap between reports doubles, or that goes silent for over 12 hours, is a data issue, and events that fall in its gaps are counted instead of judged. At the default settings the 249 door and impact events become 6 items held or sent for review, 205 impacts are marked routine, and all 11 planted problems are found with no extra flags. Drop the radius below 4 nm and door openings at warehouses next to a depot get held; raise it to 12 nm and a door opening on a port approach slips through. Drop the speed limit to 19 kn and ordinary sea legs start to look like jumps.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:180px">Fastest plausible move <b id="bd-kn-v"></b> kn<input id="bd-kn" type="range" min="10" max="60" step="1" value="30" style="width:100%"></label><label class="small" style="flex:1;min-width:180px">Port and depot radius <b id="bd-rad-v"></b> nm<input id="bd-rad" type="range" min="1" max="20" step="1" value="5" style="width:100%"></label><label class="small" style="flex:1;min-width:180px">Handling impacts below <b id="bd-g-v"></b> g are routine<input id="bd-g" type="range" min="2" max="8" step="0.5" value="4" style="width:100%"></label></div><div id="bd-out"></div><div class="label" style="margin-top:16px">One device's week</div><select id="bd-dev" style="margin-bottom:8px"></select><div id="bd-map"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The chart is flat, ships sail straight lines, reports arrive every two hours, and the problems were planted by the same code that checks for them, so a perfect score here says the logic works, not that the thresholds suit a real fleet. Real streams have land masses and canals, positions from different fix sources with their own accuracy, devices moved between containers, and port areas that are polygons, not circles. A paid trial would run the checks over an export of real fleet events, tune each threshold against cases your team has already reviewed, and measure how many alerts the weekly report would have held back or added.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Balder%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/balder">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Balder. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Balder.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

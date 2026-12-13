@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Staffing suggestion test set for a resource-planning agent · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Agileday: three invented consultancies, thirteen project requests, and a checker that tests every staffing suggestion for over-allocation, missing skills and certifications, ignored constraints and better available matches.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Agileday</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Agileday</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Staffing suggestion test set · sample for Agileday</div>
+  <h1>Check every staffing suggestion before <em>a resource manager</em> has to.</h1>
+  <p class="lede">Three invented consultancies with people, skills, certifications, languages, leave and six weeks of existing allocations, plus thirteen incoming project requests. A checker tests each suggestion against every rule, books it so later requests see it, and names the person who should have been proposed instead.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the suggestions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on agileday.com.</h2>
+  <p>Before building the tool, I looked at agileday.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.agileday.com:443/, title “Agileday – The PSA for teams and agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>131 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 24 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>38 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would the resource manager accept these suggestions?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “the platform where teams and agents run professional services together.” This miniature is a test set for the agent half of that sentence. Each scenario is a small consultancy with real-style constraints: a client that requires Swedish, German or Finnish, a required certification, a minimum seniority, people on leave, part-time capacity and existing bookings. The checker flags over-allocation (including one person double-booked across two requests), missing skills and certifications, ignored language and seniority requirements, and better matches who were free, and it passes an empty suggestion when nobody meets every requirement. Agent v1 passes 4 of 13 requests; Agent v2 passes 10 but newly fails two, one of them by booking the same consultant on two requests in the same weeks. Switch scenarios and versions, read the booking grid, or edit the JSON to test your own suggestions.</p></div>
+  <div class="tool"><div class="label">Scenario</div><div class="tabs" id="ag-scen"></div><div class="label">Suggestions checked</div><div class="tabs" id="ag-ver"></div><h3 id="ag-title" style="margin-top:6px"></h3><div class="grid2" style="margin-top:10px"><div><div class="label">Requests and what the checker found</div><div id="ag-req"></div></div><div><div class="label">Bookings after these suggestions</div><div id="ag-heat"></div><div class="label" style="margin-top:14px">Edit or paste suggestions for this scenario</div><textarea id="ag-ta" spellcheck="false" style="min-height:90px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ag-check">Check these suggestions</button><span class="note" id="ag-msg"></span></div></div></div><details style="margin-top:14px"><summary>The team: skills, certifications, languages, allocations</summary><div id="ag-team" style="margin-top:8px"></div></details><div class="label" style="margin-top:18px">Both agent versions across every scenario</div><div id="ag-sum"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The consultancies, people and requests are invented, and both agent versions are hand-written outputs, not a real model. The fit score that picks a better match is a simple stand-in (free time in the window, nice-to-have skills, a small cost for overqualification), and requests are booked in a fixed order. A paid trial would build scenarios from real-style exports of people, skills and allocations, agree the fit rules with resource managers, add partial allocations, travel and client preferences, and run the checks on every agent version.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Agileday%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/agileday">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Agileday. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Agileday.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

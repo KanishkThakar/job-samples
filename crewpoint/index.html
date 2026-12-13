@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crew order parsing test set for crew change requests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Crewpoint: crew change requests labelled with the crew, ranks, nationalities, ports, airports, dates and constraints to extract, and a script that checks order parser versions against them.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Crewpoint</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Crewpoint</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Crew order parsing test set · sample for Crewpoint</div>
+  <h1>Read the crew order right <em>the first time</em>, in passport spelling.</h1>
+  <p class="lede">Ten invented crew change requests as emails with manifests, WhatsApp messages and HR system exports, each labelled with the crew in passport spelling, ranks, nationalities, vessel, port, airport, dates and constraints that should be extracted. Every parser version is checked against them before an offer would go out.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the parser</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on crewpoint.com.</h2>
+  <p>Before building the tool, I looked at crewpoint.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.crewpoint.com/, title “Crewpoint - Maritime Crew Logistics”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>17 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>7 of 7 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which orders would a parser version send out wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “You make the order via e-mail, WhatsApp, HR system or Crewpoint portal.” Each of those channels has its own way of going wrong, so this miniature has ten invented orders built around them: names spelled differently from the passport, a Ukrainian name in Russian-style transliteration, an HR export with month-first dates, a promotion the crew register does not know about yet, a port in one city and its airport in another, a connection airport and a home airport that are not the arrival airport, an arrival date that is not the sign-on date and a forwarded chain where the newest message cancels a joiner. Order parser v1 gets 3 of 10 orders fully right. Parser v2 gets 8, but its fix for month-first dates now reads the day-first date in the first email as 1 December, which the scorer marks as newly broken. A rule-based parser that matches names against the register runs on the messages in your browser and gets 4 right. Edit any version's JSON or paste your own below to score it field by field.</p></div>
+  <div class="tool"><div class="label">Checks across versions</div><div class="tablewrap" id="cp-sum"></div><details style="margin:12px 0"><summary>Crew register with passport spellings</summary><div class="tablewrap" id="cp-reg" style="margin-top:8px"></div></details><details style="margin:0 0 16px"><summary>Rule-based parser output (copy it into Paste my own to see its failures)</summary><pre id="cp-parsed" style="max-height:300px"></pre></details><div class="label">Field-by-field scoring</div><div id="cp-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The orders, seafarers, vessels and the ship manager are invented, and ten orders cover only a few of the ways real requests go wrong; real ones also arrive as PDFs, scanned manifests and long threads. The labels follow simple rules written for this page, for example that the airport is where the seafarer lands or leaves from. A paid trial would build the set from your anonymised past orders and the offers that went back, label it with your crew coordinators, and run every parser version against it before release, with passport names, airports and dates as hard stops.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Crewpoint%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/crewpoint">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Crewpoint. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Crewpoint.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Coding consistency benchmark for AI qualitative analysis · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Skimle: two hand-coded qualitative datasets and a scorer for theme recall, verbatim grounding of every quote and theme stability across repeated runs.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Skimle</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Skimle</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Coding consistency benchmark · sample for Skimle</div>
+  <h1>Every quote behind a theme should be <em>in the transcript</em>, every run.</h1>
+  <p class="lede">Four interviews and ten consultation responses, coded by hand at segment level. Each analysis version is run three times per dataset and scored on theme recall against the human coding, verbatim grounding of every cited quote, and how stable the themes are from run to run.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an analysis version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on skimle.com.</h2>
+  <p>Before building the tool, I looked at skimle.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://skimle.com/, title “Skimle - Full-service qualitative analysis platform”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>345 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does this version find the same themes, with real quotes, every time?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the aim is to combine “the rigour of academic methods with the speed of AI.” This benchmark checks that rigour the way a researcher from NVivo or Atlas.ti would. It holds two invented datasets coded by hand at segment level: four interviews with small shop owners about card payments (19 segments, 6 themes) and ten consultation responses on a library's new opening hours (12 segments, 6 themes). Each analysis version is run three times per dataset. The scorer maps every output theme to a human theme through the segments its quotes come from, checks that each quote is verbatim and attributed to the person who said it, and compares the themes found from run to run. Analysis v1 misses the minority theme in both datasets in every run, drops or merges another theme in some runs (stability 0.73 on both) and paraphrases quotes. Analysis v2 finds every theme in 5 of its 6 runs (stability 0.89 and 1.00) but stitches quotes with an ellipsis, joining two passages from one person into a sentence they never said. Open the dataset to read the human codes, or paste your own runs as JSON to score them the same way.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:220px">Analysis version <select id="sk-ver"></select></label><label class="small" style="flex:2;min-width:260px">Dataset to look at <select id="sk-ds"></select></label></div><div class="label">Report per dataset</div><div class="tablewrap" id="sk-report"></div><div id="sk-text" style="margin-top:8px"></div><div class="label" style="margin-top:16px">Human coding against each run</div><div class="tablewrap" id="sk-matrix"></div><div class="label" style="margin-top:16px">Quote grounding</div><div id="sk-quotes"></div><details style="margin-top:12px"><summary>Read the dataset with its human codes</summary><div id="sk-data" style="margin-top:8px"></div></details><details style="margin-top:12px"><summary>Analysis output being scored (edit it, or paste your own runs in the same shape)</summary><textarea id="sk-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sk-run">Score this output</button><span class="note" id="sk-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Both datasets are invented and tiny, 31 coded segments and 12 human themes coded once with no second coder. Both analysis versions are built from the human coding with deliberate edits rather than produced by a model, and theme matching uses the segments behind each quote, falling back to label word overlap only when no quote is found. A paid trial would use real-style transcripts and consultation responses at realistic length, code them with two people and report their agreement, run each version of your analysis several times per dataset, and write the per-dataset report as a file your team can compare from release to release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Skimle%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/skimle">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Skimle. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Skimle.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

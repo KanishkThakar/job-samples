@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Walk-forward imbalance backtest by bidding zone, season and asset · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Expektra: a synthetic year of 15-minute Nordic-style market and production data, and a walk-forward backtest that judges each forecast version per bidding zone, season and asset type.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ex-h{font-size:13px}.ex-h th,.ex-h td{padding:5px 6px;text-align:center}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Expektra</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Expektra</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Imbalance forecast backtest · sample for Expektra</div>
+  <h1>A new forecast version ships only if it wins <em>in every zone and season</em>.</h1>
+  <p class="lede">A synthetic year of quarter-hour data for SE1 to SE4: day-ahead, intraday and imbalance prices, system imbalance, wind and solar output. Five forecasters are refitted weekly and scored only on the week after, and a release gate reads the result cell by cell.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the release gate</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on expektra.se.</h2>
+  <p>Before building the tool, I looked at expektra.se the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.expektra.se/, title “Expektra - AI Automated Power Trading”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>15 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the new version beat the last one everywhere, or only on average?</h2>
+  <div style="margin-bottom:16px"><p>Your site says your models “analyze the market in real-time and automatically trade your portfolio to maximize revenues and minimize imbalance, 24/7.” This miniature is the check a model change would pass before it trades. The data is a generated year for the four Swedish bidding zones at 15-minute resolution, with icing on northern turbines and snow on panels in hard frost. Two naive baselines and three versions bid the forecast day-ahead; the backtest scores mean absolute imbalance and imbalance cost for wind, solar and a wind park with a battery that absorbs deviations. In the default view v2 cuts total imbalance cost by 8.3% against v1 and is still held: its wind forecasts are worse than v1 in every zone in summer, and in SE1 and SE2 in winter they still lose to a naive 7-day profile. Switch to v3 against v2 to see a version that fixes the winter problem and is held for a different reason, then move the tolerance and materiality sliders to see how strict the gate is.</p></div>
+  <div class="tool"><div class="label">The data, arranged for walk-forward testing (eight quarter-hours shown)</div><div id="ex-data"></div><div class="row" style="gap:14px;margin:18px 0 12px"><label class="small" style="flex:1;min-width:190px">Release under test <select id="ex-cand"><option value="v2-v1">v2 against v1</option><option value="v3-v2">v3 against v2</option><option value="v3-v1">v3 against v1</option></select></label><label class="small" style="flex:1;min-width:170px">Judge on <select id="ex-metric"><option value="cost">Imbalance cost</option><option value="mae">Mean absolute imbalance</option></select></label><label class="small" style="flex:1;min-width:170px">Allowed to be worse by <b id="ex-tol-v"></b>%<input id="ex-tol" type="range" min="0" max="20" step="1" value="2" style="width:100%"></label><label class="small" style="flex:1;min-width:170px">Ignore cells under <b id="ex-mat-v"></b> GWh<input id="ex-mat" type="range" min="0" max="5" step="0.5" value="1" style="width:100%"></label></div><div id="ex-sum"></div><div id="ex-heat" style="margin-top:14px"></div><div id="ex-fail" style="margin-top:12px"></div><div class="row" style="margin:18px 0 8px;gap:10px"><span class="label" style="margin:0">Every model, full test year</span><select id="ex-asset" style="width:auto"><option value="wind">Wind</option><option value="solar">Solar</option><option value="wbat">Wind + battery</option></select></div><div id="ex-table"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All prices, volumes and production are generated from simple weather processes with invented zone parameters, so the numbers show how the backtest and gate work, not how any real model or market behaves. The cost model is a simplified two-price rule (an imbalance pays its spread to day-ahead only when it adds to the system imbalance), the battery only absorbs deviations, and intraday prices are in the data but nobody re-trades on them. A paid trial would load real exchange and imbalance settlement history with your production data, add intraday re-forecasting and trading, use the actual settlement rules and fees, and run every model version through the same walk-forward folds.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Expektra%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/expektra">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Expektra. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Expektra.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

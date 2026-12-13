@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tsetlin machine vs baselines: a reproducible text benchmark · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Anzyz Technologies: a Tsetlin machine, a TF-IDF baseline and a small neural model trained in the browser on synthetic health and legal text, scored on accuracy, calibration, cost and stability under a source shift.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Anzyz Technologies</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Anzyz Technologies</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Text classification benchmark · sample for Anzyz Technologies</div>
+  <h1>Answer the buyer's question with <em>the same splits, seeds and metrics</em> for every model.</h1>
+  <p class="lede">Two synthetic text sets, patient portal messages and contract clauses, each with a test split from the training source and one from a different source. Three models are trained live on this page and compared on accuracy, macro F1, calibration, CPU time, size, work per prediction and how much they lose on the shifted text.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the benchmark</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on anzyz.com.</h2>
+  <p>Before building the tool, I looked at anzyz.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://anzyz.com/, title “Anzyz Technologies - Anzyz Technologies”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>38 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>22 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How does a Tsetlin model compare, and does it hold up on new text?</h2>
+  <div style="margin-bottom:16px"><p>Your site says your “AI driven Text Analytics enables organizations, cross-industry, to rapidly gain valuable insight from their unstructured text.” This miniature is the benchmark harness a health or legal buyer would want to see. A multiclass Tsetlin machine (40 clauses per class, standard Type I and Type II feedback), a TF-IDF logistic regression and a small averaged-embedding network are trained on the same 360 texts, calibrated on the same 120 and tested on 200 texts from the same source and 200 from a shifted source with new synonyms, chat-style filler and clipped words. With seed 1, the Tsetlin machine is within two points of the TF-IDF baseline on same-source text in both sets but loses 17.5 to 18.5 points on the shifted text, against 11 to 11.5 for the baseline; the clause rules below show why, since many of them are lists of words that must be absent. Switch the text set or the seed to see how stable each number is.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:220px">Text set <select id="az-set"><option value="health">Health: patient portal messages</option><option value="legal">Legal: contract clauses</option></select></label><label class="small" style="flex:1;min-width:160px">Seed <select id="az-seed"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select></label></div><p class="note small" id="az-info"></p><div class="card" id="az-chart"></div><div id="az-table" style="margin-top:14px"></div><div class="label" style="margin-top:16px">Why the Tsetlin machine decides: its most used clauses per class, as readable rules</div><div id="az-clauses"></div><details style="margin-top:14px"><summary>Example texts from both sources</summary><div id="az-samples" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The text sets are generated from word lists to stand in for public health and legal corpora, so they are far easier and more regular than real text and the numbers say nothing about how any real model performs. The Tsetlin machine is a plain textbook version, not your production models, the dense model is a stand-in because a fine-tuned transformer cannot run on this page, and timings are from whatever CPU opens the page. A paid trial would use named public datasets with fixed splits, your production models, a fine-tuned small transformer and a TF-IDF baseline, report several seeds with spread, measure on a CPU server and an edge board, and write it up so the method can be repeated by a prospect.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Anzyz Technologies%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/anzyz-technologies">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Anzyz Technologies. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Anzyz Technologies.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

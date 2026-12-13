@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bookkeeping suggestion test set: accounts, VAT and payment matches · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Rise: fifteen invented documents for a small Finnish firm, each labelled with the correct account, VAT treatment and payment match, and a checker for any release&#x27;s suggestions.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Rise</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Rise</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bookkeeping suggestion test set · sample for Rise</div>
+  <h1>The AI should be right on the common cases and <em>ask on the rare ones</em>.</h1>
+  <p class="lede">Receipts, purchase invoices and a bank fee for an invented Finnish renovation firm, with fourteen bank lines to match against. Each release's suggestions are checked for wrong accounts, wrong VAT codes, double, missed or wrong payment matches, and bookings that should have been questions.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on risegroup.eu.</h2>
+  <p>Before building the tool, I looked at risegroup.eu the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://risegroup.eu/, title “Rise Financial Group — AI Accounting and Payroll for European SMEs”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>52 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>15 of 16 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which suggestions would land in the review queue?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Rise collects receipts from your email, categorizes expenses, matches payments, and files your taxes.” This test set checks the middle two steps. It holds fifteen invented documents for a small Finnish renovation firm and fourteen bank lines: everyday receipts and invoices, SaaS from Ireland and the US, a reverse-charge construction subcontract, floor tiles from Sweden, a client lunch, a laptop that belongs on the balance sheet, two phone invoices paid with one transfer, two 310 € invoices of which only one is paid, and two documents where the right move is to ask (Swedish VAT charged on a workshop, a spa receipt with no note). The checker scores any release and shows the journal entry each suggestion would post. Suggestions v1 gets 8 of 15 right and would misstate the VAT return by 995.87 €. Suggestions v2 gets 13 right but misses that one transfer pays both phone invoices, still books the laptop as office supplies, and asks about an EU goods invoice that is clear from the document. Paste your own suggestions as JSON to check them the same way.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:240px">Release to check <select id="rs-rel"></select></label></div><div id="rs-sum"></div><div class="tablewrap" id="rs-table" style="margin-top:14px"></div><div class="row" style="gap:14px;margin:16px 0 8px"><label class="small" style="flex:1;min-width:260px">Look at one document <select id="rs-doc"></select></label></div><div id="rs-doc-view"></div><details style="margin-top:12px"><summary>Bank lines</summary><div class="tablewrap" id="rs-bank" style="margin-top:8px"></div></details><details style="margin-top:12px"><summary>Suggestions being checked (edit them, or paste your own in the same shape)</summary><textarea id="rs-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="rs-run">Check these suggestions</button><span class="note" id="rs-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The firm, vendors, amounts and chart of accounts are invented, and the VAT treatments follow common Finnish rules (25.5% general rate, 14% on restaurant meals, non-deductible entertainment, reverse charge for services from abroad, EU goods and construction work) in simplified form, so an accountant should confirm each label before real use. Fifteen documents only touch the main traps. A paid trial would build a few hundred real-style documents across several company types with labels checked by an accountant, add partial payments, credit notes, foreign currency and mixed private use, and run every release of your categorization and matching against it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Rise%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rise">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Rise. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Rise.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

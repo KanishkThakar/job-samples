@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pre-launch signal backtest for game sales forecasts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Iridae: a backtest that scores sales forecast versions on released games using only the signals each game had before launch.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Iridae</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Iridae</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Pre-launch signal backtest · sample for Iridae</div>
+  <h1>Score every forecast on games whose outcome <em>was still unknown</em>.</h1>
+  <p class="lede">96 invented released games, each with the wishlist, follower, demo and creator-video counts it had at dated snapshots before launch and its sales in the first 30 days. Three forecast versions are refit for every game using only what was known on its forecast date, then scored on error, interval coverage and calibration by genre and price band.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on iridae.com.</h2>
+  <p>Before building the tool, I looked at iridae.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://iridae.com/, title “Iridae — Decision infrastructure for game studios”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>39 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>3 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Do the forecasts hold up when nothing from after launch gets in?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Iridae turns uncertainty into clearer decisions, so studios can focus on the game.” A forecast only earns that trust if it was tested the way it will be used: on games whose outcome was unknown when the forecast was made. In this miniature every game is forecast from its own snapshot on the forecast date, and each version is refit on only the games whose 30-day sales were already known by then. Version 1 multiplies wishlists by a historical ratio, version 2 adds followers, demo players, creator videos, genre and price, and version 3 is version 2 reading the latest snapshot in the database, which is dated 30 days after launch. The input audit catches version 3 and rejects it; switch to ‘Score it anyway’ to see why it would be tempting: at 14 days out it misses by a typical ×1.12 against ×1.19 for version 2 and ×1.35 for version 1. Version 2 is the honest winner, but its 80% intervals contain only 78% of outcomes, and for games over $20 both honest versions cover only 72%. Change the forecast date and the breakdown to see where each version holds up.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:180px">Forecast made <select id="ir-h"><option value="60">60 days before launch</option><option value="30">30 days before launch</option><option value="14" selected>14 days before launch</option><option value="7">7 days before launch</option></select></label><label class="small" style="flex:1;min-width:180px">Break down by <select id="ir-by"><option value="genre">Genre</option><option value="price">Price band</option></select></label><label class="small" style="flex:1;min-width:220px">Inputs dated after the forecast date <select id="ir-leak"><option value="reject">Reject the version</option><option value="allow">Score it anyway (to see the leak)</option></select></label></div><div class="label">Input audit</div><div class="card" id="ir-audit" style="margin-bottom:14px"></div><div class="grid3" id="ir-cards"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Calibration</div><div id="ir-cal"></div></div><div><div class="label">Error and coverage by group</div><div class="tablewrap" id="ir-break"></div><div class="note small" style="margin-top:6px">Typical miss is the median factor between forecast and actual: ×1.50 means half the forecasts are within 50% either way.</div></div></div><div class="label" style="margin-top:16px">Biggest misses for v2</div><div class="tablewrap" id="ir-miss"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Games, signals and sales are generated from a simple invented model in which demand depends on wishlists, genre, price, demo interest and creator coverage, so the numbers show how the backtest works, not how real games convert. With 64 scored games, one group holds 8 to 25 games and a single game moves a coverage figure by several points. A paid trial would load your real snapshot history with the date each value was recorded, add confidence intervals on every score, test more forecast dates and run each new forecast version through the same audit before it is used.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Iridae%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/iridae">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Iridae. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Iridae.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

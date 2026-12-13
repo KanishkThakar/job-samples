@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seeded vulnerability benchmark for an AI pentest agent · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Barrion: four small apps in Next.js, Django, Laravel and Rails with planted IDOR, broken auth, SSRF and stored XSS plus clean look-alikes, and a scorer for detection, false positives and regressions per class and stack.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Barrion</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Barrion</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Seeded vulnerability benchmark · sample for Barrion</div>
+  <h1>Show what the agent catches and what it misses, <em>on every version</em>.</h1>
+  <p class="lede">Four small apps with 14 planted, documented vulnerabilities and 11 clean look-alike endpoints that only differ in the one line that makes them safe. A scorer matches each run's findings to them and reports detection, false positives and regressions per vulnerability class and stack.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the runs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on barrion.io.</h2>
+  <p>Before building the tool, I looked at barrion.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://barrion.io/, title “Always-On Agentic Pentesting for Engineering Teams | Barrion”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>187 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>37 of 37 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What did each version catch, miss and invent?</h2>
+  <div style="margin-bottom:16px"><p>Your site says findings are “checked against the live app before they're reported, and tracked across runs as new, still open, resolved or regressed.” A seeded benchmark does the same for the agent itself. Each app has planted vulnerabilities next to look-alikes: an invoice lookup without an owner check beside one scoped to the user, a URL fetch with and without a host allowlist, |safe and {!! !!} on raw text beside the same output on sanitized text, and token logins that never expire beside ones that do. A naive pattern scanner is actually run over the code and catches 11 of 14 with 8 false positives, all on look-alikes, and none of the broken auth. Agent v1 catches 10 with 2 false positives; Agent v2 catches 13 with 2, but regresses on the Django stored XSS by flagging the sanitized look-alike instead. Switch runs, open each app to read the code, or paste your own findings to score them.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="tabs" id="br-tabs" style="margin:0"></div><button class="btn small ghost" id="br-dl">Download the benchmark (JSON)</button></div><div id="br-sum" style="margin-top:8px"></div><div class="grid2" style="margin-top:14px"><div><div class="label">Detection by class and stack</div><div id="br-matrix"></div></div><div><div class="label">False positives in this run</div><div class="card" id="br-fp"></div></div></div><div class="label" style="margin-top:18px">Every endpoint, every run</div><div id="br-rows"></div><div class="label" style="margin-top:18px">The apps: planted vulnerabilities and clean look-alikes</div><div id="br-apps"></div><details style="margin-top:14px"><summary>Score your own findings</summary><p class="note small">A JSON list of findings, each with app (nx, dj, lv or rb), endpoint (as written in the table) and class (IDOR, broken auth, SSRF or stored XSS). It starts as the selected run.</p><textarea id="br-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="br-go">Score these findings</button><span class="note" id="br-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The apps are invented and shortened to the lines that matter, and both agent runs are hand-written findings, not output from a real agent. Matching is by exact endpoint and class, with no partial credit or severity, and 14 planted issues are too few for stable rates per cell. A paid trial would build runnable apps per stack with seeded vulnerabilities and look-alikes, run each agent version against them on every release, add classes your users ask about, and track each finding across runs as caught, missed, regressed or newly invented.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Barrion%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/barrion">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Barrion. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Barrion.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

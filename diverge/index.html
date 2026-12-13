@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Product answer accuracy test set for a shopping assistant · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Diverge: 18 shopper questions in Danish, Swedish and English, each paired with the product data and policy that hold the answer, and a checker that flags unsupported claims, wrong sizes, wrong delivery or return promises and out-of-stock recommendations in every assistant version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Diverge</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Diverge</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Product answer accuracy test set · sample for Diverge</div>
+  <h1>A wrong answer costs more than <em>no answer</em>.</h1>
+  <p class="lede">Eighteen shopper questions for invented fashion, sports and home stores, six each in Danish, Swedish and English. The right answer to each is worked out from the product data and policy, and a checker reads the assistant's reply for the claims a shopper would act on.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the answers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on askdiverge.ai.</h2>
+  <p>Before building the tool, I looked at askdiverge.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://askdiverge.ai/, title “Diverge | Frictionless Shopping with an AI Shopping Assistant”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>52 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>27 of 28 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers would turn a sale into a return?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Every question without an answer is a reason to leave the store.” This miniature checks the answers that do get given. Each question covers fit, materials, compatibility, delivery or returns, and comes with its product record (size chart, fit note, stock by size, attributes) and the store's policy (delivery cut-off times, return windows, the hygiene rule for bedding). Sizes, delivery days and return terms are computed from that data. The checker uses small word lists in all three languages to pull claims out of a reply, such as ‘vandtæt’, a size, a weekday or a number of days, and compares each one with the record. Assistant v1 gets 8 of 18 right, with 12 wrong claims. Assistant v2 gets 15 and says so when the catalogue is silent, but it is newly wrong on two Swedish questions: it gives Sweden the Danish delivery cut-off, and it suggests a pan that is out of stock. Type your own reply to any question to see what the checker finds.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Assistant version <select id="dv-ver"></select></label><label class="small" style="flex:1;min-width:200px">Break down by <select id="dv-dim"><option value="lang">Language</option><option value="store">Store</option><option value="cat">Question type</option></select></label></div><div id="dv-out"></div><div class="card" style="margin-top:16px"><div class="label">Check an answer of your own</div><select id="dv-q" style="margin-bottom:8px"></select><textarea id="dv-ta" spellcheck="false" style="min-height:80px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="dv-check">Check this answer</button></div><div id="dv-own"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Products, stock, policies and both assistants' replies are invented, and the claim reader is a set of word lists that covers these replies and close variants, not free text in general. A real version needs claim extraction that copes with phrasing it has not seen, checked by native speakers in each language, and a review queue for replies the reader cannot parse. A paid trial would build the questions from real shopper logs and live catalogue and policy data for a few stores, and run every assistant version through the same checks before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Diverge%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/diverge">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Diverge. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Diverge.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

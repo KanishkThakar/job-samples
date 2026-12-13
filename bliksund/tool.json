@@ -1,0 +1,14 @@
+{
+ "title": "Completeness checks for ambulance patient records",
+ "description": "A job sample for Bliksund: a checker that reads anonymised ambulance patient records, flags missing fields, implausible or inconsistent vital signs, medications without dose or time, out-of-order timestamps and incomplete handovers, and builds a monthly quality report per service.",
+ "kicker": "Patient record completeness checks · sample for Bliksund",
+ "h1": "Find the gaps in a patient record <em>before the auditor does</em>.",
+ "lede": "Every record is checked for required fields, plausible and consistent vital signs, medication dose and time, timestamps in order, and handovers sent before they were complete. The results roll up into a monthly report per service and station that a clinical audit can start from.",
+ "button": "Open the monthly report",
+ "h2": "How complete were this service's records this month?",
+ "intro": "<p>Your site describes EmergencyTech as the software emergency services run on “from the call to the hospital”, and the patient record is what travels that whole way. This miniature runs the checks on 560 synthetic records from three invented services, September to November 2026. Defects were planted in 121 of them, and a self-test confirms the checker finds all 195 planted issues and flags nothing else. Pick a service and month: Quessly Ambulance Service rises from 68.8% of records complete and consistent in September to 86.4% in November, while Ardvennick EMS falls from 85.5% to 73.9%. Each flagged record shows its issues and the record itself, and you can paste any record in the same JSON shape to check it.</p>",
+ "html": "<p class=\"small\" id=\"bk-self\"></p><div class=\"row\" style=\"gap:14px;margin-bottom:12px\"><label class=\"small\" style=\"flex:1;min-width:220px\">Service <select id=\"bk-svc\"></select></label><label class=\"small\" style=\"flex:1;min-width:180px\">Month <select id=\"bk-month\"></select></label><button class=\"btn small ghost\" id=\"bk-dl-csv\">Download issues (CSV)</button><button class=\"btn small ghost\" id=\"bk-dl-json\">Download records (JSON)</button></div><div id=\"bk-out\"></div><div class=\"card\" style=\"margin-top:16px\"><div class=\"label\">Check one record</div><textarea id=\"bk-own\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin:10px 0\"><button class=\"btn\" id=\"bk-own-go\">Check this record</button></div><div id=\"bk-own-out\"></div></div>",
+ "limits": "All services, stations and records are synthetic, and the plausibility limits and AVPU and GCS consistency rule are illustrative settings, not clinical guidance; the checker does not judge whether a dose was appropriate. Required fields here are a short invented list. A paid trial would map the checks to your record schema and each customer's own required-field rules, run them on anonymised exports, and agree the limits and report layout with a clinical lead.",
+ "assets": [],
+ "css": ""
+}

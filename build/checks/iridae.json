@@ -1,0 +1,34 @@
+{
+ "domain": "iridae.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://iridae.com/, title “Iridae — Decision infrastructure for game studios”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "39 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "3 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

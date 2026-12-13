@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Student reply triage test set in four languages · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Annie Advisor: invented student replies in English, Finnish, Dutch and Spanish, each labelled with the right route, and a checker for missed urgent concerns, wrong routes and unanswered replies.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Annie Advisor</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Annie Advisor</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Student reply triage test set · sample for Annie Advisor</div>
+  <h1>The reply that is easiest to misread <em>should still reach the right person that day</em>.</h1>
+  <p class="lede">Twenty-six invented student replies in four languages, across application, onboarding, absence and graduation messages, each labelled study guidance, wellbeing, urgent concern or no support needed. Any routing version is checked for missed urgent concerns, wrong routes and replies left unanswered.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a routing version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on annieadvisor.com.</h2>
+  <p>Before building the tool, I looked at annieadvisor.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://annieadvisor.com/, title “Annie Advisor”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>21 of 21 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which replies would go to the wrong place?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Annie answers their questions and passes support needs straight to the right person.” This test set checks the passing part on the replies that are easiest to misread. It holds 26 invented student replies, 8 in English and 6 each in Finnish, Dutch and Spanish, across application, onboarding, absence and graduation messages, each labelled with one of four routes and glossed in English. The traps include a short message about not sleeping written as an apology, ‘I want to quit’ meaning two different things, a student who plays down stress, and indirect wording with no alarming keyword. Routing v1 routes 20 of 26 right and misses 2 of the 4 urgent concerns, one of them a Finnish reply that gets no answer at all. Routing v2 routes 24 right but newly misses the Dutch urgent message and escalates a programme-change question. A plain keyword router, computed in the page, also misses 2 urgent concerns. Paste your own routing output as JSON to check it the same way.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:240px">Routing version <select id="an-rel"></select></label></div><div id="an-sum"></div><div class="grid2" style="margin-top:14px"><div class="tablewrap" id="an-lang"></div><div class="tablewrap" id="an-ctx"></div></div><div class="label" style="margin-top:16px">Expected route against routed route</div><div class="tablewrap" id="an-matrix"></div><div id="an-fails" style="margin-top:16px"></div><details style="margin-top:12px"><summary>Read all messages with their labels</summary><div id="an-all" style="margin-top:8px"></div></details><details style="margin-top:12px"><summary>Routing output being checked (edit it, or paste your own; null means no reply)</summary><textarea id="an-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="an-run">Check this output</button><span class="note" id="an-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The messages are invented and short, the Finnish, Dutch and Spanish ones should be checked by native speakers, and 26 messages with four urgent ones are far too few for reliable rates. Both routing versions are typed outputs with deliberate mistakes, not a model. A paid trial would build several hundred real-style replies per language with your student services staff, label each with two reviewers, include the question Annie asked before each reply, and run every routing version against the set before release, with any missed urgent concern as a hard stop.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Students</h3><div class="small">I led counselling drives for about 500 NMIMS students.</div></div><div class="card"><h3>Mental-health product</h3><div class="small">Soul Yatri, where I am co-founder/CFO, is an AI mental-health and wellness platform for Bharat.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Annie Advisor%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/annie-advisor">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Annie Advisor. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Annie Advisor.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Close quality checks before the founder sees the dashboard · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Crispa: a synthetic startup&#x27;s billing, bank, supplier bills and payroll for two months, the books an automated close produced, and checks that flag what the founder&#x27;s dashboard would get wrong.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Crispa</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Crispa</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Close quality checks · sample for Crispa</div>
+  <h1>Check the automated close <em>before</em> MRR, burn and runway reach the founder.</h1>
+  <p class="lede">Each check compares the books with a source system: the subscription schedule, the bank feed, supplier bills and the payroll file. Then MRR, gross margin, burn, cash and runway are computed twice, from the books and from the sources, and any gap goes into a short note for the accountant.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the November close</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on crispa.ai.</h2>
+  <p>Before building the tool, I looked at crispa.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://crispa.ai/, title “Crispa — The AI-native finance operating system for startups”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>22 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>13 of 13 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What would the dashboard show, and what do the sources say?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We run your numbers, keep you compliant, and show you exactly where you stand.” This miniature checks the part that runs automatically. A small invented company has ten subscriptions (one billed in USD, two annual plans), four suppliers and a payroll file. The October close is clean and every check stays quiet. The November close has seven planted faults: an annual plan booked as one-off revenue, a customer receipt imported twice, a supplier payment never booked, two VAT codes that do not fit the customer, an FX difference posted to hosting costs, and a new hire's employer contributions left out. All seven are flagged, and the dashboard comparison shows what they add up to: MRR EUR 1,000 too low, gross margin 12.7 points too high, and 32.0 months of runway where the sources give 14.3. Move the threshold to see when a KPI gap counts as a swing the transactions do not explain.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:220px">Close to check <select id="cr-month"><option value="11">November (current close)</option><option value="10">October (previous close)</option></select></label><label class="small" style="flex:1;min-width:220px">Flag a KPI when the dashboard is off by more than <b id="cr-tol-v"></b>% (points for margin)<input id="cr-tol" type="range" min="0" max="10" step="0.5" value="1" style="width:100%"></label></div><div id="cr-sum"></div><div class="label" style="margin-top:16px">Founder dashboard: as booked, and rebuilt from bank, billing and payroll</div><div id="cr-kpi"></div><div class="grid2" style="margin-top:16px"><div><div class="label">Findings</div><div id="cr-find"></div></div><div><div class="label">Note for the accountant</div><pre id="cr-note" style="white-space:pre-wrap;margin-top:0"></pre></div></div><details style="margin-top:14px"><summary>The books this close produced</summary><div id="cr-books" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The company, counterparties, VAT rate (20% here), employer contribution rate and FX rates are invented placeholders, and the books are a flat list of lines rather than a double-entry ledger. Matching is by reference only, and there is no accrual for unpaid invoices, no credit notes and no partial payments. A paid trial would read your ledger, bank, billing and payroll exports, use the real VAT rules per country and counterparty, match on amount, date and fuzzy reference, and run after every close with each finding linked to the lines behind it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Crispa%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/crispa">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Crispa. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Crispa.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

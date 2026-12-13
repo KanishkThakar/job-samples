@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Event extraction validation set for site and vessel cameras · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Claviate: hand-marked lifts, weather stops, idle time and vessel arrivals for 24 synthetic camera clips, and a matcher that scores each model version for missed, extra, duplicated and mistimed events by site, camera, lighting and weather.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Claviate</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Claviate</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Event extraction validation set · sample for Claviate</div>
+  <h1>The event log is only shared truth if it holds up <em>event by event</em>.</h1>
+  <p class="lede">Twenty-four synthetic three-hour clips from an offshore installation, a production hall and a quay, with 239 hand-marked events. Two model versions are matched against the marks one event at a time, so a late lift end, a weather stop missed at night or a lift counted twice shows up by name.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a model version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on claviate.com.</h2>
+  <p>Before building the tool, I looked at claviate.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.claviate.com/, title “Claviate”</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>4 of 4 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does each model version get wrong, and where?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “we extract event data from the raw material: What happened, where and when.” This miniature checks the when as well as the what. Each clip has hand marks for lift start and end, weather stops, idle time (any gap of 15 minutes or more with no lift or stop) and vessel arrivals. The matcher pairs each model event with at most one hand mark and sorts the rest into missed, wrong type, counted twice and extra. Model v1 gets 160 of 239 events right and on time; v2 gets 177, with night clips rising from 35% to 66% and weather stops from 2 of 8 to 7 of 8. It also logs lift ends about eight minutes late in rain, so rain clips fall from 69% to 20% and the quay's logged lift minutes run 25.5% over the hand marks. Change the tolerance, break the results down by camera or weather, and open a clip to see both timelines.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Model version <select id="cv-ver"></select></label><label class="small" style="flex:1;min-width:200px">Break down by <select id="cv-dim"><option value="type">Event type</option><option value="site">Site</option><option value="cam">Camera</option><option value="light">Lighting</option><option value="wx">Weather</option></select></label><label class="small" style="flex:1;min-width:200px">On time if within <b id="cv-tol-v"></b> min<input id="cv-tol" type="range" min="1" max="10" step="1" value="3" style="width:100%"></label></div><div id="cv-out"></div><div class="label" style="margin-top:16px">Look at one clip</div><select id="cv-clip" style="margin-bottom:8px"></select><div id="cv-clipview"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clips, hand marks and both model versions are generated from seeded rules, so the error patterns were chosen to exercise the matcher and are not measurements of any model. Real hand marking needs a written labelling guide and a second marker on a sample to measure how much the marks themselves disagree. A paid trial would mark real clips from your sites and cameras, agree the event definitions and timing tolerance with your team, and run every model version through the same report.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Claviate%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/claviate">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Claviate. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Claviate.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

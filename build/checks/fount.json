@@ -1,0 +1,38 @@
+{
+ "domain": "fount.energy",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://fount.energy/, title “Fount | Én plattform for hele ladedriften”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "69 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "19 of 19 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "24 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

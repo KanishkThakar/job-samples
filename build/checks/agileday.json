@@ -1,0 +1,34 @@
+{
+ "domain": "agileday.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.agileday.com:443/, title “Agileday – The PSA for teams and agents”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "131 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "23 of 24 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "38 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

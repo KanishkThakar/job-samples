@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The series link in Eperoto&#x27;s decision analysis intro article returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Eperoto: eight reference dispute trees with costs, interest and cost-allocation rules, outcomes computed two independent ways, and a check that flags any release whose numbers move.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Eperoto</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Eperoto</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Outcome calculation check set · sample for Eperoto</div>
+  <h1>The <em>other articles here</em> link in your intro article goes to a 404.</h1>
+  <p class="lede">“Decision Analysis for Corporate Counsel - Intro” says “You can find the other articles here”, but “here” links to <code>/articles/dispute-analysis-for-corporate-counsel-from-concept-to-practice/</code>, which returns 404. The article it means is live at <code>/dispute-analysis-for-corporate-counsel</code>. Below it is the outcome calculation check set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The link uses an old path for an article that moved.</h2>
+  <div><p>On 13 Dec 2026 I followed the links in eperoto.com/an-introduction-to-decision-analysis-for-corporate-counsel. Its opening line, “This is the first article in our series on Decision Analysis for Corporate Counsel”, links “here” to a path under <code>/articles/</code> that returns 404, in curl and in a browser. Your sitemap lists the article “Dispute Analysis for Corporate Counsel: From Concept to Practice” at <code>/dispute-analysis-for-corporate-counsel</code>, which loads.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Target</th><th>Result</th></tr><tr><td>“here” (intro article)</td><td>/articles/dispute-analysis-for-corporate-counsel-from-concept-to-practice/</td><td><span class="pill bad">404</span></td></tr><tr><td>the article itself</td><td>/dispute-analysis-for-corporate-counsel</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://eperoto.com/articles/dispute-analysis-for-corporate-counsel-from-concept-to-practice/   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Update one link, and redirect the old path.</h2>
+  <div><p>Point “here” at <code>/dispute-analysis-for-corporate-counsel</code> (or at the articles index if you mean the whole series), and add a 301 from the old <code>/articles/…</code> path in case it is linked elsewhere.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did this release change any outcome?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Eperoto computes the possible financial outcomes, from your input.” This check set is for the day a new engine version computes them slightly differently. It holds eight invented dispute trees: a claim won or lost, a damages range, a three-level liability, causation and quantum tree, claims with counterclaims, a set-off that can land exactly at zero, compound interest, and three cost rules (each side pays its own, loser pays a recoverable share, costs split by share of the dispute won). The reference outcomes are computed twice, once by walking every path and once by convolving each claim's distribution, and the two must agree before any release is checked. Pick a release and a tree: Engine 4.1 matches on 3 of 8 trees. Engine 4.2 fixes counterclaim interest and a dropped middle-level probability, still ignores the counterclaim when splitting costs by success, and now rounds the interest period down to whole years, which newly breaks E7, for 5 of 8. Paste your own engine's output in the same JSON shape to check it the same way.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:220px">Release to check <select id="ep-rel"></select></label><label class="small" style="flex:2;min-width:260px">Tree to look at <select id="ep-case"></select></label></div><div id="ep-sum"></div><div class="tablewrap" id="ep-table" style="margin-top:14px"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Dispute tree</div><div id="ep-tree"></div></div><div class="card"><div class="label">Outcome distribution, reference against release</div><div id="ep-chart"></div></div></div><details style="margin-top:14px"><summary>Release output being checked (edit it, or paste your engine's output in the same shape)</summary><textarea id="ep-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ep-run">Check this output</button><button class="btn small ghost" id="ep-ref">Download trees and reference outcomes (JSON)</button><span class="note" id="ep-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The trees, amounts, rates and cost rules are invented and simplified: interest runs on awards only from filing to judgment, legal costs are fixed sums, and the loser-pays rule names one winner by net award. Both engine releases are small functions written for this page with deliberate quirks. A paid trial would build the trees with your team from real matter types and cost regimes, work the reference outcomes out separately (by hand or in an independent spreadsheet), compare intermediate figures such as per-path interest and cost orders, and run against your engine's real output on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Eperoto%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eperoto">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Eperoto. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Eperoto.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

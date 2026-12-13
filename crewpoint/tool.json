@@ -1,0 +1,16 @@
+{
+ "title": "Crew order parsing test set for crew change requests",
+ "description": "A job sample for Crewpoint: crew change requests labelled with the crew, ranks, nationalities, ports, airports, dates and constraints to extract, and a script that checks order parser versions against them.",
+ "kicker": "Crew order parsing test set · sample for Crewpoint",
+ "h1": "Read the crew order right <em>the first time</em>, in passport spelling.",
+ "lede": "Ten invented crew change requests as emails with manifests, WhatsApp messages and HR system exports, each labelled with the crew in passport spelling, ranks, nationalities, vessel, port, airport, dates and constraints that should be extracted. Every parser version is checked against them before an offer would go out.",
+ "button": "Check the parser",
+ "h2": "Which orders would a parser version send out wrong?",
+ "intro": "<p>Your site says “You make the order via e-mail, WhatsApp, HR system or Crewpoint portal.” Each of those channels has its own way of going wrong, so this miniature has ten invented orders built around them: names spelled differently from the passport, a Ukrainian name in Russian-style transliteration, an HR export with month-first dates, a promotion the crew register does not know about yet, a port in one city and its airport in another, a connection airport and a home airport that are not the arrival airport, an arrival date that is not the sign-on date and a forwarded chain where the newest message cancels a joiner. Order parser v1 gets 3 of 10 orders fully right. Parser v2 gets 8, but its fix for month-first dates now reads the day-first date in the first email as 1 December, which the scorer marks as newly broken. A rule-based parser that matches names against the register runs on the messages in your browser and gets 4 right. Edit any version's JSON or paste your own below to score it field by field.</p>",
+ "html": "<div class=\"label\">Checks across versions</div><div class=\"tablewrap\" id=\"cp-sum\"></div><details style=\"margin:12px 0\"><summary>Crew register with passport spellings</summary><div class=\"tablewrap\" id=\"cp-reg\" style=\"margin-top:8px\"></div></details><details style=\"margin:0 0 16px\"><summary>Rule-based parser output (copy it into Paste my own to see its failures)</summary><pre id=\"cp-parsed\" style=\"max-height:300px\"></pre></details><div class=\"label\">Field-by-field scoring</div><div id=\"cp-scorer\"></div>",
+ "limits": "The orders, seafarers, vessels and the ship manager are invented, and ten orders cover only a few of the ways real requests go wrong; real ones also arrive as PDFs, scanned manifests and long threads. The labels follow simple rules written for this page, for example that the airport is where the seafarer lands or leaves from. A paid trial would build the set from your anonymised past orders and the offers that went back, label it with your crew coordinators, and run every parser version against it before release, with passport names, airports and dates as hard stops.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Count accuracy validation set for occupancy camera models · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Fyma: hand-counted clips from gyms, co-working, lobbies and car parks, and a script that scores each model version by camera angle, lighting, crowd level and site.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Fyma</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Fyma</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Count accuracy validation set · sample for Fyma</div>
+  <h1>Show a customer how accurate <em>their</em> counts are before they act on them.</h1>
+  <p class="lede">Sixteen short clips from five invented sites, hand-counted per zone every 30 seconds. Two synthetic model versions are scored against the hand counts, broken down by camera angle, lighting, crowd level and site, with a release gate that catches a version that is better overall and worse at night.</p>
+  <div class="btns"><a class="btn" href="#tool">See the error breakdown</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on fyma.ai.</h2>
+  <p>Before building the tool, I looked at fyma.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fyma.ai/, title “Fyma - Turn cameras into decision-grade sensors”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>40 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>22 of 22 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does each model version drift?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “FYMA provides the operational data layer you need”, and a capex or leasing decision should only rest on counts that hold on every camera. This miniature has 16 three-minute clips (240 hand counts) across two gyms, a co-working floor, a lobby and a car park, filmed overhead, angled or through a fisheye lens, in daylight, indoor light or low light, with low, medium and high crowds. Model v1 undercounts dense crowds and double counts on fisheye lenses; Model v2 fixes both and drops from 13.8% to 9.3% WAPE overall, but its low-light error rises from 19.8% to 23.6%, so the gate fails it on night clips. Switch the breakdown, pick a site to read the summary you could hand that customer, and paste your own counts to score them. Small counts make WAPE look harsh, so the share within ±1 or ±10% sits next to it.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px;align-items:flex-end"><label class="small" style="flex:1;min-width:200px">Break the error down by <select id="fy-dim"></select></label><label class="small" style="flex:1;min-width:220px">Fail a slice if WAPE rises by more than <b id="fy-gate-v"></b> points<input id="fy-gate" type="range" min="1" max="10" step="1" value="3" style="width:100%"></label><button class="btn small ghost" id="fy-dl">Download the hand counts (JSON)</button></div><div id="fy-top"></div><div class="card" style="margin-top:14px" id="fy-chart"></div><div style="margin-top:14px" id="fy-table"></div><div class="label" style="margin-top:20px">What you could show one customer</div><div class="row" style="gap:10px;margin-bottom:8px"><select id="fy-site" style="flex:1;min-width:200px"></select><select id="fy-clip" style="flex:2;min-width:260px"></select></div><div id="fy-cust"></div><div class="card" id="fy-line"></div><details style="margin-top:16px"><summary>Score your own model counts</summary><p class="note small">JSON keyed by clip id, then zone, with 6 counts per zone (one per 30-second mark). It starts as Model v2’s output; edit it or paste your own.</p><textarea id="fy-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="fy-score">Score these counts</button><span class="note" id="fy-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The sites, clips and hand counts are invented and the model counts come from seeded error profiles, so the numbers show how the scoring works, not how any real model performs. Each slice holds 42 to 126 counts from a handful of clips, and the slices overlap (the busy clips are also the fisheye ones), so one clip can move a slice by several points. A paid trial would use real clips from the camera types customers already have, two people counting each clip to measure hand-count agreement, confidence intervals per slice, and the gate run on every model version before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fyma%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fyma">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Fyma. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fyma.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
