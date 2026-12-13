@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mashgin&#x27;s careers page lists a role whose posting has closed · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic checkout tray test set with the correct items for every tray and a scorer that counts wrong items charged, items missed and trays sent to staff for each model release, by venue type.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mashgin</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mashgin</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Item recognition test set · sample for Mashgin</div>
+  <h1>One of the two roles on your careers page links to a <em>closed</em> posting.</h1>
+  <p class="lede">mashgin.com/careers shows “Senior Software Engineer, Computer Vision and Deep Learning”, but its Lever link says the posting “might have closed, or it has been removed.” Below it is the item recognition test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The page and the job board disagree.</h2>
+  <div><p>On 13 Dec 2026 I opened www.mashgin.com/careers. It lists two roles. “Senior Software Engineer, Product” opens its Lever posting. “Senior Software Engineer, Computer Vision and Deep Learning” links to <code>jobs.lever.co/mashgin/f3176417-…</code>, which returns 404 with the message above, and the role is not on your Lever board (<code>jobs.lever.co/mashgin</code>), which lists nine openings, including the Product role.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Role on /careers</th><th>Lever link</th><th>Result</th></tr><tr><td>Senior Software Engineer, Product</td><td>jobs.lever.co/mashgin/f7f9e38b-…</td><td><span class="pill good">200</span></td></tr><tr><td>Senior Software Engineer, Computer Vision and Deep Learning</td><td>jobs.lever.co/mashgin/f3176417-…</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://jobs.lever.co/mashgin/f3176417-e303-4bff-a17c-59715534bd26   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>List roles from the board, not by hand.</h2>
+  <div><p>Remove the closed role, or replace the hand-picked cards with a feed from the Lever postings API so the careers page always matches the board.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which trays does each release charge wrong, and where?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Mashgin’s patented computer vision instantly identifies items.” This miniature tests a release on the trays where that is hardest. It has an invented catalog of 15 items (look-alike chip flavors, a cola and a cola zero, two oat bar flavors, two items added on game day), 48 trays across cafeteria, market and arena venues in 5 groups, and the correct items for each. The checkout rule sends a tray to staff when any item is below the confidence limit; otherwise the customer is charged for exactly what the model saw. At the default limit of 0.75, synthetic model v1 sends 18 trays to staff and charges 7 wrong. Model v2 learns the game-day items and sends only 4 trays to staff, but charges 9 wrong, 5 of them under arena lighting where it swaps flavors with high confidence. Move the limit, switch releases, or paste your own detections as JSON to score them.</p></div>
+  <div class="tool"><div id="mg-catalog" style="margin-bottom:14px"></div><div class="row" style="justify-content:space-between;gap:14px;margin-bottom:6px"><div class="tabs" id="mg-tabs" style="margin:0"></div><label class="small" style="min-width:260px;flex:0 1 340px">Send tray to staff if any item is below <b id="mg-thr-v"></b> confidence<input id="mg-thr" type="range" min="0.5" max="0.95" step="0.05" value="0.75" style="width:100%"></label></div><div id="mg-sum"></div><div id="mg-chart"></div><div id="mg-venue"></div><div id="mg-fail"></div><details style="margin-top:16px"><summary>Paste my own release</summary><p class="small note">One entry per tray id: a list of detections with an SKU from the catalog and a confidence between 0 and 1. A tray with no entry is counted as sent to staff. The box starts with 3 trays from model v2 as an example.</p><textarea id="mg-ta" class="mono"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="mg-score">Score this release</button><button class="btn ghost small" id="mg-csv">Download per-tray CSV</button><span id="mg-err" class="err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The trays are lists of items with a condition attached, not images, and both releases are simulated with fixed error rates per condition, so the scorer is real but the model behaviour is synthetic. Staff help is treated as always fixing the tray, and prices and brands are invented. A paid trial would build the set from your own labelled tray images per venue, score real release outputs including bounding boxes and item counts, and track each venue type across releases so a lighting regression shows up before a game day.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mashgin%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mashgin">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mashgin. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mashgin.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

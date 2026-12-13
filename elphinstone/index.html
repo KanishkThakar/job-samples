@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fee-at-risk calculation tests that recompute every year-end statement · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Elphinstone: eight synthetic accounts with different weights, mid-year cash flows, harvested losses and partial years, a reference calculation of blended return, value delivered and fee, and a check that flags every statement figure that differs.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Elphinstone</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Elphinstone</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Fee-at-risk calculation tests · sample for Elphinstone</div>
+  <h1>One wrong weight or deposit date <em>changes the fee</em>.</h1>
+  <p class="lede">Eight invented accounts run through one year of synthetic index returns. A reference calculation builds each account's blended benchmark month by month, grows a benchmark account through the same deposits and withdrawals, adds the tax value of harvested losses and applies a capped fee that can fall to zero; then any year-end statement is recomputed and every difference is flagged.</p>
+  <div class="btns"><a class="btn" href="#tool">Recompute the statements</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on elphinstone.us.</h2>
+  <p>Before building the tool, I looked at elphinstone.us the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://elphinstone.us/, title “Elphinstone — Investment advice with our fee at risk”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4 URLs listed; the 4 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>5 of 5 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>2 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would every client be billed the right amount?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “At year-end we add it up and show you the math.” This miniature checks that math. Its 8 synthetic accounts cover 70/30, 60/40, 80/20, 50/50, 90/10, 40/60, 100/0 and 30/70 blends, a deposit in April, a withdrawal in August, a deposit and a withdrawal in one account, an account opened in June, one behind its benchmark, and one that is behind but has $30,000 of harvested losses. The rule used here is invented: harvested losses count at 20%, the fee is 20% of value delivered, never below zero, capped at 1% a year of average balance and pro-rated for a partial year. Statement engine v1 matches 1 of 8 accounts: it puts cash flows at the start of the year, blends annual instead of monthly index returns, and skips the partial-year cap, so 4 fees are wrong, from $2,231.12 under to $2,260.41 over. Engine v2 matches 7 of 8, but account 9-106 was set up as 60/40 instead of 40/60, which turns $3,729.67 of value delivered into a loss and its $745.93 fee into zero. Pick any account below to see the month-by-month math, or paste your own statement figures to recompute them.</p></div>
+  <div class="tool"><div class="tabs" id="el-tabs"></div><div id="el-out"></div><details style="margin-top:14px"><summary>Statement figures being checked (edit them, or paste your own JSON keyed by account)</summary><textarea id="el-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="el-go">Recompute</button><span class="note" id="el-msg"></span></div></details><div class="card" style="margin-top:16px"><div class="label">The math for one account</div><select id="el-acct" style="max-width:460px;margin-bottom:10px"></select><div id="el-math"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Index returns, accounts, the 20% tax value and the fee rule are invented for this page, not taken from any real fee agreement; cash flows land on the first of a month and the tax value is a flat rate. A real version would use your actual fee agreement, daily cash flows and index data, lot-level harvested losses with each client's own rates, and would run on every statement before it is sent.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Elphinstone%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/elphinstone">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Elphinstone. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Elphinstone.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

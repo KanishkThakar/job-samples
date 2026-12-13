@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A venue match test set that catches broken retreat constraints · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for TeamOut: eight synthetic retreat briefs, forty generated venues, the venues that truly fit each brief, and a script that checks every recommendation for broken constraints and scores how many good matches appear in the first five.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for TeamOut</b> · by Kanishk Thakar</span><span>Not made by or affiliated with TeamOut</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Venue match test set · sample for TeamOut</div>
+  <h1>A venue that looks perfect can still be <em>two bedrooms short</em>.</h1>
+  <p class="lede">Eight retreat briefs with headcount, room policy, dates, budget, meeting space, airport transfer limit and region, and forty invented venues. A checker works out which venues fit each brief, then reads any recommender's first five picks, names every broken constraint and counts how many good matches made the list.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the picks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on teamout.com.</h2>
+  <p>Before building the tool, I looked at teamout.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.teamout.com/, title “TeamOut | The Retreat Platform”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>482 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>39 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which recommendations would a planner have to send back?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We've spent years inside the events industry, so we know what gets missed and where the leverage lives.” This miniature turns the usual misses into checks. Each brief needs enough bedrooms for its room policy (single rooms or twin share), one meeting room for the whole group, every night free including the last one, an estimated cost (rooms × nights × rate plus a daily meeting fee) inside budget, an airport transfer under the limit and, for two briefs, a region. Between 3 and 7 venues fit each brief. Recommender v1 assumes twin share for every team and ignores meeting rooms: 15 of its 40 picks break a constraint, and its first pick for B5 has 43 bedrooms for 45 people. Recommender v2 fixes both and shows 95% of the good matches it had room for, but its date check skips the last night, so for B3 and B7 its first pick is a venue already booked on the final night. Pick a brief to see each pick with its reasons, or paste your own picks as JSON.</p></div>
+  <div class="tool"><details style="margin-bottom:10px"><summary>The eight briefs</summary><div id="to-briefs" style="margin-top:10px"></div></details><details style="margin-bottom:12px"><summary>The forty venues (invented)</summary><div id="to-venues" style="margin-top:10px"></div></details><div class="tabs" id="to-tabs"></div><div class="label">First five picks per brief (JSON of venue ids)</div><textarea id="to-ta" spellcheck="false" style="min-height:90px"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="to-go">Check these picks</button></div><div class="label" style="margin-top:10px">Brief</div><div class="tabs" id="to-btabs"></div><div id="to-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Venues, teams, prices and bookings are generated, the cost estimate is a plain formula, and a fit is all-or-nothing, so a venue $200 over budget counts the same as one $20,000 over. A real version would use briefs written the way clients actually write them, venue data with its own gaps (rooms by bed type, meeting rooms by layout, seasonal rates), soft preferences ranked separately from hard limits, and planner judgments of which matches are good, with every release of the recommender scored against them.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TeamOut%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/teamout">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for TeamOut. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with TeamOut.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

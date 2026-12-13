@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A branch isolation test suite for parallel agent worktrees · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Tesser: a five-branch fixture repo with conflicting migrations, seeded data, sign-in cookies and identical ports, brought up by two simulated environment releases and probed for data, cache, cookie and port leaks plus time to a running dev server.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Tesser</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Tesser</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Branch isolation test suite · sample for Tesser</div>
+  <h1>Five agents, five branches, and <em>no</em> shared state.</h1>
+  <p class="lede">One fixture repo, five branches started in parallel, each with its own migrations, marker rows, cache key and sign-in. Two simulated releases of the environment layer bring them up as timed events, then probes from every branch's own endpoints look for anything that belongs to another branch.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the isolation probes</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tesser.sh.</h2>
+  <p>Before building the tool, I looked at tesser.sh the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://tesser.sh/, title “Tesser: Disposable cloud VMs for development”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>49 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>1 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which branch can see another branch's state?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Each branch runs its own Postgres and Redis with Docker Compose, so one branch's migrations never touch another's data.” This miniature tests that promise on a fixture repo whose five branches all ask for ports 5432, 6379 and 3000: two branches add the same column with different types, one drops a table, one renames a column, and one seed script starts with FLUSHALL. Each branch writes a marker row and a cache key and signs in, and five probes then check its Postgres data, migrations, cache, cookie and port. Env v1 isolates 1 of 5 branches and fails 10 of 25 probes. It names worktrees after the last part of the branch name, so feat/orders-status and fix/orders-status share one Compose project: one volume, a failed second migration, one cache and one dev server. Every branch signs in on localhost, and cookies are not separated by port, so 4 of 5 see the last sign-in's session. A port cache from an earlier run forwards feat/login-rename to a deleted branch's server. Env v2 uses a project, a .localhost host and a fresh port per branch and fixes all of that, but it shares one Redis with a database per branch, and FLUSHALL clears every database, so 3 branches that seeded first lose their cache. All five dev servers are up after 22.6 s with v1 and 22.1 s with v2. The event log shows the order in which it happened.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The fixture repo</summary><div id="ts-fixture" style="margin-top:10px"></div></details><div class="tabs" id="ts-tabs"></div><div id="ts-stats"></div><div id="ts-grid"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Time to running dev server (red: branch has a leak)</div><div id="ts-time"></div></div><div class="card"><div class="label">Event log</div><pre id="ts-log" style="max-height:300px;margin:0;font-size:12px;white-space:pre-wrap"></pre></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> No containers run here: Compose projects, volumes, Redis, port forwards and the browser cookie jar are a small simulated world, and both releases and their timings are invented. A real version would create the fixture repo with real migrations and seeds, start every branch in real parallel worktrees through your CLI, probe each one with real database, Redis and HTTP clients and a real browser profile, and record time to a running dev server for every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Tesser%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tesser">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Tesser. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Tesser.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI spend reconciliation tests for credits, refunds, FX and renamed keys · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ernd: two months of synthetic provider usage, card transactions and partner reports, a reference reconciler for spend per project and rewards, and a check that recomputes any statement and names the cause of each difference.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ernd</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ernd</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI spend reconciliation tests · sample for ernd</div>
+  <h1>Three sources, one spend figure per project, <em>and a reason</em> for every gap.</h1>
+  <p class="lede">A synthetic company buys AI two ways: straight from one provider and through a partner marketplace that bills in euros. A reference reconciler works out spend per project and rewards from the usage export, the card and the partner report, then recomputes any statement and says why each line is off.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the statements</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ernd.ai.</h2>
+  <p>Before building the tool, I looked at ernd.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://ernd.ai/, title “The credit card for the AI stack | ernd”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>85 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>14 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which statement lines are wrong, and why?</h2>
+  <div style="margin-bottom:16px"><p>Your privacy policy says “ernd reads account and project identifiers, key identifiers and labels, usage, model names and costs.” This miniature joins those to card transactions and a partner report for one invented company over September and October: a 366-row usage export from a provider called Vortiqa, a euro-billed partner (Qorventa) reselling another provider, 5 card transactions, a $250 credit, a $180 refund, a key renamed on 18 October, invoices that hit the card the month after the usage, and an October partner report that carries a September line. The source checks agree except for one: the card paid €35.00 more to the partner in September than its report lists, so that amount is held as Unassigned for a person. Under a sample rule the expected spend is $4,949.70 and the rewards $74.82. Statement v1 gets 13 of 18 lines wrong: it books spend in the billing month, leaves out the refund and matches the renamed key by label, so $285.65 of Support bot spend lands in Unassigned. Statement v2 fixes those but converts euro lines at a month-end reference rate instead of the rate the card charged, so 9 of 13 lines are off by $23.77 of spend and 36 cents of rewards in total. The cause column comes from recomputing the statement with each faulty setting undone, one at a time. You can paste a statement of your own.</p></div>
+  <div class="tool"><div class="card"><div class="label">Do the three sources agree?</div><div id="en-checks"></div><p class="note small" id="en-rule" style="margin-bottom:0"></p></div><details style="margin-top:12px"><summary>Look at the source data</summary><div id="en-data"></div></details><div class="row" style="justify-content:space-between;margin-top:16px"><div class="tabs" id="en-tabs"></div><button class="btn small ghost" id="en-dl">Download sources and expected statement (JSON)</button></div><div id="en-stats"></div><div id="en-table"></div><details style="margin-top:14px"><summary>Statement being checked (edit it or paste your own)</summary><textarea id="en-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="en-go">Recompute and compare</button><span class="note" id="en-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All companies, keys, amounts and exchange rates are invented, the spend and rewards rule is a sample rather than any real program's terms, and there are only two months, two providers and one partner. A real version would use the actual export formats of each provider, card feed and partner, cover taxes, partial refunds, disputed charges and keys moved between projects, and run every statement release against the same fixtures so any change in a number is explained before a customer sees it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ernd%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ernd">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ernd. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ernd.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

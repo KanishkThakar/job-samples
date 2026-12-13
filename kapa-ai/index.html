@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>kapa.ai&#x27;s Raspberry Pi logo tile opens a 404 page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for kapa.ai: questions over a synthetic docs set, changelog, issues and Slack answers where the right passage is the newer or more authoritative one, labelled with the passages a retriever must return, and recall for four retrievers on that slice next to a regular slice.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for kapa.ai</b> · by Kanishk Thakar</span><span>Not made by or affiliated with kapa.ai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Conflicting knowledge eval slice · sample for kapa.ai</div>
+  <h1>The <em>Raspberry Pi</em> case study tile on your home page opens a 404.</h1>
+  <p class="lede">On kapa.ai, the logo tile labelled “Read the Raspberry Pi case study” goes to a page that no longer exists, while the case study itself lives at <code>/customer-examples/raspberry-pi</code>. Below it is the conflicting knowledge eval slice my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the retrievers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>One customer logo, pointing at an old address.</h2>
+  <div><p>On 13 Dec 2026 I followed the links on www.kapa.ai. The Raspberry Pi tile in the customer logo row links to <code>/customer-stories/why-raspberry-pi-chose-kapa-over-inkeep-for-knowledge-retrieval</code>. Clicked in a browser, it opens “Page not found” and the server answers 404. Your sitemap lists the case study at <code>/customer-examples/raspberry-pi</code>, which loads normally.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>www.kapa.ai (customer logos)</td><td>Raspberry Pi tile → /customer-stories/why-raspberry-pi-chose-kapa-over-inkeep-…</td><td><span class="pill bad">404</span></td></tr><tr><td>www.kapa.ai/customer-examples/raspberry-pi</td><td>the case study, as listed in your sitemap</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.kapa.ai/customer-stories/why-raspberry-pi-chose-kapa-over-inkeep-for-knowledge-retrieval   <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.kapa.ai/customer-examples/raspberry-pi   <span class="c"># 200</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the tile at the live case study.</h2>
+  <div><p>Change the tile's link to <code>/customer-examples/raspberry-pi</code>, or add a redirect from the old <code>/customer-stories/…</code> path so any other copies of the old link keep working.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the retriever find the source that is still true?</h2>
+  <div style="margin-bottom:16px"><p>Your post says “Public benchmarks do not work for us because none of them cover all the use cases and types of queries that we see.” This miniature is one slice of that kind: questions where the sources disagree. The knowledge base is 34 invented passages for a made-up SDK called Qorvex: v2 docs pages, 3.x changelog entries, closed issues with maintainer answers and Slack threads, each with a date and an author role. Eleven conflict questions are labelled with the passages that hold the current answer and the stale ones that contradict them, such as a v2 page that says tokens last 30 days against a 3.0 changelog entry that says 7, an EU host that only a closed issue knows has moved, and a newer community guess of 1 GB against an older official 250 MB limit. Eight regular questions sit next to them. At k = 3 all four retrievers get 100% recall on the regular slice, but only 55% to 68% on the conflict slice: plain BM25 returns only the stale passage for 4 of the 11, and adding recency and source authority to the score brings that to 3, while terse changelog lines such as ‘Dropped 3.8 and 3.9’ still lose to the old install page. Change k, click a retriever to see each case, or paste your own retriever's results as JSON.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="width:140px">Top k <select id="ka-k"><option>1</option><option>3</option><option>5</option><option>10</option></select></label><button class="btn small ghost" id="ka-dl">Download the slice (JSON)</button></div><div class="tablewrap" id="ka-table"></div><details style="margin-top:14px"><summary>Paste your own retriever results</summary><div style="margin-top:10px"><div class="note small">A JSON object from case id to a ranked list of passage ids, for example the placeholder below.</div><textarea id="ka-own" spellcheck="false"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="ka-go">Score pasted results</button><span id="ka-msg"></span></div></div></details><div id="ka-cases" style="margin-top:14px"></div><details style="margin-top:14px"><summary>The 34 passages</summary><div class="tablewrap" id="ka-kb" style="margin-top:10px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The passages, product and dates are invented and short, and the four retrievers are simple lexical scorers with a hand-set recency and authority boost, not embedding models. A real slice would be built from a public docs set with its real changelog and issues, label the needed passages per question with a second annotator, and report recall on these cases next to your existing score for every retriever you test, including whether the stale passage is ranked above the current one.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=kapa.ai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kapa-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for kapa.ai. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with kapa.ai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

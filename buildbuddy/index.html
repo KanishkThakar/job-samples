@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A rebuild cause benchmark for cache-miss explanations · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for BuildBuddy: eight pairs of Bazel-style invocations where one change triggers the rebuild among others that do not, the true cause found by replaying each difference alone, and a scorer for any root-cause explanation.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for BuildBuddy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with BuildBuddy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Rebuild cause benchmark · sample for BuildBuddy</div>
+  <h1>A cache-miss explanation is only useful if it <em>blames the right change</em>.</h1>
+  <p class="lede">A small model of a build with nine actions whose cache keys hash their inputs, tools, flags and environment. Eight pairs of invocations each differ in one change that matters and some that do not; the benchmark finds the true cause by replaying every difference on its own, then scores any explanation for its cause and its rebuilt targets.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an explainer</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on buildbuddy.io.</h2>
+  <p>Before building the tool, I looked at buildbuddy.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.buildbuddy.io/, title “Bazel at Enterprise Scale | BuildBuddy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>216 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which change really caused the rebuild?</h2>
+  <div style="margin-bottom:16px"><p>Your site says BuildBuddy “captures build logs, test logs, invocation details, target information, and artifacts”. Those details are what a root-cause explanation has to get right. This miniature has 8 synthetic invocation pairs: an optimisation flag next to a changed HOME and new build metadata, a protoc bump, an env var passed through --action_env next to a changed USER, a comment-only edit whose output is unchanged so the rebuild stops at one target, a real edit, a pair where nothing that matters changed, a --test_env flag, and a Java flag in a repo with no Java next to a node bump. The matrix shows which of the 9 actions miss the cache in each pair. Explainer v1 gets 3 of 8 pairs fully right: it blames HOME, build metadata and the Java flag, reports one target for the --action_env change that misses 8 actions across all 7 targets, and spreads the comment-only edit to 3 targets that were cache hits. Explainer v2 gets 7 of 8, but newly claims the server binary was rebuilt when only the test env changed. Paste your own explanations as JSON to score them.</p></div>
+  <div class="tool"><div class="label">Cache hits and misses in invocation B, computed from the model</div><div id="bb-matrix" style="margin-bottom:16px"></div><div class="tabs" id="bb-tabs"></div><div id="bb-out"></div><details style="margin-top:14px"><summary>Explanations being scored (edit them, or paste your own JSON keyed by pair id)</summary><textarea id="bb-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="bb-go">Score</button><span class="note" id="bb-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The build is a nine-action model with hand-written rules for what enters a cache key, not Bazel itself: in this model every C++, link, bundle and genrule action receives the --action_env variables, and comments never change compiled output. Files, versions and both explainers are invented. A real version would replay real invocation pairs from the build event stream and execution log, take the true cause from the action key differences, and score each explainer release on hundreds of pairs.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=BuildBuddy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/buildbuddy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for BuildBuddy. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with BuildBuddy.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "title": "Migration reconciliation checks from POS export to Shopify",
+ "description": "A job sample for matagora: a synthetic POS export and two synthetic Shopify-side exports from migration runs, compared for products and variants, customers, order totals and inventory by location, with a mismatch report to hand to the client.",
+ "kicker": "Migration reconciliation checks · sample for matagora",
+ "h1": "Find the missing variant <em>before the retailer does</em>.",
+ "lede": "A synthetic store export from a POS (58 variants, 40 customers, 120 orders, stock at three locations) and the store as it looks in Shopify after two migration runs. The checker joins both sides with normalised keys and writes a mismatch report by area, ready to download as CSV.",
+ "button": "Run the checks",
+ "h2": "What did the migration lose?",
+ "intro": "<p>Your site says “We handle the store migration with real humans guiding you every step of the way.” This miniature is the check I would run before launch. Run 1 is a straight import: a variant with a blank option value is skipped and the 5 orders that contain it fail to import, 4 numeric SKUs lose their leading zeros, 3 orders lose their discount, Back Room stock for 12 SKUs lands in Main Store because the new store has no Back Room location, and two customers who share a household email become one. The report has 26 rows and order revenue is $319.27 short. Run 2 fixes all of that except the shared email, but imports one Warehouse batch twice, adding 67 units across 6 SKUs. Each run records the defects written into it, so the checker is checked too: it finds 26 of 26 and 7 of 7 with no false flags, and it does not flag the customer whose email was typed in capitals at the till.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Look at the two exports</summary><div id=\"mg-src\" style=\"margin-top:10px\"></div></details><div class=\"tabs\" id=\"mg-tabs\"></div><div id=\"mg-out\"></div>",
+ "limits": "The store, both exports and both migration runs are generated from a fixed seed, with a flat 8% tax and simplified column sets rather than any POS's or Shopify's full export formats. A real version would read the client's actual POS export files and the Shopify Admin API, handle gift cards, refunds, metafields and multi-currency orders, and produce the same report per client before every launch.",
+ "assets": [],
+ "css": ""
+}

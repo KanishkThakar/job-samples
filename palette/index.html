@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Palette&#x27;s footer “Login” link points to a name that does not resolve · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Palette: a sample plan with CRM deals, territory history and billing cancellations covering accelerators, splits, clawbacks, a ramp and a territory change, the expected payout per rep and month, and a script that recomputes a payout run and traces every difference to deals.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Palette</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Palette</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Commission calculation tests · sample for Palette</div>
+  <h1>The <em>Login</em> link in your site footer goes to an address browsers can't find.</h1>
+  <p class="lede">The footer “Login” on palettehq.com links to <code>app.palettehq.com</code>, which has no reachable address, so browsers show “site can't be reached.” Three resource cards on the home page also open 404 pages. Below it is the commission calculation tests my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Recompute the payouts</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Customers who log in from your site hit a DNS error.</h2>
+  <div><p>On 13 Dec 2026 I followed the links on www.palettehq.com. The footer “Login” goes to <code>https://app.palettehq.com/#/login</code>. That name is a CNAME to a CloudFront hostname that returns no address on 1.1.1.1 or 8.8.8.8, so neither curl nor a browser can connect (“could not be found: its name does not resolve”). Separately, the three resource cards “Navigating Sales Compensation in the Usage-Based Pricing Era”, “Getting Finance and Sales in Sync” and “Managing Comp Plans Through Life Events” link to <code>8841140.hs-sites.com</code> pages that return 404.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on palettehq.com</th><th>Target</th><th>Result</th></tr><tr><td>Footer “Login”</td><td>app.palettehq.com/#/login</td><td><span class="pill bad">no address</span></td></tr><tr><td>Resource card</td><td>8841140.hs-sites.com/sales-comp-ubp-era</td><td><span class="pill bad">404</span></td></tr><tr><td>Resource card</td><td>8841140.hs-sites.com/finance-sales</td><td><span class="pill bad">404</span></td></tr><tr><td>Resource card</td><td>8841140.hs-sites.com/life-events</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig +short app.palettehq.com @1.1.1.1   <span class="c"># only a CNAME, no A record</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://8841140.hs-sites.com/finance-sales   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point Login at the current app, and re-link or drop the cards.</h2>
+  <div><p>If the app moved, update the footer link to its current address; if it is meant to live at <code>app.palettehq.com</code>, the CloudFront distribution behind that CNAME needs to be re-enabled or the record pointed at the new one. For the three cards, link to wherever those guides live now, or remove them.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which reps were paid the wrong amount, and why?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “No matter how complex your commission plans are, Palette will integrate and automate them.” This miniature is a test for one such plan: 10% of credited ACV up to quota and 15% on the part above it, with a deal that crosses quota split at the line, credit to whoever owned the territory on the close date, quotas prorated by days in each territory, a 50% quota for a new hire, and a clawback when billing shows a cancellation within 90 days of close. The expected payout for the quarter is $113,500 across 12 rep-months. Payout run A pays the accelerator on the whole quarter once quota is reached, gives a split deal entirely to the first rep, trusts a stale CRM owner field after the territory swap and skips the quota proration: 7 of 12 rep-months differ and it overpays $46,000 net. Run B fixes all four, but treats the 90-day window as ending on day 89, so a cancellation on exactly day 90 is not clawed back and R91's December is $5,000 too high. Click any highlighted cell to see the deal lines behind it, or paste your own run's totals.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Plan, quotas, territories and deals (invented)</summary><div id="pa-data" style="margin-top:10px"></div></details><div class="tabs" id="pa-tabs"></div><div class="label">Payout run totals per rep and month (JSON)</div><textarea id="pa-ta" spellcheck="false" style="min-height:80px"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="pa-go">Compare this run</button></div><div id="pa-out"></div><div id="pa-ledger"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The plan, reps, customers and amounts are invented, and the plan is one simple design (a marginal accelerator, credit on booking, clawback of the full commission). Real plans differ on each of those choices, and a cancelled deal here does not lower attainment. A real version would read your plan definitions and the CRM and billing data you already sync, build test quarters for every plan type your customers use, and recompute each payout run before it is approved, with the deal-level trace attached to every difference.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Palette%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/palette">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Palette. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Palette.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

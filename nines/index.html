@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>www.ninesrobotics.ai does not resolve · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Nines: sixty simulated rack tasks across varied layouts, labels and lighting, expected outcomes including work orders that should be refused, and a scorer for success rate, wrong-target actions and time per task.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Nines</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Nines</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Data center task benchmark · sample for Nines</div>
+  <h1>Anyone who types <em>www.</em>ninesrobotics.ai gets a DNS error.</h1>
+  <p class="lede">ninesrobotics.ai loads, but <code>www.ninesrobotics.ai</code> has no DNS record, so browsers show “site can't be reached.” Below it is the data center task benchmark my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a policy</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The bare domain works; the www name doesn't exist.</h2>
+  <div><p>On 13 Dec 2026 I asked three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) for <code>www.ninesrobotics.ai</code>; each answered NXDOMAIN. <code>ninesrobotics.ai</code> resolves to a Vercel address and returns 200. Many people type www out of habit, and some link tools add it.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Name</th><th>Answer</th><th>Result</th></tr><tr><td>ninesrobotics.ai</td><td>216.198.79.1 (Vercel)</td><td><span class="pill good">200</span></td></tr><tr><td>www.ninesrobotics.ai</td><td>NXDOMAIN on 1.1.1.1, 8.8.8.8, 9.9.9.9</td><td><span class="pill bad">no DNS</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig www.ninesrobotics.ai @1.1.1.1 | grep status   <span class="c"># NXDOMAIN</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add one DNS record.</h2>
+  <div><p>In your DNS (the domain uses Squarespace name servers), add a <code>CNAME</code> for <code>www</code> pointing to <code>cname.vercel-dns.com</code>, and add <code>www.ninesrobotics.ai</code> to the Vercel project set to redirect to the apex.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Is the new policy safe to send to the floor?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The AI buildout is the biggest construction project of our lifetime.” This miniature is the release gate I would put in front of a policy update. It has 60 generated tasks: 24 drive swaps on 1U, 2U and 4U chassis, 20 cable reseats on a 48-port switch, and 16 inspections. Six work orders should be refused: four point at a bay whose LED is green while the fault LED is on its neighbour, and two name a port that does not exist. Policy v1 succeeds on 45 of 60 and makes 12 wrong-target actions, including 5 of the 6 work orders it should have refused. Policy v2 checks the LED before pulling, refuses all 6 and stops safely on 3 swaps instead of guessing, but it misreads rear-view port numbering and reseats 3 wrong cables. It succeeds on 50 of 60, and a median drive swap takes 187 s against 157 s for v1. You can paste your own task log as JSON and score it the same way.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Look at the 60 tasks and their expected outcomes</summary><div id="nn-tasks" style="margin-top:10px"></div></details><div class="tabs" id="nn-tabs"></div><div id="nn-out"></div><details style="margin-top:14px"><summary>Task log being scored (edit it, or paste your own JSON keyed by task id)</summary><textarea id="nn-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="nn-go">Score</button><span class="note" id="nn-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Tasks, racks and both policies are simulated from a fixed seed: the policies are error rates per condition, not real perception, and times are invented. A real version would run each release in simulation and on a test rack with recorded camera frames, use your rack inventories and work order formats, weight wrong-target actions by what they would take down, and block a release on any new wrong-target action.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nines%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nines">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nines. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nines.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

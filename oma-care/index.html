@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A care admin extraction test set for signatures and billable hours · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Oma Care: fourteen synthetic home health documents with poor scans, handwriting and mismatched dates, two extraction releases, and a checker that scores fields, catches missed signatures and re-runs billing reconciliation.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.om-doc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0;background:#fffdf7;font-size:13.5px;font-family:var(--mono)}.om-head{font-weight:700;border-bottom:1px dashed var(--line);margin-bottom:6px;padding-bottom:4px}.om-scan{background:#f1efe8;color:#4b4b4b;filter:blur(.35px) contrast(.85);transform:rotate(-.6deg)}.om-hand{font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive;font-size:15px;color:#1d3a8a}.om-sig{font-style:italic}.om-strike{color:#1d3a8a}.om-stamp{display:inline-block;border:2px solid #9b2c2c;color:#9b2c2c;padding:0 6px;font-weight:700;transform:rotate(-4deg);margin-right:6px}.om-blank{display:inline-block;min-width:110px;border-bottom:1px solid #777}.om-sigs{margin-top:6px}.om-note{color:#1d3a8a;font-family:'Bradley Hand','Segoe Print','Comic Sans MS',cursive}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Oma Care</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Oma Care</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Care admin extraction test set · sample for Oma Care</div>
+  <h1>A wrong field matters when it changes <em>what gets billed</em>.</h1>
+  <p class="lede">Fourteen invented authorizations, plans of care and visit notes for three pediatric patients, each with its correct values. The checker scores an extraction release field by field, then re-runs a simple billing reconciliation from that release's values and shows which visits come out wrong.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on omacare.com.</h2>
+  <p>Before building the tool, I looked at omacare.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.omacare.com/, title “Oma Care | AI-Native Home Healthcare”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>3 URLs listed; the 3 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>4 of 4 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>3 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which extraction mistakes would turn into a denied claim?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about “reducing administrative complexity so our teams can focus on delivering better care.” This miniature has 14 synthetic documents: a faxed authorization where requested hours sit next to approved hours, one faxed three days before it starts, a time out crossed out and corrected, an overnight shift signed the next morning, a caregiver line with only ‘will sign tomorrow’, a handwritten 11/07 that reads like 11/17, and a plan of care with a ‘signature on file’ stamp but no signature. The reconciliation counts a visit only inside the authorization and plan of care dates, with a signed plan of care, both visit signatures, and up to the approved hours per week. Extractor v1 gets 57 of 61 fields right but bills 63 hours against the correct 48; v2 gets 59 right yet still bills 56, because one missed caregiver signature and one misread date move hours around. Click a release, or paste your own extractor output as JSON and press Score.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Look at the 14 documents and their correct values</summary><div id="om-docs" style="margin-top:10px"></div></details><div class="tabs" id="om-tabs"></div><div id="om-out"></div><details style="margin-top:14px"><summary>Release output being scored (edit it, or paste your own JSON keyed by document id)</summary><textarea id="om-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="om-go">Score</button><span class="note" id="om-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every document, patient, nurse, payer and number is invented, the scans and handwriting are simulated with styling, and the billing rules are a simplified example rather than any payer's or state's actual rules. A real version would use image scans with real noise, the authorization and documentation rules your agencies bill under, many more documents per patient, and a regression report for every extraction release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Oma Care%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/oma-care">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Oma Care. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Oma Care.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

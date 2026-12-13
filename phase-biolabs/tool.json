@@ -1,0 +1,14 @@
+{
+ "title": "Fermentation run data checks before comparing biocatalysts",
+ "description": "A job sample for Phase Biolabs: eight synthetic gas fermentation run logs, checks for data gaps, pH probe drift and runs filed under the wrong conditions, and yield per gram of CO2 computed the same way for every run, with a comparison per experiment before and after the checks.",
+ "kicker": "Fermentation run data checks · sample for Phase Biolabs",
+ "h1": "Check the logs <em>before</em> you compare the catalysts.",
+ "lede": "Eight invented 48-hour runs with pH, temperature, CO2 feed and off-gas flows and product titer. The checks find a drifting pH probe, a gap in the off-gas data and a run filed under the wrong temperature, then compute product per gram of CO2 consumed the same way for every run and show how the catalyst comparison changes.",
+ "button": "Check the runs",
+ "h2": "Is Catalyst B really no better than A?",
+ "intro": "<p>Your site says “Gas fermentation is a commercial process used today for the manufacture of a variety of products.” This miniature has two synthetic experiments: E1 compares Catalyst A and B at 37 °C, E2 runs B at 32 °C. Each run logs pH, temperature and CO2 flows every 10 minutes, with a pH grab sample every 8 hours and a titer sample every 6. Yield is product formed divided by CO2 consumed, the integral of feed minus off-gas CO2 in standard litres (0 °C, 1 atm) converted to grams. Three runs carry planted problems: R02's pH probe reads 0.29 above its grab samples by the end, R04 has no off-gas reading for 3.2 hours, and R06 was logged at 32.0 °C but filed under E1. A naive script that reads the missing off-gas values as 0 and takes every run as filed puts A ahead of B by 0.2%. After the checks (gap interpolated, R06 moved to E2, R02 excluded because its broth was not at the filed pH) B is ahead by 7.6%, 0.441 against 0.409 g per g of CO2. Pick a run to see its signals, flags and yield calculation.</p>",
+ "html": "<div class=\"label\">Every run, checked</div><div id=\"pb-table\"></div><div class=\"label\" style=\"margin-top:16px\">Comparison per experiment</div><div id=\"pb-report\"></div><div class=\"label\" style=\"margin-top:18px\">One run in detail</div><div class=\"tabs\" id=\"pb-tabs\"></div><div class=\"card\" id=\"pb-run\"></div>",
+ "limits": "The runs are simulated from a simple model with invented catalysts, rates and yields, and real logs have more channels (H2, pressure, agitation, biomass), more failure modes and messier timestamps. The thresholds (0.10 pH against grab samples, 1 °C against the run sheet) are placeholders. A real version would read your historian or logger exports, use the thresholds your process team sets per sensor, carry the gas balance through every gas in the feed, and produce this comparison report for each experiment as runs finish.",
+ "assets": [],
+ "css": ""
+}

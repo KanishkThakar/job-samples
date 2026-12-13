@@ -1,0 +1,14 @@
+{
+ "title": "A repair story test set for invented parts and missing test steps",
+ "description": "A job sample for Bayworks: seven synthetic technician dictations with shop noise, the cause and correction a service manager would accept, and a checker for invented parts, missing diagnostic steps and wrong op codes.",
+ "kicker": "Repair story test set · sample for Bayworks",
+ "h1": "A drafted correction should name <em>only the parts that went on the car</em>.",
+ "lede": "Seven invented technician dictations, each with the parts actually replaced, the diagnostic steps that proved the cause and the right op code. A checker reads any drafted cause and correction and flags invented parts, dropped parts, missing tests and wrong op codes.",
+ "button": "Check the stories",
+ "h2": "Which drafted stories would an auditor charge back?",
+ "intro": "<p>Your privacy policy says the extension writes back “the cause and correction text it drafts for you; you review it and press Save yourself.” This miniature is a test for that draft. It has 7 synthetic dictations with shop noise in brackets: a part number retracted mid-sentence (‘9P-41270, no wait, scratch that, 9P-41207’), a sensor whose part number is spoken but which passed its test, an op code from the previous visit, a could-not-duplicate with no parts, and a window fault where the voltage checks are the whole proof. Drafting release v1 passes 2 of 7 stories: it has 3 invented parts, 4 missing steps and 2 wrong op codes. Release v2 passes 6 of 7 but drops the UV dye test from the AC story. Each release carries the problems planted in it, so the checker is checked too: it finds 10 of 10 in v1 with no false flags, while a naive check that expects every spoken part number and the first spoken op code finds 3 and raises 3 false flags on v2's correct stories. Paste your own drafts as JSON to run the same checks.</p>",
+ "html": "<div class=\"tabs\" id=\"bw-tabs\"></div><div id=\"bw-out\"></div><details style=\"margin-top:14px\"><summary>Drafts being checked (edit them, or paste your own JSON keyed by case id)</summary><textarea id=\"bw-ta\" spellcheck=\"false\" style=\"margin-top:8px\"></textarea><div class=\"row\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"bw-go\">Check</button><span class=\"note\" id=\"bw-msg\"></span></div></details>",
+ "limits": "The dictations are short written scripts, and every part number, op code, reading and limit is invented. Diagnostic steps are matched with patterns written per case, which is fine for seven stories but not for thousands. A real version would use recorded dictations with real shop noise, your dealers' op code lists and parts data, a model-based judge for steps next to the pattern rules, and a regression report for every drafting release.",
+ "assets": [],
+ "css": ""
+}

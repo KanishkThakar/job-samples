@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bountiful&#x27;s “Get Started For Free” buttons open a 404 page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Bountiful: season-by-season replays for almonds and grapes in three synthetic regions, where models can only read data published by each forecast date, scored against final yields and two naive baselines by week, crop and region.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bountiful</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bountiful</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Yield forecast backtest harness · sample for Bountiful</div>
+  <h1>Every <em>Get Started For Free</em> button on your home page opens a 404.</h1>
+  <p class="lede">All four “Get Started For Free” buttons on bountiful.ag go to <code>/sign-up-for-free</code>, which returns “Page not found.” Below it is the yield forecast backtest harness my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the seasons</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The main call to action leads nowhere.</h2>
+  <div><p>On 13 Dec 2026 I clicked the “Get Started For Free” buttons on bountiful.ag (in the header and in the pricing blocks). All four link to <code>https://bountiful.ag/sign-up-for-free</code>; the server answers 404 and the page title reads “Page not found.” On the technology page, the in-text “forecasts” link goes to <code>/sign-up-for-a-free-trial-industry-package/</code>, which is also a 404. Neither path is in your page sitemap; the demo request pages are, and they load.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>bountiful.ag (4 buttons)</td><td>“Get Started For Free” → /sign-up-for-free</td><td><span class="pill bad">404</span></td></tr><tr><td>/technology-bountiful-machine-learning-agronomy/</td><td>“forecasts” → /sign-up-for-a-free-trial-industry-package/</td><td><span class="pill bad">404</span></td></tr><tr><td>/request-demo-bountiful-farm-package/</td><td>demo request page, in your sitemap</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://bountiful.ag/sign-up-for-free   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the buttons at a page that exists.</h2>
+  <div><p>Link the buttons to wherever sign-up now happens (for example the app's sign-up screen, next to the existing <code>app.bountiful.ag/login</code>), or to the demo request pages if free sign-up has ended. A redirect from <code>/sign-up-for-free</code> would also catch old links in emails and ads.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How good was each release on the day it would have forecast?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Bountiful provides “data-driven, yield forecasts and transparent analytics for farmers and food and agricultural industry professionals.” This miniature is a small harness for that record. It holds 12 synthetic seasons for almonds (lb/acre) and grapes (t/acre) in three invented regions: a pre-season weather index, a weekly canopy index published two weeks late, and a field survey estimate first published in week 10 and revised in week 22. Seasons 2019 to 2025 are replayed at weeks 4 to 24, each model refitted on earlier seasons only, and scored by mean absolute percentage error against final yield, next to last season's yield and the 5-season mean. Release r1 joins the tables directly, so it reads the current week's canopy and the revised survey: its own backtest shows 2.1% error at week 12, but replayed with only what was published by then it is 6.1%. Release r2 reads through the as-of accessor and adds the weather index; it is also 6.1% at week 12, better early in the season (10.9% against 13.4% at week 4) and a little worse at weeks 16 and 20. The 5-season mean is 12.2%. Change crop, region and week to see where each release beats the baseline.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:160px">Crop <select id="bf-crop"></select></label><label class="small" style="flex:1;min-width:160px">Region <select id="bf-reg"></select></label><label class="small" style="flex:1;min-width:200px">Forecast week <b id="bf-week-v"></b><input id="bf-week" type="range" min="4" max="24" step="4" value="12" style="width:100%"></label></div><div class="card"><div class="label">Mean absolute percentage error by week of season (strict replay; dashed: r1 as its own backtest ran)</div><div id="bf-chart"></div></div><div class="tablewrap" id="bf-sum" style="margin-top:14px"></div><div class="tablewrap" id="bf-grid" style="margin-top:14px"></div><div class="card" style="margin-top:14px"><div class="label">Reads of data published after the forecast date</div><div id="bf-leak"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All yields, regions, indices and survey numbers are synthetic, the models are small linear regressions, and the data has only one revision per survey. A real version would replay your stored data vintages (weather, imagery, bloom and survey inputs with their true release dates), run each model release unchanged inside the harness, and report error with intervals by region, crop and week, flagging any read of data newer than the forecast date.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bountiful%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bountiful">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bountiful. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bountiful.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

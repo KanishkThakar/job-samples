@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A repair story test set for invented parts and missing test steps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Bayworks: seven synthetic technician dictations with shop noise, the cause and correction a service manager would accept, and a checker for invented parts, missing diagnostic steps and wrong op codes.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bayworks</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bayworks</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Repair story test set · sample for Bayworks</div>
+  <h1>A drafted correction should name <em>only the parts that went on the car</em>.</h1>
+  <p class="lede">Seven invented technician dictations, each with the parts actually replaced, the diagnostic steps that proved the cause and the right op code. A checker reads any drafted cause and correction and flags invented parts, dropped parts, missing tests and wrong op codes.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the stories</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on bayworks.app.</h2>
+  <p>Before building the tool, I looked at bayworks.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://bayworks.app/, title “Intelligence That Runs Vehicle Repair | Bayworks”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6 URLs listed; the 6 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>3 of 3 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>33 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which drafted stories would an auditor charge back?</h2>
+  <div style="margin-bottom:16px"><p>Your privacy policy says the extension writes back “the cause and correction text it drafts for you; you review it and press Save yourself.” This miniature is a test for that draft. It has 7 synthetic dictations with shop noise in brackets: a part number retracted mid-sentence (‘9P-41270, no wait, scratch that, 9P-41207’), a sensor whose part number is spoken but which passed its test, an op code from the previous visit, a could-not-duplicate with no parts, and a window fault where the voltage checks are the whole proof. Drafting release v1 passes 2 of 7 stories: it has 3 invented parts, 4 missing steps and 2 wrong op codes. Release v2 passes 6 of 7 but drops the UV dye test from the AC story. Each release carries the problems planted in it, so the checker is checked too: it finds 10 of 10 in v1 with no false flags, while a naive check that expects every spoken part number and the first spoken op code finds 3 and raises 3 false flags on v2's correct stories. Paste your own drafts as JSON to run the same checks.</p></div>
+  <div class="tool"><div class="tabs" id="bw-tabs"></div><div id="bw-out"></div><details style="margin-top:14px"><summary>Drafts being checked (edit them, or paste your own JSON keyed by case id)</summary><textarea id="bw-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="bw-go">Check</button><span class="note" id="bw-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The dictations are short written scripts, and every part number, op code, reading and limit is invented. Diagnostic steps are matched with patterns written per case, which is fine for seven stories but not for thousands. A real version would use recorded dictations with real shop noise, your dealers' op code lists and parts data, a model-based judge for steps next to the pattern rules, and a regression report for every drafting release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bayworks%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bayworks">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bayworks. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bayworks.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

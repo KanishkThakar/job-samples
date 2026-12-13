@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A set detection test set for partial reps, supersets and rest-pause · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Fort: eight synthetic wrist motion sessions with labelled exercises, set boundaries and rep counts, two detector releases run on the signals, and a scorer for wrong exercises, rep count error and merged, split or missed sets.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Fort</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Fort</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Set detection test set · sample for Fort</div>
+  <h1>The messy sessions are where set detection <em>breaks</em>.</h1>
+  <p class="lede">Eight synthetic workouts recorded as wrist acceleration, each built around one hard case, with the true exercise, set boundaries and reps. Two detector releases run on the raw signals in your browser, and a scorer shows where each one labels, counts, merges or splits sets wrongly.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on fort.cx.</h2>
+  <p>Before building the tool, I looked at fort.cx the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fort.cx/, title “Fort”</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>5 URLs listed; the 5 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>16 of 16 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which hard cases does each release get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Fort uses motion sensors to automatically detect exercises and sets.” This miniature has 8 synthetic sessions of 3-axis wrist acceleration at 20 Hz with 20 labelled sets: a clean control, partial reps, a rest-pause set (8 + 4 + 3 reps with 15 s pauses), a curl and pulldown superset with 12 s walks between stations, a machine press next to a dumbbell press, the watch worn high on the forearm, the watch on the inside of the wrist, and slow (5 s) and fast (1.1 s) reps. Two detector releases run on the signals. v1 gets 6 of 20 sets fully right: it merges the superset into one 24-rep set, misses the slow squats, calls every machine press a dumbbell press, drops partial reps and counts the fast curls as 1 rep. v2 gets 18 of 20 but closes a set after 8 s of stillness, so the rest-pause set comes back as three sets. A gap length alone cannot separate those two cases here, since the rest-pause gaps are longer than the superset ones. Both releases still call the curl with the watch high on the forearm a lat pulldown. Click a session to see the signal with labelled and detected sets, or paste your own release output.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between"><div class="tabs" id="ft-tabs"></div><button class="btn small ghost" id="ft-dl">Download sessions and labels (JSON)</button></div><div id="ft-stats"></div><div id="ft-table"></div><div class="card" style="margin-top:14px" id="ft-chart"></div><details style="margin-top:14px"><summary>Release output being scored (edit it or paste your own)</summary><textarea id="ft-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="ft-go">Score this output</button><span class="note" id="ft-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The signals are generated from simple templates (one cosine cycle per rep along a fixed direction, plus wobble and noise), not recorded from people, and the two detectors are small rule-based stand-ins for a real model. A real version would use labelled recordings from many lifters, watch models and wrist positions, cover more exercises and lookalike pairs, and run every model release against the same set so regressions show up before they ship.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fort%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fort">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Fort. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fort.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

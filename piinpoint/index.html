@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A location answer test set for trade areas, competitors and sites · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for PiinPoint: ten location questions about trade areas, demographics, competitors and site comparisons, gold answers computed from a synthetic city, and two synthetic assistant releases scored for wrong numbers, wrong geographies and unsupported claims.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for PiinPoint</b> · by Kanishk Thakar</span><span>Not made by or affiliated with PiinPoint</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Location answer test set · sample for PiinPoint</div>
+  <h1>A trade area number should be <em>checked before it reaches a lease decision</em>.</h1>
+  <p class="lede">Ten questions an analyst might ask about a synthetic city, each with the answer worked out from the block group, competitor and site data in your browser. Two invented assistant releases are scored against them for wrong numbers, wrong places and claims the data cannot back.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on piinpoint.com.</h2>
+  <p>Before building the tool, I looked at piinpoint.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.piinpoint.com/, title “PiinPoint - Location Intelligence powered by AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>106 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers would end up wrong in a client report?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes PiinAI as something that “acts as an analyst, research companion, and strategic thought partner”, so its numbers get reused in plans and reports. This miniature has an invented city of 196 block groups (1 km grid) with population, households and median income, 24 competitor points from two made-up brands (3 of them closed), three candidate sites and two existing stores. Each of the 10 questions has its gold answer computed from that data with one stated rule: a block group counts when its centroid is inside the ring. Eight are answerable; two are not (a growth rate from a single snapshot, and a Site D that does not exist). Pick a question to see the rings on the map and how the answer was worked out. Release 1 gets 5 of 10 right: it reads 2 miles as 2 km, counts a closed store, averages income without weighting by households, returns the union instead of the overlap with Store S1, and invents a growth rate. Release 2 fixes four of those, still uses the plain mean, and answers the Site D question with Site C's population: 8 of 10, with one wrong-geography answer that looks fine on its own. You can paste your own answers as JSON.</p></div>
+  <div class="tool"><div class="grid2"><div><label class="small">Question <select id="pp-case"></select></label><div id="pp-map" style="margin-top:10px"></div></div><div class="card" id="pp-how"></div></div><div id="pp-scorer" style="margin-top:18px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The city, brands, sites and both releases are synthetic, rings are straight-line distances, and block groups are counted whole by centroid instead of being split by area. A real version would use your boundary, demographic and point-of-interest layers with drive-time trade areas and area apportionment, questions drawn from real analyst sessions, and a check that every number in a generated answer traces back to a query, run on each PiinAI release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PiinPoint%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/piinpoint">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for PiinPoint. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PiinPoint.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

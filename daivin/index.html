@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bench test log checks: gaps, sensor disagreement, limits, sign-off · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A checker that reads synthetic bench test rig logs, flags data gaps, disagreement between two O2 sensors and readings outside each test&#x27;s limits, compares hardware revisions and writes a per-test report for sign-off.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for DAIVIN!</b> · by Kanishk Thakar</span><span>Not made by or affiliated with DAIVIN!</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bench test log checks · sample for DAIVIN!</div>
+  <h1>Every bench run should be read <em>the same way</em>, including the seconds the logger missed.</h1>
+  <p class="lede">Twelve synthetic test rig logs from three tests on two hardware revisions. The checker flags gaps, two O2 sensors that stop agreeing and readings outside the limits set for each test, then compares the revisions and writes a report with sign-off lines.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the logs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on daivin.tech.</h2>
+  <p>Before building the tool, I looked at daivin.tech the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.daivin.tech/, title “DAIVIN! | Tankless Dive Gear - Breath Autonomy at Sea, Land &amp; Space”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6 URLs listed; the 6 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>5 of 5 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.daivin.tech shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which runs fail, and would anyone have seen why?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We build the technology that provides it - generated on demand, wherever it is needed, more safely than before.” This miniature reads bench logs from a made-up breathing gas unit with two O2 sensors, outlet pressure, flow and temperature, logged at 1 Hz: a cold start, a 10 minute steady flow and a demand step, each run twice on Rev B and twice on Rev C. Four faults that fail a run are planted, plus a one-second pressure spike that only goes to review. A slow Rev B start stays below the O2 limit for 28 s after warm-up. A drifting sensor reads high, so the lower-sensor O2 limit never trips, but the two sensors disagree for 254 s. A Rev C run loses 8 s of data while pressure falls to about 35 kPa, below its 42 kPa limit, and the readings either side of the gap (48.2 and 46.1 kPa) look normal; only the gap check catches it. A Rev C demand step drops pressure below 35 kPa for 10 s. Pick a test, click a run to see its channels, change any limit, or paste your own CSV log, then download the report.</p></div>
+  <div class="tool"><div class="row" style="gap:12px;margin-bottom:10px"><label class="small" style="flex:1;min-width:260px">Test <select id="dv-test"></select></label><button class="btn ghost small" id="dv-reset" style="align-self:flex-end">Reset limits</button></div><details style="margin-bottom:12px"><summary>Limits for this test</summary><div class="row" id="dv-limits" style="gap:10px;margin-top:8px"></div></details><div id="dv-runs"></div><div id="dv-chart"></div><div id="dv-find"></div><div id="dv-cmp"></div><div class="label" style="margin-top:14px">Report for sign-off</div><pre id="dv-report" style="max-height:380px;white-space:pre"></pre><button class="btn small" id="dv-dl">Download report (.txt)</button><details style="margin-top:16px"><summary>Check my own CSV log</summary><p class="small note">Header with columns for t (s), o2_a, o2_b, pressure, flow and temp; one row per reading. The log is checked against the limits of the selected test. Load a run to see the format, edit it (delete rows to make a gap), and check it.</p><textarea id="dv-csv" class="mono"></textarea><div class="row" style="margin-top:8px"><button class="btn ghost small" id="dv-load">Load selected run</button><button class="btn small" id="dv-check">Check this CSV</button><span id="dv-err" class="err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The unit, the signals, the faults and every limit are synthetic and simple first-order curves; none of it is a real specification or a real device. Disagreement uses a 5 s rolling mean and limit excursions shorter than 3 s go to review rather than failing, both of which are choices an engineer would set. A paid trial would read your rig's real log format and channel names, take limits from your test procedures, keep a history per serial number and hardware revision, and record who signed each report and against which version of the limits.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DAIVIN!%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/daivin">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DAIVIN!. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DAIVIN!.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

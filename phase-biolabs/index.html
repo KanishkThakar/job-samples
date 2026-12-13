@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fermentation run data checks before comparing biocatalysts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Phase Biolabs: eight synthetic gas fermentation run logs, checks for data gaps, pH probe drift and runs filed under the wrong conditions, and yield per gram of CO2 computed the same way for every run, with a comparison per experiment before and after the checks.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Phase Biolabs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Phase Biolabs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Fermentation run data checks · sample for Phase Biolabs</div>
+  <h1>Check the logs <em>before</em> you compare the catalysts.</h1>
+  <p class="lede">Eight invented 48-hour runs with pH, temperature, CO2 feed and off-gas flows and product titer. The checks find a drifting pH probe, a gap in the off-gas data and a run filed under the wrong temperature, then compute product per gram of CO2 consumed the same way for every run and show how the catalyst comparison changes.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the runs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on phasebiolabs.com.</h2>
+  <p>Before building the tool, I looked at phasebiolabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://phasebiolabs.com/, title “Phase Biolabs”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>11 URLs listed; the 11 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>9 of 10 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to phasebiolabs.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Is Catalyst B really no better than A?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Gas fermentation is a commercial process used today for the manufacture of a variety of products.” This miniature has two synthetic experiments: E1 compares Catalyst A and B at 37 °C, E2 runs B at 32 °C. Each run logs pH, temperature and CO2 flows every 10 minutes, with a pH grab sample every 8 hours and a titer sample every 6. Yield is product formed divided by CO2 consumed, the integral of feed minus off-gas CO2 in standard litres (0 °C, 1 atm) converted to grams. Three runs carry planted problems: R02's pH probe reads 0.29 above its grab samples by the end, R04 has no off-gas reading for 3.2 hours, and R06 was logged at 32.0 °C but filed under E1. A naive script that reads the missing off-gas values as 0 and takes every run as filed puts A ahead of B by 0.2%. After the checks (gap interpolated, R06 moved to E2, R02 excluded because its broth was not at the filed pH) B is ahead by 7.6%, 0.441 against 0.409 g per g of CO2. Pick a run to see its signals, flags and yield calculation.</p></div>
+  <div class="tool"><div class="label">Every run, checked</div><div id="pb-table"></div><div class="label" style="margin-top:16px">Comparison per experiment</div><div id="pb-report"></div><div class="label" style="margin-top:18px">One run in detail</div><div class="tabs" id="pb-tabs"></div><div class="card" id="pb-run"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The runs are simulated from a simple model with invented catalysts, rates and yields, and real logs have more channels (H2, pressure, agitation, biomass), more failure modes and messier timestamps. The thresholds (0.10 pH against grab samples, 1 °C against the run sheet) are placeholders. A real version would read your historian or logger exports, use the thresholds your process team sets per sensor, carry the gas balance through every gas in the feed, and produce this comparison report for each experiment as runs finish.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Phase Biolabs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/phase-biolabs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Phase Biolabs. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Phase Biolabs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

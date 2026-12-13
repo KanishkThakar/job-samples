@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A link in Lucid Bots&#x27; high-rise cleaning guide opens a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Lucid Bots: a checker that reads eight synthetic facade-washing flight logs, flags gaps, sensor dropouts, battery sag under spray load, drift near the facade and spraying while moving too fast, and writes a per-flight report.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Lucid Bots</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Lucid Bots</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Flight log data checks · sample for Lucid Bots</div>
+  <h1>The <em>window washing</em> link in your high-rise cleaning guide opens a 404.</h1>
+  <p class="lede">In the article on high-rise building cleaning, “see our guide to window washing” links to <code>/blog/window-washing</code>, which doesn't exist. Below it is the flight log data checks my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the flights</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>An internal link one slug off.</h2>
+  <div><p>On 13 Dec 2026 I followed the links in <code>lucidbots.com/blog/high-rise-building-cleaning</code>. Under “Glass and curtain walls”, the sentence “For the basics of glass cleaning at any height, see our guide to window washing” links to <code>/blog/window-washing</code>; the browser shows “404 PAGE NOT FOUND, Oops! We missed a spot.” Your sitemap has <code>/blog/commercial-window-washing</code>, which loads and is probably the intended guide.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Result</th></tr><tr><td>/blog/window-washing (as linked)</td><td><span class="pill bad">404</span></td></tr><tr><td>/blog/commercial-window-washing (in your sitemap)</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.lucidbots.com/blog/window-washing   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Update the link, or add a redirect.</h2>
+  <div><p>Point the link at the guide you meant (likely <code>/blog/commercial-window-washing</code>), or redirect <code>/blog/window-washing</code> there so any other posts using the short slug also land correctly.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which flights need a call from support?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Lucid Bots “designs and manufactures the Sherpa drone for commercial window washing, soft washing, and exterior surface treatments.” This miniature reads flight and spray logs in an invented 1 Hz format: distance to the facade from a rangefinder, pack voltage and current, pump state and ground speed, over a 7 minute flight of spraying passes at 0.6 m/s along a line 2.5 m from the facade. Five checks run on every flight: gaps between rows, a rangefinder that goes empty for 3 s or more, pack resistance estimated by regressing voltage on current and time (flagged above 45 mΩ) plus the lowest voltage while spraying, drift of more than 0.5 m off the line for 3 s near the facade or any approach closer than 1.5 m, and spraying above 1.2 m/s for 2 s. The eight flights include an ageing pack at 67 mΩ against a fleet median of 30 mΩ, a gust that brings the drone to 1.23 m from the glass, a pass sprayed at 1.84 m/s, and a flight that stays just inside every limit. With the default thresholds all 40 flight and check results match what was seeded. Move a threshold to see where false flags start, and click a flight for its report and telemetry.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Thresholds</div><div class="grid3"><label class="small">Gap longer than <b id="lb-gap-v"></b> s<input id="lb-gap" type="range" min="1.1" max="5" step="0.1" style="width:100%"></label><label class="small">Dropout of at least <b id="lb-drop-v"></b> s<input id="lb-drop" type="range" min="1" max="10" step="1" style="width:100%"></label><label class="small">Pack resistance above <b id="lb-R-v"></b> mΩ<input id="lb-R" type="range" min="30" max="80" step="1" style="width:100%"></label><label class="small">Voltage while spraying below <b id="lb-vmin-v"></b> V<input id="lb-vmin" type="range" min="42" max="47" step="0.1" style="width:100%"></label><label class="small">Drift more than <b id="lb-drift-v"></b> m<input id="lb-drift" type="range" min="0.1" max="1.5" step="0.05" style="width:100%"></label><label class="small">for at least <b id="lb-driftS-v"></b> s<input id="lb-driftS" type="range" min="1" max="10" step="1" style="width:100%"></label><label class="small">Closer to the facade than <b id="lb-dmin-v"></b> m<input id="lb-dmin" type="range" min="0.5" max="2.4" step="0.1" style="width:100%"></label><label class="small">Spraying faster than <b id="lb-spd-v"></b> m/s<input id="lb-spd" type="range" min="0.7" max="2" step="0.05" style="width:100%"></label><label class="small">for at least <b id="lb-spdS-v"></b> s<input id="lb-spdS" type="range" min="1" max="10" step="1" style="width:100%"></label></div></div><div class="tablewrap" id="lb-grid"></div><div class="card" id="lb-report" style="margin-top:14px"></div><div class="card" style="margin-top:14px"><div class="label">Telemetry (blue bands: spraying, red bands: flagged spans, dashed: limits)</div><div id="lb-chart"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The logs, pack, flight pattern and thresholds are synthetic and only five signals are logged; the resistance estimate is a straight-line fit that ignores temperature and state of charge effects. A real version would read your actual flight and spray log formats, learn normal ranges per drone, pack and job type from the fleet's history, and send the per-flight report to support with links to the exact seconds.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Lucid Bots%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lucid-bots">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Lucid Bots. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Lucid Bots.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

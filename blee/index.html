@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A link in Blee&#x27;s privacy policy has stray Markdown in its address · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Blee: twelve pieces of synthetic marketing with planted issues, the correct flags under a sample rule set, and a scorer for issues caught, missed and flagged by mistake across two reviewer releases and a keyword baseline.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.bl-hc{background:var(--good-soft);border-bottom:2px solid var(--good)} .bl-hm{background:var(--bad-soft);border-bottom:2px solid var(--bad)} .bl-hf{background:var(--warn-soft);border-bottom:2px dashed var(--warn)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Blee</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Blee</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Compliance flag test set · sample for Blee</div>
+  <h1>The Google Analytics opt-out link in your privacy policy opens a 404.</h1>
+  <p class="lede">In the cookies section of blee.com/legal/privacy-policy, the opt-out link ends in <code>.][Google</code>, leftover Markdown, so it opens Google's 404 page. Below it is the compliance flag test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the reviewers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Two sentences got fused into one link.</h2>
+  <div><p>On 13 Dec 2026 I read the privacy policy on www.blee.com. The sentence about Google Analytics ends “To learn more or to opt out, visit” and then a link whose address is <code>https://policies.google.com/privacy/google-partners.][Google</code>. The text after it reads “Google advertising features…”, so the next sentence's first word ended up inside the link. Clicked, it opens Google's “404. That's an error.” The intended address, <code>https://policies.google.com/privacy/google-partners</code>, loads normally.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Result</th></tr><tr><td>policies.google.com/privacy/google-partners.][Google (as on the page)</td><td><span class="pill bad">404</span></td></tr><tr><td>policies.google.com/privacy/google-partners</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' 'https://policies.google.com/privacy/google-partners.%5D%5BGoogle'   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Trim the address and split the sentence.</h2>
+  <div><p>Set the link to <code>https://policies.google.com/privacy/google-partners</code>, end the sentence after it, and start the next one with “Google advertising features”. For a page about compliance, it is worth a quick check that no other policy text came through the same Markdown conversion.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does each release catch, miss and flag by mistake?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes AI that pre-reads content, “flagging the issues that marketing can fix before you take a look”. This miniature has 12 pieces for an invented savings app called Qelvora: 3 ads, 3 social posts, 3 landing page sections and 3 affiliate pieces, with 14 planted issues under a sample rule set of 5 rules, and 4 clean controls. The traps include a guarantee word the sentence denies, a rate supported only by a footnote at the bottom of the page, an affiliate disclosure buried after the link, and a banned brand phrase used in a joke. Reviewer v1 catches 9 of 14, misses 4 issues under the legal rules (including the buried disclosure and an unsupported rate) and flags 2 clean phrases, among them ‘not guaranteed’. Reviewer v2 catches 12 of 14 with 1 false flag, but it newly misses ‘Risk-free’ in a search ad and flags the company name on its own as off-brand. Both miss the ‘Free money?’ reply. A computed keyword baseline also catches 12, but with 7 false flags it gets only 4 of 12 pieces fully right. Paste your own flags to score them the same way.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The sample rule set</summary><div id="bl-rules" style="margin-top:8px"></div></details><div class="row" style="justify-content:space-between"><div class="tabs" id="bl-tabs"></div><button class="btn small ghost" id="bl-dl">Download test set (JSON)</button></div><div id="bl-stats"></div><div class="row small" style="margin:14px 0 4px;gap:14px"><span><span class="bl-hc">caught</span></span><span><span class="bl-hm">missed</span></span><span><span class="bl-hf">flagged by mistake</span></span></div><div id="bl-items"></div><details style="margin-top:14px"><summary>Flags being scored (edit them or paste your own)</summary><textarea id="bl-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="bl-go">Score these flags</button><span class="note" id="bl-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The brand, the content and the five rules are invented for this sample and are not legal advice, the two reviewer releases are typed-in flag lists, and twelve short pieces cannot cover the range of real campaigns. A real version would use content in the formats your customers submit (images, video transcripts, long pages), each customer's own rule set and brand book, several labellers per piece where the call is close, and the same scoring on every release so a newly missed issue is caught before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Blee%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/blee">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Blee. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blee.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

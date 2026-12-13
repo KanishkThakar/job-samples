@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Resume state tests: does every app, tab, form and job come back? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Orgo: six simulated Linux and Windows computers stopped and resumed by two resume releases, a checker for every window, tab, form field, clipboard and background job, and time to a usable screen.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Orgo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Orgo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Resume state tests · sample for Orgo</div>
+  <h1>After a resume, the agent should find <em>exactly</em> what it left.</h1>
+  <p class="lede">Six scripted computers, each stopped mid-task with open apps, tabs, half-filled forms, a clipboard and background jobs. Two simulated resume releases bring them back ten times each, and a checker lists every item that did not return and how long the screen took to become usable.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the resume tests</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on orgo.ai.</h2>
+  <p>Before building the tool, I looked at orgo.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.orgo.ai/, title “Orgo - Computers for AI agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>75 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>28 of 28 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does each release lose on resume?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Memory is saved, so it picks up where it stopped.” This miniature turns that into 34 checks on 6 simulated computers (3 Linux, 3 Windows): an editor with unsaved text and a terminal job, a browser with a half-filled form in a background tab, a long download next to a file indexer, a spreadsheet with unsaved edits and a copied range, a form in the active tab with a print dialog open, and a build with an artifact upload. Each is stopped for 10 minutes and resumed 10 times. Release v1 (disk snapshot, then apps relaunch) brings back 13 of 34 items: windows return, but unsaved text, the clipboard, focus, background tab forms and scroll positions, the dialog and all 5 background jobs do not, and the screen is usable after 21.3 s (median). Release v2 (memory snapshot) brings back 32 of 34 and is usable after 5.8 s, but both network jobs fail with a reset connection, and it shows the last frame from before the stop for up to 9.3 s before input works, which is when an agent could act on a stale screen. Paste the output of your own runs to check them the same way.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between"><div class="tabs" id="og-tabs"></div><button class="btn small ghost" id="og-dl">Download scenarios and runs (JSON)</button></div><div id="og-stats"></div><div class="card" style="margin-top:14px"><div class="label">Time to first frame and to a usable screen, per computer</div><div id="og-chart"></div></div><div id="og-scen"></div><details style="margin-top:14px"><summary>Run output being checked (edit it or paste your own)</summary><textarea id="og-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="og-go">Check this output</button><span class="note" id="og-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Nothing here launches a real computer: the six machines are state descriptions, and both resume releases and their timings are simple simulations with made-up numbers. A real version would drive real Linux and Windows instances through your API, set up the apps, tabs, forms, clipboard and jobs with scripted input, read the state back after resume from the screen and the OS, and time the first frame and the first accepted input for every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Orgo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/orgo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Orgo. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Orgo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

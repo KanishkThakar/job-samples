@@ -1,0 +1,14 @@
+{
+ "title": "A location answer test set for trade areas, competitors and sites",
+ "description": "A job sample for PiinPoint: ten location questions about trade areas, demographics, competitors and site comparisons, gold answers computed from a synthetic city, and two synthetic assistant releases scored for wrong numbers, wrong geographies and unsupported claims.",
+ "kicker": "Location answer test set · sample for PiinPoint",
+ "h1": "A trade area number should be <em>checked before it reaches a lease decision</em>.",
+ "lede": "Ten questions an analyst might ask about a synthetic city, each with the answer worked out from the block group, competitor and site data in your browser. Two invented assistant releases are scored against them for wrong numbers, wrong places and claims the data cannot back.",
+ "button": "Score the releases",
+ "h2": "Which answers would end up wrong in a client report?",
+ "intro": "<p>Your site describes PiinAI as something that “acts as an analyst, research companion, and strategic thought partner”, so its numbers get reused in plans and reports. This miniature has an invented city of 196 block groups (1 km grid) with population, households and median income, 24 competitor points from two made-up brands (3 of them closed), three candidate sites and two existing stores. Each of the 10 questions has its gold answer computed from that data with one stated rule: a block group counts when its centroid is inside the ring. Eight are answerable; two are not (a growth rate from a single snapshot, and a Site D that does not exist). Pick a question to see the rings on the map and how the answer was worked out. Release 1 gets 5 of 10 right: it reads 2 miles as 2 km, counts a closed store, averages income without weighting by households, returns the union instead of the overlap with Store S1, and invents a growth rate. Release 2 fixes four of those, still uses the plain mean, and answers the Site D question with Site C's population: 8 of 10, with one wrong-geography answer that looks fine on its own. You can paste your own answers as JSON.</p>",
+ "html": "<div class=\"grid2\"><div><label class=\"small\">Question <select id=\"pp-case\"></select></label><div id=\"pp-map\" style=\"margin-top:10px\"></div></div><div class=\"card\" id=\"pp-how\"></div></div><div id=\"pp-scorer\" style=\"margin-top:18px\"></div>",
+ "limits": "The city, brands, sites and both releases are synthetic, rings are straight-line distances, and block groups are counted whole by centroid instead of being split by area. A real version would use your boundary, demographic and point-of-interest layers with drive-time trade areas and area apportionment, questions drawn from real analyst sessions, and a check that every number in a generated answer traces back to a query, run on each PiinAI release.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

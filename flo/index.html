@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flo&#x27;s Midsize tab sends “Explore Work Allocation” to a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Flo: a script that compares synthetic firm career pages and program dates with two weekly snapshots of job board listings, flags missing firms and offices, wrong dates and listings live after a program closed, and writes a weekly report.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Flo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Flo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Listing coverage checks · sample for Flo</div>
+  <h1>On your law firms page, the <em>Midsize</em> tab's Work Allocation button opens a 404.</h1>
+  <p class="lede">On joinflo.com/solutions/law-firms, the Big Law tab's “Explore Work Allocation” button works, but the same button under the Midsize tab points to <code>/products/applicant/tracking</code>, which is a 404. Below it is the listing coverage checks my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the weekly check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Same button, two tabs, one typo.</h2>
+  <div><p>On 13 Dec 2026 I clicked through both tabs on <code>/solutions/law-firms</code>. Under Big Law, “Explore Work Allocation” goes to <code>/products/applicant-tracking#work-allocation</code> and lands on the right section. Under Midsize, the same button goes to <code>/products/applicant/tracking#work-allocation</code> (a slash where the hyphen should be), and the browser shows “404 Page not found.”</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Tab</th><th>Link</th><th>Result</th></tr><tr><td>Big Law</td><td>“Explore Work Allocation” → /products/applicant-tracking#work-allocation</td><td><span class="pill good">200</span></td></tr><tr><td>Midsize</td><td>“Explore Work Allocation” → /products/applicant/tracking#work-allocation</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.joinflo.com/products/applicant/tracking   <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.joinflo.com/products/applicant-tracking   <span class="c"># 200</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Change one character.</h2>
+  <div><p>In the Midsize tab, set the button's link to <code>/products/applicant-tracking#work-allocation</code>, the same as the Big Law tab.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What would a law student notice before your team does?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Flo Forward brings every summer associate job listing from U.S. firms with 100+ attorneys onto one job board.” This miniature has a source list of 20 made-up firms (19 with 100+ attorneys, one with 92) and 37 office programs with open and close dates, plus two weekly listing snapshots. The listings spell things the way real data does: ‘NYC’ and ‘Washington, D.C.’, ‘L.L.P.’ or no suffix, and three date formats. The check normalises those, then flags missing firms and offices, offices the firm no longer recruits for, wrong open or close dates, listings still live after the deadline or an early close, open programs not shown as live, and firms under 100 attorneys. Errors were planted in each week with labels: the check finds all 7 in the first week and all 6 in the second with no false alarms, while a naive exact-match comparison finds 4 and 1 and raises 47 false alarms each week. In the second week one firm opens applications early and another closes a program early; the report shows 4 new issues, 2 carried over and 5 fixed.</p></div>
+  <div class="tool"><div class="tabs" id="fl-wk"></div><div id="fl-stats"></div><div class="label" style="margin-top:16px">Issues this week</div><div id="fl-issues"></div><div class="row" style="justify-content:space-between;margin-top:16px"><div class="label" style="margin:0">Weekly report (plain text, ready to paste)</div><button class="btn small ghost" id="fl-copy">Copy report</button></div><textarea id="fl-report" spellcheck="false" style="margin-top:8px;min-height:220px"></textarea><div class="grid2" style="margin-top:16px"><details><summary>Source: firm pages and program dates</summary><div id="fl-src" style="margin-top:10px"></div></details><details><summary>Listings in this snapshot</summary><div id="fl-list" style="margin-top:10px"></div></details></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Firms, offices, attorney counts and dates are invented, and the source list is already structured, so the hard part of reading each firm's careers page and campus program details is assumed done. The check treats the close date as the last day to apply and compares dates to the day. A real version would scrape or receive each firm's pages on a schedule, keep page snapshots as evidence for every flag, handle programs with rolling deadlines or several application windows, and send the weekly report to your team with links to the source pages.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Flo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/flo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Flo. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Flo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

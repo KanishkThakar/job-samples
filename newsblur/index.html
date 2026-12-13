@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seven testimonial cards on NewsBlur&#x27;s home page link to pages that are gone · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for NewsBlur: 18 sample stories with saved training on titles, authors, tags, regex patterns and feeds, the expected focus, unread or hidden result for each, and two synthetic scoring builds checked against them.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for NewsBlur</b> · by Kanishk Thakar</span><span>Not made by or affiliated with NewsBlur</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Training filter regression tests · sample for NewsBlur</div>
+  <h1>Seven of the quote cards on your home page link to pages that <em>no longer exist</em>.</h1>
+  <p class="lede">The scrolling testimonials on newsblur.com cite their sources, and seven of those links now return 404 or 410, including one thread on your own forum. Below it is the training filter regression tests my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the tests</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The quotes are still there; some sources aren't.</h2>
+  <div><p>On 13 Dec 2026 I checked every link in the testimonial rows on newsblur.com and opened each failure in a browser. I counted only pages that returned 404 or 410 there; sites that block scripted requests (403) and x.com were left out.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Card</th><th>Link</th><th>Result</th></tr><tr><td>NewsBlur Forum</td><td>forum.newsblur.com/t/intelligence-trainer-tips/7892</td><td><span class="pill bad">404</span></td></tr><tr><td>WebFX</td><td>webfx.com/blog/web-design/free-rss-readers/</td><td><span class="pill bad">410</span></td></tr><tr><td>Appmus</td><td>appmus.com/app/newsblur</td><td><span class="pill bad">404</span></td></tr><tr><td>How-To Geek</td><td>howtogeek.com/282547/how-to-get-started-with-rss-feeds/</td><td><span class="pill bad">404</span></td></tr><tr><td>FeedSpot</td><td>blog.feedspot.com/rss_reader/</td><td><span class="pill bad">404</span></td></tr><tr><td>VPN Tier Lists</td><td>vpntierlists.com/best-rss-readers/</td><td><span class="pill bad">404</span></td></tr><tr><td>Diego Elio Pettenò</td><td>flameeyes.blog/2024/12/01/ten-years-of-newsblur/</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://forum.newsblur.com/t/intelligence-trainer-tips/7892   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Re-point or unlink the seven cards.</h2>
+  <div><p>For the forum card, link the thread's current address if it was moved or made private. For the other six, link an archived copy, find where the article moved, or keep the quote without a link. A monthly link check over the testimonial list would catch the next ones.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which stories would change pile after a scoring change?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Train your feeds to surface what matters.” This miniature checks that promise after a code change. It has 13 saved training rules (title phrases, regex patterns, authors, tags and whole feeds) and 18 stories built around the awkward cases: a liked tag from a disliked author, a liked author under a disliked tag, a liked phrase inside a disliked feed, an author name in lower case, upper case text under a regex filter, and ‘rust’ hidden inside ‘Trusting’. The expected result comes from one reference function with stated rules: any like on title, regex, author or tag wins over any dislike, the feed's own training only decides when nothing else matched, and phrases match whole words regardless of case. If your rules differ, the expected results change in that one place. Build 1 gets 12 of 18 right: it checks dislikes first, so four conflict stories are hidden, compares authors case-sensitively, and matches phrases inside words. Build 2 fixes those but compiles regex filters without the case-insensitive flag: 15 of 18, with a ‘Deal of the day’ story left unread, a liked ‘Version 4.2’ changelog no longer in focus, and a giveaway story that stays hidden only because its feed is disliked. Type your own story in the box to see all three scorers side by side.</p></div>
+  <div class="tool"><div class="card"><div class="label">Saved training</div><div id="nb-train" class="small"></div></div><div class="card" style="margin-top:14px"><div class="label">Try a story</div><div class="grid2"><label class="small">Title <input type="text" id="nb-t"></label><label class="small">Author <input type="text" id="nb-a"></label><label class="small">Tags (comma separated) <input type="text" id="nb-g"></label><label class="small">Feed <select id="nb-f"></select></label></div><div class="tablewrap" id="nb-try" style="margin-top:10px"></div></div><div id="nb-scorer" style="margin-top:18px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The feeds, stories, training and both builds are synthetic, and the precedence rules are an assumption written in one function, not a description of NewsBlur's scoring code. A real version would read training and stories in your own storage format, call the production scoring function directly for every release, and grow the cases from reader reports of stories that landed in the wrong pile.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=NewsBlur%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/newsblur">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for NewsBlur. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with NewsBlur.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
