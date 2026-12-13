@@ -1,0 +1,26 @@
+{
+ "title": "On Capably's retail page, four benefit cards link to “https://o”",
+ "h1": "The four benefit cards on your <em>retail</em> page open a link to nowhere.",
+ "lede": "On capably.ai/industries/retail, the block of four cards (“Speed up operations” to “Enhance customer experience”) is a single link whose address is <code>https://o</code>, so a click opens a new tab that can't load. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A link address that was never finished.",
+  "body": "<p>On 13 Dec 2026 I checked every page in your sitemap for this link; it appears once, on <code>/industries/retail</code>. The whole card block (960 px wide, the four cards “Speed up operations”, “Deliver consistency”, “Scale without extra headcount” and “Enhance customer experience”) is wrapped in <code>&lt;a href=\"https://o\" target=\"_blank\"&gt;</code>. Clicking anywhere on the cards opens a new tab for the host <code>o</code>, which doesn't exist (NXDOMAIN).</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/industries/retail (4 cards)",
+    "https://o",
+    "<span class=\"pill bad\">no such host</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.capably.ai/industries/retail | grep -o 'href=\"https://o\"'   <span class=\"c\"># 1 match</span></pre>"
+ },
+ "fix": {
+  "h2": "Finish the address or remove the link.",
+  "body": "<p>In Framer, select the Cards component on the retail page and either set the link it was meant to have (a demo or contact page, say) or clear it, so the cards are plain content.</p>"
+ }
+}

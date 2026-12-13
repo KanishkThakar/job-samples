@@ -1,0 +1,26 @@
+{
+ "title": "heybooster's “View The Courses” button points to a name that does not resolve",
+ "h1": "The <em>View The Courses</em> button on your Insights page goes nowhere.",
+ "lede": "On heybooster.ai/insights, “View The Courses” links to <code>university.heybooster.ai/courses</code>, and that name has no DNS record, so browsers show “site can't be reached.” Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The courses section links to a subdomain that no longer exists.",
+  "body": "<p>On 13 Dec 2026 I followed the links on www.heybooster.ai/insights. Under “eCommerce marketing courses”, the button “View The Courses” goes to <code>https://university.heybooster.ai/courses</code>. Three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answer NXDOMAIN for <code>university.heybooster.ai</code>, so no browser can open it.</p>",
+  "heads": [
+   "Link on /insights",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“View The Courses”",
+    "university.heybooster.ai/courses",
+    "<span class=\"pill bad\">no DNS</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig university.heybooster.ai @1.1.1.1 | grep status   <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Re-point the button or remove the section.",
+  "body": "<p>If the courses moved, link to where they live now; if the university site was retired, remove the courses block or the button so readers of your Insights page don't hit a dead end.</p>"
+ }
+}

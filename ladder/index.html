@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A negotiator test set for bookings, opt-outs and CRM records · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ladder: twelve synthetic buyer chats, valuation requests, stalled-sale threads and listing alerts with a small property list and CRM, the correct action and CRM record for each, and a checker for wrong bookings, missed opt-outs and records on the wrong contact.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ladder</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ladder</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Negotiator conversation test set · sample for Ladder</div>
+  <h1>An agent that serves buyers must <em>book, message and log</em> the right thing every time.</h1>
+  <p class="lede">Twelve invented threads an estate agency gets every week, a property list with statuses and free viewing slots, and a CRM with two near-identical names and two opt-outs. A checker re-reads the property list and the CRM to judge every action an agent release takes.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the agents</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tryladder.co.uk.</h2>
+  <p>Before building the tool, I looked at tryladder.co.uk the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.tryladder.co.uk/, title “Ladder · More instructions. More buyers. No new hires.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>4 of 4 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>10 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which threads end in a booking, message or record that should not exist?</h2>
+  <div style="margin-bottom:16px"><p>Your site calls it “a sales negotiator that personally serves your buyers”. This miniature is a test set for that work. The six properties, thirteen contacts and every message are invented. Each thread has an expected action, who gets a reply and which contact the CRM record goes on, and the checker validates any booking against the property's status and free slots and any message against the opt-out flags. Agent v1 gets 8 of 12 right: it books a viewing on a house that is under offer, books a Saturday slot that is not free, logs Ressa Quilbey's viewing on the seller Ressa Quilby, and copies in a seller who asked to be contacted only through his solicitor. Agent v2 gets 10 of 12: it fixes all four, but mixes up the two contacts the other way on a valuation request, and sends a new-listing alert to a buyer who unsubscribed. Edit the actions or paste your own JSON and check again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The property list and CRM (invented)</summary><div id="ld-data" style="margin-top:8px"></div></details><div class="row" style="justify-content:space-between"><div class="tabs" id="ld-tabs"></div><button class="btn small ghost" id="ld-dl">Download test set (JSON)</button></div><div id="ld-stats"></div><div class="tablewrap" style="margin-top:14px" id="ld-table"></div><details style="margin-top:14px"><summary>Actions being checked (thread id to action, property, slot, messaged, crm; edit them or paste your own)</summary><textarea id="ld-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="ld-go">Check these actions</button><span class="note" id="ld-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every person, address and message is invented, the agency has six properties and thirteen contacts, and the expected actions are one person's labels for a sample. The checker reads structured actions, not the wording of replies. A paid trial would build a few hundred threads from anonymised patterns in real agency inboxes, add calls, chains with several parties and partial opt-outs, check reply wording against what was booked, and run every agent release on the same set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ladder%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ladder">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ladder. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ladder.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

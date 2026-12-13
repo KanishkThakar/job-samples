@@ -1,0 +1,34 @@
+{
+ "domain": "tryladder.co.uk",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.tryladder.co.uk/, title “Ladder · More instructions. More buyers. No new hires.”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "4 of 4 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "10 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

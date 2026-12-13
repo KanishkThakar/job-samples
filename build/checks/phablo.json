@@ -1,0 +1,28 @@
+{
+ "domain": "phablo.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.phablo.ai/, title “Phablo.ai — AI Compliance Platform for Life Sciences”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "6 of 6 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "11 checked; none returned 404"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.phablo.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that."
+ ]
+}

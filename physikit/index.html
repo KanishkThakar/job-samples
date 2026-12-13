@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Home test result checks with a per-batch report before results go out · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Physikit: a script that reads a lab result file, kit records and orders, flags implausible values, unit mismatches, samples past their stability window and kits linked to the wrong order, and writes a per-batch report for review.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pk-ta{min-height:220px;font-size:11.5px;white-space:pre;overflow-x:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Physikit</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Physikit</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Home test result checks · sample for Physikit</div>
+  <h1>Every result should be checked <em>before it reaches a patient</em>.</h1>
+  <p class="lede">Three CSV files (lab results, kit records, orders) go in; a per-batch report comes out, with each result marked ready or held and the reason written in plain words. The sample files have twelve problems planted in them, so you can see that the checks find each one and leave the near misses alone.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on physikit.com.</h2>
+  <p>Before building the tool, I looked at physikit.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.physikit.com/, title “Physikit | Plug and play home testing solutions”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>38 URLs listed; the 15 I requested all answered 200</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.physikit.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which results should be held back, and why?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Physikit handles every aspect of home testing, from set-up to operation.” This miniature reads 42 synthetic results from 30 kits in 3 lab batches. It holds a result when the value is outside a plausible range, when the unit is wrong (it converts % HbA1c, mg/dL cholesterol and ng/mL vitamin D with the standard factors, and spots a cholesterol of 198 labelled mmol/L as a mg/dL figure), when the sample reached the lab after its stability window, when timestamps are out of order, or when the kit, the order and the sample disagree on patient, birth year or test. With the sample files it holds 12 results and releases 30: it finds all 12 planted problems, gives each the right reason, and does not flag the near misses (a sample received 71.75 h into a 72 h window, values just inside the limits). Edit any row, for example change a unit or a patient reference, run the checks again, and download the report as CSV.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Analytes, units, plausible ranges and stability windows (invented limits)</summary><div id="pk-limits" style="margin-top:10px"></div></details><div class="grid3"><div><div class="label">Lab result file</div><textarea id="pk-res" spellcheck="false" class="pk-ta"></textarea></div><div><div class="label">Kit records</div><textarea id="pk-kits" spellcheck="false" class="pk-ta"></textarea></div><div><div class="label">Orders</div><textarea id="pk-ord" spellcheck="false" class="pk-ta"></textarea></div></div><div class="row" style="margin:10px 0 4px"><button class="btn" id="pk-run">Run the checks</button><button class="btn ghost small" id="pk-reset">Reset the sample files</button><button class="btn ghost small" id="pk-dl">Download report (CSV)</button></div><div id="pk-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every patient, kit, order and result is generated, and the plausible ranges and stability windows are invented placeholders, not clinical or laboratory guidance; only the unit conversion factors are the standard ones. The files are simple CSV with no quoting. A paid trial would read your real lab and kit file formats, use the limits and stability data your labs and clinical team sign off, add checks for duplicate results and amended reports, and keep a history of every held result and who released it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Physikit%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/physikit">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Physikit. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Physikit.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

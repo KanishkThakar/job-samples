@@ -1,0 +1,14 @@
+{
+ "title": "A claims decision test set checked against the policy wording",
+ "description": "A job sample for Ellis: 12 real-style travel claims with receipts, photo notes and an invented policy wording, the decision and payout a senior handler would make for each, and a script that scores every engine release for wrong decisions, missed exclusions, payout errors and misread documents.",
+ "kicker": "Claims decision test set · sample for Ellis",
+ "h1": "Every model change needs proof <em>against the policy wording</em>.",
+ "lede": "Twelve travel claims across baggage, medical, delay and cancellation, each with its receipts, photo notes and the clauses that apply. The expected decision and payout are computed from the wording, so each one can be checked line by line, and each release is scored field by field.",
+ "button": "Score the releases",
+ "h2": "Which claims would come back as leakage or a complaint?",
+ "intro": "<p>Your site describes “a continuously calibrated decision model”, and calibration is only safe if each change is tested against the policy wording. This miniature uses an invented travel policy with ten clauses (open the wording below) and 12 invented claims. A rules function applies the wording to each claim to give the expected decision, payout, clause and the amount a handler should read from the documents: for example €695 on a stolen laptop and headphones once the €500 item cap, 10% a year depreciation and the €50 excess are applied. Engine v1 gets 7 of 12 right: it pays a bag left unattended on a public beach, declines a valid €2,240 medical claim because it read ‘2.340,00’ as 2.34, skips depreciation, pays 14 hours of delay as 2.33 blocks, and pays the full booking total instead of the non-refundable part. Engine v2 gets 10 of 12: it fixes four, still overpays the cancellation by €600, and newly declines a declared and accepted asthma condition. Edit any answer, or paste your own, and score again.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The policy wording (invented)</summary><div id=\"el-policy\" style=\"margin-top:10px\"></div></details><div id=\"el-scorer\"></div>",
+ "limits": "The policy, claims and amounts are invented, and the documents are short text summaries rather than scanned receipts and photos, so the document-reading step is only represented by the amount field. A paid trial would build a few hundred claims from anonymised real files, pair them with the actual policy wordings and their versions, have senior handlers sign off each decision and payout, and add checks on the explanation sent to the customer and on every clause the engine cites.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

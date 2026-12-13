@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>selectam.io&#x27;s home page answers with an empty 304 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Selectam: 30 synthetic parts with geometry, material, batch size and both an additive and a conventional quote, and a script that replays every estimator release against them and reports error by process, material and batch size, plus the parts where the AM-or-not recommendation would have changed.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Selectam</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Selectam</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Part cost estimate backtest · sample for Selectam</div>
+  <h1>A first-time visitor to <em>selectam.io</em> gets an empty response.</h1>
+  <p class="lede">Every request to <code>https://selectam.io/</code> I made on 13 Dec 2026 came back as a cached <code>304 Not Modified</code> with no body, even from a browser with nothing cached, so the home page doesn't load. Other pages return 200. Below it is the part cost estimate backtest my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the estimators</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A 304 got cached at the edge.</h2>
+  <div><p>A 304 only makes sense as an answer to a browser that already has the page. Plain requests to <code>https://selectam.io/</code> (with no <code>If-None-Match</code> header) got <code>HTTP/2 304</code>, <code>x-vercel-cache: HIT</code>, <code>cache-control: s-maxage=31536000</code> and a <code>date</code> of 8 Dec 2026, served from Vercel's Mumbai edge. In a fresh browser, navigating to selectam.io failed, and a <code>fetch</code> with <code>cache: 'no-store'</code> got 304 with an empty body. <code>/home</code>, <code>/about-us</code>, <code>/faq</code>, <code>/news</code> and the other sitemap pages I tried return 200. I could only test from India, so other edges may be serving the page normally.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL</th><th>Response</th><th>Result</th></tr><tr><td>https://selectam.io/</td><td>304, empty body, x-vercel-cache: HIT</td><td><span class="pill bad">304</span></td></tr><tr><td>https://www.selectam.io/</td><td>307 → https://selectam.io/</td><td><span class="pill warn">307</span></td></tr><tr><td>https://selectam.io/about-us (and 10 others)</td><td>page</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://selectam.io/ | head -1   <span class="c"># HTTP/2 304</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Purge the cache for /, then find why a 304 was stored.</h2>
+  <div><p>Purge the cached response for <code>/</code> in Vercel (or redeploy). Then check the route that serves the home page: something answered a conditional request with 304 and set a one-year <code>s-maxage</code> on it, so the edge stored the 304 itself. Making sure 304s are never sent with a shared-cache header should stop it coming back.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would this estimator have sent the part to the right process?</h2>
+  <div style="margin-bottom:16px"><p>Your mission statement talks about “cost-optimised, and supply chain-resilient digital manufacturing”, which depends on the AM-or-not call being right. This miniature has 30 invented parts, 10 each in PA12, aluminium and stainless 316L, in batches from 1 to 1,000. Each has an AM quote and a conventional quote, generated from a hidden cost model with noise; AM was cheaper for 17 of them. Estimator v1 prices AM on part volume alone, with no support material or post-processing: it underestimates metal AM by 41% on average and flips 10 parts to AM that should have stayed conventional, which would have cost €83,980 extra, €61,320 of it on two 1,000-part aluminium runs. Estimator v2 adds support and metal post-processing and cuts metal error to 8.3%, but a flat €35 finishing charge per polymer part raises polymer error to 113% and the headline AM error from 32.2% to 43.3%. It flips 6 parts: two 200-part PA12 batches (€10,550 of extra spend) and 3 near ties where the quotes are within 10%. Switch releases to compare the breakdowns.</p></div>
+  <div class="tool"><div class="tabs" id="sl-tabs"></div><div id="sl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The parts, the quotes and every rate are synthetic and are not market prices; geometry is reduced to volume, bounding box, overhang share and a single complexity score, and both quotes come from one hidden formula plus noise. A real backtest would use your past parts with their CAD-derived features and the actual supplier quotes or production costs, keep the quote date so prices are compared at the time, separate supplier and region effects, and track how each estimator release moves the recommendation on the parts that matter most by spend.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Selectam%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/selectam">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Selectam. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Selectam.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+ "domain": "heybooster.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.heybooster.ai/, title “heybooster - eCommerce Analysis Platform”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "241 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "19 of 19 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

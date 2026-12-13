@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A rooftop assessment test set for yields, lease terms and rejections · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Lorica: ten invented commercial roofs with dimensions, lease clauses and tariffs, the correct assessment and bankability flags computed for each, and a script that scores every release for wrong yields, misread lease terms and sites that should have been rejected.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Lorica</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Lorica</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Rooftop assessment test set · sample for Lorica</div>
+  <h1>A few misread roofs can move <em>the whole pool</em>.</h1>
+  <p class="lede">Ten invented roofs, each with dimensions, exclusions, orientation, shading, remaining roof life, lease clauses and a tariff. The correct usable area, specific yield, annual energy, lease term, break year, flags and decision are computed from the data, and each release is scored field by field and by what it does to the pooled portfolio.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the assessments</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on lorica.energy.</h2>
+  <p>Before building the tool, I looked at lorica.energy the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://lorica.energy/, title “Lorica | Capital-markets infrastructure for rooftop solar”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>5 URLs listed; the 5 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>4 of 4 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>1 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which sites would get into the pool that should not?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Large infrastructure investors use Lorica's software to deploy capital into places they couldn't reach before.” This miniature has 10 synthetic roofs and a written rule set (open the rules above the scorer). The correct assessment accepts 3 sites, flags 3 and rejects 4, leaving 6 sites and 1,893 MWh a year in the pool. Assessor v1 gets 6 of 10 fully right: it misses a landlord break option in clause 9.4, counts a renewal the landlord may refuse as part of a 15-year term and so accepts a site that should be rejected, ignores 456 m² of plant, HVAC and rooflights (3,744 m² instead of 3,288 m²), and treats an east-facing roof as south-facing (855 instead of 727 kWh/kWp). Its pool has 7 sites and 2,275 MWh a year, 20.2% above the correct figure. Assessor v2 gets 8 of 10: it fixes the lease and area errors, still overstates the east roof, and newly reads an expired 15-year membrane warranty as roof life, so a roof with 8 years left is flagged instead of rejected and its pool is 20.4% high. Edit any field, or paste your own release, and score it again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>How the correct assessment is computed</summary><div id="lo-rules" style="margin-top:10px"></div></details><div id="lo-pool" style="margin-bottom:16px"></div><div id="lo-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every building, lease clause, tariff, zone yield, orientation factor and rule threshold is invented, and yield is a single multiplication rather than a simulation with weather data, tilt, losses and degradation. A paid trial would use real roof surveys and lease documents with the clauses an analyst would cite, your own bankability rules, yield checked against a proper energy model, and a pool-level report showing how far each release moves the investor's numbers.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Lorica%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lorica">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Lorica. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Lorica.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

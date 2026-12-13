@@ -1,0 +1,24 @@
+{
+ "title": "Tumbleweed's imprint links to the EU ODR platform, which has closed",
+ "h1": "The ODR link in your imprint opens a <em>404</em>, because the platform is gone.",
+ "lede": "tumbleweed.com/imprint tells consumers they can complain through the EU's Online Dispute Resolution platform at <code>ec.europa.eu/odr</code>. That address returns 404: the EU shut the platform down on 20 July 2025. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A notice that is no longer required, pointing at a page that no longer exists.",
+  "body": "<p>On 13 Dec 2026 I read www.tumbleweed.com/imprint. The ODR paragraph links to <code>http://ec.europa.eu/odr</code>, which redirects to https and shows the Commission's “Page not found”. Regulation (EU) 2024/3228 repealed the ODR Regulation (EU) No 524/2013 with effect from 20 July 2025 and discontinued the platform, so businesses no longer have to show this link.</p>",
+  "heads": [
+   "Link on /imprint",
+   "Result"
+  ],
+  "rows": [
+   [
+    "http://ec.europa.eu/odr",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sL -o /dev/null -w '%{http_code}\\n' http://ec.europa.eu/odr   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Remove the ODR paragraph.",
+  "body": "<p>Delete the ODR notice and link from the imprint (and from your terms, if it appears there too). If you want to keep a line on consumer dispute resolution, your lawyer can confirm what your country's rules now ask for; none of them can require a link to a platform that no longer exists.</p>"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "title": "A reconciliation test set for missed discrepancies and false flags",
+ "description": "A job sample for Phacet: synthetic supplier invoices, purchase orders, delivery notes, dated contract prices and PSP payout batches with seeded discrepancies, the correct match and discrepancy for each line, and a script that checks every agent release for discrepancies missed and false flags.",
+ "kicker": "Reconciliation agent test set · sample for Phacet",
+ "h1": "Every line checked means <em>no discrepancy missed and no false flag</em>.",
+ "lede": "Eleven lines to reconcile at a November close: six supplier invoices against orders, delivery notes and contract prices with effective dates, and five bank deposits against PSP payout batches. A matcher works out the right status, amount and counterpart for each line, and each agent release is scored against it.",
+ "button": "Score the agent",
+ "h2": "Which of these would end up as a close adjustment?",
+ "intro": "<p>Your site says the agents “check every line and flag discrepancies”. This miniature tests both halves of that: discrepancies the agent must find, and clean lines it must leave alone. The documents are invented (open them below). Six of the 11 lines hold a seeded discrepancy: an invoice at the box price that ended on 30 September, a freight run with no delivery note, 200 kg billed against 180 kg received, the same invoice resent as ‘INV9001’, a PSP fee of 2.9% against the contracted 1.4%, and a €145.00 chargeback netted from a payout but never booked. Five are clean, including an invoice dated before the new price took effect, a payout that lands two days after the close (a timing item), and an unreferenced deposit that belongs to B-81, not to B-80, which has the same gross. Agent v1 gets 6 of 11 right: it misses the price drift and the duplicate (€5,760.00), raises 2 false flags and ties the deposit to B-80. Agent v2 gets 9 of 11: it fixes four, still picks B-80, and newly misses the fee overcharge because it reads the fee from the PSP report rather than the contract. Edit any line, or paste your own, and score again.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The documents: contract prices, orders, delivery notes, PSP batches</summary><div id=\"ph-docs\" style=\"margin-top:10px\"></div></details><div class=\"card\" style=\"margin-bottom:14px\"><div class=\"label\">Missed discrepancies and false flags, built-in releases</div><div id=\"ph-sum\" class=\"tablewrap\" style=\"border:0\"></div></div><div id=\"ph-scorer\"></div>",
+ "limits": "The documents are a handful of structured records, not PDFs or real PSP settlement files, so the reading step is assumed and only the matching logic is tested; the fee and timing rules are simplified to one contract rate and one close date. A paid trial would build a few hundred lines from anonymised real invoices, delivery notes, contracts and payout files across several suppliers and PSPs, have an accountant confirm each expected match, and add partial matches, credit notes, currency conversion and multi-invoice payments.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

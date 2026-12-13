@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A shoe manufacturability check set: toe room, sole walls, flex · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Luphra: five invented shoe designs on three invented lasts, checked at thirteen sizes for toe cap clearance, sole wall thickness and flex groove position, with a script that scores every release for designs passed that a factory would reject.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Luphra</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Luphra</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Manufacturability check set · sample for Luphra</div>
+  <h1>A design that passes at the sample size can <em>fail at the size run</em>.</h1>
+  <p class="lede">Five invented designs, each paired with a last, an upper, a sole material and a size run. The expected pass or fail for toe cap clearance, sole wall and flex groove is computed from the graded geometry at each size, and any release's measurements and verdicts are scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the checkers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on luphra.com.</h2>
+  <p>Before building the tool, I looked at luphra.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.luphra.com/, title “Luphra | Footwear design for manufacturing”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>10 URLs listed; the 10 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>4 of 4 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which designs would a checker pass that a factory would send back?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the aim is to take a shoe “from a sketch to a sample, with its fit, materials, and construction in view.” This miniature has 13 cases: 5 synthetic designs at 2 or 3 sizes each, on invented lasts graded in Paris points, with invented factory limits (open the rules above the scorer). 8 cases pass and 5 fail: a TPU sole wall of 1.6 mm at both sizes of one design, a flex groove placed at a fixed distance from the heel that drifts 9.1 mm and 22.7 mm off the ball line at EU 44 and 47, and a toe cap that does not grade with size and leaves 0.4 mm at EU 45. Checker v1 measures everything at the base size and uses one 1.5 mm wall limit for all materials, so it passes all 5 failing cases. Checker v2 grades correctly and uses the material table: it still passes the boot at EU 44 because its flex tolerance is 10 mm instead of 6 mm, and it newly rejects both sizes of a court shoe that fits, because it takes the upper thickness of another material (1.1 mm clearance instead of 1.7 mm). Edit the JSON, or paste your own release, and score it again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>How the expected results are computed</summary><div id="lu-rules" style="margin-top:10px"></div></details><div id="lu-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The lasts, designs, materials and every limit are invented, and each check is a single measurement along one line rather than a 3D fit against the last. A paid trial would use your real lasts and grading rules, the limits your partner factories actually apply, cases taken from samples that came back from the factory, and checks for the full size run rather than two or three sizes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Luphra%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/luphra">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Luphra. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Luphra.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

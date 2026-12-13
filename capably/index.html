@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>On Capably&#x27;s retail page, four benefit cards link to “https://o” · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Capably: six synthetic competitor audit, pricing and market research tasks with a dated source pack, the facts and companies each report must contain, and a checker that flags unsourced claims, stale figures and missing items per task type.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.cp-good{background:var(--good-soft);color:var(--good);padding:0 2px;border-radius:3px}.cp-warn{background:var(--warn-soft);color:var(--warn);padding:0 2px;border-radius:3px}.cp-bad{background:var(--bad-soft);color:var(--bad);padding:0 2px;border-radius:3px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Capably</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Capably</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Report task test set · sample for Capably</div>
+  <h1>The four benefit cards on your <em>retail</em> page open a link to nowhere.</h1>
+  <p class="lede">On capably.ai/industries/retail, the block of four cards (“Speed up operations” to “Enhance customer experience”) is a single link whose address is <code>https://o</code>, so a click opens a new tab that can't load. Below it is the report task test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the reports</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>A link address that was never finished.</h2>
+  <div><p>On 13 Dec 2026 I checked every page in your sitemap for this link; it appears once, on <code>/industries/retail</code>. The whole card block (960 px wide, the four cards “Speed up operations”, “Deliver consistency”, “Scale without extra headcount” and “Enhance customer experience”) is wrapped in <code>&lt;a href="https://o" target="_blank"&gt;</code>. Clicking anywhere on the cards opens a new tab for the host <code>o</code>, which doesn't exist (NXDOMAIN).</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>/industries/retail (4 cards)</td><td>https://o</td><td><span class="pill bad">no such host</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://www.capably.ai/industries/retail | grep -o 'href="https://o"'   <span class="c"># 1 match</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Finish the address or remove the link.</h2>
+  <div><p>In Framer, select the Cards component on the retail page and either set the link it was meant to have (a demo or contact page, say) or clear it, so the cards are plain content.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which reports would you have to fix before the client sees them?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the stack is built for “consistently stronger results”. For delegated research, that comes down to sources, dates and coverage. In this miniature every company, source and number is invented, the as-of date is 2026-11-30, and price snapshots older than 90 days count as stale. Release v1 has 3 of 6 reports clean: it quotes a superseded $10 price from a review blog, leaves out Murvane entirely in a CRM audit, and writes a 20% growth figure the cited analyst note does not contain (it says 14%). Release v2 has 4 of 6 clean: it fixes all three, but the pricing comparison now uses an €8 price from an old press kit and drops the free tier, and the CRM market note uses a replaced customer count (3,100 instead of 4,200) and calls a company ‘the market leader’ with nothing behind it. Results are shown by task type. Edit any report, or paste your own, and check again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The source pack (16 invented sources)</summary><div class="tablewrap" id="cp-src" style="margin-top:8px"></div></details><div class="row" style="justify-content:space-between"><div class="tabs" id="cp-tabs"></div><button class="btn small ghost" id="cp-dl">Download test set (JSON)</button></div><div id="cp-stats"></div><p class="note small" style="margin:12px 0 4px">Green: a current figure from the cited source. Amber: stale. Red: unsourced figure or claim.</p><div id="cp-tasks"></div><details style="margin-top:14px"><summary>Reports being checked (task id to report text; edit them or paste your own)</summary><textarea id="cp-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="cp-go">Check these reports</button><span class="note" id="cp-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The tasks, companies, sources and figures are invented, the reports are a few sentences each, and the checker matches figures by value and ranking claims by a short word list, so it cannot judge a paraphrased claim. A paid trial would use your real task types and report formats, keep a dated fact store per client request, add a model-based check for claims without numbers, and score every release per task type so a gain on audits cannot hide a loss on pricing work.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Capably%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/capably">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Capably. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Capably.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

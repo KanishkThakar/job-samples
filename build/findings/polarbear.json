@@ -1,0 +1,36 @@
+{
+ "title": "Two cross-references in Polarbear's privacy policy go nowhere",
+ "h1": "Two links inside your privacy policy point to <em>sections without anchors</em>.",
+ "lede": "On trypolarbear.com/privacy, “retention and deletion terms” and “Overseas disclosures and service providers” link to <code>#retention-and-deletion</code> and <code>#overseas-disclosures-and-service-providers</code>, but no element on the page has those ids, so clicking them does nothing. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The headings exist; their ids don't.",
+  "body": "<p>On 13 Dec 2026 I clicked both links on www.trypolarbear.com/privacy. The address bar gains the fragment, but the page doesn't move, because no element has <code>id=\"retention-and-deletion\"</code> or <code>id=\"overseas-disclosures-and-service-providers\"</code>. The sections are there, as <code>&lt;h2&gt;</code> headings “Retention and deletion” and “Overseas disclosures and service providers”, without ids.</p>",
+  "heads": [
+   "Link text",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“retention and deletion terms”",
+    "#retention-and-deletion",
+    "<span class=\"pill bad\">no target</span>"
+   ],
+   [
+    "“Overseas disclosures and service providers”",
+    "#overseas-disclosures-and-service-providers",
+    "<span class=\"pill bad\">no target</span>"
+   ],
+   [
+    "&lt;h2&gt; “Retention and deletion”",
+    "no id",
+    "<span class=\"pill warn\">missing id</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.trypolarbear.com/privacy | grep -c 'id=\"retention-and-deletion\"'   <span class=\"c\"># 0</span></pre>"
+ },
+ "fix": {
+  "h2": "Add two ids.",
+  "body": "<p>Give the two <code>&lt;h2&gt;</code> headings <code>id=\"retention-and-deletion\"</code> and <code>id=\"overseas-disclosures-and-service-providers\"</code>, or generate heading ids automatically so future cross-references keep working.</p>"
+ }
+}

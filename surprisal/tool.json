@@ -1,0 +1,14 @@
+{
+ "title": "A planted pattern benchmark for a discovery search loop",
+ "description": "A job sample for Surprisal: eight synthetic datasets with planted fraud rings, segment shifts and a drifting baseline, plus clean controls, and a script that runs each release of a discovery loop and scores patterns found, days to detection and false discoveries.",
+ "kicker": "Planted pattern benchmark · sample for Surprisal",
+ "h1": "A discovery is only useful if <em>it is really there</em>.",
+ "lede": "Eight datasets of 24 slices over 120 days. Five hide a known pattern planted on a known day; three are clean controls, one with a holiday dip that is on the calendar. Two releases of a search loop run on them in your browser, and every alarm is checked against what was planted.",
+ "button": "Run the benchmark",
+ "h2": "Does the new search loop find more, or just shout more?",
+ "intro": "<p>Your site says the data can hold “a new fraud ring, a shift in how customers behave”. This miniature plants exactly those, so a release can be scored against the truth. Two fraud rings lift three slices by 12 to 14% at once, two segment shifts move one slice by 18% up or 25% down, and a drifting baseline creeps every slice up by 0.4% a day. A discovery counts as true only if it comes on or after the planted day, on a planted slice, in the planted direction. Loop v1 tests each slice for one-day spikes: at its default threshold it finds 3 of 5 patterns, with a median of 0 days, but raises 48 false discoveries, 12 of them on the holiday alone. Loop v2 runs a CUSUM per slice, skips calendar days and groups alarms across slices: it finds all 5 with 4 false discoveries, but it is slower, a median of 7 days and 29 days for the drift. Move the threshold to see the trade-off, and click a dataset to see its alarms.</p>",
+ "html": "<div class=\"row\" style=\"justify-content:space-between;gap:14px\"><div class=\"tabs\" id=\"sp-tabs\" style=\"margin-bottom:0\"></div><label class=\"small\" style=\"min-width:220px\">Alarm threshold <b id=\"sp-thv\"></b><input id=\"sp-th\" type=\"range\" style=\"width:100%\"></label></div><div id=\"sp-out\" style=\"margin-top:12px\"></div>",
+ "limits": "The datasets are daily counts with Gaussian noise and no weekly or yearly seasonality, the fraud ring is only a joint lift in counts rather than a graph of shared devices and merchants, and both search loops are simple detectors written for this page. A paid trial would plant patterns into copies of real transaction and behaviour data so the noise is realistic, vary the size and timing of each pattern across many seeds, and report detection curves and false discovery rates with confidence intervals for every release of your search loop.",
+ "assets": [],
+ "css": ""
+}

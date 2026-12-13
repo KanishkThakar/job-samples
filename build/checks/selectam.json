@@ -1,0 +1,12 @@
+{
+ "domain": "selectam.io",
+ "rows": [
+  [
+   "Sitemap",
+   "60 URLs listed; none of the 15 I requested returned 404"
+  ]
+ ],
+ "suggestions": [
+  "a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines."
+ ]
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Two cross-references in Polarbear&#x27;s privacy policy go nowhere · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Polarbear: twelve short synthetic VCE, HSC and QCE essay responses across English, History, Biology and Legal Studies, each with a teacher&#x27;s mark, agreed band and key feedback points, and a checker for marks outside the band, feedback that contradicts the teacher and drift by subject.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Polarbear</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Polarbear</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Essay marking test set · sample for Polarbear</div>
+  <h1>Two links inside your privacy policy point to <em>sections without anchors</em>.</h1>
+  <p class="lede">On trypolarbear.com/privacy, “retention and deletion terms” and “Overseas disclosures and service providers” link to <code>#retention-and-deletion</code> and <code>#overseas-disclosures-and-service-providers</code>, but no element on the page has those ids, so clicking them does nothing. Below it is the essay marking test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the markers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The headings exist; their ids don't.</h2>
+  <div><p>On 13 Dec 2026 I clicked both links on www.trypolarbear.com/privacy. The address bar gains the fragment, but the page doesn't move, because no element has <code>id="retention-and-deletion"</code> or <code>id="overseas-disclosures-and-service-providers"</code>. The sections are there, as <code>&lt;h2&gt;</code> headings “Retention and deletion” and “Overseas disclosures and service providers”, without ids.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link text</th><th>Target</th><th>Result</th></tr><tr><td>“retention and deletion terms”</td><td>#retention-and-deletion</td><td><span class="pill bad">no target</span></td></tr><tr><td>“Overseas disclosures and service providers”</td><td>#overseas-disclosures-and-service-providers</td><td><span class="pill bad">no target</span></td></tr><tr><td>&lt;h2&gt; “Retention and deletion”</td><td>no id</td><td><span class="pill warn">missing id</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://www.trypolarbear.com/privacy | grep -c 'id="retention-and-deletion"'   <span class="c"># 0</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add two ids.</h2>
+  <div><p>Give the two <code>&lt;h2&gt;</code> headings <code>id="retention-and-deletion"</code> and <code>id="overseas-disclosures-and-service-providers"</code>, or generate heading ids automatically so future cross-references keep working.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does a marking release drift from the teacher?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “an AI study app for essay marking, exam cram and tutoring”. This miniature is a test set for the marking part. The essays, the novels, play and poem they discuss, and the 10-point rubric are invented; the rubric is not an official scheme for any certificate. Marker v1 marks 8 of 12 essays cleanly: it is 2 marks above the band on three English essays and one Biology answer, praises the analysis in an essay whose teacher said the quotations are listed and not analysed, and never tells the vaccine answer that its science is wrong, so English drifts +1.40 and HSC +1.33 on average. Marker v2 marks 9 of 12 cleanly: English is back on the teacher's marks, but Biology now drifts −1.33, two Biology answers fall below the band, it criticises the structure of an answer the teacher praised for structure, and it misses the accuracy point on the Cold War answer. Edit any mark or feedback, or paste your own, and check again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The rubric in this miniature</summary><div id="pb-rubric" style="margin-top:8px"></div></details><div class="row" style="justify-content:space-between"><div class="tabs" id="pb-tabs"></div><button class="btn small ghost" id="pb-dl">Download test set (JSON)</button></div><div id="pb-stats"></div><div id="pb-essays" style="margin-top:14px"></div><details style="margin-top:14px"><summary>Marks and feedback being checked (edit them or paste your own)</summary><textarea id="pb-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="pb-go">Check these marks</button><span class="note" id="pb-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The essays are a few sentences each, the marks and key points are one person's labels on an invented 10-point rubric, and the checker reads feedback by criterion tag rather than judging its wording. A paid trial would use full-length responses marked against the real criteria for each subject by more than one experienced teacher, record where markers disagree, and score every marking release for band accuracy, feedback that contradicts the criteria and drift by subject, certificate and essay length.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Polarbear%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/polarbear">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Polarbear. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Polarbear.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

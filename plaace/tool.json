@@ -1,0 +1,14 @@
+{
+ "title": "A location score backtest replaying model releases on past openings",
+ "description": "A job sample for Plaace: 32 synthetic store openings with the area data available on each opening date, and a script that replays every location model release against them and reports how often its top-ranked areas were stores that did well.",
+ "kicker": "Location score backtest · sample for Plaace",
+ "h1": "A location model is only as good as <em>the stores it would have picked</em>.",
+ "lede": "Thirty-two past openings, each with the footfall, competitor, spend and rent data that existed on the day it opened, and how the store did in its first year. Every model release ranks the same openings, and the script shows how many of its top picks hit plan and why the misses were missed.",
+ "button": "Replay the releases",
+ "h2": "Would this release have sent you to the right areas?",
+ "intro": "<p>Your site talks about uncovering “the most promising areas for your business growth”. This miniature checks that claim the way a backtest would. The 32 openings (2022 to 2024) are invented; 15 of them reached plan in year one, so picking at random gets 47%. Two traps are seeded: the footfall feed counts 8 shopping-centre stores twice, and 7 stores had a competitor open in the 90 days before them that only the fresher feed knows about. Release v1 uses raw footfall: 5 of its top 8 hit plan, and all 3 misses are shopping-centre stores. Release v2 halves centre footfall: 7 of 8, with one miss, S-923, where two competitors had just opened. Release v3 adds the 90-day feed but drops local spend and leans on cheap rent: still 7 of 8, but the rank correlation with revenue falls from 0.77 to 0.67 and a store that did well drops into its bottom 8. Use ‘Set my own weights’ to try your own mix; the default reaches 8 of 8.</p>",
+ "html": "<div class=\"tabs\" id=\"pl-tabs\"></div><div id=\"pl-own\" class=\"card\" style=\"margin-bottom:12px;display:none\"></div><div id=\"pl-out\"></div>",
+ "limits": "The openings, areas and outcomes are generated from a fixed seed with a simple revenue formula, so the traps are cleaner than in real data and a linear score over four features is enough to model them. A real backtest would rebuild each area snapshot from your data as it stood on the opening date, cover hundreds of openings across chains and countries, control for store format and opening season, and report confidence intervals so that one lucky release is not mistaken for a better model.",
+ "assets": [],
+ "css": ""
+}

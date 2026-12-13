@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A tagging test set for root causes, signals and policy breaches · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SentiSum: twelve synthetic calls, chats and emails with labelled root causes, vulnerability signals and policy breaches, and a checker that scores a tagger release in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ss-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.ss-stats .stat{font-size:28px}@media (max-width:760px){.ss-stats{grid-template-columns:1fr 1fr}}.ss-convo{margin-top:8px;display:flex;flex-direction:column;gap:6px}.ss-turn{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;max-width:88%}.ss-turn.a{align-self:flex-end;background:#f6f8ff}.ss-turn.c{align-self:flex-start;background:#fcfcfa}.ss-turn.ev{outline:2px solid var(--warn);outline-offset:1px}.ss-turn .mono{color:var(--muted);font-size:11.5px}.ss-turn mark.ok{background:var(--good-soft);color:var(--good)}.ss-turn mark.no{background:var(--bad-soft);color:var(--bad)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SentiSum</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SentiSum</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Conversation tagging test set · sample for SentiSum</div>
+  <h1>A policy match should come with <em>the words that prove it</em>.</h1>
+  <p class="lede">Twelve synthetic conversations from banking, insurance and retail, each labelled with its root cause, any vulnerability signal and the policies it breaks. Score a tagger release and see every wrong cause, missed signal and policy match whose quote is not in the conversation.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sentisum.com.</h2>
+  <p>Before building the tool, I looked at sentisum.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.sentisum.com/, title “AI for Financial Services | SentiSum”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>360 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>34 of 35 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>39 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would this release send the fix to the right team?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “SentiSum reads every customer conversation against your own policies and procedures.” This miniature tests a tagger against an example policy book of seven rules. It has twelve synthetic conversations, four each from banking, insurance and retail, as calls, chats and emails. Each one is labelled with a root cause from a list of 13, any of four vulnerability signals, the policies it breaks and the turns that show each breach. A policy match counts as supported only if its quote appears word for word in one of those turns. Tagger v1 gets 4 of 12 right: it takes the fee for the cause of a bounced rent payment, misses three implied signals (an older customer who cannot update the app, a deaf customer, a funeral mentioned in passing) and paraphrases one quote. Tagger v2 gets 9 right with no wrong causes or missed signals, but it newly backs one match with a quote that is not in the call, quotes the customer's request instead of the agent's reply on another, and still misses an order read out before the caller was verified. Edit the JSON or paste your own release to score it.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Policy book, tag lists and release format</summary><div id="ss-book" style="margin-top:10px"></div></details><details style="margin-bottom:12px"><summary>Read the 12 labelled conversations</summary><div id="ss-cases" style="margin-top:10px"></div></details><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="tabs" id="ss-tabs" style="margin-bottom:0"></div><div class="row small"><button class="btn small ghost" id="ss-dl-set">Download test set (JSON)</button><button class="btn small ghost" id="ss-dl-csv">Download report (CSV)</button></div></div><div class="label" style="margin-top:10px">Release output being scored (edit it, or paste your own JSON keyed by case id)</div><textarea id="ss-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="ss-go">Score this release</button><span class="note" id="ss-msg"></span></div><div id="ss-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The conversations, policy book and tag lists are invented and short, each conversation has exactly one root cause, and the quote check is exact text matching inside labelled turns. A real version would use a client's own taxonomy and policies, hundreds of conversations per industry including call transcripts with speech-to-text errors, contacts with more than one cause, and a second reviewer on every label, and it would run on every release before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SentiSum%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sentisum">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SentiSum. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SentiSum.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

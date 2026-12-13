@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A reconciliation test set for missed discrepancies and false flags · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Phacet: synthetic supplier invoices, purchase orders, delivery notes, dated contract prices and PSP payout batches with seeded discrepancies, the correct match and discrepancy for each line, and a script that checks every agent release for discrepancies missed and false flags.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Phacet</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Phacet</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Reconciliation agent test set · sample for Phacet</div>
+  <h1>Every line checked means <em>no discrepancy missed and no false flag</em>.</h1>
+  <p class="lede">Eleven lines to reconcile at a November close: six supplier invoices against orders, delivery notes and contract prices with effective dates, and five bank deposits against PSP payout batches. A matcher works out the right status, amount and counterpart for each line, and each agent release is scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on phacetlabs.com.</h2>
+  <p>Before building the tool, I looked at phacetlabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.phacetlabs.com/, title “Phacet | AI agents finance and procurement teams can trust”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1356 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these would end up as a close adjustment?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the agents “check every line and flag discrepancies”. This miniature tests both halves of that: discrepancies the agent must find, and clean lines it must leave alone. The documents are invented (open them below). Six of the 11 lines hold a seeded discrepancy: an invoice at the box price that ended on 30 September, a freight run with no delivery note, 200 kg billed against 180 kg received, the same invoice resent as ‘INV9001’, a PSP fee of 2.9% against the contracted 1.4%, and a €145.00 chargeback netted from a payout but never booked. Five are clean, including an invoice dated before the new price took effect, a payout that lands two days after the close (a timing item), and an unreferenced deposit that belongs to B-81, not to B-80, which has the same gross. Agent v1 gets 6 of 11 right: it misses the price drift and the duplicate (€5,760.00), raises 2 false flags and ties the deposit to B-80. Agent v2 gets 9 of 11: it fixes four, still picks B-80, and newly misses the fee overcharge because it reads the fee from the PSP report rather than the contract. Edit any line, or paste your own, and score again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The documents: contract prices, orders, delivery notes, PSP batches</summary><div id="ph-docs" style="margin-top:10px"></div></details><div class="card" style="margin-bottom:14px"><div class="label">Missed discrepancies and false flags, built-in releases</div><div id="ph-sum" class="tablewrap" style="border:0"></div></div><div id="ph-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The documents are a handful of structured records, not PDFs or real PSP settlement files, so the reading step is assumed and only the matching logic is tested; the fee and timing rules are simplified to one contract rate and one close date. A paid trial would build a few hundred lines from anonymised real invoices, delivery notes, contracts and payout files across several suppliers and PSPs, have an accountant confirm each expected match, and add partial matches, credit notes, currency conversion and multi-invoice payments.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Phacet%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/phacet">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Phacet. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Phacet.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

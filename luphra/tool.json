@@ -1,0 +1,16 @@
+{
+ "title": "A shoe manufacturability check set: toe room, sole walls, flex",
+ "description": "A job sample for Luphra: five invented shoe designs on three invented lasts, checked at thirteen sizes for toe cap clearance, sole wall thickness and flex groove position, with a script that scores every release for designs passed that a factory would reject.",
+ "kicker": "Manufacturability check set · sample for Luphra",
+ "h1": "A design that passes at the sample size can <em>fail at the size run</em>.",
+ "lede": "Five invented designs, each paired with a last, an upper, a sole material and a size run. The expected pass or fail for toe cap clearance, sole wall and flex groove is computed from the graded geometry at each size, and any release's measurements and verdicts are scored against it.",
+ "button": "Score the checkers",
+ "h2": "Which designs would a checker pass that a factory would send back?",
+ "intro": "<p>Your site says the aim is to take a shoe “from a sketch to a sample, with its fit, materials, and construction in view.” This miniature has 13 cases: 5 synthetic designs at 2 or 3 sizes each, on invented lasts graded in Paris points, with invented factory limits (open the rules above the scorer). 8 cases pass and 5 fail: a TPU sole wall of 1.6 mm at both sizes of one design, a flex groove placed at a fixed distance from the heel that drifts 9.1 mm and 22.7 mm off the ball line at EU 44 and 47, and a toe cap that does not grade with size and leaves 0.4 mm at EU 45. Checker v1 measures everything at the base size and uses one 1.5 mm wall limit for all materials, so it passes all 5 failing cases. Checker v2 grades correctly and uses the material table: it still passes the boot at EU 44 because its flex tolerance is 10 mm instead of 6 mm, and it newly rejects both sizes of a court shoe that fits, because it takes the upper thickness of another material (1.1 mm clearance instead of 1.7 mm). Edit the JSON, or paste your own release, and score it again.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>How the expected results are computed</summary><div id=\"lu-rules\" style=\"margin-top:10px\"></div></details><div id=\"lu-scorer\"></div>",
+ "limits": "The lasts, designs, materials and every limit are invented, and each check is a single measurement along one line rather than a 3D fit against the last. A paid trial would use your real lasts and grading rules, the limits your partner factories actually apply, cases taken from samples that came back from the factory, and checks for the full size run rather than two or three sizes.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

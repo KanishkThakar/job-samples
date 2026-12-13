@@ -1,0 +1,14 @@
+{
+ "title": "A rooftop assessment test set for yields, lease terms and rejections",
+ "description": "A job sample for Lorica: ten invented commercial roofs with dimensions, lease clauses and tariffs, the correct assessment and bankability flags computed for each, and a script that scores every release for wrong yields, misread lease terms and sites that should have been rejected.",
+ "kicker": "Rooftop assessment test set · sample for Lorica",
+ "h1": "A few misread roofs can move <em>the whole pool</em>.",
+ "lede": "Ten invented roofs, each with dimensions, exclusions, orientation, shading, remaining roof life, lease clauses and a tariff. The correct usable area, specific yield, annual energy, lease term, break year, flags and decision are computed from the data, and each release is scored field by field and by what it does to the pooled portfolio.",
+ "button": "Score the assessments",
+ "h2": "Which sites would get into the pool that should not?",
+ "intro": "<p>Your site says “Large infrastructure investors use Lorica's software to deploy capital into places they couldn't reach before.” This miniature has 10 synthetic roofs and a written rule set (open the rules above the scorer). The correct assessment accepts 3 sites, flags 3 and rejects 4, leaving 6 sites and 1,893 MWh a year in the pool. Assessor v1 gets 6 of 10 fully right: it misses a landlord break option in clause 9.4, counts a renewal the landlord may refuse as part of a 15-year term and so accepts a site that should be rejected, ignores 456 m² of plant, HVAC and rooflights (3,744 m² instead of 3,288 m²), and treats an east-facing roof as south-facing (855 instead of 727 kWh/kWp). Its pool has 7 sites and 2,275 MWh a year, 20.2% above the correct figure. Assessor v2 gets 8 of 10: it fixes the lease and area errors, still overstates the east roof, and newly reads an expired 15-year membrane warranty as roof life, so a roof with 8 years left is flagged instead of rejected and its pool is 20.4% high. Edit any field, or paste your own release, and score it again.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>How the correct assessment is computed</summary><div id=\"lo-rules\" style=\"margin-top:10px\"></div></details><div id=\"lo-pool\" style=\"margin-bottom:16px\"></div><div id=\"lo-scorer\"></div>",
+ "limits": "Every building, lease clause, tariff, zone yield, orientation factor and rule threshold is invented, and yield is a single multiplication rather than a simulation with weather data, tilt, losses and degradation. A paid trial would use real roof surveys and lease documents with the clauses an analyst would cite, your own bankability rules, yield checked against a proper energy model, and a pool-level report showing how far each release moves the investor's numbers.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

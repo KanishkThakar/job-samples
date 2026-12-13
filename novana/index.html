@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An evidence mapping test set for school accreditation standards · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Novana: twelve real-style school documents, the standards each should map to under two invented frameworks, and a script that checks every release for wrong mappings, missed standards and gaps reported as covered.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Novana</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Novana</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Evidence mapping test set · sample for Novana</div>
+  <h1>A gap reported as covered is <em>worse than no report</em>.</h1>
+  <p class="lede">Twelve invented school documents (lesson plans, policies, meeting notes, a learning log) with the standards each one should map to under two frameworks. A script scores any release's mappings document by document and checks its coverage report against an evidence rule that ignores drafts and policies past their review date.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the mappings</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on novana.io.</h2>
+  <p>Before building the tool, I looked at novana.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.novana.io/, title “Novana | Clarity that drives school improvement”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>28 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>35 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which standards would a school think are covered when they are not?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Novana works “across every framework and the whole school.” This miniature has 12 synthetic documents mapped to 13 standards in two invented frameworks, 26 expected mappings in all. Under the evidence rule (approved, and for policies not past the review date) 10 standards are covered and 3 are true gaps: student wellbeing has only a draft policy, family engagement only a policy that passed its review date in 2024, and inclusion has no evidence at all, only staff meeting notes saying ‘the inclusion review is postponed to next term’. Mapper v1 finds 24 of the 26 mappings, adds 3 wrong ones (two of them read equipment safety and a noted report as safeguarding) and reports all 3 gaps as covered, because it maps by keyword and ignores document status. Mapper v2 applies the evidence rule and also finds 24, with 2 wrong mappings, but still reports inclusion as covered (it reads reading groups as learning support) and newly reports staff growth as a gap after dropping it from both documents that support it. Edit the JSON, or paste your own release, and score it again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The 12 documents, the evidence rule and the two frameworks</summary><div id="nv-docs" style="margin-top:10px"></div></details><div class="tabs" id="nv-tabs"></div><div class="label">Release output being scored: mappings per document and the coverage it reports</div><textarea id="nv-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="nv-go">Score this release</button></div><div id="nv-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The documents are short invented summaries, the two frameworks are made up with 13 standards between them, and each document's expected mappings are one person's judgement for a sample. A paid trial would use anonymised real documents in the formats schools actually store, the frameworks you support with their crosswalks, labels agreed by more than one accreditation reviewer, and partial credit for evidence that supports a standard only in part.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Novana%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/novana">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Novana. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Novana.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

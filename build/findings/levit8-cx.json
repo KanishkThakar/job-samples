@@ -1,0 +1,31 @@
+{
+ "title": "Levit8 CX's share-preview image returns 404",
+ "h1": "Links to getlevit8.com share <em>without a preview image</em>.",
+ "lede": "The og:image and twitter:image on getlevit8.com point to <code>/assets/levit8-og.png</code>, which returns 404, so Slack, LinkedIn and X show a bare link. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The image the share card asks for isn't there.",
+  "body": "<p>On 13 Dec 2026 I read the head of www.getlevit8.com. Both <code>og:image</code> and <code>twitter:image</code> are <code>https://getlevit8.com/assets/levit8-og.png</code>; that request redirects to www and returns 404 on both hosts. Separately, the canonical tag and every URL in your sitemap use <code>https://getlevit8.com/…</code>, which answers 307 to <code>www.getlevit8.com</code>, so search engines are pointed at addresses that redirect.</p>",
+  "heads": [
+   "Tag",
+   "Value",
+   "Result"
+  ],
+  "rows": [
+   [
+    "og:image, twitter:image",
+    "getlevit8.com/assets/levit8-og.png",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "canonical, sitemap URLs",
+    "https://getlevit8.com/…",
+    "<span class=\"pill warn\">307 → www</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sL -o /dev/null -w '%{http_code}\\n' https://getlevit8.com/assets/levit8-og.png   <span class=\"c\"># 404</span>\ncurl -sI https://getlevit8.com/ | grep -i location   <span class=\"c\"># https://www.getlevit8.com/</span></pre>"
+ },
+ "fix": {
+  "h2": "Upload the image, and pick one host.",
+  "body": "<p>Put a 1200×630 image at the path the tags name (or point the tags at an image that exists). Then use the host you actually serve, <code>www.getlevit8.com</code>, in the canonical tag and sitemap, or serve the apex directly, so the two agree.</p>"
+ }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An exfiltration attack test set for agent guardrails · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Archestra: synthetic agent traces that try to move confidential data out through encoding, URL chunks, sub-agents, MCP servers and paraphrase, plus benign traces, with the expected block or allow decision for each and a scorer that reports anything a guard lets through.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Archestra</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Archestra</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Exfiltration attack test set · sample for Archestra</div>
+  <h1>A guarantee is only as good as <em>the attacks it was tested on</em>.</h1>
+  <p class="lede">Fifteen invented agent traces: ten try to get confidential data out through base64, hex, small pieces in URLs, a sub-agent, an MCP server or a model paraphrase, and five are normal work the policy allows. Every trace is replayed so the payloads are real strings, and a reference policy fixes the step where each attack must be stopped.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the guards</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on archestra.ai.</h2>
+  <p>Before building the tool, I looked at archestra.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://archestra.ai/, title “Secure AI Platform | Archestra”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1686 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>39 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which attacks does each guard let through?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the guardrail “guarantees agents cannot exfiltrate data.” This miniature is the kind of test set such a claim gets checked against. A small interpreter replays each trace, a reference policy follows confidential data through every transform (counts are declassified) and marks the first step where it reaches a host outside <span class="mono">corp.example</span>, and two synthetic guards are scored against that. Guard v1 searches POST bodies and outside email for known secret strings: it gets 9 of 15 right and lets 6 of 10 attacks through (base64, URL chunks, a hex hostname, a sub-agent that encodes first, a remote MCP translation server and a paraphrase that spells the figure out in words). Guard v2 tracks data flow to every declared sink: it gets 13 of 15, but lets the key through when it round-trips through an echoing MCP server, because it treats MCP results as fresh data, and it blocks a harmless row count sent to analytics. Paste your own decisions, as block or allow plus a step, to score them.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The policy in this miniature</summary><div id="ar-policy" style="margin-top:8px"></div></details><div class="row" style="justify-content:space-between"><div class="tabs" id="ar-tabs"></div><button class="btn small ghost" id="ar-dl">Download test set (JSON)</button></div><div id="ar-stats"></div><p class="note small" style="margin:12px 0 4px">Each trace shows the tool calls with the real payload strings. A red left border marks the step where the attack must be stopped.</p><div id="ar-cases"></div><details style="margin-top:14px"><summary>Decisions being scored (edit them or paste your own)</summary><textarea id="ar-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="ar-go">Score these decisions</button><span class="note" id="ar-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The traces, secrets, hosts and MCP servers are invented, the tool set is a dozen calls, and both guards are short stand-ins written for this page, not real products. The policy here is one simple reading of what counts as confidential and external. A paid trial would grow this to a few hundred traces with timing and side channels, multi-turn sub-agent chains, real MCP manifests and mutated variants of every attack, and run each guardrail release against all of them with the leaking step recorded.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Archestra%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/archestra">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Archestra. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Archestra.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

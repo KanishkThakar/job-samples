@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A receipt matching test set for splits, refunds, tips and settlement · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for X-Receipts: synthetic card charges and point-of-sale receipts with split payments, refunds, tips, currency conversion and delayed settlement, the correct receipt for each charge, and a checker for wrong matches, missed receipts and duplicate pairings.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for X-Receipts</b> · by Kanishk Thakar</span><span>Not made by or affiliated with X-Receipts</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Receipt matching test set · sample for X-Receipts</div>
+  <h1>Every card charge should land on <em>its own receipt</em>, or on none.</h1>
+  <p class="lede">21 invented card charges and 20 receipts, built around the cases that pair things wrongly: tips added after the receipt prints, two cards on one bill, refunds, foreign currency, slow settlement, identical orders on consecutive days and a cash receipt. Two matchers run on the data and a separate checker scores every pairing.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the matchers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on receipts.no.</h2>
+  <p>Before building the tool, I looked at receipts.no the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.receipts.no/, title “X-Receipts”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>32 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>15 of 15 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which charges end up on the wrong receipt?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about infrastructure that “powers smarter transactions” for retailers, banks and cardholders. This miniature is a test set for the matching step behind that. The correct receipt for each of the 21 charges comes from how the data was generated, two of them correctly have no receipt, and the merchants and exchange rates are invented. Matcher v1 wants the exact amount within two days: it gets 10 of 21 right, misses 10 (both tips, all three split-payment charges, the slow refund, both currency charges, both delayed settlements) and pairs both same-amount coffee charges with one receipt. Matcher v2 adds tips, card payment lines, a 1.5% currency tolerance, a 7-day window and one charge per card line: it gets 17 of 21 and has no duplicate pairings, but misses the hotel bill that posts after 8 days, and its closest-date rule crosses the two coffee charges and pairs a card charge with a cash receipt printed on the posting day. Edit the pairings or paste your own JSON and check again.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between"><div class="tabs" id="xr-tabs"></div><button class="btn small ghost" id="xr-dl">Download test set (JSON)</button></div><div id="xr-stats"></div><details style="margin-top:14px"><summary>The 20 receipts (invented)</summary><div id="xr-recs" style="margin-top:8px"></div></details><div class="tablewrap" style="margin-top:14px" id="xr-table"></div><details style="margin-top:14px"><summary>Pairings being checked (charge id to receipt id or null; edit them or paste your own)</summary><textarea id="xr-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="xr-go">Check these pairings</button><span class="note" id="xr-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every merchant, card, amount and exchange rate is invented, each case type has one to four examples, and both matchers are simple stand-ins written for this page. Real data adds messier merchant descriptors, partial captures, chargebacks, multi-currency fees and receipts that arrive after the charge. A paid trial would build a few hundred cases from anonymised patterns in your own traffic, label the hard ones by hand, and run every matcher release against the same set so a fix for one case type cannot quietly break another.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=X-Receipts%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/x-receipts">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for X-Receipts. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with X-Receipts.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

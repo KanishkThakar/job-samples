@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>heybooster&#x27;s “View The Courses” button points to a name that does not resolve · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for heybooster: four simulated ad accounts with creatives at different spend levels, launch days and conversion lags, the correct top, under, keep or too-early call for each, and a checker for calls made on too little data and rankings that flip when conversions arrive.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for heybooster</b> · by Kanishk Thakar</span><span>Not made by or affiliated with heybooster</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Creative ranking test set · sample for heybooster</div>
+  <h1>The <em>View The Courses</em> button on your Insights page goes nowhere.</h1>
+  <p class="lede">On heybooster.ai/insights, “View The Courses” links to <code>university.heybooster.ai/courses</code>, and that name has no DNS record, so browsers show “site can't be reached.” Below it is the creative ranking test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the rankers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The courses section links to a subdomain that no longer exists.</h2>
+  <div><p>On 13 Dec 2026 I followed the links on www.heybooster.ai/insights. Under “eCommerce marketing courses”, the button “View The Courses” goes to <code>https://university.heybooster.ai/courses</code>. Three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answer NXDOMAIN for <code>university.heybooster.ai</code>, so no browser can open it.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on /insights</th><th>Target</th><th>Result</th></tr><tr><td>“View The Courses”</td><td>university.heybooster.ai/courses</td><td><span class="pill bad">no DNS</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig university.heybooster.ai @1.1.1.1 | grep status   <span class="c"># NXDOMAIN</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Re-point the button or remove the section.</h2>
+  <div><p>If the courses moved, link to where they live now; if the university site was retired, remove the courses block or the button so readers of your Insights page don't hit a dead end.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which calls change once every conversion has arrived?</h2>
+  <div style="margin-bottom:16px"><p>Your site says heybooster “highlights both underperforming and high-performing creatives”. This miniature is a test set for those calls. Every account, creative and number is simulated, and a call is top or under at 0.8 or 1.25 times the account's target CPA. Ranker v1 ranks on click-through rate: it gets 6 of 19 calls right, makes 6 opposite calls (a meme ad with the best CTR is among the worst on cost per conversion), calls 2 creatives that are too new, and orders 13 of 18 creative pairs differently from the final CPA. Ranker v2 ranks on the CPA reported today with a lower spend bar: it gets 13 of 19, but flags a creative as underperforming after two days of spend, and another that has spent under 10 times the target CPA, calls a third underperforming while its conversions are still arriving, and misses three winners, two of them in the long-lag account where a creative launched four days ago looks worse today than it will in a week. Hover the dots to compare today's CPA with the final one, or paste your own calls.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between"><div class="tabs" id="hb-tabs"></div><button class="btn small ghost" id="hb-dl">Download test set (JSON)</button></div><div id="hb-stats"></div><div id="hb-accts"></div><details style="margin-top:14px"><summary>Calls being scored (creative id to call and rank in its account; edit them or paste your own)</summary><textarea id="hb-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="hb-go">Score these calls</button><span class="note" id="hb-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All accounts and creatives are simulated with one geometric lag per account, a single 7-day click window and fixed thresholds chosen for this sample, and both rankers are simple stand-ins. Real accounts add view-through attribution, creative fatigue, audience overlap, budget shifts between creatives and platform-reported conversions that get revised. A paid trial would replay anonymised account histories at many cut-off dates, take the correct calls from the data once the window closed, and score every ranking release on how often its calls hold up.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=heybooster%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/heybooster">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for heybooster. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with heybooster.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

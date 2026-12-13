@@ -1,0 +1,36 @@
+{
+ "title": "selectam.io's home page answers with an empty 304",
+ "h1": "A first-time visitor to <em>selectam.io</em> gets an empty response.",
+ "lede": "Every request to <code>https://selectam.io/</code> I made on 13 Dec 2026 came back as a cached <code>304 Not Modified</code> with no body, even from a browser with nothing cached, so the home page doesn't load. Other pages return 200. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A 304 got cached at the edge.",
+  "body": "<p>A 304 only makes sense as an answer to a browser that already has the page. Plain requests to <code>https://selectam.io/</code> (with no <code>If-None-Match</code> header) got <code>HTTP/2 304</code>, <code>x-vercel-cache: HIT</code>, <code>cache-control: s-maxage=31536000</code> and a <code>date</code> of 8 Dec 2026, served from Vercel's Mumbai edge. In a fresh browser, navigating to selectam.io failed, and a <code>fetch</code> with <code>cache: 'no-store'</code> got 304 with an empty body. <code>/home</code>, <code>/about-us</code>, <code>/faq</code>, <code>/news</code> and the other sitemap pages I tried return 200. I could only test from India, so other edges may be serving the page normally.</p>",
+  "heads": [
+   "URL",
+   "Response",
+   "Result"
+  ],
+  "rows": [
+   [
+    "https://selectam.io/",
+    "304, empty body, x-vercel-cache: HIT",
+    "<span class=\"pill bad\">304</span>"
+   ],
+   [
+    "https://www.selectam.io/",
+    "307 → https://selectam.io/",
+    "<span class=\"pill warn\">307</span>"
+   ],
+   [
+    "https://selectam.io/about-us (and 10 others)",
+    "page",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://selectam.io/ | head -1   <span class=\"c\"># HTTP/2 304</span></pre>"
+ },
+ "fix": {
+  "h2": "Purge the cache for /, then find why a 304 was stored.",
+  "body": "<p>Purge the cached response for <code>/</code> in Vercel (or redeploy). Then check the route that serves the home page: something answered a conditional request with 304 and set a one-year <code>s-maxage</code> on it, so the edge stored the 304 itself. Making sure 304s are never sent with a shared-cache header should stop it coming back.</p>"
+ }
+}

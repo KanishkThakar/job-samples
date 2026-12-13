@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A claims decision test set checked against the policy wording · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ellis: 12 real-style travel claims with receipts, photo notes and an invented policy wording, the decision and payout a senior handler would make for each, and a script that scores every engine release for wrong decisions, missed exclusions, payout errors and misread documents.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ellis</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ellis</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Claims decision test set · sample for Ellis</div>
+  <h1>Every model change needs proof <em>against the policy wording</em>.</h1>
+  <p class="lede">Twelve travel claims across baggage, medical, delay and cancellation, each with its receipts, photo notes and the clauses that apply. The expected decision and payout are computed from the wording, so each one can be checked line by line, and each release is scored field by field.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ellisclaims.ai.</h2>
+  <p>Before building the tool, I looked at ellisclaims.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.ellisclaims.ai/, title “Ellis — Autonomous Claims Handling, built by insurance operators”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.ellisclaims.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which claims would come back as leakage or a complaint?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “a continuously calibrated decision model”, and calibration is only safe if each change is tested against the policy wording. This miniature uses an invented travel policy with ten clauses (open the wording below) and 12 invented claims. A rules function applies the wording to each claim to give the expected decision, payout, clause and the amount a handler should read from the documents: for example €695 on a stolen laptop and headphones once the €500 item cap, 10% a year depreciation and the €50 excess are applied. Engine v1 gets 7 of 12 right: it pays a bag left unattended on a public beach, declines a valid €2,240 medical claim because it read ‘2.340,00’ as 2.34, skips depreciation, pays 14 hours of delay as 2.33 blocks, and pays the full booking total instead of the non-refundable part. Engine v2 gets 10 of 12: it fixes four, still overpays the cancellation by €600, and newly declines a declared and accepted asthma condition. Edit any answer, or paste your own, and score again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The policy wording (invented)</summary><div id="el-policy" style="margin-top:10px"></div></details><div id="el-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The policy, claims and amounts are invented, and the documents are short text summaries rather than scanned receipts and photos, so the document-reading step is only represented by the amount field. A paid trial would build a few hundred claims from anonymised real files, pair them with the actual policy wordings and their versions, have senior handlers sign off each decision and payout, and add checks on the explanation sent to the customer and on every clause the engine cites.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ellis%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ellis">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ellis. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ellis.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

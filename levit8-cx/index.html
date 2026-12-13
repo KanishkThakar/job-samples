@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Levit8 CX&#x27;s share-preview image returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Levit8 CX: fourteen synthetic email, chat and WhatsApp tickets from buyers and sellers, each paired with the knowledge base passage that should answer it and the right escalation call, with a script that scores every release for unbacked answers, wrong policies and missed escalations.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Levit8 CX</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Levit8 CX</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Support answer test set · sample for Levit8 CX</div>
+  <h1>Links to getlevit8.com share <em>without a preview image</em>.</h1>
+  <p class="lede">The og:image and twitter:image on getlevit8.com point to <code>/assets/levit8-og.png</code>, which returns 404, so Slack, LinkedIn and X show a bare link. Below it is the support answer test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The image the share card asks for isn't there.</h2>
+  <div><p>On 13 Dec 2026 I read the head of www.getlevit8.com. Both <code>og:image</code> and <code>twitter:image</code> are <code>https://getlevit8.com/assets/levit8-og.png</code>; that request redirects to www and returns 404 on both hosts. Separately, the canonical tag and every URL in your sitemap use <code>https://getlevit8.com/…</code>, which answers 307 to <code>www.getlevit8.com</code>, so search engines are pointed at addresses that redirect.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Tag</th><th>Value</th><th>Result</th></tr><tr><td>og:image, twitter:image</td><td>getlevit8.com/assets/levit8-og.png</td><td><span class="pill bad">404</span></td></tr><tr><td>canonical, sitemap URLs</td><td>https://getlevit8.com/…</td><td><span class="pill warn">307 → www</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sL -o /dev/null -w '%{http_code}\n' https://getlevit8.com/assets/levit8-og.png   <span class="c"># 404</span>
+curl -sI https://getlevit8.com/ | grep -i location   <span class="c"># https://www.getlevit8.com/</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Upload the image, and pick one host.</h2>
+  <div><p>Put a 1200×630 image at the path the tags name (or point the tags at an image that exists). Then use the host you actually serve, <code>www.getlevit8.com</code>, in the canonical tag and sitemap, or serve the apex directly, so the two agree.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers would cost trust before anyone noticed?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “AI agents that work 24/7 across the entire customer journey, pre-sales through post-sales”. At that volume the checks have to run on every release, not on complaints. This miniature has 14 tickets on a made-up marketplace and 8 knowledge base passages, two of them replaced by newer versions. The script pulls every day count, hour count, percentage, amount and weekday out of an answer and accepts it only if it appears in the correct current passage or the ticket itself. Release v1 gets 8 of 14 right: three answers come from replaced SOPs (refunds within ‘7 days’, a ‘10%’ fee), gives a seller the buyer refund rule, promises a ‘24-month warranty’ that no passage mentions, and answers a buyer who was burned by a charger with a warranty reply instead of escalating. Release v2 gets 11 of 14: it fixes those six but says payouts go out ‘every Friday’ while citing the right passage, sends a missing parcel to a human for no reason, and answers a $640 refund request itself when the escalation SOP says a human takes anything over $500. Edit any answer, or paste your own release, and score again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The knowledge base (invented policies) and the figures the script reads from each passage</summary><div id="lv-kb" style="margin-top:10px"></div></details><div class="tabs" id="lv-tabs"></div><div class="label">Release answers being scored (JSON keyed by ticket id: cited passage, escalate, answer)</div><textarea id="lv-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="lv-go">Score this release</button></div><div id="lv-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The marketplace, policies, tickets and answers are synthetic, and the grounding check reads figures written as digits and weekdays, so a claim with no number in it (or a number written as a word) is only caught through the cited passage and the escalation call. A paid trial would build a few hundred tickets from your real channels and SOPs with their version history, add a model-based claim check scored against human labels, and run the set on every prompt, retrieval or model change before it reaches a client's customers.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Levit8 CX%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/levit8-cx">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Levit8 CX. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Levit8 CX.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

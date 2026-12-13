@@ -1,0 +1,14 @@
+{
+ "title": "A part cost estimate backtest with the AM-or-not calls it would flip",
+ "description": "A job sample for Selectam: 30 synthetic parts with geometry, material, batch size and both an additive and a conventional quote, and a script that replays every estimator release against them and reports error by process, material and batch size, plus the parts where the AM-or-not recommendation would have changed.",
+ "kicker": "Part cost estimate backtest · sample for Selectam",
+ "h1": "An estimate is tested when <em>the quote comes back</em>.",
+ "lede": "Thirty past parts, each with its volume, bounding box, overhang, complexity, material and batch size, and the two quotes that came back. Each estimator release prices them again; the script breaks the error down and lists every part where the release would have sent the work the wrong way.",
+ "button": "Replay the estimators",
+ "h2": "Would this estimator have sent the part to the right process?",
+ "intro": "<p>Your mission statement talks about “cost-optimised, and supply chain-resilient digital manufacturing”, which depends on the AM-or-not call being right. This miniature has 30 invented parts, 10 each in PA12, aluminium and stainless 316L, in batches from 1 to 1,000. Each has an AM quote and a conventional quote, generated from a hidden cost model with noise; AM was cheaper for 17 of them. Estimator v1 prices AM on part volume alone, with no support material or post-processing: it underestimates metal AM by 41% on average and flips 10 parts to AM that should have stayed conventional, which would have cost €83,980 extra, €61,320 of it on two 1,000-part aluminium runs. Estimator v2 adds support and metal post-processing and cuts metal error to 8.3%, but a flat €35 finishing charge per polymer part raises polymer error to 113% and the headline AM error from 32.2% to 43.3%. It flips 6 parts: two 200-part PA12 batches (€10,550 of extra spend) and 3 near ties where the quotes are within 10%. Switch releases to compare the breakdowns.</p>",
+ "html": "<div class=\"tabs\" id=\"sl-tabs\"></div><div id=\"sl-out\"></div>",
+ "limits": "The parts, the quotes and every rate are synthetic and are not market prices; geometry is reduced to volume, bounding box, overhang share and a single complexity score, and both quotes come from one hidden formula plus noise. A real backtest would use your past parts with their CAD-derived features and the actual supplier quotes or production costs, keep the quote date so prices are compared at the time, separate supplier and region effects, and track how each estimator release moves the recommendation on the parts that matter most by spend.",
+ "assets": [],
+ "css": ""
+}
