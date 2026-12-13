@@ -1,0 +1,16 @@
+{
+ "title": "A state title form test set for owners, name changes and liens",
+ "description": "A job sample for Cardinal Gray: nine synthetic lien filings with multiple owners, name changes, suffixes, prior liens and lender trade names, the forms and fields each invented state should get, and a scorer for every release.",
+ "kicker": "State title form test set · sample for Cardinal Gray",
+ "h1": "The lien should name the owner <em>exactly as the title does</em>.",
+ "lede": "Nine invented filings, each with a title, owner licences, a registration and loan papers. A rule engine works out the filing state, the forms, the owners in title order, the lienholder's legal name and whether the filing must wait for a prior lien release, and two releases are scored against it.",
+ "button": "Score the releases",
+ "h2": "Which filings would bounce at the DMV?",
+ "intro": "<p>Your site says “We'll prepare documents accounting for multiple owners, name changes, lienholders and more.” This miniature has 9 synthetic filings in three invented states, each with its own form numbers: an owner married since the title was issued, a middle initial on the title and a full middle name on the licence, three owners joined by AND, a prior lien with a release letter, a prior lien with only a payoff quote, a lender whose papers show its trade name, an owner who moved states, and a Jr. that the licence leaves off. Form builder v1 gets 1 of 9 right. It copies names from the licences, so 4 owner lists differ from the title, and it drops the third owner. It also names the trade name as lienholder on 3 filings, files the moved owner's lien in the wrong state, and sends a filing while a prior lien is still open, so 7 filings would bounce. Form builder v2 gets 8 of 9: its stricter name match treats the middle initial as a different name and adds a name affidavit that is not needed. Open the cases to see the papers, or paste your own release's output.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The invented state rules</summary><div id=\"cg-rules\" style=\"margin-top:10px\"></div></details><div id=\"cg-scorer\"></div>",
+ "limits": "The states, form numbers, filing rules, people and lenders are invented and much simpler than real DMV rules. A real version would cover the actual states you file in with their current forms, read scanned titles and licences rather than typed fields, handle trusts, businesses, deceased owners and power of attorney, and check every release against the same filings before it ships.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".cg-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:6px}.cg-doc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fdfdfb;font-size:13.5px}.cg-dl{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px}"
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Aravolta&#x27;s “Floor plans and space planning” card opens a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Aravolta: six hours of replayed power and cooling feeds with planted stuck values, unit mix-ups, clock drift and gaps, the alert each should raise, and a scorer for missed and false alerts.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Aravolta</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Aravolta</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Telemetry fault test set · sample for Aravolta</div>
+  <h1>A feature card on your <em>Colocation</em> page leads to a 404.</h1>
+  <p class="lede">On aravolta.com/colocation, the card “Floor plans and space planning” links to <code>/dc-management/capacity-management</code>, which returns 404. Below it is the telemetry fault test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the feeds</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>One card, on a page written for buyers.</h2>
+  <div><p>On 13 Dec 2026 I followed the links across www.aravolta.com. Almost all worked. On <code>/colocation</code>, the card headed “Floor plans and space planning” points to <code>/dc-management/capacity-management</code>. I clicked it in a browser: the page says “404 This page could not be found.” <code>/dc-management</code> itself loads.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>/colocation</td><td>“Floor plans and space planning” → /dc-management/capacity-management</td><td><span class="pill bad">404</span></td></tr><tr><td>/dc-management</td><td>parent page</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.aravolta.com/dc-management/capacity-management   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Publish the page or relink the card.</h2>
+  <div><p>Either add the capacity-management page under <code>/dc-management</code> or point the card at the page that now covers floor plans. A link check in the build would catch the next one.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which faults does each alerting release miss, and what does it cry wolf on?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Every building, electrical, and compute asset monitored, controlled, and available via API.” Monitoring is only as good as the feed underneath it. This miniature replays nine synthetic feeds (five branch circuits, a PDU, a cooling unit, a rack inlet sensor and chilled water) from 00:00 to 06:00. It plants five sensor faults: branch circuit BC-12 stuck at 11.7 A for 80 minutes, a cooling unit that switches to °F, a PDU that sends watts as kW, a rack sensor clock that gains 1.5 s a minute, and a 22-minute gap in the chilled water feed. It also contains two real overloads. While BC-12 is frozen its real current passes 16 A at 02:54, and no release can alert on that until the reading unfreezes at 03:20. Alerting v1 catches 3 of the 7 and raises 2 false alerts, because it reads the °F feed as overheating and the watts feed as an overload. Alerting v2 catches all 7 but raises 3 false alerts: the spare circuit at 0.0 A, a 3-minute gap, and chilled water that holds the same rounded value for a while. Open the rule settings, treat 0 as idle, learn the normal repeat length and set the gap limit to 5 minutes, and you get 7 of 7 with no false alerts. You can also paste your own alerts as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="av-tabs"></div><details style="margin-bottom:12px"><summary>Alert rule settings (changing one switches to Custom)</summary><div class="grid3" style="margin-top:10px"><label class="small">Stuck after this many identical samples<input id="av-stuckN" type="number" min="2" max="300"></label><label class="small">Gap alert after this many missing minutes<input id="av-gapMin" type="number" min="1" max="60"></label><label class="small">Clock offset limit (seconds)<input id="av-driftLimit" type="number" min="5" max="600"></label><label class="small"><input id="av-skipIdle" type="checkbox"> Treat an exact 0 as idle, not stuck</label><label class="small"><input id="av-adaptive" type="checkbox"> Learn each feed's normal repeat length from the first hour</label><label class="small"><input id="av-unitCheck" type="checkbox"> Check for unit mix-ups</label><label class="small"><input id="av-driftCheck" type="checkbox"> Check device clock against receive time</label></div></details><div id="av-stats"></div><div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="label" style="margin:0">Feed replay</div><select id="av-ch" style="max-width:380px"></select></div><div id="av-chart"></div></div><div id="av-faults" style="margin-top:14px"></div><details style="margin-top:12px"><summary>Traps that should not raise an alert</summary><div id="av-traps"></div></details><div class="label" style="margin-top:14px">Alerts from this release (edit them, or paste your own as channel, type, time)</div><textarea id="av-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="av-score">Score these alerts</button><span class="note" id="av-msg"></span></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The feeds, the hall and the alert limits are synthetic, generated from a fixed seed, and the faults are planted cleanly one at a time. A real version would replay recorded feeds from your API with faults injected on top, cover overlapping faults, protocol-level errors and meters that reset, check the alert text and routing as well as the timing, and run on every release of the alerting rules.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Aravolta%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/aravolta">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Aravolta. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Aravolta.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

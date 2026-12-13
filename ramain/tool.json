@@ -1,0 +1,14 @@
+{
+ "title": "A process replay test set for portals that change",
+ "description": "A job sample for Ramain: three mock portals in four versions each, a taught process replayed in 36 runs, and a scorer for wrong entries, skipped steps and missed hand-offs to a person.",
+ "kicker": "Process replay test set · sample for Ramain",
+ "h1": "A taught process should notice when the <em>portal</em> has changed.",
+ "lede": "Three mock portals, each in a normal version and versions with moved fields, a new pop-up and a changed form or table. A process taught once is replayed 36 times and scored for wrong entries, skipped steps, and hand-offs to a person that were missed or not needed.",
+ "button": "Replay the process",
+ "h2": "Where does a replayed process quietly do the wrong thing?",
+ "intro": "<p>Your site says “Teach it your process once. It runs every time, in the systems you already use.” This test set asks what every time means when a portal changes. It has three mock portals (supplier invoice entry, an insurance eligibility check and a carrier status page), each in a normal version and three changed ones: fields moved, a new pop-up (a feature notice, a session timeout, a cookie banner), and a changed form or table (a renamed field plus a new Currency field, a new Network column, Status and ETA columns swapped). A process taught on the normal version runs for three records on every version, 36 runs in all, and some records should go to a person: a duplicate-invoice warning, an invoice 6% over its PO, inactive coverage and a damaged shipment. A reference executor sets the expected end state of each run. Replay v1, which clicks recorded positions and ignores pop-ups, gets 11 of 36 runs fully right, with 5 wrong entries, 10 missed hand-offs and 2 needless ones. Replay v2 finds fields and columns by label and gets 27 right, but it clicks the first button on every pop-up, so it saves the duplicate invoice in all four versions and signs out when the session warning appears, and it misses the renamed Invoice # field. Click any run to see the mock portal and the replay log.</p>",
+ "html": "<div class=\"row\" style=\"justify-content:space-between\"><div class=\"tabs\" id=\"rm-tabs\"></div><button class=\"btn small ghost\" id=\"rm-dl\">Download test set (JSON)</button></div><div id=\"rm-out\"></div>",
+ "limits": "The portals are small data models rather than real web pages, the records and hand-off rules are invented, and the two replayers are simulated with simple strategies (recorded position, or exact label). A real version would run your agent against recorded snapshots of real carrier, payer and ERP portals as they change, add multi-page flows, uploads and slow or failed page loads, and keep the expected end state of every run so each release is compared with the last.",
+ "assets": [],
+ "css": ""
+}

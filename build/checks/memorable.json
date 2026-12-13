@@ -1,0 +1,38 @@
+{
+ "domain": "memorable.sh",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.memorable.sh/, title “Procedural Memory For AI Agents | Memorable”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "22 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "26 of 26 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "27 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

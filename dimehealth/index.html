@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A referral intake test set for payer, diagnosis and auth routing · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for DimeHealth: nine synthetic faxed referrals with poor scans, handwriting and multi-page records, the fields and next step each should yield, and a scorer for wrong fields and referrals left waiting.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.dh-doc{display:grid;gap:8px;margin-top:6px}.dh-page{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fdfdfb;font:13px/1.6 var(--mono)}.dh-pn{font-size:11px;color:var(--muted);text-align:right}.dh-scan{background:#efeee8;filter:blur(.35px) contrast(.9);transform:rotate(-.4deg)}.dh-hand{font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive;font-size:15px;color:#2b3a8c}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for DimeHealth</b> · by Kanishk Thakar</span><span>Not made by or affiliated with DimeHealth</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Referral intake test set · sample for DimeHealth</div>
+  <h1>A referral is only fast if it goes to <em>the right next step</em>.</h1>
+  <p class="lede">Nine invented faxed referrals, each with the order, diagnosis, payer and authorization fields it should yield. The same payer rules turn any release's fields into a next step, so a misread ID shows up as a referral left waiting or a visit booked without authorization.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on dimehealth.ai.</h2>
+  <p>Before building the tool, I looked at dimehealth.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.dimehealth.ai/, title “DimeHealth”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>7 of 7 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which referrals would stall, and which field caused it?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We turn referrals into scheduled visits in ~20 minutes.” This miniature has 9 synthetic referrals: a clean one, a poor scan that turns zeros into the letter O inside IDs, a diagnosis written only by hand, two insurance cards with the secondary printed first, a referral with no diagnosis at all, two orders on one fax, an authorization that is already approved, a billing office's NPI on the cover sheet, and a member ID corrected by hand. Three invented payers each need prior authorization for different CPT codes, and one rule engine turns the extracted fields into the next step: schedule, request auth, or ask the referrer. Intake v1 gets 2 of 9 referrals fully right and leaves 3 waiting that could have been scheduled; it also sends 3 with the wrong payer or member ID and guesses a diagnosis for the referral that has none. Intake v2 gets 7 of 9, but drops the sleep study from the two-order referral, so the visit is booked without the authorization the study needs. Both keep the billing office's NPI. Open the cases to see each fax, or paste your own release's output.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Payer rules and the routing rule</summary><div id="dh-rules" style="margin-top:10px"></div></details><div id="dh-out" style="margin-bottom:16px"></div><div id="dh-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The referrals are short typed mock-ups with a few planted traps, not real fax images, and the payers and their authorization lists are invented. A real version would use de-identified scanned faxes with OCR in the loop, real payer rules by plan and site of service, check eligibility dates and referral expiry, and time every referral from fax to booked visit.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DimeHealth%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/dimehealth">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DimeHealth. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DimeHealth.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

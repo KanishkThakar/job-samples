@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A process replay test set for portals that change · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ramain: three mock portals in four versions each, a taught process replayed in 36 runs, and a scorer for wrong entries, skipped steps and missed hand-offs to a person.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ramain</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ramain</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Process replay test set · sample for Ramain</div>
+  <h1>A taught process should notice when the <em>portal</em> has changed.</h1>
+  <p class="lede">Three mock portals, each in a normal version and versions with moved fields, a new pop-up and a changed form or table. A process taught once is replayed 36 times and scored for wrong entries, skipped steps, and hand-offs to a person that were missed or not needed.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the process</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ramain.ai.</h2>
+  <p>Before building the tool, I looked at ramain.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://ramain.ai/, title “Ramain · An AI employee for every process”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>46 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>29 of 29 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>37 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to ramain.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does a replayed process quietly do the wrong thing?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Teach it your process once. It runs every time, in the systems you already use.” This test set asks what every time means when a portal changes. It has three mock portals (supplier invoice entry, an insurance eligibility check and a carrier status page), each in a normal version and three changed ones: fields moved, a new pop-up (a feature notice, a session timeout, a cookie banner), and a changed form or table (a renamed field plus a new Currency field, a new Network column, Status and ETA columns swapped). A process taught on the normal version runs for three records on every version, 36 runs in all, and some records should go to a person: a duplicate-invoice warning, an invoice 6% over its PO, inactive coverage and a damaged shipment. A reference executor sets the expected end state of each run. Replay v1, which clicks recorded positions and ignores pop-ups, gets 11 of 36 runs fully right, with 5 wrong entries, 10 missed hand-offs and 2 needless ones. Replay v2 finds fields and columns by label and gets 27 right, but it clicks the first button on every pop-up, so it saves the duplicate invoice in all four versions and signs out when the session warning appears, and it misses the renamed Invoice # field. Click any run to see the mock portal and the replay log.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between"><div class="tabs" id="rm-tabs"></div><button class="btn small ghost" id="rm-dl">Download test set (JSON)</button></div><div id="rm-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The portals are small data models rather than real web pages, the records and hand-off rules are invented, and the two replayers are simulated with simple strategies (recorded position, or exact label). A real version would run your agent against recorded snapshots of real carrier, payer and ERP portals as they change, add multi-page flows, uploads and slow or failed page loads, and keep the expected end state of every run so each release is compared with the last.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ramain%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ramain">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ramain. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ramain.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

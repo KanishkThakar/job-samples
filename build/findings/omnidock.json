@@ -1,0 +1,36 @@
+{
+ "title": "Omnidock's privacy-rights link ends on the home page",
+ "h1": "The link your privacy policy gives for <em>exercising data rights</em> doesn't reach a sign-in.",
+ "lede": "The privacy policy tells readers to visit <code>https://www.omni-dock.com/signin</code> to review, update or delete their data. That address redirects to a 404 on omnidock.com, which then sends the visitor to the home page. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The route for data-subject requests is broken.",
+  "body": "<p>On 13 Dec 2026, in three places in <code>/privacy_policy</code> (including “To request to review, update, or delete your personal information, please visit:”), the link is <code>https://www.omni-dock.com/signin</code>. It answers 302 to <code>https://www.omnidock.com//signin</code>, which answers 404; that 404 page runs a script that sends the browser to <code>/</code>. In a browser, the visitor simply lands on the home page. The header's “Log in” link goes to <code>dashboard.omni-dock.com</code> instead.</p>",
+  "heads": [
+   "Step",
+   "Address",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Link in privacy policy",
+    "www.omni-dock.com/signin",
+    "<span class=\"pill warn\">302</span>"
+   ],
+   [
+    "Redirect target",
+    "www.omnidock.com//signin",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "What the visitor sees",
+    "home page",
+    "<span class=\"pill bad\">no sign-in</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sIL https://www.omni-dock.com/signin | grep -iE '^(HTTP|location)'</pre>"
+ },
+ "fix": {
+  "h2": "Link the real sign-in or a privacy contact.",
+  "body": "<p>Change the three links to the dashboard sign-in the header already uses, or to a privacy email address. Because this is the route for data-subject requests, it's worth checking the place it ends up is monitored.</p>"
+ }
+}

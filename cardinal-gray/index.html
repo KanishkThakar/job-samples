@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A state title form test set for owners, name changes and liens · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cardinal Gray: nine synthetic lien filings with multiple owners, name changes, suffixes, prior liens and lender trade names, the forms and fields each invented state should get, and a scorer for every release.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.cg-docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:6px}.cg-doc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fdfdfb;font-size:13.5px}.cg-dl{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:3px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cardinal Gray</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cardinal Gray</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">State title form test set · sample for Cardinal Gray</div>
+  <h1>The lien should name the owner <em>exactly as the title does</em>.</h1>
+  <p class="lede">Nine invented filings, each with a title, owner licences, a registration and loan papers. A rule engine works out the filing state, the forms, the owners in title order, the lienholder's legal name and whether the filing must wait for a prior lien release, and two releases are scored against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cardinalgray.com.</h2>
+  <p>Before building the tool, I looked at cardinalgray.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://cardinalgray.com/, title “Cardinal Gray”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>10 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to cardinalgray.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which filings would bounce at the DMV?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We'll prepare documents accounting for multiple owners, name changes, lienholders and more.” This miniature has 9 synthetic filings in three invented states, each with its own form numbers: an owner married since the title was issued, a middle initial on the title and a full middle name on the licence, three owners joined by AND, a prior lien with a release letter, a prior lien with only a payoff quote, a lender whose papers show its trade name, an owner who moved states, and a Jr. that the licence leaves off. Form builder v1 gets 1 of 9 right. It copies names from the licences, so 4 owner lists differ from the title, and it drops the third owner. It also names the trade name as lienholder on 3 filings, files the moved owner's lien in the wrong state, and sends a filing while a prior lien is still open, so 7 filings would bounce. Form builder v2 gets 8 of 9: its stricter name match treats the middle initial as a different name and adds a name affidavit that is not needed. Open the cases to see the papers, or paste your own release's output.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The invented state rules</summary><div id="cg-rules" style="margin-top:10px"></div></details><div id="cg-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The states, form numbers, filing rules, people and lenders are invented and much simpler than real DMV rules. A real version would cover the actual states you file in with their current forms, read scanned titles and licences rather than typed fields, handle trusts, businesses, deceased owners and power of attorney, and check every release against the same filings before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cardinal Gray%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cardinal-gray">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cardinal Gray. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cardinal Gray.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

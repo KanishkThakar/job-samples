@@ -1,0 +1,16 @@
+{
+ "title": "A referral intake test set for payer, diagnosis and auth routing",
+ "description": "A job sample for DimeHealth: nine synthetic faxed referrals with poor scans, handwriting and multi-page records, the fields and next step each should yield, and a scorer for wrong fields and referrals left waiting.",
+ "kicker": "Referral intake test set · sample for DimeHealth",
+ "h1": "A referral is only fast if it goes to <em>the right next step</em>.",
+ "lede": "Nine invented faxed referrals, each with the order, diagnosis, payer and authorization fields it should yield. The same payer rules turn any release's fields into a next step, so a misread ID shows up as a referral left waiting or a visit booked without authorization.",
+ "button": "Score the releases",
+ "h2": "Which referrals would stall, and which field caused it?",
+ "intro": "<p>Your site says “We turn referrals into scheduled visits in ~20 minutes.” This miniature has 9 synthetic referrals: a clean one, a poor scan that turns zeros into the letter O inside IDs, a diagnosis written only by hand, two insurance cards with the secondary printed first, a referral with no diagnosis at all, two orders on one fax, an authorization that is already approved, a billing office's NPI on the cover sheet, and a member ID corrected by hand. Three invented payers each need prior authorization for different CPT codes, and one rule engine turns the extracted fields into the next step: schedule, request auth, or ask the referrer. Intake v1 gets 2 of 9 referrals fully right and leaves 3 waiting that could have been scheduled; it also sends 3 with the wrong payer or member ID and guesses a diagnosis for the referral that has none. Intake v2 gets 7 of 9, but drops the sleep study from the two-order referral, so the visit is booked without the authorization the study needs. Both keep the billing office's NPI. Open the cases to see each fax, or paste your own release's output.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Payer rules and the routing rule</summary><div id=\"dh-rules\" style=\"margin-top:10px\"></div></details><div id=\"dh-out\" style=\"margin-bottom:16px\"></div><div id=\"dh-scorer\"></div>",
+ "limits": "The referrals are short typed mock-ups with a few planted traps, not real fax images, and the payers and their authorization lists are invented. A real version would use de-identified scanned faxes with OCR in the loop, real payer rules by plan and site of service, check eligibility dates and referral expiry, and time every referral from fax to booked visit.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".dh-doc{display:grid;gap:8px;margin-top:6px}.dh-page{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fdfdfb;font:13px/1.6 var(--mono)}.dh-pn{font-size:11px;color:var(--muted);text-align:right}.dh-scan{background:#efeee8;filter:blur(.35px) contrast(.9);transform:rotate(-.4deg)}.dh-hand{font-family:\"Segoe Print\",\"Bradley Hand\",\"Comic Sans MS\",cursive;font-size:15px;color:#2b3a8c}"
+}
