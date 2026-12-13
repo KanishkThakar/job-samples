@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>InpharmD&#x27;s X share image returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for InpharmD: four questions about fictional drugs, six invented study abstracts, reference answers, and a checker that flags AI draft claims the cited source does not support, dosing that differs and key studies left out.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for InpharmD</b> · by Kanishk Thakar</span><span>Not made by or affiliated with InpharmD</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Drug information answer test set · sample for InpharmD</div>
+  <h1>Links to inpharmd.com shared on X show <em>no image</em>.</h1>
+  <p class="lede">The home page's <code>twitter:image</code>, and the second of its two <code>og:image</code> tags, point to a logo under <code>www.inpharmd.com/assets/</code> that returns 404. Below it is the drug information answer test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the drafts</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>One working image tag, one broken one, and X uses the broken one.</h2>
+  <div><p>On 13 Dec 2026 <code>https://inpharmd.com/</code> (which redirects to <code>/our_story</code>) carried two <code>og:image</code> tags: the first, on <code>inpharmd-public-assets.s3…/Inpharmd_Logo_New.png</code>, loads (200); the second, <code>www.inpharmd.com/assets/logo-no-tagline-dd7b2de6….png</code>, returns 404 on both www and the bare domain. <code>twitter:image</code> uses the 404 file. Which <code>og:image</code> a crawler picks when there are two varies by platform.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Tag</th><th>File</th><th>Result</th></tr><tr><td>og:image (1st)</td><td>S3 Inpharmd_Logo_New.png</td><td><span class="pill good">200</span></td></tr><tr><td>og:image (2nd)</td><td>/assets/logo-no-tagline-dd7b2de6….png</td><td><span class="pill bad">404</span></td></tr><tr><td>twitter:image</td><td>/assets/logo-no-tagline-dd7b2de6….png</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sL https://inpharmd.com/ | grep -oiE '&lt;meta[^&gt;]*(og:image"|twitter:image")[^&gt;]*&gt;'</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Keep one image tag and point it at the working file.</h2>
+  <div><p>Remove the second <code>og:image</code> and set <code>twitter:image</code> to the S3 logo that already loads. A fingerprinted <code>/assets/</code> filename changes when assets are recompiled, which is a likely reason the old one disappeared.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which claims would a pharmacist strike out?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Clinical pharmacists can ask any question, anytime, from anywhere, and we’ll perform a custom literature search.” Answers like that are only trusted when every claim traces to the cited study, so this miniature checks exactly that. The drugs (Drug 901, 902 and 903) and studies (ST-901 to ST-906) are invented. AI drafts v1 make 7 claims: 2 are not supported by their citation (a hemodialysis claim the cited study contradicts, and a citation to ST-907, which does not exist), 2 give dosing that differs (20 mg where the reference for CrCl 40 mL/min is 15 mg, and 7 days where the study used 5), and 2 of the 6 key studies are never cited. Drafts v2 cite every key study and fix those, but miscopy an effect size (RR 0.85 for 1.05) and give 50 mg in Child-Pugh B where the reference is 25 mg. The checker agrees with the hand label on all 15 claims. Edit the drafts or paste your own.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The study library (invented abstracts)</summary><div id="ip-lib" style="margin-top:10px"></div></details><label class="small" style="display:block;max-width:420px;margin-bottom:8px">Release <select id="ip-rel"></select></label><div class="label">AI draft claims per question (JSON: {"Q1": [{"text", "cite"}], ...})</div><textarea id="ip-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="ip-check">Check these drafts</button><span class="note" id="ip-msg"></span></div><div id="ip-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Drugs, studies, numbers and reference answers are invented for this demo, are not medical information, and were not reviewed by a pharmacist. Claims are checked with pattern rules for doses, frequencies, durations, effect sizes and counts plus a word-coverage test, so paraphrases and claims spread across sentences are handled crudely. A real version would use real-style questions with pharmacist-reviewed answers and the full text of the cited studies, an entailment model for wording, and a fixed labelled set so every release is scored on the same claims.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=InpharmD%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/inpharmd">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for InpharmD. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with InpharmD.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

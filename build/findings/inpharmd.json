@@ -1,0 +1,36 @@
+{
+ "title": "InpharmD's X share image returns 404",
+ "h1": "Links to inpharmd.com shared on X show <em>no image</em>.",
+ "lede": "The home page's <code>twitter:image</code>, and the second of its two <code>og:image</code> tags, point to a logo under <code>www.inpharmd.com/assets/</code> that returns 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One working image tag, one broken one, and X uses the broken one.",
+  "body": "<p>On 13 Dec 2026 <code>https://inpharmd.com/</code> (which redirects to <code>/our_story</code>) carried two <code>og:image</code> tags: the first, on <code>inpharmd-public-assets.s3…/Inpharmd_Logo_New.png</code>, loads (200); the second, <code>www.inpharmd.com/assets/logo-no-tagline-dd7b2de6….png</code>, returns 404 on both www and the bare domain. <code>twitter:image</code> uses the 404 file. Which <code>og:image</code> a crawler picks when there are two varies by platform.</p>",
+  "heads": [
+   "Tag",
+   "File",
+   "Result"
+  ],
+  "rows": [
+   [
+    "og:image (1st)",
+    "S3 Inpharmd_Logo_New.png",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "og:image (2nd)",
+    "/assets/logo-no-tagline-dd7b2de6….png",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "twitter:image",
+    "/assets/logo-no-tagline-dd7b2de6….png",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sL https://inpharmd.com/ | grep -oiE '&lt;meta[^&gt;]*(og:image\"|twitter:image\")[^&gt;]*&gt;'</pre>"
+ },
+ "fix": {
+  "h2": "Keep one image tag and point it at the working file.",
+  "body": "<p>Remove the second <code>og:image</code> and set <code>twitter:image</code> to the S3 logo that already loads. A fingerprinted <code>/assets/</code> filename changes when assets are recompiled, which is a likely reason the old one disappeared.</p>"
+ }
+}

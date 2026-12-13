@@ -31,7 +31,7 @@ FACTS = {  # wording kept to what profile/source-of-truth.md says
 REMOTE = ("Remote, from Mumbai", "I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.")
 KEYS = [("video editing", "video"), ("Yatri Media", "yatri"), ("LeafScope", "leafscope"), ("11-model", "bench"), ("NyayaLens", "ocr"), ("1,100", "evidence"), ("Human Graph", "humangraph"), ("Timetable", "cpsat"),
         ("Whisper", "voice"), ("voice", "voice"), ("Taiuo", "taiuo"), ("Go Shoonya", "ops"), ("RAG", "rag"), ("counselling", "students"), ("finance", "finance"),
-        ("speech-to-speech", "voice"), ("Electrical", "diploma"), ("Copilot", "aitools"), ("PostgreSQL", "stack"), ("Bloomberg", "bloomberg"), ("mental-health", "soulyatri")]
+        ("speech-to-speech", "voice"), ("Electrical", "diploma"), ("Copilot", "aitools"), ("PostgreSQL", "stack"), ("Bloomberg", "bloomberg"), ("mental-health", "soulyatri"), ("spreadsheet", "sheets"), ("Next.js", "stack")]
 
 def facts_for(me, force=None):
     if force: return [FACTS[f] for f in force] + [REMOTE]

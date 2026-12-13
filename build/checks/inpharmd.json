@@ -1,0 +1,30 @@
+{
+ "domain": "inpharmd.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://inpharmd.com/our_story, title “InpharmD™”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "32 of 32 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

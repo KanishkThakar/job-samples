@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>YouLearn&#x27;s “Invite &amp; Earn” link opens a 404 page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for YouLearn: a short statistics lecture, study material from two synthetic releases, and a checker that reports unsupported answers, wrong keys and missed key points, validated against hand labels.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for YouLearn</b> · by Kanishk Thakar</span><span>Not made by or affiliated with YouLearn</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Quiz grounding test set · sample for YouLearn</div>
+  <h1>The <em>Invite &amp; Earn</em> link on your home page opens a 404.</h1>
+  <p class="lede">The footer link “Invite &amp; Earn” on youlearn.ai goes to <code>app.youlearn.ai/affiliate</code>, which shows “404: This page could not be found.” Below it is the quiz grounding test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>One link, for the people most likely to send you users.</h2>
+  <div><p>On 13 Dec 2026 I followed the links on www.youlearn.ai. Almost all worked. “Invite &amp; Earn” points to <code>https://app.youlearn.ai/affiliate</code>; the server answers 404 and, opened in a browser, the page reads “404: This page could not be found.” <code>app.youlearn.ai/</code> itself loads normally.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>www.youlearn.ai (footer)</td><td>“Invite &amp; Earn” → app.youlearn.ai/affiliate</td><td><span class="pill bad">404</span></td></tr><tr><td>app.youlearn.ai/</td><td>the app itself</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://app.youlearn.ai/affiliate   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point it at the live referral page, or remove it.</h2>
+  <div><p>If the referral programme moved inside the app, link to its current route; if it has ended, removing the footer link avoids sending would-be promoters to an error page.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What would a student study wrong the night before?</h2>
+  <div style="margin-bottom:16px"><p>Your site says YouLearn “Turns your learning materials into notes, interactive chats, quizzes, and more”. This miniature uses an 11-sentence lecture written for this demo, so every fact has a sentence id. Release v1 makes 11 items: 2 answers are not in the lecture at all (a rule of thumb that the central limit theorem needs 30 samples, and a note about skewed data), 4 keys are wrong (1.645 for a 95% interval, the lower middle value as the median, a variance divided by n, and a flashcard with s / n as the standard error), and 6 of the 10 key points get no correct item. Release v2 makes 14 items, fixes all four, and covers 8 key points, but keys a standard error of 0.5 where the lecture's formula gives 1 and adds a flashcard formula the lecture never teaches. The checker matches the hand label on 24 of 25 items; the one miss is a correct paraphrase it calls unsupported because the word “use” is not on the slide. Edit the items or paste your own.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The lecture (source)</summary><div id="yl-src" style="margin-top:10px"></div></details><label class="small" style="display:block;max-width:420px;margin-bottom:8px">Release <select id="yl-rel"></select></label><div class="label">Generated items (JSON: note, mcq with ___ in the question, num with formula and params, card with concept and formula)</div><textarea id="yl-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="yl-check">Check these items</button><span class="note" id="yl-msg"></span></div><div id="yl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The lecture is eleven sentences written for this demo and the releases are hand-made, not model output. Text is grounded by strict word coverage with a crude stemmer and simple negation handling, so it rejects some correct paraphrases, as the one disagreement shows. A real version would use public lectures, PDFs and slides, an entailment model plus human review for text, OCR'd formulas from slides, and a fixed set of hand-labelled items so every release is scored on the same cases.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=YouLearn%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/youlearn">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for YouLearn. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with YouLearn.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

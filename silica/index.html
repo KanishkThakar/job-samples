@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A torque data check suite for actuators across firmware releases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Silica: synthetic joint torque logs for four actuators on two firmware releases, checks for drift, temperature, gain, 1 g steps against noise, dropouts and timestamp gaps, and a per-actuator report comparing the releases.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Silica</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Silica</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Torque data check suite · sample for Silica</div>
+  <h1>Show that a 1 g reading is <em>signal</em>, not drift, heat or noise.</h1>
+  <p class="lede">Four invented actuators, two invented firmware releases, three logs each: a zero-load hold while the motor warms, a known-weight sequence on a 0.10 m lever, and 30 repeated contacts. Seven checks run on every log and the report shows what each firmware release fixed and what it broke.</p>
+  <div class="btns"><a class="btn" href="#tool">See the report</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on silicamachines.com.</h2>
+  <p>Before building the tool, I looked at silicamachines.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.silicamachines.com/, title “Silica”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>3 of 3 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>6 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What changed between firmware 9.1 and 9.2?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Silica's actuators can feel things as light as a paperclip.” On a 0.10 m lever a 1 g mass, roughly a paperclip, gives 0.98 mNm of torque (1 g × 9.80665 m/s² × 0.10 m). This miniature generates 20 Hz logs with planted faults and runs seven checks on each: drift and temperature effect fitted together on a 5-minute hold that warms from 25 °C to about 33 °C, gain against weights from 1 g to 20 g, the 1 g step against per-sample noise, stuck samples, timestamp gaps, and peak repeatability over 30 contacts (taps with bad data are excluded, not scored). On fw 9.1 the 1 g step is only 3.0 to 3.3 times the noise; fw 9.2 lowers the noise and raises that to 5.2 to 5.4. Fw 9.2 also fixes J2's drift (0.396 mNm/min, a 1 g load's worth every 2.5 minutes) and J3's temperature effect, but adds stuck samples on J1 and a 6.2% gain error on J3, and J4's 9 timestamp gaps remain. The checks agree with every planted fault, 56 of 56. Pick an actuator, release and log to see the trace.</p></div>
+  <div class="tool"><div id="si-sum"></div><div class="row" style="gap:12px;margin:14px 0 8px"><label class="small" style="flex:1;min-width:120px">Actuator <select id="si-act"></select></label><label class="small" style="flex:1;min-width:120px">Firmware <select id="si-fw"></select></label><label class="small" style="flex:2;min-width:220px">Log <select id="si-log"></select></label></div><div class="card" id="si-plot"></div><p class="note" id="si-note" style="margin:12px 0"></p><div id="si-table"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The logs are generated, not recorded: noise is white, warm-up follows one exponential curve, and the faults are planted one or two at a time with fixed sizes. Thresholds (0.10 mNm/min drift, 0.05 mNm/°C, 3% gain, SNR 3, 0.1% stuck samples, 5% contact CV) are placeholders. A real version would read your logged joint data, set limits with your team, add hysteresis, cross-talk between joints and frequency-domain noise checks, and publish the same report for every firmware build.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Silica%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/silica">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Silica. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Silica.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

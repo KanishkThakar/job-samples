@@ -1,0 +1,30 @@
+{
+ "domain": "vantedgeai.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://fundos.vantedgeai.com/, title “FundOS by Vantedge | Your fund, continuously current”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "56 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "8 of 8 answered; none returned 404 or failed DNS"
+  ]
+ ],
+ "suggestions": []
+}

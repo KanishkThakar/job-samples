@@ -1,0 +1,31 @@
+{
+ "title": "Voosh's share-preview image returns 404",
+ "h1": "Links to voosh.ai shared in Slack, LinkedIn or X show <em>no preview image</em>.",
+ "lede": "The home page's <code>og:image</code> and <code>twitter:image</code> both point to <code>/_next/static/media/VooshLogo.b79fdc37.webp</code>, which returns 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The image the page declares for link previews is missing.",
+  "body": "<p>On 13 Dec 2026 the home page at <code>https://www.voosh.ai/</code> declared a 1200×630 share image at <code>https://www.voosh.ai/_next/static/media/VooshLogo.b79fdc37.webp</code> for both Open Graph and X. That URL returns 404, so previews fall back to no image. Hashed <code>_next/static</code> filenames change on each build, which is a likely cause.</p>",
+  "heads": [
+   "Tag",
+   "URL",
+   "Result"
+  ],
+  "rows": [
+   [
+    "og:image",
+    "/_next/static/media/VooshLogo.b79fdc37.webp",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "twitter:image",
+    "same file",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.voosh.ai/_next/static/media/VooshLogo.b79fdc37.webp   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Serve the share image from a stable path.",
+  "body": "<p>Put a 1200×630 PNG or JPG in <code>public/</code> (for example <code>/og.png</code>) and point both tags at its absolute URL, so a new build can't break it. PNG or JPG is also the safest format for preview crawlers.</p>"
+ }
+}

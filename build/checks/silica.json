@@ -1,0 +1,30 @@
+{
+ "domain": "silicamachines.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.silicamachines.com/, title “Silica”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "3 of 3 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "6 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

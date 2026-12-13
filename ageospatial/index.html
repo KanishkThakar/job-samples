@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A regional change detection test set with per-region scoring · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ageospatial: 32 synthetic before-and-after tile pairs from four regions and two image sources, labelled change objects, and a report of accuracy and missed changes per region and source for each detector release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ageospatial</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ageospatial</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Regional change detection test set · sample for Ageospatial</div>
+  <h1>A release that is better on average can be <em>worse where it matters</em>.</h1>
+  <p class="lede">Synthetic before-and-after tiles from a home region and three unlike it, each seen by a sharp aerial source and a blurred, slightly misaligned satellite source. Two change detectors stand in for model releases; the report shows pixel accuracy, missed change objects and falsely flagged area for every region and source.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the report</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ageospatial.com.</h2>
+  <p>Before building the tool, I looked at ageospatial.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.ageospatial.com/, title “Physical intelligence for every decision.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>5 URLs listed; the 5 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>16 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does each release lose accuracy?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Where they are, what they are, what’s around them, what’s changed. Anywhere, in seconds.” This miniature has 32 tile pairs of 32 by 32 pixels: 4 per region and source, 96 labelled changes (new buildings, cleared fields, new roads), and nuisances that are not change: dry-season brightening in the arid region, clouds in the tropical region, and blur plus a 1-pixel shift in the satellite source. At the default threshold of 0.12, detector v1 (plain difference) scores pixel F1 0.76 at home but 0.09 in the arid region, where it flags 69% of the area. Detector v2 (brightness matching and co-registration, blobs under 6 pixels dropped) lifts overall F1 from 0.23 to 0.51 and the arid region to 0.79, but misses 18 of 24 small urban roofs and does worse under clouds (F1 0.26 against 0.40), so it misses 38 changes to v1's 15. Move the threshold, switch release, and open any tile to see found, missed and falsely flagged pixels.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:2;min-width:260px">Release <select id="ag-model"></select></label><label class="small" style="flex:1;min-width:200px">Change threshold <b id="ag-tau-v"></b><input id="ag-tau" type="range" min="0.05" max="0.40" step="0.01" value="0.12" style="width:100%"></label></div><div id="ag-out"></div><div class="card" style="margin-top:14px"><label class="small" style="display:block;max-width:260px;margin-bottom:8px">Tile <select id="ag-tile"></select></label><div id="ag-view"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The tiles are one-band 32 by 32 pixel grids generated from a few shapes and noise, the regions are invented stand-ins for different climates and building styles, and the two detectors are simple rule-based baselines, not learned models. A real version would use licensed or open imagery from regions and sensors outside your training area, labelled by people who know those places, score your actual model releases on it, and track the same per-region and per-source numbers from release to release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ageospatial%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ageospatial">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ageospatial. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ageospatial.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

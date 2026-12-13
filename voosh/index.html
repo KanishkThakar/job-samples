@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Voosh&#x27;s share-preview image returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Voosh: a synthetic week of POS orders and three payout reports in different layouts, eight planted payout errors worth $94.90, and a per-platform scorer for any release&#x27;s error list.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.vo-file{max-height:260px;font-size:12px;white-space:pre}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Voosh</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Voosh</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Payout reconciliation test set · sample for Voosh</div>
+  <h1>Links to voosh.ai shared in Slack, LinkedIn or X show <em>no preview image</em>.</h1>
+  <p class="lede">The home page's <code>og:image</code> and <code>twitter:image</code> both point to <code>/_next/static/media/VooshLogo.b79fdc37.webp</code>, which returns 404. Below it is the payout reconciliation test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The image the page declares for link previews is missing.</h2>
+  <div><p>On 13 Dec 2026 the home page at <code>https://www.voosh.ai/</code> declared a 1200×630 share image at <code>https://www.voosh.ai/_next/static/media/VooshLogo.b79fdc37.webp</code> for both Open Graph and X. That URL returns 404, so previews fall back to no image. Hashed <code>_next/static</code> filenames change on each build, which is a likely cause.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Tag</th><th>URL</th><th>Result</th></tr><tr><td>og:image</td><td>/_next/static/media/VooshLogo.b79fdc37.webp</td><td><span class="pill bad">404</span></td></tr><tr><td>twitter:image</td><td>same file</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.voosh.ai/_next/static/media/VooshLogo.b79fdc37.webp   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Serve the share image from a stable path.</h2>
+  <div><p>Put a 1200×630 PNG or JPG in <code>public/</code> (for example <code>/og.png</code>) and point both tags at its absolute URL, so a new build can't break it. PNG or JPG is also the safest format for preview crawlers.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which errors does each release find, per platform?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Automate your finances, disputes, reviews, promotions, and downtime across DoorDash, UberEats, Grubhub, and more.” This miniature has 72 POS orders from 2 to 8 November 2026 across three locations, and three payout files that differ the way real exports do: one row per order in dollars with fees negative, one row per fee line, and one row per order in cents with fees positive. The reconciler finds 8 errors worth $94.90: three promo fees charged twice, two chargebacks on orders the POS shows as fulfilled with nothing refunded, two fulfilled orders missing from the payout, and one commission at 35% against a 30% contract. Four records look wrong and are not: an adjustment that matches a refund already in the POS, a cancelled order with no payout, two same-day $5 promos on different orders, and a 1-cent rounding difference. Release v1 finds 4 errors ($55.63) and nothing on Grubhub, and flags 2 non-errors. Release v2 finds 7 ($91.90) but drops a DoorDash double promo that v1 found, reports a Grubhub chargeback in cents, and flags the cancelled order. Edit the list or paste your own.</p></div>
+  <div class="tool"><div class="tabs" id="vo-tabs"></div><pre id="vo-file" class="vo-file"></pre><details style="margin:10px 0 12px"><summary>The 8 errors the reference reconciler finds</summary><div id="vo-gold" style="margin-top:10px"></div></details><label class="small" style="display:block;max-width:420px;margin-bottom:8px">Release <select id="vo-rel"></select></label><div class="label">Errors this release reported (JSON list of {platform, order, type, amount})</div><textarea id="vo-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="vo-score">Score this release</button><span class="note" id="vo-msg"></span></div><div id="vo-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Orders, commission rates and all three file layouts are invented; the layouts copy the kinds of differences between platform exports, not any platform's actual columns. The reconciler checks four error types per order and ignores taxes, tips, delivery fees and payout timing. A real version would use your customers' anonymised exports in their actual formats, cover a month or more across many locations, and track which disputes the platforms accepted.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Voosh%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/voosh">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Voosh. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Voosh.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

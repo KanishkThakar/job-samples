@@ -1,0 +1,31 @@
+{
+ "title": "YouLearn's “Invite & Earn” link opens a 404 page",
+ "h1": "The <em>Invite &amp; Earn</em> link on your home page opens a 404.",
+ "lede": "The footer link “Invite &amp; Earn” on youlearn.ai goes to <code>app.youlearn.ai/affiliate</code>, which shows “404: This page could not be found.” Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One link, for the people most likely to send you users.",
+  "body": "<p>On 13 Dec 2026 I followed the links on www.youlearn.ai. Almost all worked. “Invite &amp; Earn” points to <code>https://app.youlearn.ai/affiliate</code>; the server answers 404 and, opened in a browser, the page reads “404: This page could not be found.” <code>app.youlearn.ai/</code> itself loads normally.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "www.youlearn.ai (footer)",
+    "“Invite &amp; Earn” → app.youlearn.ai/affiliate",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "app.youlearn.ai/",
+    "the app itself",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://app.youlearn.ai/affiliate   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point it at the live referral page, or remove it.",
+  "body": "<p>If the referral programme moved inside the app, link to its current route; if it has ended, removing the footer link avoids sending would-be promoters to an error page.</p>"
+ }
+}
