@@ -1,0 +1,31 @@
+{
+ "title": "Flo's Midsize tab sends “Explore Work Allocation” to a 404",
+ "h1": "On your law firms page, the <em>Midsize</em> tab's Work Allocation button opens a 404.",
+ "lede": "On joinflo.com/solutions/law-firms, the Big Law tab's “Explore Work Allocation” button works, but the same button under the Midsize tab points to <code>/products/applicant/tracking</code>, which is a 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Same button, two tabs, one typo.",
+  "body": "<p>On 13 Dec 2026 I clicked through both tabs on <code>/solutions/law-firms</code>. Under Big Law, “Explore Work Allocation” goes to <code>/products/applicant-tracking#work-allocation</code> and lands on the right section. Under Midsize, the same button goes to <code>/products/applicant/tracking#work-allocation</code> (a slash where the hyphen should be), and the browser shows “404 Page not found.”</p>",
+  "heads": [
+   "Tab",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Big Law",
+    "“Explore Work Allocation” → /products/applicant-tracking#work-allocation",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "Midsize",
+    "“Explore Work Allocation” → /products/applicant/tracking#work-allocation",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.joinflo.com/products/applicant/tracking   <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.joinflo.com/products/applicant-tracking   <span class=\"c\"># 200</span></pre>"
+ },
+ "fix": {
+  "h2": "Change one character.",
+  "body": "<p>In the Midsize tab, set the button's link to <code>/products/applicant-tracking#work-allocation</code>, the same as the Big Law tab.</p>"
+ }
+}

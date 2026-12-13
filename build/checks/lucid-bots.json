@@ -1,0 +1,34 @@
+{
+ "domain": "lucidbots.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.lucidbots.com/, title “Lucid Bots | Commercial Cleaning Drones for Windows, Facades &amp; Exteriors.”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "172 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "36 of 36 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "35 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

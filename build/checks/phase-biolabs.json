@@ -1,0 +1,32 @@
+{
+ "domain": "phasebiolabs.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://phasebiolabs.com/, title “Phase Biolabs”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "11 URLs listed; the 11 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "9 of 10 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "12 checked; none returned 404"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to phasebiolabs.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that."
+ ]
+}

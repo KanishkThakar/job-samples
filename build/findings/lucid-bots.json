@@ -1,0 +1,28 @@
+{
+ "title": "A link in Lucid Bots' high-rise cleaning guide opens a 404",
+ "h1": "The <em>window washing</em> link in your high-rise cleaning guide opens a 404.",
+ "lede": "In the article on high-rise building cleaning, “see our guide to window washing” links to <code>/blog/window-washing</code>, which doesn't exist. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "An internal link one slug off.",
+  "body": "<p>On 13 Dec 2026 I followed the links in <code>lucidbots.com/blog/high-rise-building-cleaning</code>. Under “Glass and curtain walls”, the sentence “For the basics of glass cleaning at any height, see our guide to window washing” links to <code>/blog/window-washing</code>; the browser shows “404 PAGE NOT FOUND, Oops! We missed a spot.” Your sitemap has <code>/blog/commercial-window-washing</code>, which loads and is probably the intended guide.</p>",
+  "heads": [
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/blog/window-washing (as linked)",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/blog/commercial-window-washing (in your sitemap)",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.lucidbots.com/blog/window-washing   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Update the link, or add a redirect.",
+  "body": "<p>Point the link at the guide you meant (likely <code>/blog/commercial-window-washing</code>), or redirect <code>/blog/window-washing</code> there so any other posts using the short slug also land correctly.</p>"
+ }
+}

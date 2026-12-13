@@ -1,0 +1,31 @@
+{
+ "title": "www.ninesrobotics.ai does not resolve",
+ "h1": "Anyone who types <em>www.</em>ninesrobotics.ai gets a DNS error.",
+ "lede": "ninesrobotics.ai loads, but <code>www.ninesrobotics.ai</code> has no DNS record, so browsers show “site can't be reached.” Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The bare domain works; the www name doesn't exist.",
+  "body": "<p>On 13 Dec 2026 I asked three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) for <code>www.ninesrobotics.ai</code>; each answered NXDOMAIN. <code>ninesrobotics.ai</code> resolves to a Vercel address and returns 200. Many people type www out of habit, and some link tools add it.</p>",
+  "heads": [
+   "Name",
+   "Answer",
+   "Result"
+  ],
+  "rows": [
+   [
+    "ninesrobotics.ai",
+    "216.198.79.1 (Vercel)",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "www.ninesrobotics.ai",
+    "NXDOMAIN on 1.1.1.1, 8.8.8.8, 9.9.9.9",
+    "<span class=\"pill bad\">no DNS</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig www.ninesrobotics.ai @1.1.1.1 | grep status   <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Add one DNS record.",
+  "body": "<p>In your DNS (the domain uses Squarespace name servers), add a <code>CNAME</code> for <code>www</code> pointing to <code>cname.vercel-dns.com</code>, and add <code>www.ninesrobotics.ai</code> to the Vercel project set to redirect to the apex.</p>"
+ }
+}

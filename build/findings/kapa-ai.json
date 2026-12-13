@@ -1,0 +1,31 @@
+{
+ "title": "kapa.ai's Raspberry Pi logo tile opens a 404 page",
+ "h1": "The <em>Raspberry Pi</em> case study tile on your home page opens a 404.",
+ "lede": "On kapa.ai, the logo tile labelled “Read the Raspberry Pi case study” goes to a page that no longer exists, while the case study itself lives at <code>/customer-examples/raspberry-pi</code>. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One customer logo, pointing at an old address.",
+  "body": "<p>On 13 Dec 2026 I followed the links on www.kapa.ai. The Raspberry Pi tile in the customer logo row links to <code>/customer-stories/why-raspberry-pi-chose-kapa-over-inkeep-for-knowledge-retrieval</code>. Clicked in a browser, it opens “Page not found” and the server answers 404. Your sitemap lists the case study at <code>/customer-examples/raspberry-pi</code>, which loads normally.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "www.kapa.ai (customer logos)",
+    "Raspberry Pi tile → /customer-stories/why-raspberry-pi-chose-kapa-over-inkeep-…",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "www.kapa.ai/customer-examples/raspberry-pi",
+    "the case study, as listed in your sitemap",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.kapa.ai/customer-stories/why-raspberry-pi-chose-kapa-over-inkeep-for-knowledge-retrieval   <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.kapa.ai/customer-examples/raspberry-pi   <span class=\"c\"># 200</span></pre>"
+ },
+ "fix": {
+  "h2": "Point the tile at the live case study.",
+  "body": "<p>Change the tile's link to <code>/customer-examples/raspberry-pi</code>, or add a redirect from the old <code>/customer-stories/…</code> path so any other copies of the old link keep working.</p>"
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "title": "Mashgin's careers page lists a role whose posting has closed",
+ "h1": "One of the two roles on your careers page links to a <em>closed</em> posting.",
+ "lede": "mashgin.com/careers shows “Senior Software Engineer, Computer Vision and Deep Learning”, but its Lever link says the posting “might have closed, or it has been removed.” Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The page and the job board disagree.",
+  "body": "<p>On 13 Dec 2026 I opened www.mashgin.com/careers. It lists two roles. “Senior Software Engineer, Product” opens its Lever posting. “Senior Software Engineer, Computer Vision and Deep Learning” links to <code>jobs.lever.co/mashgin/f3176417-…</code>, which returns 404 with the message above, and the role is not on your Lever board (<code>jobs.lever.co/mashgin</code>), which lists nine openings, including the Product role.</p>",
+  "heads": [
+   "Role on /careers",
+   "Lever link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Senior Software Engineer, Product",
+    "jobs.lever.co/mashgin/f7f9e38b-…",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "Senior Software Engineer, Computer Vision and Deep Learning",
+    "jobs.lever.co/mashgin/f3176417-…",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://jobs.lever.co/mashgin/f3176417-e303-4bff-a17c-59715534bd26   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "List roles from the board, not by hand.",
+  "body": "<p>Remove the closed role, or replace the hand-picked cards with a feed from the Lever postings API so the careers page always matches the board.</p>"
+ }
+}

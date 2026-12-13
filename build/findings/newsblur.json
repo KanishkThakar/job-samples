@@ -1,0 +1,56 @@
+{
+ "title": "Seven testimonial cards on NewsBlur's home page link to pages that are gone",
+ "h1": "Seven of the quote cards on your home page link to pages that <em>no longer exist</em>.",
+ "lede": "The scrolling testimonials on newsblur.com cite their sources, and seven of those links now return 404 or 410, including one thread on your own forum. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The quotes are still there; some sources aren't.",
+  "body": "<p>On 13 Dec 2026 I checked every link in the testimonial rows on newsblur.com and opened each failure in a browser. I counted only pages that returned 404 or 410 there; sites that block scripted requests (403) and x.com were left out.</p>",
+  "heads": [
+   "Card",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "NewsBlur Forum",
+    "forum.newsblur.com/t/intelligence-trainer-tips/7892",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "WebFX",
+    "webfx.com/blog/web-design/free-rss-readers/",
+    "<span class=\"pill bad\">410</span>"
+   ],
+   [
+    "Appmus",
+    "appmus.com/app/newsblur",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "How-To Geek",
+    "howtogeek.com/282547/how-to-get-started-with-rss-feeds/",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "FeedSpot",
+    "blog.feedspot.com/rss_reader/",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "VPN Tier Lists",
+    "vpntierlists.com/best-rss-readers/",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Diego Elio Pettenò",
+    "flameeyes.blog/2024/12/01/ten-years-of-newsblur/",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://forum.newsblur.com/t/intelligence-trainer-tips/7892   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Re-point or unlink the seven cards.",
+  "body": "<p>For the forum card, link the thread's current address if it was moved or made private. For the other six, link an archived copy, find where the article moved, or keep the quote without a link. A monthly link check over the testimonial list would catch the next ones.</p>"
+ }
+}

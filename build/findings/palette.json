@@ -1,0 +1,41 @@
+{
+ "title": "Palette's footer “Login” link points to a name that does not resolve",
+ "h1": "The <em>Login</em> link in your site footer goes to an address browsers can't find.",
+ "lede": "The footer “Login” on palettehq.com links to <code>app.palettehq.com</code>, which has no reachable address, so browsers show “site can't be reached.” Three resource cards on the home page also open 404 pages. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Customers who log in from your site hit a DNS error.",
+  "body": "<p>On 13 Dec 2026 I followed the links on www.palettehq.com. The footer “Login” goes to <code>https://app.palettehq.com/#/login</code>. That name is a CNAME to a CloudFront hostname that returns no address on 1.1.1.1 or 8.8.8.8, so neither curl nor a browser can connect (“could not be found: its name does not resolve”). Separately, the three resource cards “Navigating Sales Compensation in the Usage-Based Pricing Era”, “Getting Finance and Sales in Sync” and “Managing Comp Plans Through Life Events” link to <code>8841140.hs-sites.com</code> pages that return 404.</p>",
+  "heads": [
+   "Link on palettehq.com",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Footer “Login”",
+    "app.palettehq.com/#/login",
+    "<span class=\"pill bad\">no address</span>"
+   ],
+   [
+    "Resource card",
+    "8841140.hs-sites.com/sales-comp-ubp-era",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Resource card",
+    "8841140.hs-sites.com/finance-sales",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Resource card",
+    "8841140.hs-sites.com/life-events",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig +short app.palettehq.com @1.1.1.1   <span class=\"c\"># only a CNAME, no A record</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://8841140.hs-sites.com/finance-sales   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point Login at the current app, and re-link or drop the cards.",
+  "body": "<p>If the app moved, update the footer link to its current address; if it is meant to live at <code>app.palettehq.com</code>, the CloudFront distribution behind that CNAME needs to be re-enabled or the record pointed at the new one. For the three cards, link to wherever those guides live now, or remove them.</p>"
+ }
+}

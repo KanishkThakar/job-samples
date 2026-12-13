@@ -1,0 +1,30 @@
+{
+ "domain": "kapa.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.kapa.ai/, title “AI Support Agent for Technical Products | Kapa”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "204 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "9 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

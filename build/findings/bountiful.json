@@ -1,0 +1,36 @@
+{
+ "title": "Bountiful's “Get Started For Free” buttons open a 404 page",
+ "h1": "Every <em>Get Started For Free</em> button on your home page opens a 404.",
+ "lede": "All four “Get Started For Free” buttons on bountiful.ag go to <code>/sign-up-for-free</code>, which returns “Page not found.” Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The main call to action leads nowhere.",
+  "body": "<p>On 13 Dec 2026 I clicked the “Get Started For Free” buttons on bountiful.ag (in the header and in the pricing blocks). All four link to <code>https://bountiful.ag/sign-up-for-free</code>; the server answers 404 and the page title reads “Page not found.” On the technology page, the in-text “forecasts” link goes to <code>/sign-up-for-a-free-trial-industry-package/</code>, which is also a 404. Neither path is in your page sitemap; the demo request pages are, and they load.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "bountiful.ag (4 buttons)",
+    "“Get Started For Free” → /sign-up-for-free",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/technology-bountiful-machine-learning-agronomy/",
+    "“forecasts” → /sign-up-for-a-free-trial-industry-package/",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/request-demo-bountiful-farm-package/",
+    "demo request page, in your sitemap",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://bountiful.ag/sign-up-for-free   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point the buttons at a page that exists.",
+  "body": "<p>Link the buttons to wherever sign-up now happens (for example the app's sign-up screen, next to the existing <code>app.bountiful.ag/login</code>), or to the demo request pages if free sign-up has ended. A redirect from <code>/sign-up-for-free</code> would also catch old links in emails and ads.</p>"
+ }
+}

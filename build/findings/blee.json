@@ -1,0 +1,28 @@
+{
+ "title": "A link in Blee's privacy policy has stray Markdown in its address",
+ "h1": "The Google Analytics opt-out link in your privacy policy opens a 404.",
+ "lede": "In the cookies section of blee.com/legal/privacy-policy, the opt-out link ends in <code>.][Google</code>, leftover Markdown, so it opens Google's 404 page. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two sentences got fused into one link.",
+  "body": "<p>On 13 Dec 2026 I read the privacy policy on www.blee.com. The sentence about Google Analytics ends “To learn more or to opt out, visit” and then a link whose address is <code>https://policies.google.com/privacy/google-partners.][Google</code>. The text after it reads “Google advertising features…”, so the next sentence's first word ended up inside the link. Clicked, it opens Google's “404. That's an error.” The intended address, <code>https://policies.google.com/privacy/google-partners</code>, loads normally.</p>",
+  "heads": [
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "policies.google.com/privacy/google-partners.][Google (as on the page)",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "policies.google.com/privacy/google-partners",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' 'https://policies.google.com/privacy/google-partners.%5D%5BGoogle'   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Trim the address and split the sentence.",
+  "body": "<p>Set the link to <code>https://policies.google.com/privacy/google-partners</code>, end the sentence after it, and start the next one with “Google advertising features”. For a page about compliance, it is worth a quick check that no other policy text came through the same Markdown conversion.</p>"
+ }
+}
