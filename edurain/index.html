@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Listing data checks with a weekly report per college · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for EDUrain: a checker that reads synthetic landlord listings across three invented campuses, flags missing or out-of-range rents, duplicate properties, wrong distances to campus and unverified landlords, and writes a weekly report per college marketplace.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for EDUrain</b> · by Kanishk Thakar</span><span>Not made by or affiliated with EDUrain</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Listing data checks · sample for EDUrain</div>
+  <h1>A student should never find the same flat <em>listed under two colleges</em>.</h1>
+  <p class="lede">Forty-two invented listings across three invented partner campuses, with problems seeded on purpose. The checker runs in your browser, the thresholds are yours to move, and each college marketplace gets its own weekly report.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the listings</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on edurain.org.</h2>
+  <p>Before building the tool, I looked at edurain.org the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://edurain.org/, title “EDUrain”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>10 URLs listed; the 10 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>33 of 33 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which listings would a student or a university partner notice first?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We build custom housing marketplaces that serve your campus community and streamline the search process.” This miniature checks the listings behind such a marketplace. Each listing has a college, a landlord, a rent per bed, a position on a local map grid in kilometres and the distance to campus the landlord typed in. Four checks run on every listing: a rent that is blank or more than twice above or below the college median, a duplicate property (the same address after normalising street types and unit numbers, or the same number of beds within 30 m, also across colleges), a listed distance more than 0.25 mi away from the distance the map position gives, and a landlord who is pending, rejected or last verified more than 12 months before the report week. With these thresholds all 168 listing and check results match what was seeded. Among them: the same flat listed under Brackwyn College as ‘174 Tilsey Ln’ and under Tellowdale University as ‘174 Tilsey Lane’, a weekly rent of $250 typed into the monthly per-bed field, a distance in kilometres typed into the miles field (2.6 listed, 1.64 mi by map), and a landlord last verified in September 2025. Set the duplicate radius to 0 m and the re-listing that lost its street type slips through; at 300 m two neighbouring flats are paired by mistake. Pick a college for its map, weekly report and listing table.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Thresholds</div><div class="grid2"><label class="small">Rent flagged when it is more than <b id="er-band-v"></b> times above or below the college median<input id="er-band" type="range" min="1.2" max="4" step="0.1" value="2" style="width:100%"></label><label class="small">Duplicate if same beds within <b id="er-rad-v"></b> m (or same address)<input id="er-rad" type="range" min="0" max="300" step="5" value="30" style="width:100%"></label><label class="small">Distance off by more than <b id="er-dist-v"></b> mi<input id="er-dist" type="range" min="0.05" max="1" step="0.05" value="0.25" style="width:100%"></label><label class="small">Landlord verification valid for <b id="er-mon-v"></b> months<input id="er-mon" type="range" min="3" max="24" step="1" value="12" style="width:100%"></label></div></div><p class="small" id="er-score"></p><div class="tabs" id="er-tabs"></div><div id="er-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The campuses, streets, landlords, rents and map grid are invented, distances are straight lines rather than walking routes, and the rent check compares against one median per college instead of per neighbourhood and room type. A real version would read your listing database and landlord verification records, geocode addresses and use walking or transit distance, learn rent ranges per area and unit type, and send each college marketplace its report every week.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=EDUrain%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/edurain">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for EDUrain. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with EDUrain.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

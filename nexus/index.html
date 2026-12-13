@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Creator attribution checks for a payout cycle · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Nexus: synthetic purchase, refund and creator code records for two game creator programs, and checks for purchases credited to inactive or shared codes, refunds still counted and totals that differ between the publisher report and creator earnings, with a per-program report.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Nexus</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Nexus</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Creator attribution checks · sample for Nexus</div>
+  <h1>The publisher's payout report and the creator's earnings should <em>show the same number</em>.</h1>
+  <p class="lede">One November payout cycle for two invented game programs, generated in your browser: purchases, refunds, creator codes, a publisher payout report built by a pipeline with three common bugs, and the earnings each creator sees. The checks read only those records and recompute what each creator should be paid.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on nexus.gg.</h2>
+  <p>Before building the tool, I looked at nexus.gg the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.nexus.gg/, title “Creator Program Platform for Game Publishers | Nexus”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which payout lines would you stop before this cycle is paid?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes a platform to “drive revenue they can be credited for, and prove the impact in one place”. This miniature checks the crediting. Each program has a code registry, a month of purchases and refunds, a publisher payout report and per-creator earnings. The publisher pipeline here has three bugs on purpose: it ignores code end dates, takes the first owner when two creators share a code, and only removes refunds made before a mid-month snapshot. In Starbarrow Tactics the checks flag 33 of 146 payout lines: 15 on a code that ended on 12 November, 11 on the code HAWK that two creators hold, 2 credited to the wrong creator and 5 refunds still paid out. The publisher would pay $128.35, the creators' own earnings add up to $131.86, and the recomputed payout is $98.39, with $84.89 of shared-code revenue held until someone decides who owns it. Mossfang Rally has codes ‘Nova10’ and ‘NOVA10’ that differ only by case, and an order that never reached the payout report. Switch programs to see its report, or download the findings as CSV.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between"><div class="tabs" id="nx-tabs"></div><button class="btn small ghost" id="nx-dl">Download findings (CSV)</button></div><div id="nx-stats"></div><div class="card" id="nx-issues" style="margin-top:14px"></div><details style="margin-top:14px"><summary>What the records look like (the code registry, first few purchases, refunds and payout lines, creator earnings)</summary><pre id="nx-raw" style="max-height:360px"></pre></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every game, creator, code and order is invented, the month of records is generated from a fixed seed, and the 10% payout rate is a sample term. Purchases are single items in one currency, and refunds are always full. A paid trial would run on real exports of purchases, refunds, code assignments and creator statements, handle partial refunds, chargebacks, currencies and tiered rates, and keep a history of findings per program across payout cycles.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nexus%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nexus">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nexus. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nexus.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

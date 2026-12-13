@@ -1,0 +1,14 @@
+{
+ "title": "A consumption forecast benchmark with imbalance volume per error",
+ "description": "A job sample for Skye: ten weeks of synthetic hourly load for three industrial sites with production schedules, weather and prices, a chronological split, naive and seasonal baselines, and two forecast versions scored per hour, per site and in tariff peak hours with the imbalance each error would cause.",
+ "kicker": "Consumption forecast benchmark · sample for Skye",
+ "h1": "A load forecast is judged by the <em>imbalance</em> it leaves behind.",
+ "lede": "Three invented sites, a paper mill, a cold store and a foundry, with ten weeks of hourly load generated in your browser. Two forecast versions are fitted on the first eight weeks and scored on the last two against naive and seasonal baselines, in megawatts and in the imbalance volume and cost each error would have caused.",
+ "button": "Score the forecasts",
+ "h2": "Which forecast version would you trade on after the mill changes its mix?",
+ "intro": "<p>Your site says “Skye runs your site’s energy as one system”, and every hourly plan in that system starts from a consumption forecast. This miniature benchmarks one. Each site has a production schedule, temperature with a noisy day-ahead forecast, and day-ahead prices. The split is chronological: days 1 to 56 to fit, days 57 to 70 to test. On day 61 the paper mill moves to a heavier grade mix that takes more energy per tonne. Forecast v1 uses total production and its mill error jumps from 0.267 MW to 1.113 MW after the change, so over the test weeks it is worse than repeating last week at that site (0.871 against 0.830 MW). Forecast v2 splits production by grade and stays near 0.28 MW. Across all three sites v2 halves the imbalance volume, 180.3 MWh against 378.5 MWh. At the cold store and the foundry, which have one product, the two versions score the same. Pick a site and a forecast to see error by hour of day, the tariff peak window and the actual load against the forecast.</p>",
+ "html": "<div class=\"row\" style=\"gap:14px;margin-bottom:12px\"><label class=\"small\" style=\"flex:1;min-width:200px\">Site <select id=\"sk-site\"></select></label><label class=\"small\" style=\"flex:1;min-width:240px\">Forecast to plot <select id=\"sk-m\"></select></label></div><div id=\"sk-out\"></div>",
+ "limits": "All load, schedules, weather and prices are generated from fixed seeds, the tariff peak (weekdays 17:00 to 20:00) and the penalty of 30% of the day-ahead price per MWh of error are sample assumptions, and both forecast versions are plain linear regressions refitted once. A paid trial would use your sites' metered load and real production plans, test on rolling origins across seasons, score intraday updates as well as day-ahead, and price imbalance with the actual settlement rules of each market.",
+ "assets": [],
+ "css": ""
+}

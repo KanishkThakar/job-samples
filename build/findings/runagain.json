@@ -1,0 +1,51 @@
+{
+ "title": "74 of the 172 article URLs in RunAgain's news sitemap return 404",
+ "h1": "Your news sitemap sends search engines to <em>74 missing pages</em>.",
+ "lede": "runagain.com/runagain_sitemap_news.xml lists 172 article URLs; on 13 Dec 2026, 74 of them answered 404 “This page could not be found.” Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Almost half of the news sitemap points at pages that no longer exist.",
+  "body": "<p>robots.txt names <code>runagain_sitemap.xml</code>, which lists <code>runagain_sitemap_news.xml</code>. On 13 Dec 2026 I requested every URL in that news sitemap: 97 returned 200 and 74 returned 404 (one timed out). 17 of the 404s are bare numbers such as <code>/news/0</code> and <code>/news/12</code>; the other 57 are named articles with <code>lastmod</code> dates from July 2020 to January 2025. I opened one in a browser and got the same 404 page. The same slugs under <code>/en/news/</code> and <code>/no/news/</code> also return 404, while working articles such as <code>/news/wizz-air-venicemarathon</code> load under both.</p>",
+  "heads": [
+   "Sitemap URL",
+   "lastmod",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/news/0 … /news/24 (17 numeric ids)",
+    "2019 to 2020",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/news/hvor-langt-er-et-maraton",
+    "2025-01-28",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/news/lopeprogram-for-nybegynnere",
+    "2025-01-20",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/news/experience-the-magic-of-fila-lake-garda-42-the-marathon-with-a-view",
+    "2024-11-29",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/news/worlds-largest-half-marathon",
+    "2023-04-18",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/news/wizz-air-venicemarathon",
+    "",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://runagain.com/runagain_sitemap_news.xml | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6- \\\n  | xargs -n1 curl -s -o /dev/null -w '%{http_code}\\n' | sort | uniq -c   <span class=\"c\"># 97 x 200, 74 x 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Build the news sitemap from the posts that are published now.",
+  "body": "<p>Generate <code>runagain_sitemap_news.xml</code> from the live list of articles so removed posts drop out, and drop the numeric ids. For removed articles that still get visits, a 301 to the closest live article or to the news index keeps that traffic.</p>"
+ }
+}

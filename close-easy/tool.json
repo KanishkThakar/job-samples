@@ -1,0 +1,14 @@
+{
+ "title": "Pre-appointment information checks with a one-pass case summary",
+ "description": "A job sample for Close Easy: a checker that reads what directors submitted against a request list and writes the chase list a case manager can send in one email.",
+ "kicker": "Pre-appointment information checks · sample for Close Easy",
+ "h1": "Every case file should say <em>what to chase</em> before anyone opens it.",
+ "lede": "Six synthetic cases, each with the documents a director sent back. The checker compares them with the request list, the company on file and each other, and writes one summary and one chase email per case.",
+ "button": "Check a case",
+ "h2": "What would the case manager still have to chase?",
+ "intro": "<p>You wrote that pre-appointment “is where hours disappear, hold-ups happen, and write-offs quietly accumulate.” This miniature runs the checks that usually end in an email chase. It flags requested items that never arrived, documents carrying another company's name or number, creditor, HMRC, asset and cash totals that disagree between the creditor list, asset list, questionnaire, HMRC statement and bank statements, and statements that miss the requested months. Each of the six cases has planted issues, and the top panel shows how many the checker finds and whether it raises anything that was not planted. Pick a case to see the documents, the summary and the drafted chase email; move the tolerance to see when a rounding difference starts to count.</p>",
+ "html": "<div class=\"row\" style=\"gap:14px;margin-bottom:14px\"><label class=\"small\" style=\"flex:2;min-width:260px\">Case <select id=\"ce-case\"></select></label><label class=\"small\" style=\"flex:1;min-width:200px\">Reconciliation tolerance <b id=\"ce-tol-v\"></b><input id=\"ce-tol\" type=\"range\" min=\"0\" max=\"50\" step=\"0.5\" value=\"1\" style=\"width:100%\"></label></div><div id=\"ce-port\"></div><div class=\"grid2\" style=\"margin-top:16px\"><div id=\"ce-docs\"></div><div id=\"ce-sum\"></div></div><div class=\"label\" style=\"margin-top:16px\">Chase email drafted from the summary</div><pre id=\"ce-mail\" style=\"white-space:pre-wrap;margin:0\"></pre>",
+ "limits": "The cases, companies and amounts are invented, and the documents arrive already read into fields, so the hard part of reading real PDFs, scans and spreadsheet exports is not shown. Name matching only ignores case, punctuation and Ltd versus Limited. A paid trial would add extraction from the real document formats, the firm's own request lists by case type, matching creditors line by line rather than by totals, and a test set of past cases to measure missed and false flags.",
+ "assets": [],
+ "css": ""
+}

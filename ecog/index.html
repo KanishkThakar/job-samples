@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>EcoG&#x27;s breadcrumb links on blog and product pages return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for EcoG: 36 synthetic DC charging session logs labelled by failure category with the supporting log lines, compared with a hand-checked sample per category and per vehicle platform.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for EcoG</b> · by Kanishk Thakar</span><span>Not made by or affiliated with EcoG</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Charging session log classifier · sample for EcoG</div>
+  <h1>The breadcrumbs on your blog and product pages lead to <em>404 pages</em>.</h1>
+  <p class="lede">On every EcoG blog post, the “Resources” and “Blogs” breadcrumbs go to <code>/resources</code> and <code>/resources/blogs</code>, and both return 404; two product pages have the same problem with “EcoG Products”. Below it is the charging session log classifier my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Classify the sessions</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The breadcrumbs point at index pages that don't exist; the real index is /resources/blog.</h2>
+  <div><p>On 13 Dec 2026 I checked the pages in ecog.io/sitemap.xml. All three blog posts carry the breadcrumb “Resources › Blogs”; <code>https://ecog.io/resources</code> and <code>https://ecog.io/resources/blogs</code> both return 404, while the blog index at <code>/resources/blog</code> loads. On the EcoG SEIC 3500 and EcoG SEOC pages, the breadcrumb “EcoG Products” goes to <code>/product-detail?hsLang=en</code>, which also returns 404. I confirmed in a browser that the blog breadcrumbs are visible and their targets return 404.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Breadcrumb</th><th>Target</th><th>Result</th></tr><tr><td>“Resources” (3 blog posts)</td><td>/resources</td><td><span class="pill bad">404</span></td></tr><tr><td>“Blogs” (3 blog posts)</td><td>/resources/blogs</td><td><span class="pill bad">404</span></td></tr><tr><td>“EcoG Products” (SEIC 3500, SEOC)</td><td>/product-detail?hsLang=en</td><td><span class="pill bad">404</span></td></tr><tr><td>blog index</td><td>/resources/blog</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+for p in resources resources/blogs resources/blog; do curl -s -o /dev/null -w "%{http_code} $p\n" https://ecog.io/$p; done</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the breadcrumbs at real pages.</h2>
+  <div><p>In the blog post template, link “Blogs” to <code>/resources/blog</code> and either create a <code>/resources</code> page or drop that level. In the product template, link “EcoG Products” to your products overview, or add a redirect from <code>/product-detail</code>.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Do the rules agree with a careful reader?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the CRI “evaluates how reliable electric vehicles (EV) charging interfaces are implemented and interact with CCS fast-charging infrastructure globally.” This miniature is the sorting step that makes a larger study possible. It generates 36 synthetic session logs (message names in the style of DIN 70121, simplified) from three made-up vehicle platforms, with failures in SLAC, cable check, pre-charge, parameter negotiation, current demand, restarts that fail, and displays that tell the driver the wrong thing. The classifier sorts each failure into initialization, charging process, error recovery or user information using working rules written for this demo, not the CRI's definitions, and highlights the lines behind each label. Against the 30 hand-checked sessions, rules v1 agree on 25 (kappa 0.78): they call a timeout on the very first current demand an initialization failure, and all three such sessions are on Quell-800. Rules v2 fix that and a restart that did recover, reaching 28 of 30 (kappa 0.91) and 11 of 11 on Quell-800, but a new display rule now overrides two real charger faults. Switch rule versions, read any session, or paste your own log lines.</p></div>
+  <div class="tool"><div class="tabs" id="eg-tabs"></div><div id="eg-out"></div><div class="card" style="margin-top:14px"><div class="label">Read one session log</div><select id="eg-sess" style="margin-bottom:10px"></select><div id="eg-log"></div></div><div class="card" style="margin-top:14px"><div class="label">Classify a log you paste</div><textarea id="eg-own" spellcheck="false" style="min-height:150px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="eg-own-go">Classify</button><span class="note">One line per message: [seconds] EV|EVSE|HMI|SYS message</span></div><div id="eg-own-out"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The logs, platforms, chargers and hand labels are synthetic, the message flow is a simplified DIN 70121 sequence with one line per message and no timing rules, and the category rules were written for the demo rather than taken from the CRI. Each session gets one label, so a charger fault that also shows the wrong message on the display counts only once. A paid trial would read your actual log formats (charger, vehicle and test-rig traces), write the rules with your engineers against your category definitions, keep a hand-checked sample that grows with every study, and report agreement per platform and charger model before labels go into a published index.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=EcoG%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ecog">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for EcoG. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with EcoG.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

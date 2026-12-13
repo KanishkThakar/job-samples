@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carbon project data checks before figures reach a benchmark · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Kumo: 19 synthetic carbon project records checked for currency and unit mismatches, reported cost, IRR and payback that do not match the inputs, outliers against pathway peers and missing or old sources, with a per-project report.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Kumo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Kumo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Terminal data checks · sample for Kumo</div>
+  <h1>One record in the wrong unit can <em>move the median</em> a term sheet is priced on.</h1>
+  <p class="lede">Nineteen invented projects across reforestation, biochar and cookstoves, entered in five currencies. The script converts everything to USD, recomputes all-in cost per tonne, IRR and payback from the inputs, flags what does not add up and shows how each pathway median moves when the bad records are held back.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the records</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on kumo.earth.</h2>
+  <p>Before building the tool, I looked at kumo.earth the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://kumo.earth/, title “Kumo · Capital markets infrastructure for carbon”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2170 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>24 of 24 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>26 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which records should not reach the Terminal yet?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Kumo has onboarded 300+ projects and 100+ capital providers, and generated over US$200m of term sheets.” This miniature is the check a record would pass before it joins the medians lenders benchmark against. It holds 19 synthetic project records on three pathways with six planted issues: cookstove amounts in INR labelled USD, a reforestation cost per hectare entered as cost per tonne, an IRR computed from an older price, a delivery estimate whose source is 55 months old, capex with no source document, and one genuinely expensive site. With the default settings the checks catch all six and raise no flag on the 13 clean records. Four records are held back and two go through with a note. The cost per hectare record alone lifts the reforestation median from $19.79 to $22.13 per tonne (+12%). Change the thresholds, edit the JSON records, or pick a project to read its report.</p></div>
+  <div class="tool"><div class="row" style="gap:12px;margin-bottom:10px"><label class="small" style="flex:1;min-width:150px">Source older than (months)<input id="km-stale" type="number" step="1" value="18"></label><label class="small" style="flex:1;min-width:150px">Recompute tolerance (%)<input id="km-tol" type="number" step="0.5" value="5"></label><label class="small" style="flex:1;min-width:150px">Outlier robust z above<input id="km-z" type="number" step="0.1" value="3.5"></label></div><details style="margin-bottom:10px"><summary>Project records (JSON, edit and re-check)</summary><textarea id="km-ta" spellcheck="false" style="margin-top:8px;min-height:240px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="km-go">Re-check records</button></div></details><div id="km-out"></div><div class="card" style="margin-top:14px"><div class="label">Per-project report</div><div class="row" style="margin-bottom:10px"><select id="km-proj" style="flex:1;min-width:220px"></select><button class="btn small ghost" id="km-dl">Download all flags (CSV)</button></div><pre id="km-report" style="white-space:pre-wrap;margin:0"></pre></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every project, developer, amount and source is synthetic, the exchange rates are fixed demo rates rather than market rates, and the finance model is deliberately plain: one capex at year 0, flat opex, flat deliveries from a fixed start year, no discounting choices, tax or credit price path. Currency mix-ups are only detected when the gap to peers is close to a rate of 20 or more, so a EUR and USD mix-up would pass. A paid trial would read your actual project records and models, use the exchange rate for each figure's own date, match your Terminal's definitions of all-in cost and IRR, and run on every new or edited record with the report going to the analyst who owns it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Kumo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kumo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Kumo. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kumo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

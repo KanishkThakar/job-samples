@@ -1,0 +1,36 @@
+{
+ "title": "Three Mentor Collective blog posts link to a white paper and recordings that return 404",
+ "h1": "Three of your blog posts send readers to <em>a white paper and webinar recordings that are gone</em>.",
+ "lede": "The “Download the white paper” button on one post and the recording links on two others end on 404 pages, on posts that are still in your sitemap. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The calls to action at the end of three posts hit 404.",
+  "body": "<p>On 13 Dec 2026 I checked the links on the pages in mentorcollective.org/sitemap.xml. Three calls to action in blog posts fail. “Download the white paper” redirects (301) to <code>/resources/white-papers/mentorship2c-engagement2c-and-fall-to-spring-retention</code>, which returns 404; that white paper isn't among the four in the sitemap. The two webinar links return 404 directly. A link to another post on the old <code>blog.mentorcollective.org</code> host redirects correctly, so the old host itself still works; these three targets are missing.</p>",
+  "heads": [
+   "Post (published)",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Making an Impact on Persistence, Retention and the First-Year Experience (2021)",
+    "“Download the white paper”",
+    "<span class=\"pill bad\">301 → 404</span>"
+   ],
+   [
+    "Creating a Transfer-Receptive Culture to Drive Enrollment &amp; Student Success (2022)",
+    "“watching the full recording of the webinar” → blog.mentorcollective.org/transfer-student-success",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Fostering Connection for Online Student Retention (2023)",
+    "“full conversation” → /fostering-connection-for-sustainable-online-webinar-recording",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' \\\n  'https://www.mentorcollective.org/white-papers/mentorship%2C-engagement%2C-and-fall-to-spring-retention'   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Re-link or retire three buttons.",
+  "body": "<p>If the white paper and recordings still exist, link to them where they live now (or add redirects); if they were retired, point each call to action at the closest current resource, such as the white papers index or roundtable events page.</p>"
+ }
+}

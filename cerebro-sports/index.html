@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Box score data checks with a per-event report · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cerebro Sports: six synthetic college box scores with planted errors, and checks for points that do not follow from made shots, team rows that differ from player sums, impossible minutes and likely duplicate player profiles, with a report per event.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cerebro Sports</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cerebro Sports</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Box score data checks · sample for Cerebro Sports</div>
+  <h1>A box score should <em>add up</em> before it reaches a player record.</h1>
+  <p class="lede">Six invented games are generated in your browser and seven problems are planted in them. The checks read each box score the way an ingest step would and hold any event that fails, with the line and the arithmetic that failed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cerebrosports.com.</h2>
+  <p>Before building the tool, I looked at cerebrosports.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.cerebrosports.com/, title “Welcome to Cerebro Sports”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>20 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>13 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which events would you hold back from player records?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about “the most complete and credible home of objective basketball records”. This miniature is the gate in front of those records. It generates six college games with 132 player lines and plants seven problems: points one higher than the made shots give, 3PM and 3PA swapped, a team row that was not updated after a line was corrected, 46 minutes in a 40-minute game, bench minutes entered twice, a final score in the header that differs from the box score and a second profile for a player who already has one. The checks find all seven and nothing else. Only two events pass, and one of those is an overtime game where a 43-minute line is legal. Two teammates with near-identical names (Brin and Bela Ostrava) are not flagged, because they wear different numbers and play in the same games. Click an event for its report and box score, or edit its JSON and check it again.</p></div>
+  <div class="tool"><div id="cs-sum"></div><div id="cs-rep" style="margin-top:14px"></div><details style="margin-top:14px"><summary>This event as JSON (edit it and check again)</summary><textarea id="cs-ta" spellcheck="false" style="margin-top:8px;min-height:220px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="cs-go">Check this event</button><button class="btn small ghost" id="cs-reset">Reset all events</button><span class="note" id="cs-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The games, teams and players are generated from a fixed seed, and the box scores carry only minutes and shooting columns. The duplicate check compares names, team and jersey within six games; it does not use birth dates, transfers between schools or play-by-play. A paid trial would run on real feeds, add rebounds, assists and play-by-play reconciliation, match profiles across seasons and schools, and track how often each check fires per source.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cerebro Sports%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cerebro-sports">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cerebro Sports. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cerebro Sports.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

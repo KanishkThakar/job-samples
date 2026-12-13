@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A model accuracy benchmark for building energy estimates · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for EnergyHawk: 48 synthetic held-out buildings with billed kWh, billed peak demand and some surveyed solar capacities, two model releases scored by industry, size and utility zone, a check of how many top-demand leads are real, and flags for physically impossible estimates.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for EnergyHawk</b> · by Kanishk Thakar</span><span>Not made by or affiliated with EnergyHawk</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Model accuracy benchmark · sample for EnergyHawk</div>
+  <h1>Before sales calls a building, check the model <em>against the bills</em>.</h1>
+  <p class="lede">Forty-eight invented buildings with billed usage and demand, held out from the model. Each release is scored on annual kWh, peak kW and solar capacity, broken down by industry, size and utility zone, and every estimate is tested against two physical limits.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the models</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on energyhawk.com.</h2>
+  <p>Before building the tool, I looked at energyhawk.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.energyhawk.com/, title “EnergyHawk”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>10 of 10 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.energyhawk.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where is the model wrong, and which estimates cannot be true?</h2>
+  <div style="margin-bottom:16px"><p>Your site says EnergyHawk “has modeled the kWh usage, demand profiles and rooftop solar capacity for 200,000+ of the largest C&amp;I buildings in the country.” This miniature is a benchmark for that kind of model. The 48 buildings, their bills and both model releases are generated; 18 buildings also have a surveyed solar capacity. Model v1 has a 13.2% median error on annual kWh and 15.9% on peak kW, but overstates warehouse demand by 43.1% on average, and 7 of its 12 highest-demand leads are in the billed top 12. It has two impossible estimates: modelled peaks below the building's average load (load factor above 1). Model v2 fixes the warehouse bias (+1.7%), cuts the errors to 9.4% and 12.3%, and gets 8 of 12 leads right, but it uses floor area as roof area on buildings of three or more storeys, so 19 solar estimates exceed what the roof can hold and its solar error against the surveys rises from 10.5% to 23.6%. Group the errors by industry, size or zone, change the usable roof share and module density behind the roof limit, or paste your own estimates.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between"><div class="tabs" id="eh-tabs"></div><button class="btn small ghost" id="eh-dl">Download held-out set (JSON)</button></div><div class="row" style="gap:14px;margin-top:12px"><label class="small" style="flex:1;min-width:160px">Break errors down by <select id="eh-group"><option value="industry">industry</option><option value="size">size band</option><option value="zone">utility zone</option></select></label><label class="small" style="flex:1;min-width:180px">Usable roof share <b id="eh-usable-v"></b>%<input id="eh-usable" type="range" min="0.4" max="1" step="0.05" value="0.75" style="width:100%"></label><label class="small" style="flex:1;min-width:160px">Module density, W per ft² of panel <input id="eh-density" type="number" min="5" max="30" step="0.1" value="18.6"></label></div><div class="note small">18.6 W/ft² is about 200 W/m², a panel of roughly 20% efficiency at standard test conditions. Both roof settings are assumptions to set per portfolio.</div><div id="eh-out"></div><details style="margin-top:14px"><summary>The held-out buildings (invented)</summary><div id="eh-data" style="margin-top:8px"></div></details><details style="margin-top:10px"><summary>Estimates being scored (building id to kwh, kw, solar_kw; edit them or paste your own)</summary><textarea id="eh-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="eh-go">Score these estimates</button><span class="note" id="eh-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every building, bill, survey and estimate is generated, and the intensities and load factors behind them are illustrative, not survey data. The roof limit is a flat usable share times a module density, and the only other physical check is load factor. A paid trial would use a held-out set of buildings with real interval or billing data, score your actual model outputs, add checks such as specific yield and demand against tariff class, and track the same breakdowns for every model release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=EnergyHawk%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/energyhawk">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for EnergyHawk. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with EnergyHawk.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

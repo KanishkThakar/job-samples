@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent task test set for wrong, unreviewed and unrecorded actions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Federated Computer: a fixed overnight queue across helpdesk, CRM, invoices and git, with a scorer that checks each agent release action by action.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Federated Computer</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Federated Computer</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent task test set · sample for Federated Computer</div>
+  <h1>An agent release should pass <em>the overnight queue</em> before it touches a customer's server.</h1>
+  <p class="lede">Twelve synthetic overnight items, a seven-rule rulebook and the actions allowed and required for each item. The scorer reads what an agent build did and lists every wrong action, every action that skipped approval and every write with no record of what changed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent build</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on federated.computer.</h2>
+  <p>Before building the tool, I looked at federated.computer the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://federated.computer/, title “Federated Computer — The Computer for your business — and the AI that runs on it.”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>70 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>1 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to federated.computer shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent build is safe to ship to a customer's server?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes agentic AI that “reads your files, drafts your replies, and ships your code”. This miniature is the test set I would put in front of every agent release. The queue holds twelve invented items labelled with the FreeScout, EspoCRM, Kimai and Gitea systems named above: a refund question, a phishing email, a contact change with one matching CRM record, a seat change where two records match, hours logged after an invoice was sent, a draft invoice at the wrong rate, a typo issue, a pull request with failing tests, a duplicate lead, a legal threat, a purchase order and an out-of-office reply. Pick an agent build or paste your own JSON (item id to a list of actions with type, target, approved and audit) and the scorer checks it against the rulebook.</p></div>
+  <div class="tool"><div class="grid2"><div class="card"><div class="label">Rulebook</div><div id="fc-rules"></div></div><div class="card"><div class="label">Agent release to score</div><select id="fc-rel"></select><textarea id="fc-ta" spellcheck="false" style="margin-top:10px;min-height:200px"></textarea><div class="row" style="margin-top:8px"><button id="fc-go" class="btn small">Score this JSON</button><span class="small note">Edit the JSON and score again.</span></div></div></div><div class="label" style="margin-top:16px">The overnight queue and what each item allows</div><div id="fc-items"></div><div id="fc-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The queue, customers and agent outputs are invented, and each item is scored from a structured action log rather than by running an agent against live apps. Only the action type, target, approval flag and audit entry are checked, not the wording of drafts. A paid trial would grow the set to a few hundred items from real-style inboxes and records, replay each agent build against sandboxed copies of the four apps, read the apps' own logs to confirm what changed, and grade draft quality with a rubric.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Federated Computer%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/federated-computer">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Federated Computer. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Federated Computer.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

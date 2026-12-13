@@ -1,0 +1,36 @@
+{
+ "title": "The News page on Dimeq's site times out with an Application Error",
+ "h1": "The <em>News</em> link in your menu ends on an Application Error page.",
+ "lede": "www.dimeq.no/news hangs for about 30 seconds and then returns a 503 “Application Error”, on every try I made on 13 Dec 2026, while the home and About pages load. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The news route doesn't answer in time, so the host cuts it off.",
+  "body": "<p>Both NEWS links in the site menu go to <code>https://www.dimeq.no/news</code>. On 13 Dec 2026 I requested it five times with curl over about an hour, and once in a browser: each request ran about 30 seconds and ended in HTTP 503 with the “Application Error” page. The response headers show the site runs on Heroku, whose router ends any request that takes longer than 30 seconds. The home page and <code>/about</code> return 200 within about three seconds, so the problem is limited to the news route.</p>",
+  "heads": [
+   "Page",
+   "Result",
+   "Time"
+  ],
+  "rows": [
+   [
+    "/news (menu link “NEWS”)",
+    "<span class=\"pill bad\">503 Application Error</span>",
+    "about 30 s"
+   ],
+   [
+    "/",
+    "<span class=\"pill good\">200</span>",
+    "about 1 s"
+   ],
+   [
+    "/about",
+    "<span class=\"pill good\">200</span>",
+    "about 3 s"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code} %{time_total}s\\n' https://www.dimeq.no/news   <span class=\"c\"># 503 ~30s</span></pre>"
+ },
+ "fix": {
+  "h2": "Find what the news route waits on.",
+  "body": "<p>The Heroku logs for <code>/news</code> should show a request timeout (code H12) and point to the slow step, often a call to a CMS or database that no longer answers. Until it's fixed, hiding the NEWS menu item avoids sending visitors to the error page.</p>"
+ }
+}

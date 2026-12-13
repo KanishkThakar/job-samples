@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>74 of the 172 article URLs in RunAgain&#x27;s news sitemap return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for RunAgain: 24 synthetic race listings checked for duplicate events, dates carried over from the previous edition, distances and surfaces that do not match the organiser&#x27;s page and missing ticket links, with a weekly report grouped by organiser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for RunAgain</b> · by Kanishk Thakar</span><span>Not made by or affiliated with RunAgain</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Race listing data checks · sample for RunAgain</div>
+  <h1>Your news sitemap sends search engines to <em>74 missing pages</em>.</h1>
+  <p class="lede">runagain.com/runagain_sitemap_news.xml lists 172 article URLs; on 13 Dec 2026, 74 of them answered 404 “This page could not be found.” Below it is the race listing data checks my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the listings</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>Almost half of the news sitemap points at pages that no longer exist.</h2>
+  <div><p>robots.txt names <code>runagain_sitemap.xml</code>, which lists <code>runagain_sitemap_news.xml</code>. On 13 Dec 2026 I requested every URL in that news sitemap: 97 returned 200 and 74 returned 404 (one timed out). 17 of the 404s are bare numbers such as <code>/news/0</code> and <code>/news/12</code>; the other 57 are named articles with <code>lastmod</code> dates from July 2020 to January 2025. I opened one in a browser and got the same 404 page. The same slugs under <code>/en/news/</code> and <code>/no/news/</code> also return 404, while working articles such as <code>/news/wizz-air-venicemarathon</code> load under both.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Sitemap URL</th><th>lastmod</th><th>Result</th></tr><tr><td>/news/0 … /news/24 (17 numeric ids)</td><td>2019 to 2020</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/hvor-langt-er-et-maraton</td><td>2025-01-28</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/lopeprogram-for-nybegynnere</td><td>2025-01-20</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/experience-the-magic-of-fila-lake-garda-42-the-marathon-with-a-view</td><td>2024-11-29</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/worlds-largest-half-marathon</td><td>2023-04-18</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/wizz-air-venicemarathon</td><td></td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://runagain.com/runagain_sitemap_news.xml | grep -o '&lt;loc&gt;[^&lt;]*' | cut -c6- \
+  | xargs -n1 curl -s -o /dev/null -w '%{http_code}\n' | sort | uniq -c   <span class="c"># 97 x 200, 74 x 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Build the news sitemap from the posts that are published now.</h2>
+  <div><p>Generate <code>runagain_sitemap_news.xml</code> from the live list of articles so removed posts drop out, and drop the numeric ids. For removed articles that still get visits, a 301 to the closest live article or to the news index keeps that traffic.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which listings would cost a runner's trust this week?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Discover races that inspire you, save your favourites and get notified when new dates are announced.” This miniature is the weekly check that keeps those dates and listings right. It holds 24 synthetic listings in six made-up towns with nine planted problems: two duplicate pairs (one listed under a sponsor's name, one a day apart as the ‘10th’ edition), a date copied from last year with only the year changed so a Sunday race now shows on a Monday, a New Year race still showing last year's date, a ‘City Marathon’ listing with no marathon distance, a half marathon entered as 10 km, a trail race listed as road and two listings with no usable ticket link. The checks catch all nine and flag none of the clean listings, including a Christmas Day race that really does move weekday each year and two different races in one town on the same weekend. Change the duplicate thresholds, edit the JSON, and read the report grouped by the seven organisers to contact.</p></div>
+  <div class="tool"><div class="row" style="gap:12px;margin-bottom:10px"><label class="small" style="flex:1;min-width:170px">Duplicates: dates within (days)<input id="ra-days" type="number" step="1" min="0" value="7"></label><label class="small" style="flex:1;min-width:170px">Duplicates: name similarity at least<input id="ra-sim" type="number" step="0.05" min="0" max="1" value="0.5"></label></div><details style="margin-bottom:10px"><summary>Listings with the saved organiser page (JSON, edit and re-check)</summary><textarea id="ra-ta" spellcheck="false" style="margin-top:8px;min-height:240px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ra-go">Re-check listings</button></div></details><div id="ra-out"></div><div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="label" style="margin:0">Weekly report for the team</div><button class="btn small ghost" id="ra-dl">Download flags (CSV)</button></div><pre id="ra-report" style="white-space:pre-wrap;margin:0"></pre></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every town, race, organiser, sponsor and link is invented, and the organiser's page is a saved copy in the data rather than a page the script fetches. Duplicate matching uses word overlap after removing years, ordinals, distance words and a sponsor list, so a renamed race with no shared words would be missed. A paid trial would read your actual listings feed, fetch and parse organiser and ticketing pages on a schedule, learn each race's usual weekday and month from past editions, and send the weekly report to whoever on your team handles organiser contact.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RunAgain%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/runagain">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RunAgain. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RunAgain.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

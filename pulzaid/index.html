@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Injury triage test set: under-triage, over-triage, red flags · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for PulzAid: eighteen synthetic workplace injury reports labelled with a care route and required red-flag questions, and a checker that scores every triage release for under-triage, over-triage and missed questions.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for PulzAid</b> · by Kanishk Thakar</span><span>Not made by or affiliated with PulzAid</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Injury triage test set · sample for PulzAid</div>
+  <h1>A triage update should never send a <em>possible fracture</em> to self-care.</h1>
+  <p class="lede">Eighteen invented injury reports from construction, manufacturing, retail and logistics, each with the care route it should get and the red-flag questions that must be asked first. Two synthetic triage releases are scored, and you can paste the output of your own.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the triage</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on pulzaid.com.</h2>
+  <p>Before building the tool, I looked at pulzaid.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.pulzaid.com/, title “PulzAid - Workplace Health Solutions”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>33 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.pulzaid.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which reports does a triage release route wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says PulzAid is committed to making occupational health care “accessible, convenient, and effective when a workplace injury occurs”. This miniature is a regression test for the routing step. Each of the 18 reports is labelled with one of five routes (first aid, telemedicine, onsite EMT, imaging referral, emergency) and the questions that must be asked before routing, such as whether the worker can take four steps or what the chemical was. The checker puts the routes in that acuity order, so a release that sends a case further left is under-triage and further right is over-triage, and it lists every red-flag question a release skipped. Triage v1 gets 14 of 18 routes right: it sends the ankle with a possible fracture to first aid and the scaffold fall with a head strike to an onsite EMT, sends a 1 cm cut and a sprain the worker can walk on to imaging, and skips three red-flag questions. Triage v2 gets 16 of 18: it fixes four cases but sends the alkaline splash in the eye to telemedicine without asking for the substance, and still sends the walkable sprain to imaging. Edit the output or paste your own and score it again.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The 18 injury reports and their labels (invented)</summary><div id="pz-cases" style="margin-top:8px"></div></details><div class="row" style="justify-content:space-between"><div class="tabs" id="pz-tabs"></div><button class="btn small ghost" id="pz-dl">Download test set (JSON)</button></div><div id="pz-out"></div><details style="margin-top:14px"><summary>Release output being scored (case id to route and questions asked; edit it or paste your own)</summary><textarea id="pz-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="pz-go">Score this release</button><span class="note" id="pz-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The reports, routes and required questions are synthetic labels written for a software test, not clinical guidance, and a single acuity order is a simplification: an onsite EMT visit and an imaging referral are not strictly more or less care than each other. The checker reads structured routes and question ids, not the wording of a conversation. A paid trial would build a few hundred cases from anonymised patterns in your real intake with labels reviewed by your clinicians, score follow-up questions in context, and run on every triage update before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PulzAid%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pulzaid">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for PulzAid. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PulzAid.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

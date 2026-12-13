@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trade-in credit checks with a monthly report per brand · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Returnal: checks that read trade-in records, grades and resale outcomes and flag where credit leaks margin, with a monthly report per brand.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Returnal</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Returnal</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Trade-in credit checks · sample for Returnal</div>
+  <h1>Trade-in credit should <em>track what the item resells for</em>.</h1>
+  <p class="lede">Six months of synthetic trade-ins for two invented brands, each with a grade, condition notes, the credit given and what the item later resold for. Four checks run over every record, and the report shows one brand and one month at a time.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the monthly report</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on returnal.co.uk.</h2>
+  <p>Before building the tool, I looked at returnal.co.uk the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.returnal.co.uk/, title “Returnal | Customer Retention Through Trade-In &amp; Resale”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>27 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where is trade-in credit drifting away from resale?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Returnal gives retailers and brands the trade-in path customers love.” This miniature checks the side customers never see. It flags credits above the median resale price of the same product and grade over the previous 60 days, grades that differ from the usual grade for the same condition notes (with a per-store view), serial numbers traded in more than once, and categories where credit as a share of resale climbs above its first two months. The data has anomalies planted on purpose, and the table under the report shows how many each check finds and anything it flags that was not planted. Pick a brand and month, then move the thresholds to see what each check starts to catch or miss.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:14px"><label class="small" style="flex:1;min-width:180px">Brand <select id="rt-brand"></select></label><label class="small" style="flex:1;min-width:140px">Month <select id="rt-month"></select></label><label class="small" style="flex:1;min-width:190px">Flag credit above <b id="rt-thr-v"></b> of recent resale<input id="rt-thr" type="range" min="50" max="150" step="5" value="100" style="width:100%"></label><label class="small" style="flex:1;min-width:190px">Drift flag above <b id="rt-drift-v"></b> points<input id="rt-drift" type="range" min="3" max="30" step="1" value="10" style="width:100%"></label></div><div id="rt-kpi"></div><div id="rt-val" style="margin-top:14px"></div><div class="grid2" style="margin-top:16px"><div class="card" id="rt-chart"></div><div id="rt-stores"></div></div><div id="rt-flags" style="margin-top:16px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Brands, stores, products, serials and prices are invented, and the records are generated with known anomalies, so the checks are tested against an answer key that real data does not come with. Grades follow fixed condition phrases; real notes are free text and photos. A paid trial would read your actual trade-in and resale exports, match condition notes with text similarity rather than exact phrases, set thresholds per category from history, and send the monthly report to each brand on a schedule.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Returnal%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/returnal">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Returnal. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Returnal.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

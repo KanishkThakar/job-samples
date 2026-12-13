@@ -1,0 +1,41 @@
+{
+ "title": "EcoG's breadcrumb links on blog and product pages return 404",
+ "h1": "The breadcrumbs on your blog and product pages lead to <em>404 pages</em>.",
+ "lede": "On every EcoG blog post, the “Resources” and “Blogs” breadcrumbs go to <code>/resources</code> and <code>/resources/blogs</code>, and both return 404; two product pages have the same problem with “EcoG Products”. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The breadcrumbs point at index pages that don't exist; the real index is /resources/blog.",
+  "body": "<p>On 13 Dec 2026 I checked the pages in ecog.io/sitemap.xml. All three blog posts carry the breadcrumb “Resources › Blogs”; <code>https://ecog.io/resources</code> and <code>https://ecog.io/resources/blogs</code> both return 404, while the blog index at <code>/resources/blog</code> loads. On the EcoG SEIC 3500 and EcoG SEOC pages, the breadcrumb “EcoG Products” goes to <code>/product-detail?hsLang=en</code>, which also returns 404. I confirmed in a browser that the blog breadcrumbs are visible and their targets return 404.</p>",
+  "heads": [
+   "Breadcrumb",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“Resources” (3 blog posts)",
+    "/resources",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "“Blogs” (3 blog posts)",
+    "/resources/blogs",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "“EcoG Products” (SEIC 3500, SEOC)",
+    "/product-detail?hsLang=en",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "blog index",
+    "/resources/blog",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\nfor p in resources resources/blogs resources/blog; do curl -s -o /dev/null -w \"%{http_code} $p\\n\" https://ecog.io/$p; done</pre>"
+ },
+ "fix": {
+  "h2": "Point the breadcrumbs at real pages.",
+  "body": "<p>In the blog post template, link “Blogs” to <code>/resources/blog</code> and either create a <code>/resources</code> page or drop that level. In the product template, link “EcoG Products” to your products overview, or add a redirect from <code>/product-detail</code>.</p>"
+ }
+}

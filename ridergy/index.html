@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Charging plan checks: site limit, departures and cost · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for RiDERgy: four synthetic depot days and a checker that reads every charging plan for site-limit breaches, vans short of charge at departure and cost against a simple baseline schedule.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for RiDERgy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with RiDERgy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Charging plan check set · sample for RiDERgy</div>
+  <h1>Every plan should keep the site under its limit and <em>every van full by departure</em>.</h1>
+  <p class="lede">Four invented depot days in 15-minute slots from 14:00 to 10:00, each with a site limit, building load, solar, a battery, spot prices and the vans that plug in. Two synthetic optimizer releases and a charge-on-arrival baseline are checked on every day, and you can paste your own plan.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the plans</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ridergy.com.</h2>
+  <p>Before building the tool, I looked at ridergy.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://ridergy.com/, title “RiDERgy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>719 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>38 of 38 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which plan breaks the site limit or leaves a van short?</h2>
+  <div style="margin-bottom:16px"><p>Your site says RiDERgy “plans each charging session on the company side, aligning fuses, departure times, energy requirements and constraints”. This miniature checks plans like that. Each depot day has an 80 kW site limit, building load, solar, a battery schedule, spot prices, network fees and ten vans on 11 or 22 kW points, and three of the days add one change each: a new network tariff, a van that leaves at 05:30 while the roster still says 07:30, and a new charge point with a late-shift van. For every plan the checker re-reads the day data and flags 15-minute slots above the site limit, vans that leave short, power planned while a van is unplugged, and the charging cost against a baseline that charges on arrival and shares the headroom when the limit binds. Optimizer v1 follows the stale roster and leaves V04 11.0 kWh short, and it still plans with the old flat fee, so the new-tariff day costs 71.62 EUR against 67.98 EUR for v2. Optimizer v2 fixes both but does not know CP11, so V11 charges at full power on top of a full plan and the site sits above its limit for 45 minutes, peaking at 102.0 kW. Click any cell for the load chart and van table, move the site limit to re-plan every day, or paste your own plan.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:8px"><div class="label" style="margin:0">Every plan on every depot day (click a cell to open it)</div><button class="btn small ghost" id="rg-dl">Download depot days (JSON)</button></div><div class="tablewrap" id="rg-sum"></div><div class="card" style="margin-top:14px"><div class="grid2"><label class="small">Site limit (planners and checker) <b id="rg-limit-v"></b> kW<input id="rg-limit" type="range" min="60" max="120" step="5" value="80" style="width:100%"></label><label class="small">Count a van as short if more than <b id="rg-short-v"></b> kWh is missing<input id="rg-short" type="range" min="0" max="5" step="0.5" value="0.5" style="width:100%"></label></div></div><p id="rg-day" style="margin:16px 0 0"></p><div id="rg-out"></div><details style="margin-top:14px"><summary>The plan being checked (van id to [from, to, kW] segments; edit it or paste your own)</summary><textarea id="rg-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="rg-go">Check this plan</button><span class="note" id="rg-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The depot, prices, fees, vans and battery schedule are invented; energy is counted at the charge point with no charging losses, exported solar earns nothing, and the battery follows a fixed schedule instead of being planned. The checker works at 15-minute resolution and ignores phase balance, minimum charging currents and vans that arrive late. A paid trial would build depot days from your real site data and tariffs, add per-phase fuse limits and charger behaviour, and run every optimizer release over a few hundred days before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RiDERgy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ridergy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RiDERgy. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RiDERgy.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

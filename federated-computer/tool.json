@@ -1,0 +1,14 @@
+{
+ "title": "Agent task test set for wrong, unreviewed and unrecorded actions",
+ "description": "A job sample for Federated Computer: a fixed overnight queue across helpdesk, CRM, invoices and git, with a scorer that checks each agent release action by action.",
+ "kicker": "Agent task test set · sample for Federated Computer",
+ "h1": "An agent release should pass <em>the overnight queue</em> before it touches a customer's server.",
+ "lede": "Twelve synthetic overnight items, a seven-rule rulebook and the actions allowed and required for each item. The scorer reads what an agent build did and lists every wrong action, every action that skipped approval and every write with no record of what changed.",
+ "button": "Score an agent build",
+ "h2": "Which agent build is safe to ship to a customer's server?",
+ "intro": "<p>Your site describes agentic AI that “reads your files, drafts your replies, and ships your code”. This miniature is the test set I would put in front of every agent release. The queue holds twelve invented items labelled with the FreeScout, EspoCRM, Kimai and Gitea systems named above: a refund question, a phishing email, a contact change with one matching CRM record, a seat change where two records match, hours logged after an invoice was sent, a draft invoice at the wrong rate, a typo issue, a pull request with failing tests, a duplicate lead, a legal threat, a purchase order and an out-of-office reply. Pick an agent build or paste your own JSON (item id to a list of actions with type, target, approved and audit) and the scorer checks it against the rulebook.</p>",
+ "html": "<div class=\"grid2\"><div class=\"card\"><div class=\"label\">Rulebook</div><div id=\"fc-rules\"></div></div><div class=\"card\"><div class=\"label\">Agent release to score</div><select id=\"fc-rel\"></select><textarea id=\"fc-ta\" spellcheck=\"false\" style=\"margin-top:10px;min-height:200px\"></textarea><div class=\"row\" style=\"margin-top:8px\"><button id=\"fc-go\" class=\"btn small\">Score this JSON</button><span class=\"small note\">Edit the JSON and score again.</span></div></div></div><div class=\"label\" style=\"margin-top:16px\">The overnight queue and what each item allows</div><div id=\"fc-items\"></div><div id=\"fc-out\"></div>",
+ "limits": "The queue, customers and agent outputs are invented, and each item is scored from a structured action log rather than by running an agent against live apps. Only the action type, target, approval flag and audit entry are checked, not the wording of drafts. A paid trial would grow the set to a few hundred items from real-style inboxes and records, replay each agent build against sandboxed copies of the four apps, read the apps' own logs to confirm what changed, and grade draft quality with a rubric.",
+ "assets": [],
+ "css": ""
+}

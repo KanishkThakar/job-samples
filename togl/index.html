@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shift replay harness for depot charging plans · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for TOGL: a harness that replays each planner version against what actually happened at two synthetic depots, minute by minute.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for TOGL</b> · by Kanishk Thakar</span><span>Not made by or affiliated with TOGL</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Shift replay harness · sample for TOGL</div>
+  <h1>A cheaper charging plan only counts if <em>every van still leaves ready</em>.</h1>
+  <p class="lede">Five nights of synthetic history at two depots: when each van really arrived, its real state of charge, when it really left and what its next shift really used. Two planner versions are replayed against it minute by minute and compared with charging on arrival.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the planners</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on togl.co.</h2>
+  <p>Before building the tool, I looked at togl.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.togl.co/, title “Electric fleet charging and depot planning software | TOGL”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>64 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>33 of 33 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would each planner version have got every van out on time?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “TOGL plans charging around each vehicle’s next shift.” This miniature is the replay a pilot needs before trusting a plan. Each planner sees what it would have seen on the night (the roster, a state-of-charge forecast or the reading at plug-in, the planned shift energy), and the replay then applies its plan to what actually happened: late arrivals, early departures and shifts that used more energy than planned, including one cold night. It reports every van that would have left short of its shift energy plus a reserve, every minute over the site limit and the energy cost against charging on arrival. Pick a planner, depot and night to see the load curve against the limit and each van's replay, and move the safety margin to trade cost against vans left short.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Planner <select id="tg-plan"></select></label><label class="small" style="flex:1;min-width:150px">Depot <select id="tg-depot"></select></label><label class="small" style="flex:1;min-width:130px">Night <select id="tg-night"></select></label><label class="small" style="flex:1;min-width:200px">Safety margin on planned shift energy <b id="tg-margin-v"></b><input id="tg-margin" type="range" min="0" max="40" step="1" value="10" style="width:100%"></label></div><div id="tg-sum"></div><div class="grid2" style="margin-top:16px"><div class="card" id="tg-chart"></div><div id="tg-vans"></div></div><div class="label" style="margin-top:16px">Per depot and per night, selected planner</div><div id="tg-table"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The depots, vans, tariff and history are invented, both planners are simple stand-ins written for this page, and charging is modelled as constant power with no losses or taper near full. Every van has a 75 kWh battery and must leave with its shift energy plus 7.5 kWh. A paid trial would load real depot telemetry and rosters, call your planner versions through their actual interface, model charger taper, efficiency and the site's real tariff and capacity agreement, and run the replay on every planner release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TOGL%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/togl">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for TOGL. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with TOGL.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

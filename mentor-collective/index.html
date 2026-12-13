@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Three Mentor Collective blog posts link to a white paper and recordings that return 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Mentor Collective: twelve synthetic student check-ins with the risk flags each should raise and the mentor each student should get, and a checker for missed risk signals, false alarms and matches that ignore stated preferences.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mentor Collective</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mentor Collective</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Mentor match and risk signal test set · sample for Mentor Collective</div>
+  <h1>Three of your blog posts send readers to <em>a white paper and webinar recordings that are gone</em>.</h1>
+  <p class="lede">The “Download the white paper” button on one post and the recording links on two others end on 404 pages, on posts that are still in your sitemap. Below it is the mentor match and risk signal test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 13 Dec 2026</div>
+  <h2>The calls to action at the end of three posts hit 404.</h2>
+  <div><p>On 13 Dec 2026 I checked the links on the pages in mentorcollective.org/sitemap.xml. Three calls to action in blog posts fail. “Download the white paper” redirects (301) to <code>/resources/white-papers/mentorship2c-engagement2c-and-fall-to-spring-retention</code>, which returns 404; that white paper isn't among the four in the sitemap. The two webinar links return 404 directly. A link to another post on the old <code>blog.mentorcollective.org</code> host redirects correctly, so the old host itself still works; these three targets are missing.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Post (published)</th><th>Link</th><th>Result</th></tr><tr><td>Making an Impact on Persistence, Retention and the First-Year Experience (2021)</td><td>“Download the white paper”</td><td><span class="pill bad">301 → 404</span></td></tr><tr><td>Creating a Transfer-Receptive Culture to Drive Enrollment &amp; Student Success (2022)</td><td>“watching the full recording of the webinar” → blog.mentorcollective.org/transfer-student-success</td><td><span class="pill bad">404</span></td></tr><tr><td>Fostering Connection for Online Student Retention (2023)</td><td>“full conversation” → /fostering-connection-for-sustainable-online-webinar-recording</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sL -o /dev/null -w '%{http_code} %{url_effective}\n' \
+  'https://www.mentorcollective.org/white-papers/mentorship%2C-engagement%2C-and-fall-to-spring-retention'   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Re-link or retire three buttons.</h2>
+  <div><p>If the white paper and recordings still exist, link to them where they live now (or add redirects); if they were retired, point each call to action at the closest current resource, such as the white papers index or roundtable events page.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which check-ins would a release miss, and which matches ignore the student?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about delivering “connection, belonging, retention, and career outcomes”. This miniature tests the two places a release can quietly work against that: the risk signal on a check-in note and the mentor match. Each of the twelve students has a note, labelled with the flags it should raise (financial, leaving, academic, wellbeing), and an intake preference such as a first-generation or Spanish-speaking mentor. The expected mentor is computed: among mentors who meet every stated preference, the best fit on career interest and major. The notes include traps a keyword list falls for, such as ‘money's okay since the grant came through’ and a roommate who talks about dropping out. Release v1 gets 7 of 12 right: it misses two students planning to leave, raises a false money alarm and gives two students mentors who break their preference. Release v2 gets 9 of 12: it fixes all five, but misses a student who has stopped talking to anyone, flags the roommate case as leaving and picks a mentor who meets the preferences but is not the best fit. A computed keyword baseline gets 5 of 12. Switch releases, or edit the JSON and check your own.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Mentor profiles and student intake preferences (invented)</summary><div id="mc-data" style="margin-top:8px"></div></details><div class="row" style="justify-content:space-between"><div class="tabs" id="mc-tabs"></div><button class="btn small ghost" id="mc-dl">Download test set (JSON)</button></div><div id="mc-stats"></div><div class="tablewrap" style="margin-top:14px" id="mc-table"></div><details style="margin-top:14px"><summary>Release output being checked (student id to match and flags; edit it or paste your own)</summary><textarea id="mc-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:8px 0"><button class="btn small" id="mc-go">Check this output</button><span class="note" id="mc-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every student, mentor and note is invented, there are only twelve check-ins and four flag types, and the labels are one person's judgement for a sample. Matching ignores mentor capacity and treats every stated preference as a hard rule. A paid trial would build a few hundred notes from anonymised patterns in real check-ins with two labellers per note, add severity and how fast a flag must reach staff, and run every release on the same set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Students</h3><div class="small">I led counselling drives for about 500 NMIMS students.</div></div><div class="card"><h3>Mental-health product</h3><div class="small">Soul Yatri, where I am co-founder/CFO, is an AI mental-health and wellness platform for Bharat.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mentor Collective%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mentor-collective">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mentor Collective. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mentor Collective.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

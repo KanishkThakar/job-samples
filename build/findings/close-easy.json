@@ -1,0 +1,36 @@
+{
+ "title": "Close Easy's “Let's talk” button for 300+ cases has a doubled https://",
+ "h1": "The <em>Let's talk</em> button on your pricing section opens a broken address.",
+ "lede": "On closeeasy.co.uk, the bespoke-pricing “Let's talk →” button and the mobile menu's “Talk to Sales →” link to <code>https://https://calendar.app.google/…</code>, so the browser looks for a host called “https” and the booking page never opens. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two of six booking links carry the scheme twice.",
+  "body": "<p>On 13 Dec 2026 I checked the booking links on www.closeeasy.co.uk. Four “Talk to Sales” links go to <code>https://calendar.app.google/sGqYVpWjgchJCfbY7</code>, which redirects to your Google Calendar booking page. Two go to <code>https://https://calendar.app.google/sGqYVpWjgchJCfbY7</code>: “Let's talk →” under “Bespoke pricing for 300+ cases” in the pricing section, and “Talk to Sales →” in the mobile menu. A browser reads that address as host <code>https</code>, which doesn't exist (NXDOMAIN), so the largest prospects and phone visitors get an error instead of the calendar.</p>",
+  "heads": [
+   "Link",
+   "href",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“Let's talk →” (pricing, 300+ cases)",
+    "https://https://calendar.app.google/…",
+    "<span class=\"pill bad\">host “https”, no DNS</span>"
+   ],
+   [
+    "“Talk to Sales →” (mobile menu)",
+    "https://https://calendar.app.google/…",
+    "<span class=\"pill bad\">host “https”, no DNS</span>"
+   ],
+   [
+    "“Talk to Sales” (4 other links)",
+    "https://calendar.app.google/…",
+    "<span class=\"pill good\">302 to booking page</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce (in the browser console on closeeasy.co.uk)</span>\nnew URL(document.querySelector('a.pg-ent-cta').href).hostname   <span class=\"c\"># \"https\"</span></pre>"
+ },
+ "fix": {
+  "h2": "Delete the extra “https://” in two places.",
+  "body": "<p>Set both hrefs to <code>https://calendar.app.google/sGqYVpWjgchJCfbY7</code>, the address the other four buttons already use. Keeping the booking URL in one shared constant or component would stop the copies drifting apart.</p>"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "title": "Box score data checks with a per-event report",
+ "description": "A job sample for Cerebro Sports: six synthetic college box scores with planted errors, and checks for points that do not follow from made shots, team rows that differ from player sums, impossible minutes and likely duplicate player profiles, with a report per event.",
+ "kicker": "Box score data checks · sample for Cerebro Sports",
+ "h1": "A box score should <em>add up</em> before it reaches a player record.",
+ "lede": "Six invented games are generated in your browser and seven problems are planted in them. The checks read each box score the way an ingest step would and hold any event that fails, with the line and the arithmetic that failed.",
+ "button": "Run the checks",
+ "h2": "Which events would you hold back from player records?",
+ "intro": "<p>Your site talks about “the most complete and credible home of objective basketball records”. This miniature is the gate in front of those records. It generates six college games with 132 player lines and plants seven problems: points one higher than the made shots give, 3PM and 3PA swapped, a team row that was not updated after a line was corrected, 46 minutes in a 40-minute game, bench minutes entered twice, a final score in the header that differs from the box score and a second profile for a player who already has one. The checks find all seven and nothing else. Only two events pass, and one of those is an overtime game where a 43-minute line is legal. Two teammates with near-identical names (Brin and Bela Ostrava) are not flagged, because they wear different numbers and play in the same games. Click an event for its report and box score, or edit its JSON and check it again.</p>",
+ "html": "<div id=\"cs-sum\"></div><div id=\"cs-rep\" style=\"margin-top:14px\"></div><details style=\"margin-top:14px\"><summary>This event as JSON (edit it and check again)</summary><textarea id=\"cs-ta\" spellcheck=\"false\" style=\"margin-top:8px;min-height:220px\"></textarea><div class=\"row\" style=\"margin:8px 0\"><button class=\"btn small\" id=\"cs-go\">Check this event</button><button class=\"btn small ghost\" id=\"cs-reset\">Reset all events</button><span class=\"note\" id=\"cs-msg\"></span></div></details>",
+ "limits": "The games, teams and players are generated from a fixed seed, and the box scores carry only minutes and shooting columns. The duplicate check compares names, team and jersey within six games; it does not use birth dates, transfers between schools or play-by-play. A paid trial would run on real feeds, add rebounds, assists and play-by-play reconciliation, match profiles across seasons and schools, and track how often each check fires per source.",
+ "assets": [],
+ "css": ""
+}
