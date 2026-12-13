@@ -1,0 +1,36 @@
+{
+ "title": "Netter's canonical and hreflang tags point at a redirect",
+ "h1": "Your pages tell search engines their address is one that <em>redirects</em>.",
+ "lede": "On www.netter.ai the canonical and hreflang tags use <code>https://netter.ai/…</code>, and every one of those addresses answers 307 to www. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Canonical, hreflang and redirect disagree.",
+  "body": "<p>On 13 Dec 2026 <code>https://www.netter.ai/</code> carried <code>canonical</code> <code>https://netter.ai/en/</code> plus hreflang alternates <code>netter.ai/en/</code>, <code>netter.ai/fr/</code> and an x-default of <code>netter.ai/</code>. The bare domain answers 307 (a temporary redirect) to the same path on www, and <code>/fr/</code> canonicalises to <code>netter.ai/fr/</code> the same way. Search engines usually resolve this, but every signal points away from the URL that actually serves the page.</p>",
+  "heads": [
+   "Tag / URL",
+   "Value",
+   "Result"
+  ],
+  "rows": [
+   [
+    "canonical on www.netter.ai",
+    "https://netter.ai/en/",
+    "<span class=\"pill bad\">redirects</span>"
+   ],
+   [
+    "hreflang fr",
+    "https://netter.ai/fr/",
+    "<span class=\"pill bad\">redirects</span>"
+   ],
+   [
+    "https://netter.ai/",
+    "307 → https://www.netter.ai/",
+    "<span class=\"pill warn\">mixed signal</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://www.netter.ai/ | grep -oiE '&lt;link[^&gt;]*(canonical|alternate)[^&gt;]*&gt;'\ncurl -sI https://netter.ai/fr/ | grep -iE '^(HTTP|location)'   <span class=\"c\"># 307 → www</span></pre>"
+ },
+ "fix": {
+  "h2": "Pick one host and use it everywhere.",
+  "body": "<p>Either set the site's base URL to <code>https://www.netter.ai</code> so the tags match what's served, or make the apex final and redirect www to it with a permanent (301/308) redirect. Changing the base URL in one config usually fixes every page.</p>"
+ }
+}

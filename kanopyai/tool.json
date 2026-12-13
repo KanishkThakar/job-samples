@@ -1,0 +1,14 @@
+{
+ "title": "A clearance measurement validation set for drone, dashcam and phone",
+ "description": "A job sample for KanopyAI: 42 synthetic clips of 14 power line spans, true clearances computed from span geometry, sag and season, and a scorer that reports measurement error and missed hazards per camera type for any release.",
+ "kicker": "Clearance measurement validation set · sample for KanopyAI",
+ "h1": "Half a metre too generous is a <em>missed encroachment</em>.",
+ "lede": "Fourteen invented spans, each filmed by drone, dashcam and phone in different light, season, speed and temperature. The true clearance of every clip comes from the span's geometry, so any release's measurements can be scored for error, missed hazards and unneeded quotes.",
+ "button": "Score the releases",
+ "h2": "Where does each release read the gap wrong?",
+ "intro": "<p>Your site says KanopyAI “automates inspection, quoting, and auditing of vegetation and assets along power lines using computer vision and AI.” This set checks the measurement step. Each span has pole heights, a length, a tree at some point along it and a reference sag; the true clearance for each clip uses the standard parabolic sag curve, more sag on hotter days and extra canopy when trees are in leaf. A demo rule says anything under 3.0 m needs trimming, which makes 17 of the 42 clips hazards. Release v1 uses the 15 °C reference sag for every clip, so on hot leaf-on days the wire is lower than it thinks: it misses 4 of 17 hazards and quotes 3 spans that did not need work. Release v2 corrects sag for temperature and misses 1, but a portrait-frame bug makes every phone reading 12% short (phone bias −0.43 m, against −0.02 m in v1). Both have a mean error of about 0.3 m, which hides all of this. Hover a point on the chart for its clip, or paste your own measurements.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The 42 clips and their true clearances</summary><div id=\"kp-clips\" style=\"margin-top:10px\"></div></details><div class=\"row\" style=\"gap:10px;margin-bottom:8px\"><label class=\"small\" style=\"flex:1;min-width:240px\">Release <select id=\"kp-rel\"></select></label></div><div class=\"label\">Measured clearance per clip in metres (edit, or paste your own)</div><textarea id=\"kp-ta\" spellcheck=\"false\"></textarea><div class=\"row\" style=\"margin:10px 0 14px\"><button class=\"btn\" id=\"kp-go\">Score these measurements</button><span class=\"note\" id=\"kp-msg\"></span></div><div id=\"kp-out\"></div>",
+ "limits": "The spans, trees, sag coefficient and 3.0 m limit are invented, and the measurement releases are simulated error models rather than a vision pipeline. A paid trial would use real clips with surveyed or LiDAR clearances as ground truth, your utilities' actual clearance rules by voltage, and per-release reports broken down by camera, light, speed and season on every model update.",
+ "assets": [],
+ "css": ""
+}

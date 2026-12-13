@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An incident follow-up test set for falls and medication events · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ascenix: twelve incident notes in staff shorthand, the follow-up steps and deadlines a sample policy requires for each, and a scorer that checks every release for missed steps, wrong deadlines and missed escalations.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ascenix</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ascenix</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Incident follow-up test set · sample for Ascenix</div>
+  <h1>A follow-up plan is only right if <em>every deadline</em> is right.</h1>
+  <p class="lede">Twelve falls and medication events written the way staff write them, with the true facts behind each. A sample policy turns the facts into required steps and due times, and two synthetic releases of a note reader and follow-up engine are scored against them.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ascenix.co.</h2>
+  <p>Before building the tool, I looked at ascenix.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://ascenix.co/, title “Ascenix: one interface for running a senior home”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>8 URLs listed; the 8 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>35 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which steps and escalations would a release miss?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Ascenix “automates your facility’s most critical workflows to generate more revenue, optimize resources and save time.” For incident follow-up the workflow has to get the trigger, the step and the clock right. This miniature has twelve notes with traps: a fall found on rounds and written up 3.5 hours later, a note saying ‘denies hitting head’, a resident who falls again twelve days after a first fall, a missed dose written up the next morning, and two events late in the evening whose short deadlines land after midnight. The invented policy requires 53 steps, 4 of them escalations. Engine v1 gets 43 right: it treats every fall as witnessed (2 neuro checks missed), never looks at the resident’s earlier notes (the repeat-fall review is missed), and takes the date from the note header, which puts 7 deadlines a day late. Engine v2 gets 48 right and misses no escalation, but reads ‘denies hitting head’ as a head strike and wraps deadlines past midnight back onto the same date, so 4 due times land a day early. Edit the plans as JSON, or paste your own release's output, to score it.</p></div>
+  <div class="tool"><div class="card" id="as-policy" style="margin-bottom:12px"></div><details style="margin-bottom:14px"><summary>The 12 incident notes and what the policy requires</summary><div id="as-notes" style="margin-top:10px"></div></details><div class="tabs" id="as-tabs"></div><div class="label">Follow-up plan from this release (JSON keyed by incident id: list of {step, due as YYYY-MM-DD HH:MM})</div><textarea id="as-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="as-go">Score this plan</button></div><div id="as-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The notes, residents and times are invented, and the policy is a short sample written for this demo rather than any facility's or regulator's rules. The note reader is a set of patterns that works on these twelve notes; it is there to show the kinds of mistakes a release makes. A real version would use your facility's own policy and documentation, cover more event types and shift handovers, and track whether each step was actually done on time.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ascenix%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ascenix">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ascenix. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ascenix.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

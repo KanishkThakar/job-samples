@@ -1,0 +1,16 @@
+{
+ "title": "A legal request test set for playbook positions and escalations",
+ "description": "A job sample for Neomatter: twelve synthetic NDA, MSA, DPA and consent requests from email and Slack, the playbook outcome a reference engine derives for each, and a scorer that checks any release for wrong positions, missed escalations, missing clauses and replies that would go out unreviewed.",
+ "kicker": "Legal request test set · sample for Neomatter",
+ "h1": "Before it runs on its own, show it <em>knows when to stop</em>.",
+ "lede": "Twelve requests as sales, marketing and customer success would send them, some with the real ask buried later in a Slack thread. An invented playbook decides the position or fallback for each clause, who must review it, which clauses must be added, and whether the reply may go out without a lawyer.",
+ "button": "Check the releases",
+ "h2": "Which release would have sent the wrong reply?",
+ "intro": "<p>Your site says “Neomatter takes every request your company sends to legal and does the work for you.” This test set checks the part where that can go wrong. The playbook is invented and shown in full: positions, fallbacks and escalation rules for NDA term, residuals and non-solicit; MSA indemnity, liability cap, payment terms and contract value; DPA breach notice, special category data and transfers outside the EEA; and logo and assignment consents. A reference engine applies it to the facts of each request to produce the expected answer. The two releases are the same engine with realistic bugs. Release v1 gets 7 of 12 fully right with 3 critical misses: it reads only the first Slack message, so it misses an uncapped indemnity ask and a non-solicit added later; and it compares EUR 240,000 with the USD 250,000 approval limit without converting (USD 259,200 at the demo rate). Release v2 gets 10 of 12 with no critical misses, but puts an outbound one-way NDA on the inbound template, and like v1 it does not treat a mention of patient records as special category data. Edit the outputs or paste your own.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The playbook these requests are checked against</summary><div id=\"nm-playbook\" style=\"margin-top:10px\"></div></details><div id=\"nm-scorer\"></div>",
+ "limits": "The requests, counterparties and playbook are invented, and the releases are rule-based stand-ins rather than a language model reading the text. A paid trial would use anonymised requests from real inboxes and Slack channels, your customers' actual playbooks and redline history, check the drafted redlines and replies clause by clause rather than only the decisions, and rerun on every model or prompt change.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}

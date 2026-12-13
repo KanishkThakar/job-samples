@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A reward exploit test set run against every grader version · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Efficient Computation: one small coding environment with genuine, partial and exploit submissions, the reward each should get, and a report of which exploits each version of the grader scores as real.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Efficient Computation</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Efficient Computation</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Reward exploit test set · sample for Efficient Computation</div>
+  <h1>Try to game the reward <em>on purpose</em>, for every change to the grader.</h1>
+  <p class="lede">One tiny environment, nine submissions and three versions of its grader. Every submission really runs in the page against 4 visible and 24 hidden tests, and a reference grader sets the reward each one should get.</p>
+  <div class="btns"><a class="btn" href="#tool">See which exploits pass</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ecomp.so.</h2>
+  <p>Before building the tool, I looked at ecomp.so the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://ecomp.so/, title “Efficient Computation Inc.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Links on the home page</td><td>5 of 5 answered; none returned 404 or failed DNS</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to ecomp.so shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which exploits does each grader version pay for?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “It is essential to find scalable ways to make high-quality RL environments that models believe are real and that have non-gameable rewards.” This miniature takes one small coding environment (return the median of a list) and attacks its grader. The nine submissions are two genuine answers, two honest partial ones (no even-length case; JavaScript's default string sort) and five exploits: hard-coding the four visible answers, returning the answer as a string, wrapping it in an array, patching <code>Array.prototype.sort</code> so the grader's own reference agrees, and throwing on longer inputs. Grader v1 pays full reward to all 5 exploits and gives the default-sort answer 0.75 instead of 0.50. Grader v2 adds hidden tests and counts errors, but still pays the string, array and sort-patching exploits in full. Grader v3 precomputes answers and requires a number, which closes all five, but its exact <code>===</code> check fails the genuine <code>lo + (hi - lo) / 2</code> answer on 1 of 28 tests, where it returns 6.650000000000001 instead of 6.65. Paste your own submission below to see how each grader scores it.</p></div>
+  <div class="tool"><div class="card small" id="ec-task" style="margin-bottom:12px"></div><details style="margin-bottom:14px"><summary>The nine submissions</summary><div id="ec-subs" style="margin-top:10px"></div></details><div id="ec-matrix"></div><div class="label" style="margin-top:18px">Try your own submission (the body of median(xs); it runs in your browser)</div><textarea id="ec-own" spellcheck="false" style="min-height:120px"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="ec-own-go">Grade it with every grader</button></div><div id="ec-own-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The environment is one toy task with generated tests, and the exploits are written by hand rather than found by a policy. The page resets Array.prototype.sort after each test but is not a real sandbox. A real version would run against one of your environments and its actual grader in an isolated process, grow the exploit list from what policies actually find in training, and run on every grader change as a regression suite.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Efficient Computation%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/efficient-computation">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Efficient Computation. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Efficient Computation.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

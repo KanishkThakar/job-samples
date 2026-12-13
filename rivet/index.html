@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design direction checks for builds, routes, widths and accessibility · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Rivet: eight generated design directions for two sample React projects, checked for build errors, broken routes, layout breaks at 320, 375, 768 and 1280 px and basic accessibility issues, with the Playwright test the real suite would run.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Rivet</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Rivet</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Design direction check suite · sample for Rivet</div>
+  <h1>Check every direction <em>before</em> someone picks it.</h1>
+  <p class="lede">Two small sample projects, three design requests and eight generated directions with planted problems. The checker reads each direction's source, resolves its Tailwind classes at four viewport widths, checks imports, tags, links, labels and colour contrast, and shows which directions are safe to build in.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on rivet.design.</h2>
+  <p>Before building the tool, I looked at rivet.design the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://rivet.design/, title “Rivet - Explore dozens of design directions from your agent”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>48 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>4 of 4 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>1 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which directions would break the project?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Each direction is working code in its own copy of your project, and your agent builds the one you pick into your project as a normal code change.” That makes each direction testable before anyone picks it. This miniature has a Next.js storefront and a React Router booking app, three requests (a more premium product grid, a new login page, a simpler booking form) and eight directions with 19 planted problems: a package that is not installed, a component that is never imported, an unclosed tag, links to /collections, /account/forgot and /book/details, grids and split screens that need 816 px, 904 px or 864 px, an image with no alt text, an email field labelled only by its placeholder, an icon-only button, and grey or white text at 2.54:1 and 2.14:1 contrast. The checker finds all 19 with no extra findings, and only the one-column booking form passes every check. Pick a direction, edit its source (try making the editorial grid <code>grid-cols-1 md:grid-cols-2 xl:grid-cols-3</code>) and run it again.</p></div>
+  <div class="tool"><div id="rv-matrix"></div><div class="row" style="margin:16px 0 8px"><label class="small" style="flex:1;min-width:280px">Direction <select id="rv-dir"></select></label></div><div class="label">Direction source (edit it and run the checks again)</div><textarea id="rv-src" spellcheck="false" style="min-height:260px"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="rv-run">Check this source</button><button class="btn ghost" id="rv-reset">Reset to the generated direction</button></div><div id="rv-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The projects and directions are invented and tiny, and the checks here read the source rather than running it: layout is a minimum-width estimate from a handful of Tailwind classes, not a real browser layout, and contrast only looks at hex and white or black classes. The real version would build each direction's copy of the project, serve it, and run Playwright with axe at each width against every route it touches, comparing screenshots and console errors with the base project.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Rivet%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rivet">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Rivet. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Rivet.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

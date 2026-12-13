@@ -1,0 +1,31 @@
+{
+ "title": "www.palisade-ai.com does not resolve",
+ "h1": "Anyone who types <em>www.</em>palisade-ai.com gets a DNS error.",
+ "lede": "palisade-ai.com loads, but <code>www.palisade-ai.com</code> has no DNS record, so browsers show “site can't be reached.” Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The bare domain works; the www name doesn't exist.",
+  "body": "<p>On 13 Dec 2026 I asked three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) for <code>www.palisade-ai.com</code>; each answered NXDOMAIN. <code>palisade-ai.com</code> resolves to GitHub Pages addresses and returns 200, with its canonical set to <code>https://palisade-ai.com/</code>. Many people type www out of habit, and some link tools add it.</p>",
+  "heads": [
+   "Name",
+   "Answer",
+   "Result"
+  ],
+  "rows": [
+   [
+    "palisade-ai.com",
+    "185.199.108–111.153",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "www.palisade-ai.com",
+    "NXDOMAIN on 1.1.1.1, 8.8.8.8, 9.9.9.9",
+    "<span class=\"pill bad\">no DNS</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig www.palisade-ai.com @1.1.1.1 | grep status   <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Add one DNS record.",
+  "body": "<p>Add a <code>CNAME</code> for <code>www</code> pointing to your <code>&lt;user&gt;.github.io</code> host. With the custom domain set to the apex, GitHub Pages then redirects www to palisade-ai.com and covers it with the certificate.</p>"
+ }
+}

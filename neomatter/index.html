@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A legal request test set for playbook positions and escalations · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Neomatter: twelve synthetic NDA, MSA, DPA and consent requests from email and Slack, the playbook outcome a reference engine derives for each, and a scorer that checks any release for wrong positions, missed escalations, missing clauses and replies that would go out unreviewed.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Neomatter</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Neomatter</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Legal request test set · sample for Neomatter</div>
+  <h1>Before it runs on its own, show it <em>knows when to stop</em>.</h1>
+  <p class="lede">Twelve requests as sales, marketing and customer success would send them, some with the real ask buried later in a Slack thread. An invented playbook decides the position or fallback for each clause, who must review it, which clauses must be added, and whether the reply may go out without a lawyer.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on neomatter.com.</h2>
+  <p>Before building the tool, I looked at neomatter.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://neomatter.com/, title “Neomatter — AI for In-House Legal Teams”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>7 URLs listed; the 7 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would have sent the wrong reply?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Neomatter takes every request your company sends to legal and does the work for you.” This test set checks the part where that can go wrong. The playbook is invented and shown in full: positions, fallbacks and escalation rules for NDA term, residuals and non-solicit; MSA indemnity, liability cap, payment terms and contract value; DPA breach notice, special category data and transfers outside the EEA; and logo and assignment consents. A reference engine applies it to the facts of each request to produce the expected answer. The two releases are the same engine with realistic bugs. Release v1 gets 7 of 12 fully right with 3 critical misses: it reads only the first Slack message, so it misses an uncapped indemnity ask and a non-solicit added later; and it compares EUR 240,000 with the USD 250,000 approval limit without converting (USD 259,200 at the demo rate). Release v2 gets 10 of 12 with no critical misses, but puts an outbound one-way NDA on the inbound template, and like v1 it does not treat a mention of patient records as special category data. Edit the outputs or paste your own.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The playbook these requests are checked against</summary><div id="nm-playbook" style="margin-top:10px"></div></details><div id="nm-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The requests, counterparties and playbook are invented, and the releases are rule-based stand-ins rather than a language model reading the text. A paid trial would use anonymised requests from real inboxes and Slack channels, your customers' actual playbooks and redline history, check the drafted redlines and replies clause by clause rather than only the decisions, and rerun on every model or prompt change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Neomatter%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/neomatter">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Neomatter. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Neomatter.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

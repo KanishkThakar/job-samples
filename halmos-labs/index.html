@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An experiment request check set with planted protocol errors · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Halmos Labs: fourteen agent-written plate protocols with planted unit mix-ups, missing controls and steps a lab cannot run, a reference checker that recomputes each one, and a scorer for pre-run checks.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Halmos Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Halmos Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Experiment request check set · sample for Halmos Labs</div>
+  <h1>Catch the wrong concentration <em>before</em> the plate goes in the incubator.</h1>
+  <p class="lede">Fourteen protocols an agent might send to an invented lab, ten of them with planted errors. A reference checker converts the units, recomputes final concentration, DMSO and well volume, checks controls and equipment against the lab's sheet, and scores two synthetic pre-run checker releases for what they block, what they let through and what they block wrongly.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the pre-run checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on halmoslabs.com.</h2>
+  <p>Before building the tool, I looked at halmoslabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://halmoslabs.com/, title “Halmos Labs — Rebuilding drug development for agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6 URLs listed; the 6 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>4 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which bad protocols would reach the lab?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Halmos Labs is “letting any agent access any bio lab on earth.” Once agents write the requests, the check before the run has to read them the way the lab will. This miniature has fourteen plate protocols for an invented lab with a fixed capability sheet. Ten carry 12 planted errors between them: a compound volume written as 1 mL where 1 µL was meant (the well would hold 8.34 mM instead of 50 µM, at 83% DMSO), a stock written 1000 times too weak, a target in nM that the dilution puts at 50 µM, a molar target for a stock in mg/mL, two missing controls, a 4000 g spin, an unavailable read mode, a 0.5 µL transfer and a well at 1% DMSO. Check v1 blocks 6 of the 10: it reads volumes as bare numbers, checks only the first required control, and skips the centrifuge and unit checks. Check v2 blocks 9 but lets the 0.5 µL transfer through and, with its tolerance tightened to 0.5%, blocks a good protocol that lands at 49.5 µM. Edit the verdicts as JSON, or paste your own checker's output, to score it.</p></div>
+  <div class="tool"><div class="card small" id="hl-lab" style="margin-bottom:12px"></div><details style="margin-bottom:10px"><summary>The 14 protocols as submitted</summary><div id="hl-protos" style="margin-top:10px"></div></details><details style="margin-bottom:14px"><summary>Correct verdicts from the reference checker</summary><div id="hl-gold" style="margin-top:10px"></div></details><div class="tabs" id="hl-tabs"></div><div class="label">Verdicts from this release (JSON keyed by protocol id: {verdict: run or block, codes: [CONC, UNIT, VOL, MINVOL, DMSO, CTRL, EQUIP]})</div><textarea id="hl-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="hl-go">Score these verdicts</button></div><div id="hl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The lab sheet, compounds, limits and protocols are invented, every protocol is a single-well recipe, and the 10% concentration tolerance and 0.5% DMSO limit are example rules rather than any lab's real ones. A real version would read the protocol format your agents actually emit, pull limits from each lab's equipment and SOP records, handle plate maps, serial dilutions and molecular weights, and plant errors taken from requests that really failed.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Halmos Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/halmos-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Halmos Labs. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Halmos Labs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

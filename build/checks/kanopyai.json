@@ -1,0 +1,38 @@
+{
+ "domain": "kanopy-ai.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://kanopy-ai.com/, title “KanopyAI | Grid Inspection from Video”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "4 URLs listed; the 4 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "6 of 6 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "3 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

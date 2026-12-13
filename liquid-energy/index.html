@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An inference benchmark harness across power and battery states · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Liquid Energy: a fixed 40-prompt set with computed answers, eight model and quantization configurations, and a harness that turns run logs into tokens per second, latency and accuracy for each power state across a sunny and a cloudy day.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Liquid Energy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Liquid Energy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Inference benchmark harness · sample for Liquid Energy</div>
+  <h1>Tokens per second can go up on a cloudy day <em>while quality goes down</em>.</h1>
+  <p class="lede">Forty fixed prompts with answers computed in code, three model sizes at three quantizations, and run logs for each power state of a solar and battery powered node. The harness reports throughput, time to first token, p95 latency and accuracy, and a 48-hour simulation shows how long the node spends in each state.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the benchmark</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on liquidenergy.world.</h2>
+  <p>Before building the tool, I looked at liquidenergy.world the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.liquidenergy.world/, title “Liquid Energy · AI inference powered by sunlight”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4 URLs listed; the 4 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does a buyer get when the sun stays behind clouds?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “From signed contract to first token delivered in under 8 weeks”. Once tokens are flowing, buyers will compare them with a cloud region, so this harness measures them per model, quantization and power state. The accelerator, its power model and the accuracy rates are invented; the prompts (arithmetic, km to miles, weekdays, sorting) have gold answers computed in code, and the harness scores any run log you paste against them. The node runs at 700 W when the battery is above 50% or the sun covers the load, at 450 W down to 25%, and below that at 300 W with an INT4 fallback. For Model M (32B) at INT8 that gives 66.0 tokens/s and 90% accuracy at full power, 58.0 tokens/s at 450 W with the same answers, and 97.0 tokens/s but 83% accuracy on the INT4 fallback. With a 10 kWh battery share, the sunny day never needs the fallback; the cloudy day spends 14.5 hours on it and is off from 20:30 to midnight, so it serves more tokens (6.39 M against 5.56 M for one stream) at lower time-weighted accuracy (85% against 90%). Change the configuration or the battery size, or paste your own run log.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The fixed prompt set</summary><div id="le-prompts" style="margin-top:10px"></div></details><div class="label">Every model and quantization at full and capped power</div><div id="le-all" style="margin-bottom:16px"></div><div class="row" style="gap:14px;margin-bottom:8px"><label class="small" style="flex:1;min-width:220px">Configuration <select id="le-cfg"></select></label><label class="small" style="flex:1;min-width:220px">Battery share <b id="le-batv"></b> kWh<input id="le-bat" type="range" min="4" max="16" step="1" value="10" style="width:100%"></label></div><div class="label">Run log for this configuration (one record per prompt and power state; edit or paste your own)</div><textarea id="le-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 14px"><button class="btn" id="le-go">Score this run log</button><span class="note" id="le-msg"></span></div><div id="le-sel"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every number comes from an invented accelerator, an assumed power-to-clock curve and simulated answers at fixed accuracy rates, not from running real models, and the prompt set is small and easy to grade. A paid trial would run the same harness on the actual NanoDC hardware with open-weight models at each quantization, use standard public evaluation sets alongside task-specific prompts, log real power draw and battery state with every request, and compare the results with the same models in a cloud region.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Liquid Energy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/liquid-energy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Liquid Energy. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Liquid Energy.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
