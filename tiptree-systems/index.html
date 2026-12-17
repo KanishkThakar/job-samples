@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A claim check test set for scoring reproduction verdicts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Tiptree Systems: eighteen claims from invented ML papers with known reproduction outcomes and kept run records, and a scorer for correct verdicts, false confirmations and missed problems per assistant version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Tiptree Systems</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Tiptree Systems</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Claim check test set · sample for Tiptree Systems</div>
+  <h1>Before researchers trust a verdict, count <em>how often it confirmed a claim that fails</em>.</h1>
+  <p class="lede">Eighteen claims from invented ML papers, each with a known outcome: reproduced, partly reproduced, failed, test-set leakage or a number that only one seed reaches. Every claim keeps its run record, and each checker version is scored on the same records.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tiptreesystems.com.</h2>
+  <p>Before building the tool, I looked at tiptreesystems.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://tiptreesystems.com/, title “Tiptree Systems: infrastructure for AI research, together”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>51 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which claims does each version get wrong, and in which direction?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Tiptree Systems is an R&amp;D company in Montreal and Berlin that builds research tools, an open commons and a peer network for AI and machine learning researchers.” A public record of how often Althea’s claim checks are right would start with a test set like this one, built small. Each claim has reruns over five seeds, an exact and near-duplicate overlap check, a rerun on the deduplicated test set, any ablation the paper reports, the commit and container it ran in, and a label from a written protocol that anyone can re-run on the evidence (it agrees with all 18 labels). Two invented checking procedures stand in for Althea versions. The first runs seed 0 only: 7 of 18 verdicts are right, it confirms 9 of the 12 claims that do not reproduce and misses all 6 leakage and seed cases. The second runs three seeds and checks exact duplicates and ablations: 15 of 18 right, but it still confirms the claim whose leak is only near duplicates, calls a seed case failed, and newly reports a reproducible claim as failed because a budget stop counts as failure. Open any claim to see its run record, or paste your own verdicts.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="tabs" id="tt-tabs" style="margin:0"></div><button class="btn small ghost" id="tt-dl">Download test set (JSON)</button></div><div id="tt-ownbox" style="display:none;margin-bottom:12px"><div class="label">Your verdicts, keyed by claim id (reproduced, partly reproduced, failed, leakage, seed-dependent)</div><textarea id="tt-own" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="tt-score">Score these verdicts</button><span id="tt-msg" class="note"></span></div></div><div class="grid3" id="tt-stats"></div><div class="grid2" style="margin-top:14px"><div class="card" id="tt-matrix"></div><div class="card" id="tt-byclass"></div></div><details style="margin-top:14px"><summary>The labelling protocol</summary><div id="tt-protocol"></div></details><div class="label" style="margin-top:16px">Claims</div><div id="tt-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The papers, benchmarks, repositories, reruns and both checker versions are invented, and the outcomes come from a generator built to produce each case, so the counts only show how the scoring works. Real claims need human labels from actual reruns, and leakage checks need the real training and test data. A paid trial would assemble claims from published reproducibility studies and papers with public code, store every rerun log and environment, have a second person label a sample to measure agreement, and score each Althea release against the same set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Tiptree Systems%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tiptree-systems">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Tiptree Systems. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Tiptree Systems.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

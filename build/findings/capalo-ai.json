@@ -1,0 +1,41 @@
+{
+ "title": "Two “Apply now” buttons on Capalo AI's careers page open closed postings",
+ "h1": "Two of the roles on your careers page lead to <em>postings that no longer exist</em>.",
+ "lede": "On capaloai.com/join-us, the “Apply now” buttons for Business Development Manager – Poland and Technical Market Access Manager - Poland go to Teamtailor postings that return 410 Gone, so candidates who open those roles can't apply. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The page still lists two roles that Teamtailor has closed.",
+  "body": "<p>On 18 Dec 2026 I opened each role on capaloai.com/join-us. Four roles are listed. Two of their “Apply now” links work; the other two return HTTP 410, and neither role appears on capaloai.teamtailor.com/jobs any more. A candidate who reads the role description and clicks “Apply now” lands on a dead page, and a closed role on the careers page also suggests the page isn't maintained.</p>",
+  "heads": [
+   "Role on /join-us",
+   "Apply now target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Business Development Manager – Poland",
+    "teamtailor …/jobs/8276450-…",
+    "<span class=\"pill bad\">410</span>"
+   ],
+   [
+    "Technical Market Access Manager - Poland",
+    "teamtailor …/jobs/8558611-…",
+    "<span class=\"pill bad\">410</span>"
+   ],
+   [
+    "Business Development Manager – Portugal",
+    "teamtailor …/jobs/8776628-…",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "Capalo AI Talent Community",
+    "teamtailor …/jobs/7649075-…",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://capaloai.teamtailor.com/jobs/8276450-business-development-manager-poland   <span class=\"c\"># 410</span></pre>"
+ },
+ "fix": {
+  "h2": "Remove the two closed roles, or feed the page from Teamtailor.",
+  "body": "<p>Take the two Poland roles off /join-us, or point their buttons at the talent community. Pulling the role list from Teamtailor's job feed would keep the page in step when roles close.</p>"
+ }
+}

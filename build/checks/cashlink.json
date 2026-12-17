@@ -1,0 +1,38 @@
+{
+ "domain": "cashlink.de",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://cashlink.de/de/, title “Die führende Infrastruktur für den tokenbasierten Kapitalmarkt | Cashlink”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "118 URLs listed; none of the 15 I requested returned 404"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "19 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Two “Apply now” buttons on Capalo AI&#x27;s careers page open closed postings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Capalo AI: a monthly revenue attribution report for two invented battery assets that compares realised dispatch with a perfect-hindsight optimum and a rule-based schedule per market, net of degradation, and explains the days that lost the most.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Capalo AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Capalo AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Battery revenue attribution report · sample for Capalo AI</div>
+  <h1>Two of the roles on your careers page lead to <em>postings that no longer exist</em>.</h1>
+  <p class="lede">On capaloai.com/join-us, the “Apply now” buttons for Business Development Manager – Poland and Technical Market Access Manager - Poland go to Teamtailor postings that return 410 Gone, so candidates who open those roles can't apply. Below it is the battery revenue attribution report my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the monthly report</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>The page still lists two roles that Teamtailor has closed.</h2>
+  <div><p>On 18 Dec 2026 I opened each role on capaloai.com/join-us. Four roles are listed. Two of their “Apply now” links work; the other two return HTTP 410, and neither role appears on capaloai.teamtailor.com/jobs any more. A candidate who reads the role description and clicks “Apply now” lands on a dead page, and a closed role on the careers page also suggests the page isn't maintained.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Role on /join-us</th><th>Apply now target</th><th>Result</th></tr><tr><td>Business Development Manager – Poland</td><td>teamtailor …/jobs/8276450-…</td><td><span class="pill bad">410</span></td></tr><tr><td>Technical Market Access Manager - Poland</td><td>teamtailor …/jobs/8558611-…</td><td><span class="pill bad">410</span></td></tr><tr><td>Business Development Manager – Portugal</td><td>teamtailor …/jobs/8776628-…</td><td><span class="pill good">200</span></td></tr><tr><td>Capalo AI Talent Community</td><td>teamtailor …/jobs/7649075-…</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://capaloai.teamtailor.com/jobs/8276450-business-development-manager-poland   <span class="c"># 410</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Remove the two closed roles, or feed the page from Teamtailor.</h2>
+  <div><p>Take the two Poland roles off /join-us, or point their buttons at the talent community. Pulling the role list from Teamtailor's job feed would keep the page in step when roles close.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much of the possible value did each battery capture, and where did the rest go?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We maximize the value of your energy storage systems.” An owner can audit that claim with a report like this one. The realised schedule here comes from an invented two-stage process: the day before, it picks reserve hours and a day-ahead position from price forecasts and bids reserves at 85% of the forecast price; on the day it re-plans against intraday prices. A dynamic program over state of charge rebuilds the perfect-hindsight optimum on the same limits, and a simple rule (two charge and discharge pairs a day on day-ahead prices, FCR in every other hour it can) gives the benchmark. At the default degradation cost of €12 per MWh discharged, Asset A nets €224,987 in the month, 65.0% of the €346,110 optimum and €17,149 more than the rule. The €121,123 gap splits into price forecast error (€25,677), reserve bids above the clearing price (€27,394, 109 hourly bids) and what even perfect forecasts leave behind in a two-stage process (€68,053). Switch assets, move the degradation cost to see every schedule re-optimised, and read the five days that lost the most.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="tabs" id="cp-tabs" style="margin:0"></div><button class="btn small ghost" id="cp-csv">Download report (CSV)</button></div><label class="small" style="display:block;max-width:420px;margin-bottom:12px">Degradation cost: <b id="cp-degv"></b> € per MWh discharged<input id="cp-deg" type="range" min="0" max="40" step="2" value="12" style="width:100%"></label><div class="grid3" id="cp-stats"></div><div class="card" id="cp-chart" style="margin-top:14px"></div><div class="label" style="margin-top:16px">Revenue by market, 30 days</div><div class="tablewrap" id="cp-table"></div><div class="card" id="cp-gap" style="margin-top:14px"></div><div class="label" style="margin-top:16px">The five days furthest from the optimum</div><div class="tablewrap" id="cp-worst"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Prices, activations, forecasts, both assets and every technical and market rule here are invented and simplified: hourly resolution, state of charge in eighths of rated power, each day starting and ending half full, a fixed headroom rule for reserves, and no imbalance settlement or grid fees. Degradation is a flat cost per MWh discharged rather than a cell ageing model. A paid trial would read each asset's metered dispatch, bids and acceptances, actual market and activation data per country, use the real prequalification and state-of-charge rules for each reserve product, solve the hindsight optimum as a linear program at the market's time resolution, and issue the report per asset each month.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Capalo AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/capalo-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Capalo AI. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Capalo AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

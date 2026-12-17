@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily register reconciliation for token-based securities · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cashlink: a daily check that compares on-chain token balances, a crypto securities register and custodian banks&#x27; position and cash files, classifies every break by cause and writes an audit file.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cashlink</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cashlink</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Register reconciliation checks · sample for Cashlink</div>
+  <h1>Every break between chain, register and bank books <em>gets a cause and an owner</em>.</h1>
+  <p class="lede">Five synthetic business days for a token-based bond, fund units and a structured product held through three custodian banks. Each evening the check compares the three sources holder by holder, names the cause of each break from the data, tracks how long it has been open and exports a break report.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the evening checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cashlink.de.</h2>
+  <p>Before building the tool, I looked at cashlink.de the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://cashlink.de/de/, title “Die führende Infrastruktur für den tokenbasierten Kapitalmarkt | Cashlink”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>118 URLs listed; none of the 15 I requested returned 404</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which breaks are open tonight, and why?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our vision is a capital market in which financial instruments move as effortlessly as WhatsApp messages.” Fast transfers still have to agree to the last unit in three places. This miniature holds 13 invented holders and three invented instruments, with on-chain transfer and burn events, a register with an 18:00 posting cut-off, and position and cash files from three made-up custodian banks. Nine faults are planted over the week: transfers after the cut-off, a bank that misses a partial redemption, a coupon rounded per token, a distribution cut to the cent, a new holder with no register entry, a duplicated file row and one keying error that no rule explains. The classifier works only from the three sources and gives all 46 break records the cause that was planted. Pick an evening, read the action for each break, and tick the tolerance box to see a 5-cent tolerance hide three real rounding breaks, one of them a single cent.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="tabs" id="cl-days" style="margin:0"></div><label class="small"><input type="checkbox" id="cl-tol"> Hide cash differences up to €0.05</label></div><div class="grid3" id="cl-stats"></div><div class="grid2" style="margin-top:14px"><div class="card" id="cl-chart"></div><div class="card" id="cl-totals"></div></div><div class="row" style="justify-content:space-between;margin:18px 0 8px"><div class="label" style="margin:0">Break report</div><div class="row"><button class="btn small ghost" id="cl-csv">Download break report (CSV)</button><button class="btn small ghost" id="cl-json">Download audit file (JSON)</button></div></div><div class="tablewrap" id="cl-breaks"></div><div id="cl-cleared"></div><details style="margin-top:14px"><summary>How causes are assigned</summary><div id="cl-rules"></div></details><details style="margin-top:10px"><summary>Look at the source data for this evening</summary><div id="cl-src"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All holders, wallets, banks, instruments, identifiers and amounts are invented, the week is short, and the register is modelled as a simple ledger with a posting cut-off rather than any real register's data model. File checksums are FNV-1a, which is fine for spotting a changed file but is not a cryptographic hash. A paid trial would read the real event feeds, register extracts and bank file formats, add more corporate action types (calls, conversions, fund splits), keep an append-only history of every run and sign the daily report.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cashlink%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cashlink">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cashlink. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cashlink.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
