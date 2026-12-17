@@ -1,0 +1,31 @@
+{
+ "title": "www.nortech.ai has no DNS record; only nortech.ai works",
+ "h1": "Anyone who types <em>www.nortech.ai</em> gets “site can't be reached”.",
+ "lede": "nortech.ai loads, but the www name doesn't exist in DNS, so visitors, email signatures or old links that add “www” fail before they reach your site. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "There is no www record at all.",
+  "body": "<p>On 18 Dec 2026 three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answered NXDOMAIN for <code>www.nortech.ai</code>, while <code>nortech.ai</code> resolves to 185.206.160.229 and returns 200. A browser opening <code>https://www.nortech.ai/</code> reports that the name does not resolve. Many people type “www” out of habit, and some tools and directories add it automatically.</p>",
+  "heads": [
+   "Name",
+   "DNS",
+   "Result"
+  ],
+  "rows": [
+   [
+    "nortech.ai",
+    "185.206.160.229",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "www.nortech.ai",
+    "NXDOMAIN",
+    "<span class=\"pill bad\">can't be reached</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig www.nortech.ai @1.1.1.1 | grep status   <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Add one DNS record and a redirect.",
+  "body": "<p>Add a <code>www</code> record (a CNAME to <code>nortech.ai</code> or an A record to the same host), make sure the certificate covers <code>www.nortech.ai</code>, and redirect www to the apex with a 301.</p>"
+ }
+}

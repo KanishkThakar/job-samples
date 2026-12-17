@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>www.nortech.ai has no DNS record; only nortech.ai works · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Nortech AI: six edge checks (gaps, stuck values, step changes, physical limits, controller clock, unit or scaling changes) run over a synthetic day of 1 Hz gangway, crane and engine signals with known faults, producing a daily quality report per asset.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Nortech AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Nortech AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Signal quality checks · sample for Nortech AI</div>
+  <h1>Anyone who types <em>www.nortech.ai</em> gets “site can't be reached”.</h1>
+  <p class="lede">nortech.ai loads, but the www name doesn't exist in DNS, so visitors, email signatures or old links that add “www” fail before they reach your site. Below it is the signal quality checks my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>There is no www record at all.</h2>
+  <div><p>On 18 Dec 2026 three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answered NXDOMAIN for <code>www.nortech.ai</code>, while <code>nortech.ai</code> resolves to 185.206.160.229 and returns 200. A browser opening <code>https://www.nortech.ai/</code> reports that the name does not resolve. Many people type “www” out of habit, and some tools and directories add it automatically.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Name</th><th>DNS</th><th>Result</th></tr><tr><td>nortech.ai</td><td>185.206.160.229</td><td><span class="pill good">200</span></td></tr><tr><td>www.nortech.ai</td><td>NXDOMAIN</td><td><span class="pill bad">can't be reached</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig www.nortech.ai @1.1.1.1 | grep status   <span class="c"># NXDOMAIN</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add one DNS record and a redirect.</h2>
+  <div><p>Add a <code>www</code> record (a CNAME to <code>nortech.ai</code> or an A record to the same host), make sure the certificate covers <code>www.nortech.ai</code>, and redirect www to the apex with a 301.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which signals can a maintenance model trust today?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We connect directly to equipment control systems to extract high-frequency data for your digitalization journey.” Data from the controller is only useful downstream if bad stretches are caught where it is collected. This miniature generates three synthetic days of 1 Hz data for three invented assets: a motion-compensated gangway (hydraulic pressure, telescope length, slew angle, oil temperature), an offshore crane (hook load, boom angle, HPU pressure, oil temperature) and an auxiliary engine (speed, lube oil pressure, coolant and exhaust temperature), with network latency, buffered late delivery and an operating or parked state from the controller. The checks use a small signal register of physical limits and plausible rates of change, and the unit check compares levels before and after a jump with known factors such as bar to psi, °C to °F and ×10 register scaling. On Day 1 the default settings find all 8 injected faults with no false flags, including the gangway pressure held at 177 bar for an hour while the gangway was operating. Then move the sliders: a 5 s gap limit raises 140 gap flags across the twelve signals that are only late deliveries, a 5 min stuck limit flags 36 idle periods where the crane reports exactly 0 t, a 45 min stuck limit misses the 40 min stuck exhaust temperature, and a 0.5 s clock tolerance finds the gangway's clock drift after 14 minutes instead of 56.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:2;min-width:230px">Asset <select id="nt-asset"></select></label><label class="small" style="flex:1;min-width:110px">Day <select id="nt-day"><option value="0">Day 1</option><option value="1">Day 2</option><option value="2">Day 3</option></select></label><label class="small" style="flex:1;min-width:150px">Gap after <b id="nt-gap-v"></b> s<input id="nt-gap" type="range" min="2" max="60" step="1" value="10" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Stuck after <b id="nt-stuck-v"></b> min<input id="nt-stuck" type="range" min="1" max="60" step="1" value="10" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Clock tolerance <b id="nt-clock-v"></b> s<input id="nt-clock" type="range" min="0.5" max="10" step="0.5" value="2" style="width:100%"></label></div><div id="nt-report"></div><div class="row" style="gap:14px;margin-top:16px"><label class="small" style="flex:1;min-width:200px">Signal <select id="nt-signal"></select></label><label class="small" style="flex:1;min-width:200px">View <select id="nt-win"></select></label></div><div class="card" style="margin-top:8px" id="nt-plot"></div><div class="label" style="margin-top:18px">Answer key: injected faults on all three assets this day</div><div id="nt-key"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Assets, signals, faults, the event log and the signal register are synthetic, and the signal shapes are simplified; nothing here reflects any real vessel, controller or customer data. The step check only sees jumps faster than a fixed plausible rate, so a slow drift or a small offset is not caught, and the unit check needs a stable level on both sides of the change. A paid trial would run on recorded edge data per protocol, learn rate and noise limits per signal and operating state, add drift and cross-signal consistency checks (for example pressure against engine speed), and ship the daily report in the format OEMs and asset owners already receive.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nortech AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nortech-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nortech AI. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nortech AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

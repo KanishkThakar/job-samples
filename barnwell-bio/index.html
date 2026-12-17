@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Early warning backtest for flock pathogen trend alerts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Barnwell Bio: synthetic broiler flocks replayed in placement order, where a fixed threshold rule and an age- and house-adjusted trend rule see only the environmental samples taken so far and are scored against later mortality, gain and condemnation records.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Barnwell Bio</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Barnwell Bio</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Early warning backtest · sample for Barnwell Bio</div>
+  <h1>Show a producer the alert's <em>track record</em> on past flocks.</h1>
+  <p class="lede">Past flocks are replayed in the order they were placed. Each alert rule sees only the sample results taken so far, and the page counts how many days before a mortality rise, a gain dip or high condemnations it fired, which events it missed, and how often it fired when nothing followed.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the flocks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on barnwellbio.com.</h2>
+  <p>Before building the tool, I looked at barnwellbio.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.barnwellbio.com/, title “Home - Barnwell Bio”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>70 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>27 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How early did the alert fire, and how often for nothing?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “At Barnwell Bio, we analyze environmental samples, like waste streams, to uncover valuable insights into animal health and behavior.” A producer acts on a trend alert once it has a record on flocks like theirs. This miniature replays 64 synthetic broiler flocks from 16 houses, tunnel-ventilated and curtain-sided, with environmental samples twice a week from day 7 to day 38 and four pathogen signals (Eimeria spp., Clostridium perfringens, Enterococcus spp. and E. coli) as log10 reads per million. Health events are read from the flock records: a 3-day mortality rise, a week below 92% of standard gain, or condemnations above 1% at processing, each with the diagnosis a vet would attach. The baseline is a fixed threshold per pathogen; the trend rule is a CUSUM on the gap between each result and the level expected for that age in that house, learned only from flocks finished earlier. On the 46 scored flocks the threshold rule catches 24 of 37 events with a median lead of 5 days and 51 false alarms; the trend rule catches 21 with a median lead of 7 days and 17 false alarms. Raise the threshold until its false alarms match (+0.2 gives 19) and it catches only 16. Pick a flock to see one replay.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:220px">Fixed threshold rule: shift all thresholds by <b id="bb-thr-v"></b> log10<input id="bb-thr" type="range" min="-0.6" max="0.6" step="0.1" value="0" style="width:100%"></label><label class="small" style="flex:1;min-width:220px">Trend rule: CUSUM alarm level h = <b id="bb-h-v"></b><input id="bb-h" type="range" min="0.4" max="2.4" step="0.1" value="1" style="width:100%"></label></div><div id="bb-out"></div><div class="label" style="margin-top:18px">One flock, replayed</div><div class="row" style="gap:14px"><label class="small" style="flex:3;min-width:260px">Flock <select id="bb-flock"></select></label><label class="small" style="flex:1;min-width:180px">Pathogen <select id="bb-path"><option value="eim">Eimeria spp.</option><option value="cp" selected>Clostridium perfringens</option><option value="ent">Enterococcus spp.</option><option value="ec">E. coli (APEC markers)</option></select></label></div><div id="bb-flock-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Flocks, houses, sample results, age patterns, records and diagnoses are all synthetic, and the pathogen signal shapes are invented, not taken from any sequencing data. Each pathogen is scored on its own, co-infections and treatments are not modelled, and a diagnosis is simply linked to the nearest outbreak. A paid trial would replay your own sampling results against producers' mortality, performance and processing records, tune and report each rule per pathogen, house type and age with confidence intervals, and check that alerts hold up on farms and seasons the rules were not tuned on.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Barnwell Bio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/barnwell-bio">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Barnwell Bio. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Barnwell Bio.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

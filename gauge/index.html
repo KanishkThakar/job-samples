@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI visibility noise study: which movements are real? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Gauge: a fixed prompt set asked of three synthetic models many times a day, turned into day-to-day spread, confidence intervals and a minimum detectable change for mention rate, share of voice, position and sentiment, then used to mark which movements are signal.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Gauge</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Gauge</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Visibility noise study · sample for Gauge</div>
+  <h1>Mark which movements in AI visibility are <em>signal</em> and which are normal variation.</h1>
+  <p class="lede">The same prompts are asked of the same models every day while nothing changes on the brand's side, so every movement is noise. That spread becomes a band on the chart and a minimum detectable change per metric, and a content change injected later shows what a real movement looks like against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the noise study</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on withgauge.com.</h2>
+  <p>Before building the tool, I looked at withgauge.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.withgauge.com/, title “Gauge | Agent-Led Growth”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>203 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>23 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How big must a change be before the dashboard should call it real?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We're bringing visibility to the black box that is AI.” A visibility number guides a team only when its normal wobble is known. This miniature tracks an invented email API brand, Postlark, against five invented competitors on 30 synthetic developer prompts, asked of three synthetic models (Model A, B and C) 1 to 10 times a day. Each answer names two to five brands in an order drawn from per-prompt preferences, model temperature and a small day-level drift. The first 21 days are an A/A period. On Model A with 3 runs per prompt, share of voice for Postlark moved by up to 4.2 points from one day to the next with nothing changed, mention rate by up to 15.6 points, and a single day must move 6.2 points of share of voice (2.3 points week against week) to be detected reliably. From day 29 a content change raises Postlark's preference on the targeted prompts; the large setting moves share of voice by a true 3.1 points, which the week comparison catches while only 4 of the 7 days after it leave the daily band. The sizing table shows that most of the day-to-day variance here is model drift, so more runs per prompt help less than more days.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:130px">Model <select id="gv-model"><option value="0">Model A</option><option value="1">Model B</option><option value="2">Model C</option></select></label><label class="small" style="flex:1;min-width:130px">Prompt set <select id="gv-prompts"><option value="10">10 prompts</option><option value="20">20 prompts</option><option value="30" selected>30 prompts</option></select></label><label class="small" style="flex:1;min-width:150px">Runs per prompt per day <select id="gv-runs"><option value="1">1</option><option value="3" selected>3</option><option value="5">5</option><option value="10">10</option></select></label><label class="small" style="flex:1;min-width:170px">Metric <select id="gv-metric"><option value="mention">Mention rate</option><option value="sov" selected>Share of voice</option><option value="pos">Average position</option><option value="sent">Sentiment</option></select></label><label class="small" style="flex:1;min-width:200px">Content change from day 29 <select id="gv-lift"><option value="0">None (pure A/A)</option><option value="1">Small: +1.0 on targeted prompts</option><option value="2.5" selected>Large: +2.5 on targeted prompts</option></select></label></div><div id="gv-out"></div><div id="gv-size"></div><details style="margin-top:14px"><summary>The synthetic prompt set (brands are invented)</summary><ol class="small" id="gv-prompts-list" style="margin-top:8px"></ol></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Brands, prompts, models and answers are all synthetic: answers come from a ranking model with noise, not from any real AI system, and say nothing about how any product appears in real answers. Day-level drift is independent from day to day, sentiment is a number drawn per mention rather than a classifier's output, and the detection rule ignores multiple comparisons across metrics and models. A paid trial would run your real prompt set on the real models for a few weeks of A/A, measure the drift and autocorrelation that actually occur, and add per-model and per-persona bands to the dashboard.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Gauge%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/gauge">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Gauge. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Gauge.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
