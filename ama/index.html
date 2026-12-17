@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shortlist ranking test set for a recruitment agent · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ama: four invented search briefs with weighted criteria and hand-graded candidate pools, and a script that scores agent releases on who makes the shortlist, how high weak matches rise and how rankings shift.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ama</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ama</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Shortlist ranking test set · sample for ama</div>
+  <h1>Would a search partner send <em>this shortlist</em> to the client?</h1>
+  <p class="lede">Four invented briefs, each with weighted criteria and ten anonymised, invented profiles graded by hand per criterion. Every release of the agent is scored on whether the best profiles make the shortlist, how high weak ones climb, and what moved since the last release.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the shortlists</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on heyama.ai.</h2>
+  <p>Before building the tool, I looked at heyama.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.heyama.ai/, title “AI sourcing and outreach for executive search firms | ama”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>34 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the ranking match the partner's own judgement?</h2>
+  <div style="margin-bottom:16px"><p>Your site promises “a shortlist you can contact the same day”. A partner only sends it on if the order matches their own reading of the brief, so this miniature tests exactly that. Four invented briefs (Head of Finance, Head of Electronics Engineering, Plant Manager, Sales Director DACH) each have weighted criteria and ten anonymised, invented profiles graded by hand per criterion as met, partly met or not met. The grades and weights give the reference ranking, and a profile that misses a must-have drops below every qualified one. On the finance brief, release v1 leaves the CFO of an ‘owner-managed machine tool maker’ at #7 because the profile never says family-owned, and puts a group controller below Head of Finance level at #2; v2 fixes both, but on the engineering brief it lifts an aerospace R&amp;D head who fails the automotive must-have to #3. Across the four briefs v1 puts 14 of the 20 best profiles on the shortlists of five and v2 puts 18, against 12 for a keyword-matching baseline that runs live on the profile text. Change a criterion's weight, or add the client's extra criterion, to re-rank every pool and see which release stops matching.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;gap:12px"><div class="tabs" id="am-tabs" style="margin:0"></div><label class="small" style="min-width:170px">Shortlist size <b id="am-k-v"></b><input id="am-k" type="range" min="3" max="7" step="1" value="5" style="width:100%"></label></div><div class="grid2" style="margin-top:12px"><div class="card" id="am-brief"></div><div><div class="grid2" id="am-cards" style="gap:10px"></div><div class="card" id="am-shift" style="margin-top:10px"></div></div></div><div class="tablewrap" id="am-table" style="margin-top:14px"></div><div class="label" style="margin-top:20px">All four briefs</div><div class="tablewrap" id="am-all"></div><details style="margin-top:14px"><summary>Score your own release</summary><p class="small note">Paste one ranked list of all ten profile ids per brief (keys finance, engineering, plant, sales). The box starts with v2's rankings.</p><textarea id="am-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="am-go">Score this release</button><span class="note" id="am-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The briefs, employers and profiles are invented and much shorter than real career histories, and the hand grades were set for this page rather than agreed by a search team. Scores use fixed weights (must 3, important 2, nice 1) and a hard must-have gate, a simple stand-in for how a partner weighs a brief, and the two releases are hand-written rankings. A paid trial would grade anonymised pools from past mandates with your consultants, record which profiles they shortlisted and placed, and run every Recruitment Agent release against that set before it ships, including after a brief changes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ama%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ama">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ama. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ama.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

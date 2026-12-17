@@ -1,0 +1,36 @@
+{
+ "title": "gatherai.com is a parked domain for sale; Gather AI lives at gather.ai",
+ "h1": "Anyone who types your name as one word lands on <em>a GoDaddy “for sale” page</em>.",
+ "lede": "gatherai.com redirects to forsale.godaddy.com, and its DNS publishes a null MX, so mail to an @gatherai.com address is refused. Your Greenhouse board uses the same one-word slug, “gatherai”. Below it is the {TOOL} built for the software role.",
+ "finding": {
+  "h2": "The one-word domain belongs to someone else's sale listing.",
+  "body": "<p>On 18 Dec 2026 <code>https://gatherai.com/</code> returned a one-line page whose script sends the browser to <code>/lander</code>, which ends on <code>forsale.godaddy.com/forsale/gatherai.com</code> titled “gatherai.com is for sale”. Its MX record is <code>0 .</code>, the null MX that tells mail servers the domain accepts no email. Your site is <code>gather.ai</code> (200), and your Greenhouse board is <code>job-boards.greenhouse.io/gatherai</code>, so candidates and customers who guess the .com end up on a sale page, and the name is open to a lookalike.</p>",
+  "heads": [
+   "Name",
+   "What it does",
+   "Result"
+  ],
+  "rows": [
+   [
+    "gatherai.com",
+    "JS redirect to /lander, then GoDaddy for-sale page",
+    "<span class=\"pill bad\">for sale</span>"
+   ],
+   [
+    "gatherai.com MX",
+    "0 . (null MX)",
+    "<span class=\"pill bad\">mail refused</span>"
+   ],
+   [
+    "gather.ai",
+    "your site",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://gatherai.com/   <span class=\"c\"># window.location.href=\"/lander\"</span>\ndig MX gatherai.com +short   <span class=\"c\"># 0 .</span></pre>"
+ },
+ "fix": {
+  "h2": "Buy it and redirect it, or at least watch it.",
+  "body": "<p>The listing invites offers, so buying gatherai.com and sending it to gather.ai with a 301 closes the gap. If that isn't worth it, add it to the brand-monitoring list, since a one-word lookalike of a company name is a common phishing domain.</p>"
+ }
+}

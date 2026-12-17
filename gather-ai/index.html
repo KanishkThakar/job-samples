@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>gatherai.com is a parked domain for sale; Gather AI lives at gather.ai · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Gather AI: a cycle-count reconciler that compares a synthetic rack scan with a WMS record, classifies every slot and ranks the exceptions by inventory value at risk, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Gather AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Gather AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Cycle-count reconciler · sample for Gather AI</div>
+  <h1>Anyone who types your name as one word lands on <em>a GoDaddy “for sale” page</em>.</h1>
+  <p class="lede">gatherai.com redirects to forsale.godaddy.com, and its DNS publishes a null MX, so mail to an @gatherai.com address is refused. Your Greenhouse board uses the same one-word slug, “gatherai”. Below it is the cycle-count reconciler built for the software role.</p>
+  <div class="btns"><a class="btn" href="#tool">Reconcile the scan</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>The one-word domain belongs to someone else's sale listing.</h2>
+  <div><p>On 18 Dec 2026 <code>https://gatherai.com/</code> returned a one-line page whose script sends the browser to <code>/lander</code>, which ends on <code>forsale.godaddy.com/forsale/gatherai.com</code> titled “gatherai.com is for sale”. Its MX record is <code>0 .</code>, the null MX that tells mail servers the domain accepts no email. Your site is <code>gather.ai</code> (200), and your Greenhouse board is <code>job-boards.greenhouse.io/gatherai</code>, so candidates and customers who guess the .com end up on a sale page, and the name is open to a lookalike.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Name</th><th>What it does</th><th>Result</th></tr><tr><td>gatherai.com</td><td>JS redirect to /lander, then GoDaddy for-sale page</td><td><span class="pill bad">for sale</span></td></tr><tr><td>gatherai.com MX</td><td>0 . (null MX)</td><td><span class="pill bad">mail refused</span></td></tr><tr><td>gather.ai</td><td>your site</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://gatherai.com/   <span class="c"># window.location.href="/lander"</span>
+dig MX gatherai.com +short   <span class="c"># 0 .</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Buy it and redirect it, or at least watch it.</h2>
+  <div><p>The listing invites offers, so buying gatherai.com and sending it to gather.ai with a 301 closes the gap. If that isn't worth it, add it to the brand-monitoring list, since a one-word lookalike of a company name is a common phishing domain.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which floor fixes come first?</h2>
+  <div style="margin-bottom:16px"><p>This miniature turns one rack scan into a ranked list of fixes for the floor team. The aisle block is synthetic: 360 slots (6 aisles x 20 bays x 3 levels), 300 pallets in the WMS, and a scan with seeded errors: 8 pallets put away in the wrong slot, 6 missing, 7 wrong counts and 5 unreadable reads. The reconciler classifies every slot, finds each misplaced pallet by its LPN at another slot, and ranks the exceptions by inventory value at risk. With seed 8 it lists 25 exceptions, inventory record accuracy is 91.7% (275 of 300 pallets), and the top fix is $114,557 of stock that belongs in A05-05-B but was seen at A06-15-C. Only 6 of the 7 wrong counts show, because A03-05-A is also one of the unreadable reads: drag the read-confidence threshold down to 0.30 and it appears, while above 0.85 normal reads start counting as unreadable. Click a slot on the map or a row in the list to compare the WMS record with the scan, reseed for a new aisle, add pallets the WMS has never seen, and download the ranked list as CSV.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px;align-items:flex-end"><label class="small" style="width:110px">Seed<input id="ga-seed" type="number" step="1" value="8"></label><button id="ga-reseed" class="btn small">Reseed</button><label class="small" style="flex:1;min-width:220px">Read-confidence threshold <b id="ga-th-v"></b><input id="ga-th" type="range" min="0.30" max="0.99" step="0.01" value="0.60" style="width:100%"></label><label class="small" style="width:170px">Extra pallets not in WMS<input id="ga-stray" type="number" min="0" max="40" step="1" value="0"></label><button id="ga-csv" class="btn ghost small">Download CSV</button><button id="ga-reset" class="btn ghost small">Reset</button></div><div id="ga-stats" class="grid3"></div><div id="ga-acc-note" class="small note" style="margin:6px 0 14px"></div><div class="card"><div class="label">Rack map: 6 aisles x 20 bays x 3 levels</div><div id="ga-map"></div><div id="ga-legend" class="small" style="margin-top:6px"></div><div id="ga-cell" class="small" style="margin-top:10px"></div></div><div class="label" style="margin-top:16px">Seeded errors vs what the reconciler found</div><div id="ga-table" class="tablewrap"></div><div id="ga-table-note" class="small note" style="margin:6px 0 14px"></div><div class="label">Exceptions ranked by inventory value at risk (top 6 shaded)</div><div id="ga-ex" class="tablewrap" style="max-height:440px;overflow:auto"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The aisle, SKUs, prices, LPNs and read confidences are synthetic, the errors are seeded at random, and a read is a single confidence number rather than a camera image. Value at risk is unit value times the quantity in question, so unreadable and unknown pallets carry no value until someone checks them. A paid-trial version would read real scan exports and WMS snapshots, handle partial pallets, mixed-SKU slots and duplicate LPNs, and track which fixes the floor team closed.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Gather AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/gather-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Gather AI. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Gather AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

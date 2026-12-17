@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Order entry test set: purchase orders to SAP sales order fields · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Kyrok: invented pharma and chemical purchase orders as PDF, scanned fax, email and Excel, labelled with the SAP sales order fields that should result, and a script that checks versions field by field.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ky-doc,.ky-mail,.ky-xl{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0;font-size:13.5px}.ky-doc table,.ky-xl table{font-size:13px}.ky-doc td,.ky-doc th,.ky-xl td,.ky-xl th{padding:4px 8px}.ky-h{border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:6px}.ky-f{margin-top:6px;font-size:12.5px;color:var(--muted)}.ky-fax{background:#ecebe6;color:#2b2b2b;filter:contrast(1.1);font-size:12px;line-height:1.45;border-radius:6px;transform:rotate(-.3deg)}.ky-xl{padding:0;overflow-x:auto}.ky-xl th{background:#f1f5f1;font-family:var(--mono);text-transform:none;letter-spacing:0}.ky-xl td{border:1px solid #e3e6e3;font-family:var(--mono)}.ky-xl .ky-n{background:#f6f6f2;color:var(--muted);width:24px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Kyrok</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Kyrok</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Order entry test set · sample for Kyrok</div>
+  <h1>Catch the order that goes into SAP <em>looking correct</em>.</h1>
+  <p class="lede">Twelve invented order lines arrive as PDF, scanned fax, email body and Excel. The expected sales order fields are derived from master data, not typed in, and every version is checked field by field to show which order types still need edits.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on kyrok.com.</h2>
+  <p>Before building the tool, I looked at kyrok.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://kyrok.com/en, title “Kyrok: AI Supply Chain Agents for Europe’s Pharma &amp; Chemicals”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>8 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which order types still need a person to fix them?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes orders that “go straight into SAP with no edits needed”. The ones that do not are the test, so this miniature builds a set of them: twelve invented order lines from three invented customers, as German PDF orders, a scanned fax with OCR noise and a handwritten change, free-text emails including a corrected thread, and Excel sheets with tonnes, a ship-to per row and a date cell that lost its format. The expected sales order fields (material, quantity in the base unit, unit, batch and certificate requirements, delivery date, ship-to) are derived from an invented material master, each customer's own material references and date rules such as ISO calendar weeks, so ‘KW 07/2027’ becomes Monday 15 February 2027. Version v1 puts 3 of 12 lines straight in, and 8 would ship wrong; v2 puts 10 in but still ignores the handwritten date change on the fax, and now copies the first row's ship-to onto every row of an Excel order. The table shows the result by order type, the scorer below lists every field to edit, and you can paste your own version's output to check it.</p></div>
+  <div class="tool"><div class="label">Orders that would go straight into SAP, by order type</div><div class="tablewrap" id="ky-edits"></div><details style="margin:14px 0"><summary>Master data used to derive the expected fields</summary><div id="ky-master" style="margin-top:10px"></div></details><div class="label" style="margin-top:14px">Field-by-field check</div><div id="ky-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Customers, materials, master data and orders are invented, each case is one order line, and the date rules ignore public holidays and factory calendars. The German text on the orders was written for this page and has not been checked by a native speaker. A paid trial would build the set from anonymised past orders and the sales orders finally posted in SAP, label it with the people who review orders today, and run every Kyrok version against it so a regression on one customer's format shows up before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Kyrok%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kyrok">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Kyrok. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kyrok.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

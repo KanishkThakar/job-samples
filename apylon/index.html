@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Claim audit test set for billing agents and claim auditors · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Apylon: invented hospital claims with documentation, payer contract terms and planted errors, and a script that scores billing agent and claim auditor versions on caught, missed and false flags and the euros they move.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Apylon</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Apylon</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Claim audit test set · sample for Apylon</div>
+  <h1>Score every agent version on the claims it fixes, the ones it misses and <em>the euros on each</em>.</h1>
+  <p class="lede">Fourteen invented claims come with the documentation and the payer contract behind them. A reference rule engine builds the claim a careful biller would send, and every billing agent or claim auditor version is scored against that change set.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on apylon.co.</h2>
+  <p>Before building the tool, I looked at apylon.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.apylon.co/, title “Intelligent Revenue Management&amp;trade; | Apylon”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>10 URLs listed; the 10 I requested all answered 200</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.apylon.co shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version would you trust with the next renewal?</h2>
+  <div style="margin-bottom:16px"><p>Your site names “billing errors, ambiguous contracts, and manual processes” as where the money is lost. This miniature turns that into a test set: 14 invented claims, each with the clinical note, the payer contract in force on the date of service and the claim as first drafted. A reference rule engine builds the claim a careful biller would send, and the difference from the draft is the label: 11 changes on 10 claims (4 missed charges, 3 coding or payer rule breaks, 2 contract rates, 2 documentation gaps), plus 4 clean claims where any flag is a false flag. One payer renewed its contract on 1 July, so the same cataract claim is right at the old rate in May and wrong in September. Four synthetic versions are scored. Billing Agent v1 catches 6 of 11 and leaves EUR 2,751.50 of changes undone; v2 catches 10 but applies the renewal to the May claim, two new false flags worth EUR 490.00. Claim Auditor v2 catches 10 but no longer holds the wound care line that has no wound size. Open any claim to see the documentation, the contract text and what each version changed, or paste your own version's findings or claims at the bottom.</p></div>
+  <div class="tool"><div class="label">Versions scored against the test set</div><div class="tablewrap" id="ap-sum"></div><div class="grid2" style="margin-top:14px" id="ap-reg"></div><div class="label" style="margin-top:18px">Caught by planted error type</div><div class="tablewrap" id="ap-types"></div><div class="row" style="margin:22px 0 10px;gap:12px"><label class="small" style="flex:1;min-width:260px">Open a claim <select id="ap-pick"></select></label><button class="btn small ghost" id="ap-dl">Download test set (JSON)</button></div><div id="ap-claim"></div><details style="margin-top:16px"><summary>Catalogue rules and payer contracts used by the reference engine</summary><ul class="small" id="ap-rules" style="margin-top:8px"></ul></details><details style="margin-top:10px"><summary>Score your own version</summary><p class="small note">Paste findings keyed by claim id (<code>{"C03": [{"code": "SX102", "action": "remove"}]}</code>; actions add, remove, units, rate, hold) or full claims (<code>{"C03": {"lines": [{"code": "SX101", "units": 1, "rate": 2400}]}}</code>). The box starts with Claim Auditor v2's findings.</p><textarea id="ap-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ap-go">Score this version</button><span class="note" id="ap-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The tariff codes, prices, coding rules, payers, contracts and claims are all invented and far simpler than a real European tariff or DRG grouping; the reference engine knows seven catalogue rules and the contracts of three payers, one of them renewed. Matching is exact, so a version that proposes the right change with a different amount counts as one false flag and one miss. A paid trial would build the set from your de-identified historical claims, remittances, denials and contract versions, have your billers label each change, and run every Billing Agent and Claim Auditor release against it with caught, false-flag and revenue thresholds as release gates.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Apylon%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/apylon">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Apylon. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Apylon.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

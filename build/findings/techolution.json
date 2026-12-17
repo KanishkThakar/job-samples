@@ -1,0 +1,36 @@
+{
+ "title": "Techolution's job pages reach crawlers and link previews as a 404 with no title",
+ "h1": "Your job links reach link previews and search engines as <em>a 404 page with no title</em>.",
+ "lede": "Each job page on techolution.com renders only after JavaScript runs. The HTML the server sends for a job URL is a 404 response with no <code>&lt;title&gt;</code>, no og:title and the text “The page you are looking for is temporarily unavailable.” That is what X, LinkedIn and Slack read when a recruiter shares the link. Below it is the {TOOL} built for the AI Intern role.",
+ "finding": {
+  "h2": "The job exists only in the browser; the server sends the 404 page.",
+  "body": "<p>On 18 Dec 2026 I requested a live job URL, <code>/careers/d1fc13f2-31ec-4a43-a1be-5fd0530a6781/</code>, from a browser on your site and read the raw response. Status 404; no <code>&lt;title&gt;</code> element; no og:title; no JobPosting JSON-LD; the only content text is “404 The page you are looking for is temporarily unavailable.” The job itself appears after the JavaScript loads. The static HTML of <code>/careers/</code> also names none of the open roles (AI Intern, AI Engineer, Business Analyst, AWS Data Engineer).</p><p>A second, separate cost: the home page HTML is 1.33 MB, of which 1.23 MB (93%) is inline <code>&lt;style&gt;</code>, and the same block ships with the job page's 404 response (1.27 MB).</p>",
+  "heads": [
+   "What I requested",
+   "What the server sent",
+   "Result"
+  ],
+  "rows": [
+   [
+    "a live job URL",
+    "HTTP 404, no &lt;title&gt;, no og:title",
+    "<span class=\"pill bad\">preview shows unavailable</span>"
+   ],
+   [
+    "/careers/ HTML",
+    "none of the four open roles",
+    "<span class=\"pill warn\">roles only after JS</span>"
+   ],
+   [
+    "home page",
+    "1.33 MB, 1.23 MB inline CSS",
+    "<span class=\"pill warn\">93% CSS</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce in the browser console on techolution.com (plain curl gets a bot checkpoint)</span>\nconst r = await fetch('/careers/d1fc13f2-31ec-4a43-a1be-5fd0530a6781/'); r.status   <span class=\"c\"># 404</span>\n/&lt;title/.test(await r.text())   <span class=\"c\"># false</span></pre>"
+ },
+ "fix": {
+  "h2": "Render each job at build time.",
+  "body": "<p>Generate a static page per job with its title, description, og tags and JobPosting JSON-LD (in Gatsby, a page per job from the jobs source), and render the careers list into the HTML. Then move the shared CSS into one cached stylesheet and inline only what the first screen needs.</p>"
+ }
+}

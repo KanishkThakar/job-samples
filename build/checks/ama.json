@@ -1,0 +1,38 @@
+{
+ "domain": "heyama.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.heyama.ai/, title “AI sourcing and outreach for executive search firms | ama”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "34 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "20 of 20 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "16 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

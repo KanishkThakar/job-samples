@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Property record checks against parcel, flood, rail and utility layers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Sitehunt: a script that compares site and building listings with parcel, flood zone, rail and utility layers and writes a fix list per EDO before an RFI goes out.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Sitehunt</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Sitehunt</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Property record checks · sample for Sitehunt</div>
+  <h1>Find the wrong acreage, the dead rail spur and the unmarked flood zone <em>before the consultant does</em>.</h1>
+  <p class="lede">Twelve invented listings from three invented EDOs are checked against invented parcel, flood zone, rail and utility layers. Every disagreement becomes a line on that EDO's fix list, and an RFI screen shows which sites would be dropped once someone checks the layers.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sitehunt.io.</h2>
+  <p>Before building the tool, I looked at sitehunt.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://sitehunt.io/, title “Sitehunt | AI-powered property database and RFI management platform for economic development professionals.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>115 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>28 of 28 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>35 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to sitehunt.io shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which listings would not survive a consultant's check?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Sitehunt exists to help EDO teams “keep property data honest, answer RFIs fast”. This miniature is the checking step. The county below is invented: 16 parcels, two Zone AE flood areas, an active mainline, an active branch, a spur out of service since 2017, and water, power, gas and fiber lines. The checks measure each listing's parcels with the shoelace formula, sample the share of the site inside Zone AE, measure distances to rail and utility lines, and read the dates on every utility field. Twelve problems were planted on purpose; at the default settings the checks find all 12 and raise no other flag, and the three clean records stay clean. With the default RFI criteria (10 acres, rail, outside Zone AE, 3-phase power, a 10-inch water main), five listings qualify on the record and two of them, the cannery building and Pad B, drop out on the layers. Move the sliders to change the acreage tolerance and how old a field may get, pick one EDO to see only its fix list, and click a site to compare its record with the layers field by field.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1.3;min-width:200px">EDO <select id="sh-edo"></select></label><label class="small" style="flex:1;min-width:150px">Acreage tolerance <b id="sh-tol-v"></b>%<input id="sh-tol" type="range" min="1" max="25" step="1" value="5" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Utility field stale after <b id="sh-stale-v"></b> months<input id="sh-stale" type="range" min="6" max="60" step="1" value="24" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Listing stale after <b id="sh-upd-v"></b> days<input id="sh-upd" type="range" min="30" max="730" step="10" value="365" style="width:100%"></label></div><div class="grid2"><div id="sh-map"></div><div id="sh-stats"></div></div><div class="row" style="justify-content:space-between;margin-top:22px"><div class="label" style="margin:0">Fix list per EDO</div><button class="btn small ghost" id="sh-csv">Download fix list (CSV)</button></div><div id="sh-fix"></div><div class="card" style="margin-top:22px"><div class="label">RFI screen: record vs layers</div><div class="row small" style="gap:16px"><label style="min-width:180px">At least <b id="sh-r-ac-v"></b> acres<input id="sh-r-ac" type="range" min="0" max="100" step="5" value="10" style="width:100%"></label><label><input id="sh-r-rail" type="checkbox" checked> rail served</label><label><input id="sh-r-dry" type="checkbox" checked> outside Zone AE</label><label><input id="sh-r-p3" type="checkbox" checked> 3-phase power</label><label style="min-width:150px">Water main at least <select id="sh-r-w"><option value="0">any</option><option value="8">8-inch</option><option value="10" selected>10-inch</option><option value="12">12-inch</option></select></label></div><div id="sh-rfi"></div></div><details style="margin-top:16px"><summary>How the checks were tested: planted problems</summary><div id="sh-test" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The county, parcels, flood areas, rail lines, utility lines, EDOs and listings are all invented, and the geometry is a flat grid in feet rather than real projected coordinates. Flood checks use only Zone AE areas, utility checks only ask whether a line of the right kind or size runs within 1,500 ft, and the listing age rule is one threshold for every field. A paid trial would load your exported listings, pull the real county parcel, FEMA flood, rail and utility layers for a few EDOs, tune the rules with your team, and keep the planted-problem test so a rule change that stops catching something is visible.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Sitehunt%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sitehunt">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Sitehunt. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Sitehunt.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
