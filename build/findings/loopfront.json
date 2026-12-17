@@ -1,0 +1,36 @@
+{
+ "title": "The recording link for Loopfront's newest webinar returns 404",
+ "h1": "The <em>watch the recording</em> link for your newest webinar goes to a 404.",
+ "lede": "On loopfront.com/webinars, “14.10.2026 - Move smart: Operate Circular” links “Read more and watch the recording of the webinar” to <code>/move-smart-operate-circular</code> on www.loopfront.com, which returns 404. The page exists on product.loopfront.com, where every other webinar link points. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One relative link where the other thirteen are absolute.",
+  "body": "<p>On 18 Dec 2026 I opened each webinar on www.loopfront.com/webinars. Thirteen of the fourteen recording or sign-up links go to pages on <code>product.loopfront.com</code>. The newest one, Move smart: Operate Circular (14.10.2026), uses the relative path <code>/move-smart-operate-circular</code>, so it resolves on www.loopfront.com and returns 404, in curl and in a browser. The same path on <code>product.loopfront.com</code> returns 200.</p>",
+  "heads": [
+   "Link",
+   "Resolves to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“Read more and watch the recording of the webinar” (14.10.2026)",
+    "www.loopfront.com/move-smart-operate-circular",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "same path on the product host",
+    "product.loopfront.com/move-smart-operate-circular",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "the 13 older webinar links",
+    "product.loopfront.com/…",
+    "<span class=\"pill good\">working</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://www.loopfront.com/move-smart-operate-circular       <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://product.loopfront.com/move-smart-operate-circular   <span class=\"c\"># 200</span></pre>"
+ },
+ "fix": {
+  "h2": "Make the link absolute.",
+  "body": "<p>Change the href to <code>https://product.loopfront.com/move-smart-operate-circular</code>, like the other webinar entries, or add a redirect from the www path so the link in any older posts works too.</p>"
+ }
+}

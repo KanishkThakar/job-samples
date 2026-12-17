@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A request matching test set for lab test quote requests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Measurlabs: 16 synthetic free-text test requests labelled with the standards and suitable sites a correct plan needs, and a script that scores any matching tool on correct standards, missed tests and wrong site suggestions.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Measurlabs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Measurlabs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Request matching test set · sample for Measurlabs</div>
+  <h1>Score a matching tool on the test it <em>leaves out</em>.</h1>
+  <p class="lede">Sixteen synthetic quote requests, written the way customers fill in a request form, each labelled with the standards a correct test plan needs and the sites that can run them under the request's constraints. Two rule-based matchers read the same text and are scored on missed tests, wrong extra standards and wrong site suggestions.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the matchers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on measurlabs.com.</h2>
+  <p>Before building the tool, I looked at measurlabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://measurlabs.com/, title “Measurlabs – Get your materials and products tested.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2700 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>24 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which requests would be quoted wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "We are headquartered in Helsinki, Finland, and work with several hundred testing sites across the world." With that many sites, matching a free-text request to the right standard, method and lab is where a tool could save expert time, and also where it could quietly drop a test. This miniature has 16 synthetic requests across packaging, medical devices, polymers, construction materials and pharmaceuticals, each with the form answers (testing needs, sample material, number of samples, recurring need), the standards a correct plan needs (with accepted alternatives, such as either pharmacopoeia chapter for sterility), and constraints such as an accredited method, GLP or GMP. Ten invented sites hold the methods. Matcher v1 takes ‘Please quote ISO 1182’ at its word and misses 16 of 42 needed tests across 10 requests; v2 finds 39 of 42 but still sends GLP biocompatibility work to a non-GLP site and reads ‘glass-fibre’ as a glass bottle, which breaks request R10 that v1 got right. Edit the JSON or paste your own tool's output, keyed by request id, to score it the same way.</p></div>
+  <div class="tool"><div class="tabs" id="ml-tabs"></div><div id="ml-out"></div><details style="margin-top:16px"><summary>Matcher output being scored (edit it, or paste your own JSON: request id → standards and a site per standard)</summary><textarea id="ml-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn small" id="ml-go">Score this output</button><span class="note" id="ml-msg"></span></div></details><details style="margin-top:10px"><summary>The synthetic site network (methods, accreditation, GLP, GMP, turnaround)</summary><div id="ml-sites" style="margin-top:8px"></div></details><div class="row" style="margin-top:12px"><button class="btn small ghost" id="ml-dl">Download the test set (JSON)</button></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Requests, sites and both matchers are synthetic, and the labels are illustrative stand-ins for labels your testing experts would set: real plans depend on details such as food type, contact time and target market that a short request rarely states. Sites are scored only on offering the method, accreditation, GLP and GMP, not on price, sample logistics or capacity. A paid-trial version would use anonymised past requests with the plans your experts actually quoted, add partial credit for test conditions, and run on every change to a matching or drafting tool before it touches a live request.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Measurlabs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/measurlabs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Measurlabs. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Measurlabs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

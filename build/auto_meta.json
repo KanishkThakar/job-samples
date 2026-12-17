@@ -2517,5 +2517,69 @@
    "cpsat",
    "stack"
   ]
+ },
+ "measurlabs": {
+  "company": "Measurlabs",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, a voice agent with action-bound approvals, cancellation and artifact receipts, on Ollama, Python, TypeScript and Playwright, and I hold a RAG Systems and Agentic Workflows certification (Board Infinity).",
+  "entries": [
+   "M696"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "koherent": {
+  "company": "Koherent",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M697"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "nivel": {
+  "company": "Nivel",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M698"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "loopfront": {
+  "company": "Loopfront",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review, and my research draft holds 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M699"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "qbee": {
+  "company": "Qbee",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I work in Python, TypeScript, Git and Docker, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M700"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "phasetree": {
+  "company": "PhaseTree",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M701"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "dataspace-europe": {
+  "company": "DataSpace Europe",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and built web and mobile products for multiple US clients at Taiuo Tech.",
+  "entries": [
+   "M702"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "greenpowerhub": {
+  "company": "GreenPowerHub",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M703"
+  ],
+  "checked": "18 Dec 2026"
  }
 }

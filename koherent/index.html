@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The “Current &amp; future possibilities” link on Koherent&#x27;s technology page returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Koherent: synthetic position series for monitored points on a bridge deck, a facade and a tunnel, with a thermal model, drift and step rules on the residual, gap and noisy-receiver checks, and a backtest of detection delay and false alerts.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Koherent</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Koherent</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Movement alert checks · sample for Koherent</div>
+  <h1>The <em>Current &amp; future possibilities</em> link on your technology page goes to a 404.</h1>
+  <p class="lede">On koherent.io/tech, the link “Current &amp; future possibilities” goes to <code>/applications</code>, which returns 404 and isn't in your sitemap. Below it is the movement alert checks my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>The technology page links to an applications page that doesn't exist.</h2>
+  <div><p>On 18 Dec 2026 I followed the links on koherent.io/tech/. The visible link “Current &amp; future possibilities” points to <code>https://koherent.io/applications</code>, which returns 404 in curl and in a browser. The sitemap has no applications page; the applications themselves are at <code>/shm/</code>, <code>/worksites/</code> and <code>/machine-automation/</code>, which all load. A reader who has just read how the positioning works and wants to see where it is used hits an error page.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on /tech/</th><th>Target</th><th>Result</th></tr><tr><td>“Current &amp; future possibilities”</td><td>/applications</td><td><span class="pill bad">404</span></td></tr><tr><td>structural health monitoring</td><td>/shm/</td><td><span class="pill good">200</span></td></tr><tr><td>worksites</td><td>/worksites/</td><td><span class="pill good">200</span></td></tr><tr><td>machine automation</td><td>/machine-automation/</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://koherent.io/applications   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point it at the applications you have, or add the page.</h2>
+  <div><p>Either link “Current &amp; future possibilities” to one of the application pages (or an anchor on the home page that lists them), or publish an <code>/applications</code> overview that links to /shm/, /worksites/ and /machine-automation/.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How early, and how often wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the technology "provides real-time monitoring of buildings and infrastructure", indoor, outdoor or underground, "operating 24/7". This miniature checks what a movement alert means. It holds 12 synthetic points: five on a bridge deck, four on a building facade and three on a tunnel lining underground, with four known events (a slow drift on BD-03, a settlement on TL-02, a step on BF-02 and a -2.5 mm step on BD-05 at 03:00 on a cold night), one receiver that turns noisy and two data gaps. For each point the script fits displacement against lagged temperature, then raises an alert when the 24-hour median of the residual passes a drift limit or the last 6 hours jump against the day before. With the default limits it flags all four events (the cold-night step within 3 hours) with no false alert episodes, while a fixed ±3 mm limit on raw movement flags two and gives 210 false alert episodes: 135 on the bridge deck, where temperature alone moves the points past the limit, and 75 on the noisy receiver. Move the limits to see the trade-off, and click a point to see its temperature, model and residual.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:170px">Drift limit on 24 h residual: <b id="kh-Lv"></b> mm<input id="kh-L" type="range" min="0.4" max="3" step="0.1" value="1" style="width:100%"></label><label class="small" style="flex:1;min-width:170px">Step limit (6 h vs day before): <b id="kh-Sv"></b> mm<input id="kh-S" type="range" min="0.5" max="4" step="0.1" value="1.5" style="width:100%"></label><label class="small" style="flex:1;min-width:170px">Fixed raw limit for comparison: ±<b id="kh-Rv"></b> mm<input id="kh-R" type="range" min="1" max="10" step="0.5" value="3" style="width:100%"></label><label class="small" style="flex:1;min-width:200px">Point <select id="kh-pt"></select></label></div><div id="kh-sum" class="grid3"></div><div id="kh-chart" class="card" style="margin-top:14px"></div><div id="kh-table" class="tablewrap" style="margin-top:14px"></div><div class="note" style="margin-top:8px">An event counts as flagged at the first hour after onset where a rule alerts on the measured series but not on the same synthetic series without the event, so alerts the weather would have raised anyway do not count. False alert episodes are those on points without an event, or before onset.</div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All positions, temperatures and events are synthetic, along one axis per point, with linear thermal response, one structural lag and Gaussian receiver noise; real structures add nonlinear joint behaviour, sun on one face, snow load and traffic. The backtest can only measure delay this way because the series without the event is known here; on real data it would use logged inspections and confirmed events instead. A paid-trial version would run on your recorded point histories in three dimensions, refit the thermal model on a rolling window that excludes flagged periods, and report per structure how many false alerts each rule would have sent over the past year.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Koherent%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/koherent">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Koherent. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Koherent.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

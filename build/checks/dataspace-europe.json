@@ -1,0 +1,30 @@
+{
+ "domain": "dataspace.fi",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.dataspace.fi/, title “DataSpace Europe\r\nKannattavaa liiketoimintaa datan avulla”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "19 of 19 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "27 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

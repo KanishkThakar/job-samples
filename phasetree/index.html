@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Formation energy and phase stability prediction benchmark · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for PhaseTree: a benchmark that scores predicted formation energies and stable-phase calls by chemistry, structure type and distance from the training data, and checks whether the stated uncertainties hold.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#pt-table td,#pt-table th{padding:4px 8px}#pt-hullnote .pill{margin:2px 0;display:inline-block}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for PhaseTree</b> · by Kanishk Thakar</span><span>Not made by or affiliated with PhaseTree</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Prediction accuracy benchmark · sample for PhaseTree</div>
+  <h1>Show researchers <em>where the predictions hold</em> and where they drift.</h1>
+  <p class="lede">Two model releases predict formation energies, with an uncertainty, for 83 compounds in 16 binary systems. The benchmark splits the error by chemistry, structure type and distance from the training data, checks calibration, and rebuilds each convex hull to score stable-phase calls.</p>
+  <div class="btns"><a class="btn" href="#tool">Compare the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on phasetree.ai.</h2>
+  <p>Before building the tool, I looked at phasetree.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.phasetree.ai/, title “PhaseTree”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>25 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>10 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>6 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does a better headline number hide a worse split?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the platform should make progress “intuitive and accessible for all researchers”. Researchers new to materials design need to see where predictions can be trusted. This miniature holds a synthetic reference set: 83 compounds in 16 binary systems (steel-type Fe alloys, lightweight alloys, magnet alloys, metal hydrides and oxides). Each compound has a reference formation energy, a structure type and a distance to a synthetic training set. On headline MAE the two releases look the same: 0.048 and 0.049 eV/atom. The splits tell a different story. Release 2 is better near the training data (0.042 to 0.029) and worse far from it (0.066 to 0.091). On metal–hydrogen compounds it predicts energies too high by 0.084 eV/atom on average. Its stated ±1σ now covers only 43% of errors where about 68% should fall. Pick a system to see its reference hull against the predicted one, or paste your own release as CSV to score it the same way.</p></div>
+  <div class="tool"><div class="tabs" id="pt-tabs"></div><div class="grid3" id="pt-cards" style="margin-bottom:12px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:260px">Split results by <select id="pt-split"></select></label></div><div class="tablewrap" id="pt-table"></div><div class="grid2" style="margin-top:12px"><div class="card" id="pt-bars"></div><div class="card" id="pt-calib"></div></div><div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><div class="label">Convex hull, reference vs predicted</div><label class="small" style="min-width:160px"><select id="pt-sys"></select></label></div><div id="pt-hull"></div><div class="small" id="pt-hullnote" style="margin-top:6px"></div><div class="note small">Each pill reads reference call → predicted call. Hover a point for its energy; hover a pill for its distance to the training data.</div></div><details style="margin-top:12px"><summary class="small">Paste my own release (id, predicted eV/atom, sigma)</summary><textarea id="pt-paste" spellcheck="false"></textarea><div class="row" style="margin-top:6px"><button class="btn small" id="pt-score">Score pasted release</button><button class="btn small ghost" id="pt-csv">Download the synthetic reference set</button><span class="small note" id="pt-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The element pairs are real, but every energy, structure assignment and training set here is synthetic and says nothing about those materials or about any real model. The hull uses only the binary compounds in this set, and distance to training data is a nearest-neighbour distance on element fractions plus structure type. A real version would load public DFT reference sets and measured properties, use proper structure descriptors for the distance, cover ternary phase diagrams, and re-run automatically on each model release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PhaseTree%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/phasetree">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for PhaseTree. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PhaseTree.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

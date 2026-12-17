@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A misparking detection test set scored per operator and zone · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Nivel: a synthetic week of hand-checked parking events in three invented cities, with true and reported positions, scoring detection rule versions on missed and false misparks per operator, zone type and urban density.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Nivel</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Nivel</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Misparking detection test set · sample for Nivel</div>
+  <h1>Check every rule change for <em>missed and false misparks</em> before it creates tasks.</h1>
+  <p class="lede">A synthetic week of 902 parking events in three invented cities, each with the checked position and status of the vehicle and the position its tracker reported. Detection rule versions run on the reported positions only and are scored against the checked status, per operator, zone type and urban density.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the rule versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on nivel.no.</h2>
+  <p>Before building the tool, I looked at nivel.no the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.nivel.no/, title “Nivel - a platform for incentivising mobility”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>54 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>19 of 19 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>31 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does a rule change break?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Nivel helps you understand where vehicles are, how they’re used, and where problems build up, so you can keep public space tidy and safe." Detection is only useful while it stays right, so this miniature is a test set for it. Each of three invented cities (dense centre, mixed, suburban) has a mandatory parking zone with dedicated parking areas, a free-floating half with a park and a narrow pedestrian street as no-go zones, and a festival zone that is active from Friday 16:00 to Sunday. Every event has the checked position and true status (parked correctly, misparked, no-go, festival zone or part of a pile-up of five or more), the reported GPS position, and a flag where GPS error alone changes the status. Rules v1 checks reported positions with no buffers: it raises 247 false misparks out of 465 tasks, 192 of them for vehicles that were inside a parking area, and misses all 90 vehicles in pile-ups. Rules v2 adds a 3 m buffer around parking areas, a 2 m negative buffer on no-go zones, the festival schedule and pile-up detection: false misparks fall to 65, but it misses 40 of 70 misparks right next to a parking area (v1 missed 8). Switch the breakdown between operator, zone type, density and GPS error, or tune your own rule and watch the map.</p></div>
+  <div class="tool"><div class="tabs" id="nv-ver"></div><div id="nv-custom" class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:160px">Parking area buffer: <b id="nv-buf-v"></b> m<input id="nv-buf" type="range" min="0" max="8" step="0.5" value="3" style="width:100%"></label><label class="small" style="flex:1;min-width:160px">Negative buffer on no-go and festival zones: <b id="nv-neg-v"></b> m<input id="nv-neg" type="range" min="0" max="6" step="0.5" value="2" style="width:100%"></label><label class="small" style="flex:1;min-width:160px">Pile-up: <b id="nv-pile-v"></b> or more vehicles within 10 m (0 = off)<input id="nv-pile" type="range" min="0" max="8" step="1" value="5" style="width:100%"></label><label class="small"><input id="nv-sched" type="checkbox" checked> Festival zone follows its schedule</label></div><div id="nv-sum" class="grid3"></div><div class="tabs" id="nv-dims" style="margin-top:16px"></div><div id="nv-slices" class="tablewrap"></div><div class="card" id="nv-conf" style="margin-top:14px"></div><div class="card" style="margin-top:14px"><div class="tabs" id="nv-cities"></div><div id="nv-map"></div></div><div id="nv-list" style="margin-top:14px"></div><div class="row" style="margin-top:12px"><button class="btn small ghost" id="nv-dl">Download the test set (JSON)</button></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Cities, zones, operators, events and GPS errors are synthetic: errors are Gaussian with occasional large reflections in the dense centre, and the checked positions are treated as exact. Only position, time and zone rules are used; real detection also uses parking orientation, photos, vehicle state and photo reports. A paid-trial version would build the set from hand-checked events in several real cities, score every rule version per operator, zone type and density before release, and track how many created tasks operators reject as wrong.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nivel%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nivel">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nivel. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nivel.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

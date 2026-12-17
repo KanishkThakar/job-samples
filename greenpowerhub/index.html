@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Energy certificate eligibility checks with a note per trade · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for GreenPowerHub: a checker that tests each certificate trade against the buyer&#x27;s request and example claim rules, flags each mismatch with the rule behind it, and writes an eligibility note per trade.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#gph-table td,#gph-table th{padding:4px 6px;text-align:center}#gph-table td:nth-child(-n+4),#gph-table th:nth-child(-n+4){text-align:left}#gph-table .pill{padding:1px 6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for GreenPowerHub</b> · by Kanishk Thakar</span><span>Not made by or affiliated with GreenPowerHub</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Certificate eligibility checks · sample for GreenPowerHub</div>
+  <h1>Every certificate a buyer pays for should <em>count in the report</em>.</h1>
+  <p class="lede">A synthetic buyer with five consumption sites has 14 trades in Guarantees of Origin, REGOs and I-RECs. Each trade is checked against nine rules, gets a verdict and a note the buyer can keep, and the eligible volume is set against each site's consumption.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the trades</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on greenpowerhub.com.</h2>
+  <p>Before building the tool, I looked at greenpowerhub.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.greenpowerhub.com/, title “Renewable Energy Certificates Marketplace | Buy, Sell and Track EACs”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>174 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>33 of 33 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.greenpowerhub.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which trades would fail a claim review, and why?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “we see the facilitation of green energy trading as being at the absolute epicenter of the green economy.” For buyers chasing RE100 or CDP claims, a certificate from outside the market boundary, from the wrong vintage or from an excluded technology can fail review. This miniature holds a synthetic buyer request: five sites, reporting year 2026, biomass excluded, a 15-year plant age limit and an eco-label required for the German site. It checks 14 synthetic trades against nine rules: market boundary, instrument type, vintage window, technology, commissioning date, label, certificate count, serial overlap with other trades, and cancellation for this buyer. Twelve problems are planted and all 12 are found with no extra flags. That leaves 3 trades eligible, 10 not eligible and 1 pending a cancellation statement, so the eligible volume covers 49% of the 36,000 MWh consumed. Change the reporting year, tolerance, age limit or exclusions to see verdicts move. Click a trade to read its eligibility note, or download all notes.</p></div>
+  <div class="tool"><div id="gph-root"><div class="card" id="gph-req" style="margin-bottom:10px"></div><div class="row" style="margin-bottom:10px"><button class="btn small ghost" id="gph-reset">Reset request</button><span class="note small" id="gph-self"></span></div><div class="grid3" id="gph-cards" style="margin-bottom:10px"></div><div class="tabs" id="gph-tabs"></div><div class="tablewrap" id="gph-table"></div><div class="note small" style="margin:4px 0 12px">R1 market boundary · R2 instrument · R3 vintage · R4 technology · R5 commissioning · R6 label · R7 certificate count · R8 double counting · R9 cancellation. Hover a mark for the reason; click a row for its note.</div><div class="grid2"><div class="card" id="gph-cover"></div><div><div class="label">Eligibility note</div><pre id="gph-note" style="white-space:pre-wrap;max-height:360px"></pre><button class="btn small ghost" id="gph-dl">Download all notes (.txt)</button></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The buyer, trades, plants, sellers and serial numbers are synthetic, and the boundary table and rule parameters are example settings, not an official reading of RE100, CDP or any registry's rules. Plant age is counted in whole years, and exemptions such as long-term contracts are not modelled. A real version would load the current claim criteria for the buyer's chosen standard, read trades and cancellation statements from the platform, and check serials against registry data.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=GreenPowerHub%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/greenpowerhub">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for GreenPowerHub. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with GreenPowerHub.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

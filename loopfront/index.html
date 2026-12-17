@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The recording link for Loopfront&#x27;s newest webinar returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Loopfront: synthetic registered objects and surveyed building components checked for missing category, dimensions, quantity, condition and photos, with text-based suggestions, same-model grouping across storages and a weekly fix list per organisation.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Loopfront</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Loopfront</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Listing completeness checks · sample for Loopfront</div>
+  <h1>The <em>watch the recording</em> link for your newest webinar goes to a 404.</h1>
+  <p class="lede">On loopfront.com/webinars, “14.10.2026 - Move smart: Operate Circular” links “Read more and watch the recording of the webinar” to <code>/move-smart-operate-circular</code> on www.loopfront.com, which returns 404. The page exists on product.loopfront.com, where every other webinar link points. Below it is the listing completeness checks my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>One relative link where the other thirteen are absolute.</h2>
+  <div><p>On 18 Dec 2026 I opened each webinar on www.loopfront.com/webinars. Thirteen of the fourteen recording or sign-up links go to pages on <code>product.loopfront.com</code>. The newest one, Move smart: Operate Circular (14.10.2026), uses the relative path <code>/move-smart-operate-circular</code>, so it resolves on www.loopfront.com and returns 404, in curl and in a browser. The same path on <code>product.loopfront.com</code> returns 200.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Resolves to</th><th>Result</th></tr><tr><td>“Read more and watch the recording of the webinar” (14.10.2026)</td><td>www.loopfront.com/move-smart-operate-circular</td><td><span class="pill bad">404</span></td></tr><tr><td>same path on the product host</td><td>product.loopfront.com/move-smart-operate-circular</td><td><span class="pill good">200</span></td></tr><tr><td>the 13 older webinar links</td><td>product.loopfront.com/…</td><td><span class="pill good">working</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.loopfront.com/move-smart-operate-circular       <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://product.loopfront.com/move-smart-operate-circular   <span class="c"># 200</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Make the link absolute.</h2>
+  <div><p>Change the href to <code>https://product.loopfront.com/move-smart-operate-circular</code>, like the other webinar entries, or add a redirect from the www path so the link in any older posts works too.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much of the inventory can a project find?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "More than 315 000 objects have been given new life through reuse in Loopfront." Each starts as a registration, so this miniature checks registrations. It holds 132 synthetic listings from three invented organisations: registered objects in reuse storages (chairs, desks, meeting tables, cabinets) and surveyed building components (doors, ceiling tiles, washbasins, radiators, glass partitions), some complete and some as bare as ‘chair, grey’. A listing counts as findable when it has a category, dimensions (or a known model for seating), quantity, condition and a photo. Today 69 of 132 are findable; accepting the text suggestions brings that to 84, and the share of objects in findable listings from 47% to 60%. The suggestions are scored against the hidden truth: 101 of 110 are right, and the wrong ones are realistic (sizes written in mm read as cm, ‘sink with cabinet’ read as storage furniture, ‘glass door section’ read as a door). Pick a project need to see what a search finds: for 20 office chairs it finds 79 usable chairs today, while 203 are in the inventory and 119 of them sit in 8 listings it still cannot match. Switch organisation to see its own fix list and same-model groups.</p></div>
+  <div class="tool"><div class="tabs" id="lf-org"></div><div id="lf-sum" class="grid3"></div><div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="label" style="margin:0">A project need, searched against the inventory</div><select id="lf-needsel" style="max-width:280px"></select></div><div id="lf-need"></div></div><div class="label" id="lf-fixhead" style="margin-top:18px"></div><div id="lf-fix" class="tablewrap"></div><div class="label" style="margin-top:18px">Same model in more than one storage: candidates to merge into one lot</div><div id="lf-groups" class="tablewrap"></div><div class="row" style="margin-top:12px"><button class="btn small ghost" id="lf-dl">Download listings with checks (JSON)</button></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Organisations, storages, model names and listings are synthetic, with a small catalogue of eleven object types, and the required fields are an example rule set. Suggestions come from the listing text and the model catalogue only; nothing here reads photos, and photo-based category and attribute suggestions would be part of a paid-trial version. That version would also learn the wording your users actually type from past registrations, measure suggestion accuracy per object type, and send each organisation its fix list every week.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Loopfront%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/loopfront">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Loopfront. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Loopfront.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

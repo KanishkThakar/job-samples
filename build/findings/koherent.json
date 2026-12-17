@@ -1,0 +1,41 @@
+{
+ "title": "The “Current & future possibilities” link on Koherent's technology page returns 404",
+ "h1": "The <em>Current &amp; future possibilities</em> link on your technology page goes to a 404.",
+ "lede": "On koherent.io/tech, the link “Current &amp; future possibilities” goes to <code>/applications</code>, which returns 404 and isn't in your sitemap. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The technology page links to an applications page that doesn't exist.",
+  "body": "<p>On 18 Dec 2026 I followed the links on koherent.io/tech/. The visible link “Current &amp; future possibilities” points to <code>https://koherent.io/applications</code>, which returns 404 in curl and in a browser. The sitemap has no applications page; the applications themselves are at <code>/shm/</code>, <code>/worksites/</code> and <code>/machine-automation/</code>, which all load. A reader who has just read how the positioning works and wants to see where it is used hits an error page.</p>",
+  "heads": [
+   "Link on /tech/",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“Current &amp; future possibilities”",
+    "/applications",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "structural health monitoring",
+    "/shm/",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "worksites",
+    "/worksites/",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "machine automation",
+    "/machine-automation/",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://koherent.io/applications   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point it at the applications you have, or add the page.",
+  "body": "<p>Either link “Current &amp; future possibilities” to one of the application pages (or an anchor on the home page that lists them), or publish an <code>/applications</code> overview that links to /shm/, /worksites/ and /machine-automation/.</p>"
+ }
+}
