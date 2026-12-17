@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An API flaw benchmark for an agent debate that confirms findings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Venedy: 16 cases on small REST and GraphQL APIs, 9 with business-logic flaws planted and 7 safe look-alikes, an oracle that checks the stored state, and a per-class report of confirmed, missed, argued-away and falsely reported findings for each tester release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Venedy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Venedy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">API flaw benchmark · sample for Venedy</div>
+  <h1>A debate earns trust when you can see <em>what it argued away</em>.</h1>
+  <p class="lede">Small in-memory REST and GraphQL APIs carry business-logic flaws planted on purpose, next to look-alikes that are safe. An oracle runs every attack on fresh data and reads the stored state; two synthetic tester releases, each with an attacker, a defender, a judge and a reporter, run the same cases and are scored per flaw class.</p>
+  <div class="btns"><a class="btn" href="#tool">Compare the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on venedy.io.</h2>
+  <p>Before building the tool, I looked at venedy.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://venedy.io/en/, title “API Assurance Platform for applications and AI agents | Venedy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>174 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>35 of 35 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>24 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which flaws does each release confirm, miss or argue away?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Venedy tests your API like a real attacker and confirms every finding only after a debate between multiple AI agents, before it ever reaches your report.” This miniature keeps the record of such a debate. It has 16 cases in four classes: tenant object IDs swapped (BOLA), client-writable fields such as status, unit price, role and approved, skipped workflow steps including a refund approved by the person who asked for it, and JWT role claims trusted without a signature check. Look-alikes are safe: a tester who is the active broker on a claim may change its bank details, a profile endpoint echoes a role field it never stores, and an audit endpoint rejects the forged token. Release 1 confirms 6 of 9 planted flaws, misses 3 because it has no GraphQL or JWT tactics, and reports the profile echo as a flaw because its judge reads the response body. Release 2 adds those tactics and a judge that re-reads the stored state, so it confirms 8 and reports nothing false, but its new defender prompt accepts any delegation on record, so it argues away a real bank-details change by a tester whose broker mandate ended in September. Switch releases and open any case to read the attacker's request, the defender's argument, the judge's ruling and the oracle's verdict.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:12px"><div class="label">Release settings (synthetic)</div><div id="vn-cfg"></div></div><div class="tabs" id="vn-rel"></div><div id="vn-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The APIs, accounts, tokens and both tester releases are synthetic and scripted: the agents are fixed rules standing in for LLM agents, the token signature is a toy hash rather than HMAC, and each case is a single request on in-memory data. A paid-trial version would deploy deliberately vulnerable REST and GraphQL services in a test environment with many flaws per class and more safe look-alikes, run every Venedy release against them with its real agents, and track confirmed, missed, argued-away and false findings per class from release to release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Venedy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/venedy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Venedy. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Venedy.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dock schedule simulator: replay past days against a dock plan · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Dockai: tomorrow&#x27;s bookings planned under three scheduling rules and replayed against 20 logged days of carrier delays and unload times, with queue, waiting time, door utilisation and overtime per hour.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dk-root table{width:100%;border-collapse:collapse;font-size:14px}#dk-root th,#dk-root td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}#dk-root h3{font-size:16px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Dockai</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Dockai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Dock schedule simulator · sample for Dockai</div>
+  <h1>A dock plan should be tested against <em>the days you already had</em>.</h1>
+  <p class="lede">Plan 44 bookings onto four docks under three rules, then replay each plan against 20 past days, where every truck arrives with the delay and unloads in the time its carrier actually had that day. Compare waiting, queues, door use and overtime hour by hour.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the plans</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on dockai.se.</h2>
+  <p>Before building the tool, I looked at dockai.se the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://dockai.se/sv/index.html, title “Dockai: tidsbokning och digital incheckning för lastplatser”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>36 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>5 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which plan still holds when the trucks arrive the way they really do?</h2>
+  <div style="margin-bottom:16px"><p>Your site says measuring every transport leads to "even flows, lower costs and better collaboration with carriers". This miniature is one synthetic site with four docks open 06:00 to 17:00, five invented carriers and 20 logged days of bookings, arrival times and unload times. From that log it builds facts per carrier (how early or late they arrive, how long their unloads run against plan) and uses them twice: to set slot lengths under the carrier buffer rule, and to replay tomorrow's plan, truck by truck, against each past day. With fixed slots the mean wait past booked time is 15.6 minutes and 8.7 trucks a day wait over 30 minutes. Carrier buffers cut the wait to 4.2 minutes but push the last slot to 17:30, with over 30 minutes of overtime on 11 of 20 days. Dynamic reallocation, calling the next truck to whichever door frees up, gets the wait to 4.5 minutes without the overtime. Tick the box to take dock 3 out of service from 09:00 to 13:00 and the fixed slots mean wait rises to 40.7 minutes, against 15.2 with dynamic reallocation. Pick a past day to see it in the schedule view, coloured by carrier.</p></div>
+  <div class="tool"><div id="dk-root"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The site, carriers, bookings and the 20 logged days are synthetic, and one day of demand (44 trucks, all unloading) is replayed rather than your real booking mix. The simulation ignores yard layout, driver check-in time, dock types and staff limits, and under fixed rules a closed dock's trucks wait for it rather than being moved by hand. A paid trial would replay your own logged arrivals and unload times per carrier against plans built from your booking rules, add staffing per hour, and let a site test a rule change before switching it on.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Dockai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/dockai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Dockai. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Dockai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

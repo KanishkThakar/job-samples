@@ -1,0 +1,14 @@
+{
+ "title": "Project data accuracy checks for enriched construction projects",
+ "description": "A job sample for Metroc: a hand-checked sample of 24 synthetic Finnish and Swedish construction projects, a field-by-field scorer for enrichment runs, and a duplicate detector for permit, tender and news records.",
+ "kicker": "Project data accuracy checks · sample for Metroc",
+ "h1": "Score every enrichment run against <em>projects someone checked by hand</em>.",
+ "lede": "Twenty-four invented projects in Finland and Sweden, each with its permit, tender notice or news items and the correct developer, stage, size, location and start. Two enrichment runs are scored field by field, and 53 incoming records are grouped into projects by a duplicate detector you can tune.",
+ "button": "Score the runs",
+ "h2": "Would a sales team be chasing the right developer, at the right stage, once per project?",
+ "intro": "<p>Your site says \"Metroc’s analysed project data provides a solid basis for project selection and risk management.\" This miniature checks that basis. Each of the 24 synthetic projects has its source documents and a hand-checked answer for five fields, with stages from zoning plan to under construction. Run 2026-11 gets 10 of 24 projects fully right, with 17 critical errors: it names the main contractor as developer when a news item lists the contractor first, picks a sister company with a similar name, and keeps projects at tendering after the contract news. Run 2026-12 gets 14 of 24 right and fixes 30 field values, but breaks 6: a changed parser reads the client's home municipality from Swedish tender notices as the site. The duplicate detector turns the 53 records into 24 groups at the default settings, which looks right but is not: phase 1 and phase 2 on the same street are merged twice, and news items that use a marketing name instead of the street are left apart. Tick the phase box or move the threshold to see the trade-off.</p>",
+ "html": "<div id=\"mt-root\"></div>",
+ "limits": "All projects, companies, municipalities and documents are invented, the documents are short English stand-ins for real permit, tender and news text, and the two enrichment runs are scripted error patterns rather than a real model. Finnish and Swedish names were coined for this demo and have not been checked by a native speaker. A paid trial would draw a stratified sample from your own data, check it against the original documents with your team's stage definitions, score every run automatically, and tune the duplicate rules on real permit, tender and news records.",
+ "assets": [],
+ "css": "#mt-root table{width:100%;border-collapse:collapse;font-size:14px}#mt-root th,#mt-root td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}#mt-root h3{font-size:16px}#mt-root textarea{border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0}"
+}

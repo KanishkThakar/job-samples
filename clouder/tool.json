@@ -1,0 +1,14 @@
+{
+ "title": "Fault alert backtest scored against the maintenance log",
+ "description": "A job sample for Clouder: six weeks of synthetic building system data replayed hour by hour through fault detection rules, with every alert scored against the maintenance log and work orders.",
+ "kicker": "Fault alert backtest · sample for Clouder",
+ "h1": "Check a rule change against <em>last month's work orders</em> before it reaches a building.",
+ "lede": "Six weeks of hourly data from ten invented assets are replayed in time order through two rule sets. Each alert is matched to the maintenance log, so you see faults caught, lead time before the work order, missed faults and false alerts per system type.",
+ "button": "Run the backtest",
+ "h2": "Would this rule set have caught last month's faults, and how often would it have cried wolf?",
+ "intro": "<p>Your site says the platform \"assesses the building's performance constantly against its target behavior and alerts maintenance the moment something needs fixing\". This miniature replays one synthetic office building: four air handling units, two heating circuits with their heat meters, one chiller and three lighting zones, read every hour for 42 days. The detector gets one hourly row at a time and keeps only rows it has already seen, so it cannot use the future. The maintenance log holds seven faults with their work orders, plus three entries that are not faults: a night flush added to the AHU-3 schedule, Saturday cleaning in zone C, and two heat meters labelled the wrong way round. Rules v1 catches 6 of 7 faults but raises 31 false alerts (23 of them AHU-3 night runs) and misses the HC-2 passing valve because it reads the wrong meter. Rules v2 reads schedules from the BMS, uses the verified meter list and waits 6 hours before alerting: no false alerts, HC-2 caught, but it misses the four-hour chiller trip and flags the refrigerant fault 21 hours after the work order. Use ‘Your settings’ to try other persistence and threshold values.</p>",
+ "html": "<div id=\"cl-root\"></div>",
+ "limits": "All readings, assets, faults and log entries are synthetic, and each system has one or two simple rules (deviation from setpoint, schedule or heating curve, and a 14-day heat use baseline). Matching is per asset and per fault window from a hand-labelled log, with no partial credit for alerts on a neighbouring asset. A paid trial would replay your own historical BMS and meter data against your real work order history, score your actual rules and models, and run as a check on every rule change before rollout.",
+ "assets": [],
+ "css": "#cl-root table{width:100%;border-collapse:collapse;font-size:14px}#cl-root th,#cl-root td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}#cl-root input[type=range]{width:180px}#cl-root h3{font-size:16px}@media(max-width:760px){#cl-root .grid3{grid-template-columns:1fr 1fr!important}}"
+}

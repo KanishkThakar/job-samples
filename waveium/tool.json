@@ -1,0 +1,14 @@
+{
+ "title": "Simulation accuracy report: path loss error by environment and band",
+ "description": "A job sample for Waveium: synthetic measurement routes in five environment types and three bands, scored against two engine releases and a standard empirical model, with a release check that flags every cell that got worse.",
+ "kicker": "Simulation accuracy report · sample for Waveium",
+ "h1": "Show engineers how the simulation held up <em>in places like theirs</em>, release by release.",
+ "lede": "Fifteen measurement routes, one per environment type and band, each scored for path loss error, how often the measurement falls inside the predicted range, and coverage error at a fixed link budget. Switch releases to see what improved and which cell got worse.",
+ "button": "Open the report",
+ "h2": "Did the new release get better everywhere, or only on average?",
+ "intro": "<p>Your site says the mission is \"to make accurate wireless simulation instant and effortless\", and engineers want to know how a simulation has held up in \"a tunnel, a factory floor, a dense city block\". This miniature has 900 synthetic path loss measurements: 60 points along a route in each of five environments (mine tunnel, open pit, factory floor, warehouse racking, dense city block) at 0.7, 3.5 and 28 GHz, labelled line of sight or not. Two synthetic engine releases return a median and a 10 to 90% range per point; the reference is the close-in free-space model with fixed exponents. Engine 2026.10 averages 3.4 dB RMSE against 5.2 dB for the empirical model, but reads 4 to 5 dB pessimistic in the warehouse and gives the factory a range that holds only 35 to 57% of measurements. Engine 2026.11 fixes both and improves the average to 3.3 dB, yet the mine tunnel at 28 GHz goes from 2.7 to 7.8 dB RMSE with 2% of measurements inside its range. The release check flags that one cell. Click any cell to see its route.</p>",
+ "html": "<div id=\"wv-root\"></div>",
+ "limits": "Measurements, routes and both engine releases are synthetic: the engines are scripted error patterns standing in for API responses, not real Waveium output, and the empirical model's exponents are illustrative choices, not fitted values. Coverage uses one fixed path loss limit per band instead of a full link budget, and only path loss is scored, not delay spread or other channel properties. A paid trial would run the real API over open measurement datasets and your own campaigns, add per-campaign metadata and channel metrics, and re-run the report automatically on every release.",
+ "assets": [],
+ "css": "#wv-root table{width:100%;border-collapse:collapse;font-size:14px}#wv-root th,#wv-root td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}#wv-root select{max-width:100%}"
+}

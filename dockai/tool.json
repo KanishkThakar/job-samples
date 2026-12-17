@@ -1,0 +1,14 @@
+{
+ "title": "Dock schedule simulator: replay past days against a dock plan",
+ "description": "A job sample for Dockai: tomorrow's bookings planned under three scheduling rules and replayed against 20 logged days of carrier delays and unload times, with queue, waiting time, door utilisation and overtime per hour.",
+ "kicker": "Dock schedule simulator · sample for Dockai",
+ "h1": "A dock plan should be tested against <em>the days you already had</em>.",
+ "lede": "Plan 44 bookings onto four docks under three rules, then replay each plan against 20 past days, where every truck arrives with the delay and unloads in the time its carrier actually had that day. Compare waiting, queues, door use and overtime hour by hour.",
+ "button": "Replay the plans",
+ "h2": "Which plan still holds when the trucks arrive the way they really do?",
+ "intro": "<p>Your site says measuring every transport leads to \"even flows, lower costs and better collaboration with carriers\". This miniature is one synthetic site with four docks open 06:00 to 17:00, five invented carriers and 20 logged days of bookings, arrival times and unload times. From that log it builds facts per carrier (how early or late they arrive, how long their unloads run against plan) and uses them twice: to set slot lengths under the carrier buffer rule, and to replay tomorrow's plan, truck by truck, against each past day. With fixed slots the mean wait past booked time is 15.6 minutes and 8.7 trucks a day wait over 30 minutes. Carrier buffers cut the wait to 4.2 minutes but push the last slot to 17:30, with over 30 minutes of overtime on 11 of 20 days. Dynamic reallocation, calling the next truck to whichever door frees up, gets the wait to 4.5 minutes without the overtime. Tick the box to take dock 3 out of service from 09:00 to 13:00 and the fixed slots mean wait rises to 40.7 minutes, against 15.2 with dynamic reallocation. Pick a past day to see it in the schedule view, coloured by carrier.</p>",
+ "html": "<div id=\"dk-root\"></div>",
+ "limits": "The site, carriers, bookings and the 20 logged days are synthetic, and one day of demand (44 trucks, all unloading) is replayed rather than your real booking mix. The simulation ignores yard layout, driver check-in time, dock types and staff limits, and under fixed rules a closed dock's trucks wait for it rather than being moved by hand. A paid trial would replay your own logged arrivals and unload times per carrier against plans built from your booking rules, add staffing per hour, and let a site test a rule change before switching it on.",
+ "assets": [],
+ "css": "#dk-root table{width:100%;border-collapse:collapse;font-size:14px}#dk-root th,#dk-root td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}#dk-root h3{font-size:16px}"
+}

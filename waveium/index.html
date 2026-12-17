@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Simulation accuracy report: path loss error by environment and band · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Waveium: synthetic measurement routes in five environment types and three bands, scored against two engine releases and a standard empirical model, with a release check that flags every cell that got worse.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#wv-root table{width:100%;border-collapse:collapse;font-size:14px}#wv-root th,#wv-root td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}#wv-root select{max-width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Waveium</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Waveium</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Simulation accuracy report · sample for Waveium</div>
+  <h1>Show engineers how the simulation held up <em>in places like theirs</em>, release by release.</h1>
+  <p class="lede">Fifteen measurement routes, one per environment type and band, each scored for path loss error, how often the measurement falls inside the predicted range, and coverage error at a fixed link budget. Switch releases to see what improved and which cell got worse.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the report</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on waveium.io.</h2>
+  <p>Before building the tool, I looked at waveium.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://waveium.io/, title “Waveium – Wireless simulation through a single API”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>12 URLs listed; the 12 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the new release get better everywhere, or only on average?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the mission is "to make accurate wireless simulation instant and effortless", and engineers want to know how a simulation has held up in "a tunnel, a factory floor, a dense city block". This miniature has 900 synthetic path loss measurements: 60 points along a route in each of five environments (mine tunnel, open pit, factory floor, warehouse racking, dense city block) at 0.7, 3.5 and 28 GHz, labelled line of sight or not. Two synthetic engine releases return a median and a 10 to 90% range per point; the reference is the close-in free-space model with fixed exponents. Engine 2026.10 averages 3.4 dB RMSE against 5.2 dB for the empirical model, but reads 4 to 5 dB pessimistic in the warehouse and gives the factory a range that holds only 35 to 57% of measurements. Engine 2026.11 fixes both and improves the average to 3.3 dB, yet the mine tunnel at 28 GHz goes from 2.7 to 7.8 dB RMSE with 2% of measurements inside its range. The release check flags that one cell. Click any cell to see its route.</p></div>
+  <div class="tool"><div id="wv-root"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Measurements, routes and both engine releases are synthetic: the engines are scripted error patterns standing in for API responses, not real Waveium output, and the empirical model's exponents are illustrative choices, not fitted values. Coverage uses one fixed path loss limit per band instead of a full link budget, and only path loss is scored, not delay spread or other channel properties. A paid trial would run the real API over open measurement datasets and your own campaigns, add per-campaign metadata and channel metrics, and re-run the report automatically on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Waveium%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/waveium">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Waveium. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Waveium.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

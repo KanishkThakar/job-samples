@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Model drift checks: a data model export against the live schema · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ellie.ai: a checker that matches a physical model export to information_schema.columns from PostgreSQL or Snowflake and reports missing, extra, retyped and renamed objects with a CI exit code, run after five synthetic migrations.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ellie.ai</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ellie.ai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Model drift checks · sample for Ellie.ai</div>
+  <h1>The model your agents read should <em>fail the build</em> when the database moves.</h1>
+  <p class="lede">A small claims-domain model is exported as JSON and compared with the live schema, read as rows of information_schema.columns. The checker matches entities to tables and attributes to columns, and reports what drifted, how serious it is and the exit code a CI job would return.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the drift check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ellie.ai.</h2>
+  <p>Before building the tool, I looked at ellie.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.ellie.ai/, title “Ellie.ai - Data Modeling AI Agents Can Trust | Ellie.ai”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>199 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.ellie.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What did each migration do to the model?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Static Visio files and spreadsheets drift from what's actually running in production the moment they're drawn.” This miniature checks the same thing for a model that lives as an export. The model has five entities (Customer, Policy, Coverage, Claim, Claim payment) with 27 attributes, physical names, types and nullability. Five synthetic migrations follow a baseline that matches it: a hotfix adds <code>policy.broker_code</code>, two columns are widened, the payments team renames <code>claim_payment</code> to <code>claim_payout</code>, <code>policy.end_date</code> loses NOT NULL and a scratch table is left behind, then a type changes from date to text, a column is dropped and one is added to the renamed table. After the last step the checker reports 3 errors and 6 warnings and exits 1. It treats a wider type as a warning, flags a table that vanished while a near-identical one appeared as a likely rename (Jaccard 0.83 on column names) instead of one missing and one undocumented table, and still checks the columns of the renamed table. Click a step to see the report as a CI job would after that migration, switch to Snowflake to see the same schema with Snowflake's type names, or paste your own model JSON and information_schema export.</p></div>
+  <div class="tool"><div class="tabs" id="el-steps"></div><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="min-width:200px">Database <select id="el-dialect"><option value="postgres">PostgreSQL</option><option value="snowflake">Snowflake</option></select></label><label class="small row" style="gap:6px"><input type="checkbox" id="el-strict"> Fail the build on warnings too</label></div><div class="label">Migrations applied so far (PostgreSQL)</div><pre id="el-sql" style="max-height:180px"></pre><div class="grid2"><div><div class="label">Model export (JSON)</div><textarea id="el-model" spellcheck="false" style="min-height:260px"></textarea></div><div><div class="label">Live schema: information_schema.columns (CSV)</div><textarea id="el-live" spellcheck="false" style="min-height:260px"></textarea></div></div><div class="row" style="margin:10px 0"><button class="btn" id="el-run">Check for drift</button><span class="note">Edit either side and check again.</span></div><div id="el-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The model, tables and migrations are synthetic, and the JSON export is a made-up shape, not Ellie's actual export format. The checker covers tables, columns, types and nullability only, and the Snowflake view renders the same schema with Snowflake's type names while the migration SQL stays PostgreSQL. A paid-trial version would read your real YAML or JSON exports, query the live catalog directly, cover keys, constraints, views and schemas, map logical and glossary layers, and ship as a CI step with a baseline file so accepted drift is not reported twice.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ellie.ai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ellie-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ellie.ai. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ellie.ai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

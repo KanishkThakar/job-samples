@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An IFC validation test set with seeded errors and an answer key · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for LastBIM: four small IFC4 models with 16 seeded errors, an information requirements catalogue with phases, and a scorer that counts missed errors and false alarms for each validator release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for LastBIM</b> · by Kanishk Thakar</span><span>Not made by or affiliated with LastBIM</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">IFC validation test set · sample for LastBIM</div>
+  <h1>A validator should catch every error the owner cares about, <em>and nothing else</em>.</h1>
+  <p class="lede">Four small IFC4 models, written out as STEP text, carry errors seeded on purpose next to look-alikes that are correct. A requirements catalogue says which property each element needs, in which phase, with which type and values; the scorer runs a validator release over the models and counts what it caught, missed and wrongly flagged.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the validator releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on lastbim.com.</h2>
+  <p>Before building the tool, I looked at lastbim.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://lastbim.com/, title “LastBIM – Weniger Fehler, klare Anforderungen, saubere Modelle”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does each validator release miss, and what does it flag by mistake?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “With LastBIM, we enable the simple depiction and implementation of even complex information requirements.” This miniature tests the validation step against such requirements. The catalogue has 10 requirements on walls, doors, windows and slabs: properties from <code>Pset_WallCommon</code>, <code>Pset_DoorCommon</code> and <code>Pset_WindowCommon</code>, a project property set, value lists and ranges, a U-value needed only on external walls, a classification code that must fit the element type, a level that must match the containing storey, and phases (Design, Construction). The 26 elements in 4 models carry 16 seeded errors, which make 17 requirement breaches in the Construction phase (one door lacks its whole property set), next to traps that are correct: internal walls without a U-value, a door rated ‘none’ and a window U-value given as IFCREAL. In the Construction phase, release 1.0 catches 15 of 17 but misses both data-type errors and raises 5 false alarms by asking internal walls for a U-value; switch to Design and it raises 13, because it ignores phases. Release 1.1 fixes all of that, catches 16 of 17 with no false alarms, but newly misses a door classified from the wrong catalogue, because it skips codes from other catalogues instead of flagging them. A strict reference validator reads the same STEP text and finds all 17, so the files and the answer key agree. Pick a model to see each element, its seeded errors, what the release reported and the IFC text itself, or paste your own findings as JSON.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="min-width:200px">Phase <select id="lb-phase"><option>Construction</option><option>Design</option></select></label></div><details style="margin-bottom:12px"><summary>Information requirements catalogue (synthetic)</summary><div id="lb-cat" style="margin-top:10px"></div></details><div class="tabs" id="lb-rel"></div><div id="lb-out"></div><div class="card" style="margin-top:14px"><label class="small" style="display:block;max-width:420px;margin-bottom:8px">Model <select id="lb-model"></select></label><div id="lb-els"></div><details style="margin-top:10px"><summary>IFC4 STEP text of this model</summary><pre id="lb-ifc" style="max-height:360px"></pre></details></div><div class="label" style="margin-top:14px">Findings being scored (one object per finding: model, element tag, requirement id)</div><textarea id="lb-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="lb-go">Score these findings</button><span class="note" id="lb-msg"></span></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The models, catalogue, classification codes (BKX-2025 and OKL are invented) and both validator releases are synthetic; the IFC files use real IFC4 entities and common property sets but leave out geometry, placements, owner history and the spatial hierarchy above storeys. The STEP reader handles only what these files contain. A paid-trial version would use real IFC exports from Revit and other authoring tools with errors seeded by script, catalogues exported as IDS, more rule types such as inheritance and LOI by milestone, and would run every release of your validation through the same answer key.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=LastBIM%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lastbim">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for LastBIM. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with LastBIM.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
