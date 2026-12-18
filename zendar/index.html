@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site round findings test set: caught, false alarms, right zone · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A miniature test set of recorded robot rounds with planted findings and decoys, split by day, night, rain and glare, and a scorer that compares perception and reporting versions on findings caught, false alarms per round and zone attribution.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zendar</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zendar</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site round findings test set · sample for Zendar</div>
+  <h1>A finding only counts if it reaches the site team <em>in the right zone</em>.</h1>
+  <p class="lede">Thirty-six recorded rounds on a yard, a campus and an industrial route, with open gates, spills, blocked exits, vehicles in no-parking zones and fence damage planted on purpose. Two perception and reporting versions turn each round into reports, and a separate scorer checks every report against what was planted.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on zendar.ai.</h2>
+  <p>Before building the tool, I looked at zendar.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://zendar.ai/, title “Zendar | Physical agents for your site”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>15 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>3 of 3 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>3 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version would the team on shift keep reading?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our robots run the rounds that keep campuses, yards, industrial and infrastructure sites working, and deliver what they find to the teams who run them.” This miniature scores what gets delivered. It holds 36 synthetic rounds (3 routes, 12 rounds each, split evenly across day, night, rain and glare) with 102 planted findings and 39 decoys: a trailer parked legally in yard row A next to the fire lane on every yard round, puddles in rain and bright reflections in glare. Version 1 tags each report with the robot's own position, so it names the zone the robot stood in, flags the parked trailer as a fire-lane vehicle on 8 of 12 yard rounds and misses fire-lane vehicles on the campus route because the robot is on the walkway. Version 2 projects each detection to the object with radar range, which fixes zones and night gates and exits, but its new rain puddle filter drops 8 outdoor spills that version 1 caught. Pick a round to see each report as the team would read it, change the match radius, or paste your own reports as JSON.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Match radius <b id="zd-rad-v"></b> m<input id="zd-rad" type="range" min="4" max="14" step="1" value="10" style="width:100%"></label><label class="small" style="flex:1;min-width:220px">Version shown on the map <select id="zd-ver"></select></label><label class="small" style="flex:1;min-width:220px">Round <select id="zd-round"></select></label></div><div class="label">Per condition: planted findings caught, false alarms per round, caught findings reported in the right zone</div><div id="zd-table"></div><div id="zd-cards" class="grid3" style="margin-top:14px"></div><div class="card" style="margin-top:14px" id="zd-round-view"></div><details style="margin-top:14px"><summary>Paste my own reports</summary><p class="small note">A JSON array of reports: <span class="mono">{"round":"Y-01","type":"open_gate","x":50.2,"y":3.1,"zone":"North gate"}</span>. Types: open_gate, spill, blocked_exit, vehicle, fence. x and y are metres on the route map; leave out zone and the scorer uses the zone at x, y.</p><textarea id="zd-paste" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small ghost" id="zd-load" type="button">Load version 2 reports to edit</button><button class="btn small" id="zd-score" type="button">Score pasted reports</button><span id="zd-err" class="small"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything here is synthetic: the routes, zones, rounds and both versions are invented, and a version is simulated as a detection chance per finding type and condition plus a position rule, not as a real camera or radar model. The scorer matches on type and distance only and treats each round as independent. A paid trial would use real logged rounds with labelled findings, score per sensor and per robot, track how long a finding stays open across rounds, and add the infrastructure routes and conditions such as fog that this set leaves out.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zendar%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zendar">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zendar. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zendar.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

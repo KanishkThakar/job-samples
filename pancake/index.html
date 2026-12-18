@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Account scoring backtest: replay each month, flag leaky features · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A miniature backtest that replays 18 months of synthetic CRM, product, billing and market-signal history for 400 B2B accounts, scores targeting versions on accounts that later converted, expanded or churned, and flags features that leak the outcome.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Pancake</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Pancake</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Account scoring backtest · sample for Pancake</div>
+  <h1>A target list is only as sharp as it <em>would have been at the time</em>.</h1>
+  <p class="lede">Four targeting versions rank 400 synthetic B2B accounts each month. The replay rebuilds every month from what was known then and trains only on outcomes already in, and the same versions are also scored the way a quick notebook would, so you can see how much of a score came from the future.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the replay</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on pancake.ai.</h2>
+  <p>Before building the tool, I looked at pancake.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://pancake.ai/, title “Pancake | The simplest way to turn your data into revenue”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>245 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 27 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much of the lift survives a replay?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Your agent learns from every deal you win or lose and narrows down who to target.” This miniature checks that kind of learning before it reaches a call list. It holds 18 months of synthetic history for 400 accounts: CRM fields (deal amount, onboarding owner, close reason, cancellation reason), billing plan tier, product usage (new team joined, tried a paid feature, active users, stopped using the API) and market and web signals (new VP of Sales, hiring reps, raised a round, new office, pricing page visits, liked your post). At each month from M07 to M15 it ranks the accounts and checks who converted, expanded or churned within 3 months. On conversions, version 1 learns from every field: a naive backtest puts 46% of conversions in its top 10%, the replay 16%, below the 20% of a plain recent-signals baseline. The audit shows why: deal amount, onboarding owner and plan tier are filled in only once a deal is won, and 12 of the 18 converting account-months with a new office come from one made-up parent company. Version 2 drops what the audit flags and reaches 25% in the replay against a 5% base rate. Switch the outcome, pick a month to see its call list with reasons, or write your own rule as a weighted sum of features.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Outcome <select id="pk-target"><option value="converted">Converted (new deal won)</option><option value="expanded">Expanded (bigger plan)</option><option value="churned">Churned</option></select></label><label class="small" style="flex:1;min-width:140px">Call list month <select id="pk-month"></select></label><label class="small" style="flex:2;min-width:240px">Call list from <select id="pk-list-ver"></select></label></div><div id="pk-summary"></div><div class="grid2" style="margin-top:14px"><div class="card" id="pk-chart"></div><div class="card" id="pk-list"></div></div><div class="label" style="margin-top:18px">Feature audit: does a feature look better when read today than it did at the time, and is its signal carried by one company?</div><div id="pk-audit"></div><details style="margin-top:14px"><summary>Write your own rule</summary><p class="small note">A weighted sum of features, for example <span class="mono">2*pricing30 + 3*vp90 + webinar90 - lost_before</span>. It is scored in both harnesses. Features: <span class="mono" id="pk-keys"></span></p><div class="row"><input type="text" id="pk-rule" style="flex:1;min-width:260px" placeholder="2*pricing30 + 3*vp90"><button class="btn small" id="pk-rule-go" type="button">Score my rule</button></div><div id="pk-rule-err" class="small" style="margin-top:6px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All accounts, signals and outcomes are synthetic, generated from a simple monthly model in which signals raise the chance of a deal, an upgrade or a cancellation, so the numbers show how the harness behaves, not how any real model performs. The learned versions are plain logistic regressions, and the audit uses fixed thresholds on small samples. A paid trial would replay field history from real change logs, add per-segment and per-owner results with confidence intervals, test against the targeting versions you actually ship, and run the leak audit automatically before a new version goes live.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Pancake%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pancake">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Pancake. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Pancake.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

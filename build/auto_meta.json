@@ -2882,5 +2882,21 @@
    "M742"
   ],
   "checked": "18 Dec 2026"
+ },
+ "zendar": {
+  "company": "Zendar",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep image-region evidence for human review.",
+  "entries": [
+   "M743"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "pancake": {
+  "company": "Pancake",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M744"
+  ],
+  "checked": "18 Dec 2026"
  }
 }

@@ -1,0 +1,34 @@
+{
+ "domain": "pancake.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://pancake.ai/, title “Pancake | The simplest way to turn your data into revenue”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "245 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "26 of 27 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
