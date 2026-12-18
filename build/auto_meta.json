@@ -3066,5 +3066,21 @@
    "M768"
   ],
   "checked": "19 Dec 2026"
+ },
+ "techbinder": {
+  "company": "TechBinder",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M769"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "infrasonik": {
+  "company": "Infrasonik",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M770"
+  ],
+  "checked": "19 Dec 2026"
  }
 }
