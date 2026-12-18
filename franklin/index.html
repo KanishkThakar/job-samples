@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Transaction coding test set: receipts, accounts, VAT, approvals · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic month of webshop card and Bill Pay transactions with a receipt inbox and the correct match, account and VAT code for each, scoring two agent versions field by field and checking what each would close without approval.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Franklin</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Franklin</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Transaction coding test set · sample for Franklin</div>
+  <h1>Approving works when the agent knows <em>which items to show you</em>.</h1>
+  <p class="lede">One synthetic month for a made-up Danish webshop: 28 card and Bill Pay transactions, an inbox of 27 receipts, and the correct receipt, account and VAT code for each. Two agent versions code the month, and the scorer lists every transaction each one would have closed wrongly.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agents</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on hifranklin.com.</h2>
+  <p>Before building the tool, I looked at hifranklin.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.hifranklin.com/, title “One finance platform for all your spend | Franklin”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>218 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which wrong codings would close without anyone looking?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Franklin's agents “fetch, match and code everything you spend” and that “you just approve”. This test set checks that the items you are asked to approve are the right ones. The month mixes ad platforms with threshold billing (seven charges of exactly 5,000.00 DKK), a marketplace with a credit note, SaaS tools in USD, NOK and EUR, supplier bills in EUR and SEK, domestic receipts with 25% VAT, an ad platform that charged Danish VAT instead of reverse charge, a receipt photo with an unreadable date and two transactions with no receipt. Agent v1 matches on the DKK amount and reads VAT only from the receipt: 6 of 28 transactions are fully right and 13 would close wrongly at a 0.80 threshold, including six 5,000.00 DKK ad charges given the receipt of a seventh. Agent v2 matches on the original currency and the invoice number: 26 of 28 are right, it routes 3 items, and 2 close wrongly: the Danish VAT invoice (newly broken against v1) and a Norwegian tool coded as an EU purchase. Both carry confidence 0.90, like correct matches; at 0.95 they are routed, along with 13 items that were already right. Move the threshold, open a version's output and edit it, or paste your own agent's output keyed by transaction id.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="tabs" id="fr-tabs"></div><button class="btn small ghost" id="fr-dl" type="button">Download test set (JSON)</button></div><label class="small" style="display:block;max-width:420px;margin-bottom:12px">Close without approval when confidence ≥ <b id="fr-thr-v"></b><input id="fr-thr" type="range" min="0.5" max="1" step="0.01" value="0.8" style="width:100%"></label><details style="margin-bottom:12px"><summary>Look at the month: transactions, receipt inbox and correct coding</summary><div id="fr-data" style="margin-top:10px"></div></details><div class="label">Agent output being scored (edit it, or paste your own JSON keyed by transaction id)</div><textarea id="fr-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="fr-go" type="button">Score this version</button><span class="note" id="fr-msg"></span></div><div id="fr-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every vendor, amount, exchange rate, account number and VAT code name is invented, and the VAT rules are a simplified set for a Danish business (domestic 25% input VAT, reverse charge on EU services, EU goods and services from outside the EU); they are not advice and not any accounting system's code list. The two agents are small rule-based stand-ins, not models. A paid trial would build the set from anonymised real months with an accountant's coding as the answer key, add the cases your agents actually miss, and run it on every agent version before release with the routing threshold tuned per case type.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Franklin%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/franklin">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Franklin. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Franklin.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

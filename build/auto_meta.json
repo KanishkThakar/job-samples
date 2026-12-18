@@ -2898,5 +2898,13 @@
    "M744"
   ],
   "checked": "18 Dec 2026"
+ },
+ "franklin": {
+  "company": "Franklin",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri, where I run finance and business planning. I also built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M745"
+  ],
+  "checked": "18 Dec 2026"
  }
 }
