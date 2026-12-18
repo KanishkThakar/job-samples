@@ -1,0 +1,51 @@
+{
+ "title": "Pinovo's Ocean Impact Pitchfest logo links to a domain that no longer exists",
+ "h1": "Your “Pitchfest Finalist” logo links to <em>a domain that no longer exists</em>.",
+ "lede": "Under “Partners &amp; recognitions” on pinovo.com/sustainability, the Ocean Impact Pitchfest logo links to <code>www.oceanimpact.io/pitchfest</code>. That domain doesn't resolve any more, so a visitor who clicks the recognition gets a browser error page. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One of six recognition logos leads nowhere.",
+  "body": "<p>On 19 Dec 2026 I opened pinovo.com/sustainability in a browser. The “Partners &amp; recognitions” row shows six logos, each linking to the partner's site. Five load. The “Pitchfest Finalist” logo links to <code>https://www.oceanimpact.io/pitchfest</code>, and DNS for oceanimpact.io returns NXDOMAIN from public resolvers, so the browser can't reach any page there.</p>",
+  "heads": [
+   "Logo",
+   "Links to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Katapult Ocean",
+    "katapultocean.com",
+    "<span class=\"pill ok\">loads</span>"
+   ],
+   [
+    "Ocean Impact Pitchfest",
+    "www.oceanimpact.io/pitchfest",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ],
+   [
+    "WEF UpLink",
+    "weforum.org/uplink",
+    "<span class=\"pill ok\">loads</span>"
+   ],
+   [
+    "Plastic Footprint Network",
+    "plasticfootprint.earth",
+    "<span class=\"pill ok\">loads</span>"
+   ],
+   [
+    "Solar Impulse",
+    "solarimpulse.com",
+    "<span class=\"pill ok\">loads</span>"
+   ],
+   [
+    "Ubuntoo",
+    "ubuntoo.com",
+    "<span class=\"pill ok\">loads</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig +short @1.1.1.1 www.oceanimpact.io   <span class=\"c\"># empty: name does not resolve</span></pre>"
+ },
+ "fix": {
+  "h2": "Point the logo at a page that still exists, or drop the link.",
+  "body": "<p>If Ocean Impact's Pitchfest has a new home, link there. Otherwise keep the logo as plain recognition without a link, or link to a Pinovo news post about being a finalist.</p>"
+ }
+}

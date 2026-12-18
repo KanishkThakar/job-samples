@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Game recommendation backtest for children aged 3 to 8 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A walk-forward backtest that replays two synthetic game recommenders on play logs with planted traps and reports how often the next game was too hard, too easy or right, by age, skill area and pattern.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ALPA Kids</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ALPA Kids</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Game recommendation backtest · sample for ALPA Kids</div>
+  <h1>Would the next game have been <em>too hard</em> for the child who actually picked up the tablet?</h1>
+  <p class="lede">48 synthetic child profiles, 36 games each, across Mathematics, Language, Environment and Memory &amp; Logic at four difficulty levels. Each recommender is replayed game by game using only earlier sessions, and every pick is judged against the true ability of the child who played next.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the recommenders</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on alpakids.com.</h2>
+  <p>Before building the tool, I looked at alpakids.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://alpakids.com/, title “Educational Games for Kids Aged 3-8 to Boost Learning - ALPA Kids”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>182 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How often was the next game right, and where does each version slip?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “ALPA provides personalised education by recommending new games according to the abilities of each child.” This miniature tests that kind of recommender offline. The play logs are generated: each profile has a hidden ability per skill area that grows with age and practice, so for every game we know which levels were right (60% to 92% first-try answers, a synthetic band). Traps are planted on purpose: random tapping, a sibling sharing the profile, a break of 50 to 70 days, and a sudden jump in one skill. Recommender v1 moves a level up after a fast or high-scoring game and gets 58% of 1,728 next games right, with most misses too hard. Recommender v2 keeps an ability estimate and ignores games played faster than 2 seconds per item: 80% right, and random-tapping games go from 45% to 92%, but it does worse than v1 when a sibling is playing (19% vs 32%) and after a skill jump (41% vs 69%). The last panel shows the leak in the hook: tuning v2 per child on the games it is judged on scores 92%, while tuning on earlier games only scores 71%, below the untuned 78%. Pick a profile and skill area to see each pick against the right band.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px;gap:10px"><div class="tabs" id="akd-tabs"></div><button class="btn small ghost" id="akd-dl">Download play logs (CSV)</button></div><div id="akd-out"></div><div class="card" style="margin-top:14px"><div class="label">One profile, one skill area, game by game</div><div class="row" style="gap:10px;margin:6px 0 10px"><select id="akd-kid" style="flex:2;min-width:220px"></select><select id="akd-area" style="flex:1;min-width:160px"></select></div><div id="akd-tl"></div></div><div class="label" style="margin-top:16px">Tuning on the games it is judged on (Recommender v2, games 19 to 36 of every profile)</div><div id="akd-leak"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Children, games, abilities and the learning curve are all invented: ability grows by a fixed rule, a long break costs a fixed amount, and the right-level band is a synthetic choice, not a finding about how children learn. The logs here record only first-try answers, seconds per item and taps, and the ages are profile ages. A paid-trial version would replay your real recommender versions on your own session logs, define the right-level band with your teachers, and add signals such as quitting mid-game and replays.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ALPA Kids%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/alpa-kids">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ALPA Kids. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ALPA Kids.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

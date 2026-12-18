@@ -1,0 +1,36 @@
+{
+ "title": "Arbonics' sitemap lists a misspelled Estonian knowledge-hub URL that returns 404",
+ "h1": "Your sitemap sends search engines to <em>/et/teadmiskeskus</em>, which returns 404.",
+ "lede": "arbonics.com/sitemap.xml lists <code>/et/teadmiskeskus</code> as the Estonian knowledge hub. That URL returns 404. The real page, which your Estonian navigation links to, is <code>/et/teadmistekeskus</code>, and the sitemap already lists 23 articles under it. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The hub page itself is missing from the sitemap under its real address.",
+  "body": "<p>On 19 Dec 2026 I read arbonics.com's sitemap (153 URLs). The Estonian hub entry is spelled <code>teadmiskeskus</code>, missing “te”. Search engines that crawl it get a 404, while the working hub at <code>/et/teadmistekeskus</code> isn't listed itself, only its articles. The English hub, /knowledge-hub, is listed correctly.</p>",
+  "heads": [
+   "URL",
+   "Where",
+   "Status"
+  ],
+  "rows": [
+   [
+    "/et/teadmiskeskus",
+    "sitemap.xml",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/et/teadmistekeskus",
+    "Estonian nav (not in sitemap)",
+    "<span class=\"pill ok\">200</span>"
+   ],
+   [
+    "/knowledge-hub",
+    "sitemap.xml",
+    "<span class=\"pill ok\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://www.arbonics.com/et/teadmiskeskus | head -1</pre>"
+ },
+ "fix": {
+  "h2": "Fix the slug in the sitemap, or redirect the old one.",
+  "body": "<p>Correct the sitemap entry to <code>/et/teadmistekeskus</code>, and add a 301 from <code>/et/teadmiskeskus</code> in case the misspelled URL was ever shared.</p>"
+ }
+}

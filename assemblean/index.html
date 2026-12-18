@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An instant quote backtest for 3D file price estimates · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for assemblean: synthetic manufacturing requests with file problems planted on purpose, and a replay that runs each calculator version in date order and reports price error per process, quantity band and file issue.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#asm-tables th, #asm-tables td { padding: 6px 7px; } #asm-tables .card { padding: 14px; overflow-x: auto; }</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for assemblean</b> · by Kanishk Thakar</span><span>Not made by or affiliated with assemblean</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Instant quote backtest · sample for assemblean</div>
+  <h1>An instant price is only as good as <em>its distance from the final quote</em>.</h1>
+  <p class="lede">Ninety-six synthetic requests, each with a 3D file as the calculator reads it, a process, a material, a quantity and the price finally agreed. Replay three calculator versions over them in date order and see where each one drifts from the final price.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on assemblean.com.</h2>
+  <p>Before building the tool, I looked at assemblean.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://assemblean.com/, title “assemblean - Fertigungsteile und Baugruppen aus einer Hand”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Sitemap</td><td>1028 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to assemblean.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does the instant price miss the final quote?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Upload your files in the assemblean AI calculator”. This miniature checks a calculator the way its users would: against the price that was finally agreed. It holds 96 synthetic requests from January to November 2026 across CNC milling, CNC turning, sheet metal, vacuum casting, injection moulding and die casting, with 36 file problems planted: 7 STL files exported in inches, 8 parts with no tolerance callouts, 7 with threads missing, 7 with thin walls and 7 assemblies uploaded as one body, plus 2 turned pins that really are tiny. Each version calibrates its rate multiplier only on final prices known before the request date. Calculator 2026.1 is within ±15% on 48 of 96 and prices the inch files 53% low. Calculator 2026.2 adds an inch check and a thin-wall rule and reaches 53 of 96, but scales the two tiny pins by 25.4 and quotes them at 19 and 51 times their final prices. The retuned version looks best when scored on the orders it was tuned on (66 of 96) and falls to 52 of 96 in date order. Missing tolerances and assemblies stay underpriced in every version. Switch versions and scoring mode, and hover a dot for the request.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;gap:14px;margin-bottom:10px"><div class="tabs" id="asm-tabs" style="margin:0"></div><label class="small" style="min-width:300px;flex:0 1 380px">Scoring<select id="asm-mode"><option value="dated" selected>Replay in date order (calibrate on earlier final prices only)</option><option value="same">Score on the same orders it was tuned on</option></select></label></div><div id="asm-sum"></div><div class="label" style="margin-top:16px">Quote ÷ final agreed price for every request, in date order</div><div id="asm-chart" class="card" style="padding:12px"></div><div id="asm-tables" style="margin-top:14px"></div><div class="label" style="margin-top:16px">Largest misses for this version</div><div id="asm-worst" class="tablewrap"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Requests, prices, cost rates and a mid-year aluminium price rise are synthetic, and one simple cost formula both sets the final prices and drives the calculator, so errors come only from the planted file problems, noise and calibration. File reading is simulated: each request carries the values a parser would extract (format, bounding box, volume, tolerance callouts, threads, minimum wall, bodies) instead of a real 3D file. A paid-trial version would replay real past requests against their agreed prices, parse the uploaded STEP and STL files, and produce this date-ordered report for every calculator release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=assemblean%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/assemblean">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for assemblean. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with assemblean.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

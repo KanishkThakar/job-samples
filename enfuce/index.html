@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Authorisation rule regression replay for card spend controls · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Enfuce: a synthetic stream of card authorisations with hard cases planted on purpose, an expected decision for each, and a replay that lists every decision a new rule version changes.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Enfuce</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Enfuce</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Authorisation rule regression replay · sample for Enfuce</div>
+  <h1>Replay every rule version <em>before</em> it meets the next transaction.</h1>
+  <p class="lede">Three synthetic card programmes, one stream of 25 authorisations and a partial reversal, and an expected approve or decline for each. Pick the live and candidate rule versions and see which decisions change, and whether each change is a fix or a regression.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the rules</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on enfuce.com.</h2>
+  <p>Before building the tool, I looked at enfuce.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://enfuce.com/, title “Card issuing, processing and licensing platform | Enfuce”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>150 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>39 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which decisions would the new rules change?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Real-time spend controls”. This miniature tests a spend control change the way a release gate would. Four synthetic cards in three programmes (a fleet fuel and EV card, a benefits card with meal and mobility pockets, a business expense card) make 25 authorisations over 14 to 16 December, with hard cases planted: a charge network that moves from MCC 5541 to 5552, heating oil and a car dealer next to the fuel codes, daily caps that cross midnight at UTC+2, three identical taps at a café, kronor and yen, a split purchase, and a pump pre-authorisation followed by a partial reversal. The live version R-41 gets 21 of 25 right because it counts days in UTC. Candidate R-42 fixes that but changes 7 decisions, 4 of them to the wrong answer: it drops 5552 and declines both charging sessions coded 5552, and its new cross-border rule blocks fuel in Sweden and a hotel in Japan while still letting the split purchase through. R-43 gets 23 of 25 but admits the car dealer through an MCC range and stops counting the partial reversal. Edit any version as JSON and replay it; changing <code>minorUnits</code> to <code>two</code> shows how a ¥64,000 dinner becomes €4.00.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Live rule version<select id="enf-base"></select></label><label class="small" style="flex:1;min-width:200px">Candidate rule version<select id="enf-cand"></select></label><label class="small" style="display:flex;gap:6px;align-items:center"><input id="enf-only" type="checkbox"> Only changed or wrong decisions</label></div><div id="enf-gate"></div><div id="enf-mx" style="margin-top:14px"></div><div class="label" style="margin-top:16px">The stream, replayed in time order (local time is the cardholder's)</div><div id="enf-tab" class="tablewrap"></div><details style="margin-top:14px"><summary>Programmes, cards and FX rates</summary><div id="enf-progs" style="margin-top:8px"></div></details><details style="margin-top:10px"><summary>Edit a rule version as JSON and replay it</summary><textarea id="enf-ta" spellcheck="false" style="min-height:260px;margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="enf-go">Replay edited rules</button><span id="enf-msg" class="note"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Programmes, cards, merchants, amounts and FX rates are synthetic; the merchant category codes and the yen's zero minor-unit digits follow public standards. The engine interprets one small rule format (MCC lists, per-transaction and daily caps, benefit pockets, one cross-border rule, a split check) and the expected labels were worked out by hand and cross-checked against a reference rule set. A paid-trial version would read the real rule configuration, replay larger generated streams with full scheme message types (incremental authorisations, completions, refunds) and run as a CI step on every rule change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Enfuce%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/enfuce">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Enfuce. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Enfuce.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

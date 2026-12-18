@@ -3010,5 +3010,61 @@
    "M761"
   ],
   "checked": "19 Dec 2026"
+ },
+ "pinovo": {
+  "company": "Pinovo",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep image-region evidence for human review.",
+  "entries": [
+   "M762"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "alpa-kids": {
+  "company": "ALPA Kids",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M763"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "arbonics": {
+  "company": "Arbonics",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls on NASA POWER and IMD data, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M764"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "crespect": {
+  "company": "Crespect",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I am researching source-linked extraction from takeover documents with open-source LLMs, and built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M765"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "enfuce": {
+  "company": "Enfuce",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and as CFO I run finance and business planning at Soul Yatri.",
+  "entries": [
+   "M766"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "assemblean": {
+  "company": "assemblean",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M767"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "koduline": {
+  "company": "KoduLine",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and as CFO I run finance and business planning at Soul Yatri.",
+  "entries": [
+   "M768"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

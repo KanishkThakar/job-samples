@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pinovo&#x27;s Ocean Impact Pitchfest logo links to a domain that no longer exists · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic image test set of blasted steel with known cleanliness grades and planted grader-fooling conditions, and a scorer that rates any grading model per grade, condition and substrate.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Pinovo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Pinovo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Surface cleanliness image test set · sample for Pinovo</div>
+  <h1>Your “Pitchfest Finalist” logo links to <em>a domain that no longer exists</em>.</h1>
+  <p class="lede">Under “Partners &amp; recognitions” on pinovo.com/sustainability, the Ocean Impact Pitchfest logo links to <code>www.oceanimpact.io/pitchfest</code>. That domain doesn't resolve any more, so a visitor who clicks the recognition gets a browser error page. Below it is the surface cleanliness image test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the graders</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>One of six recognition logos leads nowhere.</h2>
+  <div><p>On 19 Dec 2026 I opened pinovo.com/sustainability in a browser. The “Partners &amp; recognitions” row shows six logos, each linking to the partner's site. Five load. The “Pitchfest Finalist” logo links to <code>https://www.oceanimpact.io/pitchfest</code>, and DNS for oceanimpact.io returns NXDOMAIN from public resolvers, so the browser can't reach any page there.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Logo</th><th>Links to</th><th>Result</th></tr><tr><td>Katapult Ocean</td><td>katapultocean.com</td><td><span class="pill ok">loads</span></td></tr><tr><td>Ocean Impact Pitchfest</td><td>www.oceanimpact.io/pitchfest</td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td>WEF UpLink</td><td>weforum.org/uplink</td><td><span class="pill ok">loads</span></td></tr><tr><td>Plastic Footprint Network</td><td>plasticfootprint.earth</td><td><span class="pill ok">loads</span></td></tr><tr><td>Solar Impulse</td><td>solarimpulse.com</td><td><span class="pill ok">loads</span></td></tr><tr><td>Ubuntoo</td><td>ubuntoo.com</td><td><span class="pill ok">loads</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig +short @1.1.1.1 www.oceanimpact.io   <span class="c"># empty: name does not resolve</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the logo at a page that still exists, or drop the link.</h2>
+  <div><p>If Ocean Impact's Pitchfest has a new home, link there. Otherwise keep the logo as plain recognition without a link, or link to a Pinovo news post about being a finalist.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which surfaces would get coated below the required grade?</h2>
+  <div style="margin-bottom:16px"><p>Your site promises “High-quality surface preparation for long-lasting corrosion protection”. That depends on the call made just before coating: is this surface at the specified grade or not? This miniature is a test set for whatever makes that call, a camera model or an inspector checklist. Every image is generated, so its grade is computed from the residue actually drawn (synthetic cut-offs for Sa 1, Sa 2, Sa 2½ and Sa 3), and its flash rust level (none, light, heavy) is known. Six conditions appear 8 times each: even light, harsh light with a glare spot, low light, wet surface, light flash rust and heavy flash rust, across four substrates and three blast profiles. Grader v1 uses fixed brightness and redness thresholds and gets 21 of 48 grades right; at a required Sa 2½ it would let 4 below-spec surfaces be coated. Grader v2 divides out the lighting first and gets 31 of 48, but its 2 below-spec passes are both under glare, and if you raise the required grade to Sa 3 it passes 5, all Sa 2½ surfaces whose last specks its smoothing erased. Switch the required grade, look at the images each grader gets wrong, or paste your own grades as JSON.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px;gap:10px"><div class="tabs" id="pnv-tabs"></div><div class="row small" style="gap:10px"><label class="small">Required grade <select id="pnv-req" style="width:auto"></select></label><button class="btn small ghost" id="pnv-dl">Download labels (JSON)</button></div></div><details style="margin-bottom:12px"><summary>Look at all 48 images and their true grades</summary><div id="pnv-set" style="margin-top:10px"></div></details><div class="label">Grades being scored (edit them, or paste your own keyed by image id; grade is Sa 1, Sa 2, Sa 2½ or Sa 3, rust is none, light or heavy)</div><textarea id="pnv-ta" spellcheck="false" style="width:100%;min-height:120px" class="mono small"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="pnv-go">Score these grades</button><span class="note" id="pnv-msg"></span></div><div id="pnv-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The images are drawn by a script, not photographed, and the grade cut-offs are residue shares chosen for this demo; the real standard is a visual comparison with reference photographs, so a real set needs job photos labelled by qualified inspectors. The ready-to-coat call here only looks at cleanliness and flash rust, and leaves out dryness, dust, soluble salts and profile measurement. A paid-trial version would use real images split by camera, steel and site, report confidence per grade, and track which conditions each new model version fixes or breaks.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Pinovo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pinovo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Pinovo. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Pinovo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
