@@ -3122,5 +3122,13 @@
    "M776"
   ],
   "checked": "19 Dec 2026"
+ },
+ "accountflow": {
+  "company": "Accountflow",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and as CFO I run finance and business planning at Soul Yatri.",
+  "entries": [
+   "M777"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

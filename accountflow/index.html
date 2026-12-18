@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accountflow&#x27;s footer “Hjelpesenter” link opens an empty Intercom 404 page · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Accountflow: synthetic bank lines and ledger entries for three client companies, matched by hand, and a scorer that counts correct matches, wrong matches that still balance and items that should stay open.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#afl-bars .afl-stack{display:flex}#afl-bars .afl-stack>span{display:block;height:100%}.afl-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){.afl-stats{grid-template-columns:1fr 1fr}}#afl-bank table,#afl-gl table{font-size:13.5px}#afl-bank td,#afl-gl td{padding:6px 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Accountflow</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Accountflow</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bank reconciliation matching test set · sample for Accountflow</div>
+  <h1>Your footer's <em>Hjelpesenter</em> link opens a page that just says “Not found”.</h1>
+  <p class="lede">Every page on accountflow.no, in Norwegian and English, has a footer link “Hjelpesenter” to <code>intercom.help/accountflow/nb</code>. That help centre returns 404 at every address I tried, so a customer looking for help during month-end gets a blank “Not found” page. Below it is the bank reconciliation matching test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the matchers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>The only help link on the site leads nowhere.</h2>
+  <div><p>On 19 Dec 2026 I checked the footer on the home page, /en, /om-oss and /en/about-us. All four link “Hjelpesenter” to <code>https://intercom.help/accountflow/nb</code>. In a browser it shows a blank page reading “Not found”, served with status 404. The help centre root and the /en version return 404 too, and none of help., hjelp., support. or docs.accountflow.no exist, so it doesn't look like the help centre moved to another address.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL</th><th>Where</th><th>Status</th></tr><tr><td>intercom.help/accountflow/nb</td><td>Footer “Hjelpesenter”, every page</td><td><span class="pill bad">404</span></td></tr><tr><td>intercom.help/accountflow</td><td></td><td><span class="pill bad">404</span></td></tr><tr><td>intercom.help/accountflow/en</td><td></td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://intercom.help/accountflow/nb | head -1</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Republish the help centre, or point the link somewhere that answers.</h2>
+  <div><p>If the Intercom Articles help centre was switched off or unpublished, turning it back on fixes every page at once. Otherwise point “Hjelpesenter” at a contact or support page until there is a new help centre.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which matcher would you trust at month-end?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Automation reduces errors and improves data quality.” This test set checks that on a matcher before it ships. It holds three invented client companies (a wholesaler, a café and a builder) with 41 bank statement lines and 45 ledger entries on account 1920, matched by hand into 37 groups, plus 5 items that should stay open. The planted cases: one payment for three invoices, three instalments booked as one entry, card settlements net of fees, rent booked on Saturday 31 Oct that clears on Monday 2 Nov, equal amounts on the same day, EUR payments with a rate difference, a double booking and its reversal, and a payment the bank sent back. The simplest version makes 5 wrong matches, every one of them balancing to the øre, and all three versions tie out to 0.00. Pick a version to see its score, each hard case and the tie-out per company, open the statements to see every match, or paste your own matches as JSON.</p></div>
+  <div class="tool"><div class="label">Three matching versions, one hand-matched test set</div><div id="afl-bars"></div><div class="tabs" id="afl-tabs" style="margin-top:18px"></div><p class="note" id="afl-rules" style="margin-top:0"></p><div id="afl-own" style="display:none"><textarea id="afl-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0"><button class="btn small" id="afl-go">Score my matches</button><button class="btn small ghost" id="afl-load">Load the last version&#39;s matches</button><span class="note" id="afl-msg"></span></div></div><div id="afl-out"></div><details style="margin-top:18px"><summary>See the bank statement and ledger account 1920 for each client company</summary><div class="tabs" id="afl-cl" style="margin-top:10px"></div><p class="note small">Labels show the selected version&#39;s matches: green M = as matched by hand, red M = wrong, grey = left open.</p><div class="label">Bank statement</div><div class="tablewrap" id="afl-bank"></div><div class="label" style="margin-top:14px">Ledger (hovedbok), account 1920</div><div class="tablewrap" id="afl-gl"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All firms, KIDs, invoice numbers, amounts, the 1.75 % card fee and the EUR rates are invented, there are 41 bank lines instead of thousands, and the three matchers are deliberately simple rule sets written for this page. A paid trial would build the set from anonymised real statement and ledger exports with an accountant signing off every hard case, cover partial payments, VAT and the other reconciliation types, and run it on every matcher build. The Norwegian terms used (hovedbok, KID, AS) are not native-checked.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Accountflow%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/accountflow">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Accountflow. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Accountflow.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
