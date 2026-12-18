@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Field operation detection test set for dated, field-level records · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for eAgronom: one synthetic season of 62 known field operations on 12 fields, two detector versions run on simulated machine and satellite evidence, and a blind scorer by crop and region.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ea-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px}.ea-stats .stat{font-size:28px}.ea-stats .label{text-transform:none;letter-spacing:0;font-size:13px}@media (max-width:760px){.ea-stats{grid-template-columns:1fr 1fr}}#ea-conf th,#ea-conf td{text-align:center;padding:6px}#ea-conf th:first-child{text-align:left}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for eAgronom</b> · by Kanishk Thakar</span><span>Not made by or affiliated with eAgronom</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Field operation detection test set · sample for eAgronom</div>
+  <h1>A record that holds up needs <em>the right operation, field and date</em>.</h1>
+  <p class="lede">One synthetic season on 12 fields with 62 known operations and the machine and satellite evidence a detector would see. Two detector versions turn it into records, and a blind scorer reports missed operations, wrong type, date error and wrong field by crop and region.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the detectors</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on eagronom.com.</h2>
+  <p>Before building the tool, I looked at eagronom.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.eagronom.com/, title “eAgronom”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>120 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which records would fail verification?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “It detects field operations and turns them into dated, field-level records, so farmers spend less time recording what they've already done.” This miniature scores that detection. It holds one synthetic season on 12 fields in three invented regions (four crops, ploughed or reduced-tillage fields, some with cover crops) with 62 known operations, the evidence a detector would see (machine sessions with GPS points, working depth, speed and flow signals, plus satellite passes for work done by machines that do not log), and two detector versions that turn that evidence into records. A blind scorer matches records to the true operations by field, type and date, and reports each operation as right, missed, wrong type, date error or wrong field, by crop and region. Detector v1 records 35 of 62 right: it logs reduced tillage shallower than 12 cm as harrowing, dates sowings seen from satellite 12 to 13 days late, and assigns machine work on the three fields without road access to the neighbouring field it entered through, which puts 12 operations on the wrong field. Detector v2 records 57 right, but its new 10-minute session filter drops both sprays on a 2.3 ha field, and its midpoint dating puts two satellite-only operations further off than v1 did. Click a field on the map to see its season, or change the date tolerance.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;align-items:flex-end"><div class="tabs" id="ea-tabs" style="margin:0"></div><label class="small" style="min-width:230px">Date tolerance ±<b id="ea-tol-v"></b> days<input id="ea-tol" type="range" min="0" max="10" step="1" value="3" style="width:100%"></label></div><div class="ea-stats" id="ea-stats"></div><div class="grid2" style="margin-top:16px"><div><div class="label">Field map (click a field)</div><div class="card" id="ea-map" style="padding:10px"></div></div><div><div class="label">By crop</div><div id="ea-crop"></div><div class="label" style="margin-top:12px">By region</div><div id="ea-region"></div></div></div><div class="label" style="margin-top:18px">Season of <span id="ea-tl-h"></span></div><div class="card" id="ea-tl" style="padding:8px"></div><p class="note small">Circles are true operations, coloured by result: green right, grey missed, amber wrong type, blue date error, red wrong field. Squares are the records this version put on this field.</p><div class="tablewrap" id="ea-ops"></div><div class="label" style="margin-top:18px">Operation type, true (rows) vs recorded (columns), operations recorded on the right field</div><div class="tablewrap" id="ea-conf"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Fields, regions, crop calendars, machine signals, satellite passes and both detectors are synthetic and simplified (one season, rectangular fields, a 5-day revisit with random cloud), and the depth and speed ranges are this sample's assumptions, not agronomic guidance. Matching uses fixed windows (same field and type within 21 days, wrong type within 10 days, wrong field within 3 days), which a real protocol would set from the verification requirements. A paid-trial version would build the truth set from farmer-confirmed records and machine logs over several seasons and countries, run every detector release on it, and report the errors that matter most for a carbon project, such as tillage type and cover crop termination dates.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=eAgronom%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eagronom">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for eAgronom. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with eAgronom.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
