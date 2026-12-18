@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About one in six StockStory stock pages linked from articles returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for StockStory: generated earnings stories checked number by number against a fact sheet, with wrong periods, wrong direction words, GAAP versus adjusted mix-ups and unsourced numbers flagged.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ss-ok{background:var(--good-soft);border-radius:4px;padding:0 2px;cursor:help}.ss-bad{background:var(--bad-soft);color:var(--bad);font-weight:650;border-radius:4px;padding:0 2px;cursor:help}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for StockStory</b> · by Kanishk Thakar</span><span>Not made by or affiliated with StockStory</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Earnings story fact check · sample for StockStory</div>
+  <h1>Your articles link to stock pages that <em>don't exist</em>, including today's.</h1>
+  <p class="lede">On each StockStory article, the company name above the headline links to that stock's page. In a random sample of articles from your sitemap, 13 of the 75 stock pages that answered returned 404, among them Freeport-McMoRan, Ciena and CoreWeave, and today's “Why Bullish stock is up today” has the same problem. Below it is the earnings story fact check my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a story</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>The article exists; the stock page it points to doesn't.</h2>
+  <div><p>On 18 Dec 2026 I took a random sample of 80 news articles from stockstory.org's sitemap and requested the stock page each one sits under (<code>/us/stocks/&lt;exchange&gt;/&lt;ticker&gt;</code>). Of the 76 distinct stock pages, 62 returned 200, 13 returned 404 and one reset the connection. Separately, in a browser, today's article “Why Bullish stock is up today” shows the breadcrumb “Bullish”, linking to <code>/us/stocks/nyse/blsh</code>, which returns 404, while a covered stock such as <code>/us/stocks/nasdaq/aapl</code> loads. A reader who clicks the company name for the full picture lands on an error page.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Stock page (linked from its articles)</th><th>Result</th></tr><tr><td>/us/stocks/nyse/blsh (Bullish, today's article)</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nyse/fcx</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nyse/cien</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nasdaq/crwv</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nyse/joby</td><td><span class="pill bad">404</span></td></tr><tr><td>9 more from the sample: acls, ant, asst, bull, mdgl, ntsk, skhy, dpc, gfi</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nasdaq/aapl</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://stockstory.org/us/stocks/nyse/blsh   <span class="c"># 404</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://stockstory.org/us/stocks/nyse/blsh/news/why-up-down/why-bullish-stock-is-up-today   <span class="c"># 200</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Publish a stock page whenever an article is published, or don't link it.</h2>
+  <div><p>Either generate at least a basic stock page for every ticker an article covers, or render the breadcrumb as plain text when the page doesn't exist. A nightly check that requests every stock page referenced from the news sitemap would catch new gaps.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would this story survive a reader with the filing open?</h2>
+  <div style="margin-bottom:16px"><p>Your site says StockStory is on “a mission to make profitable stock investing easier for individual investors”. For those readers a story is only useful if its numbers are right, so this miniature checks them. Each of the six releases has a hand-built fact sheet: revenue for this quarter, the previous quarter and a year earlier, consensus, adjusted and GAAP EPS, two segments, next-quarter and full-year guidance (new and previous), and the share move, each with a source line. Story writer v1 and v2 produced one story per release with errors planted on purpose: a prior-quarter revenue figure, a sequential growth rate called year on year, a ‘beat’ that was a miss, a guidance cut written up as a raise, GAAP EPS labelled adjusted or set against an adjusted consensus, and numbers with no source. Pick a release, hover over a highlighted number to see its source or the reason it was flagged, and edit the text to see the check update. The checker catches all 10 planted errors in v1 and 8 of 9 in v2 with no false flags; the one it misses is ‘slipped’, a direction word outside its vocabulary.</p></div>
+  <div class="tool"><div class="tabs" id="ss-tabs"></div><div class="row" style="margin-bottom:12px"><label class="small" style="flex:1;min-width:260px">Earnings release <select id="ss-pick"></select></label></div><div class="grid2"><div><div class="card" id="ss-story"></div><div class="card" id="ss-flags" style="margin-top:12px"></div><div class="label" style="margin-top:14px">Edit the story; it is re-checked as you type</div><textarea id="ss-text"></textarea><button class="btn ghost small" id="ss-reset" style="margin-top:8px">Restore the generated story</button></div><div><div class="label">Fact sheet for this release (synthetic)</div><div class="tablewrap" id="ss-sheet"></div></div></div><div class="label" style="margin-top:18px">Checker against the hand labels, both writer versions</div><div class="tablewrap" id="ss-sum"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Companies, tickers (on a made-up SYN exchange), figures, consensus numbers and stories are all synthetic; nothing here is StockStory content or real market data. The checker is rule-based: it knows a fixed list of metric, period and direction words and expects one metric per sentence, so unusual phrasing can slip past it, as the v2 miss shows. A paid-trial version would build the fact sheets from real releases and filings checked by hand, cover more metrics (margins, bookings, free cash flow), handle fiscal calendars, and run over a sample of published stories to measure how often each error type occurs.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=StockStory%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/stockstory">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for StockStory. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with StockStory.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

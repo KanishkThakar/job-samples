@@ -1,0 +1,48 @@
+{
+ "title": "About one in six StockStory stock pages linked from articles returns 404",
+ "h1": "Your articles link to stock pages that <em>don't exist</em>, including today's.",
+ "lede": "On each StockStory article, the company name above the headline links to that stock's page. In a random sample of articles from your sitemap, 13 of the 75 stock pages that answered returned 404, among them Freeport-McMoRan, Ciena and CoreWeave, and today's “Why Bullish stock is up today” has the same problem. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The article exists; the stock page it points to doesn't.",
+  "body": "<p>On 18 Dec 2026 I took a random sample of 80 news articles from stockstory.org's sitemap and requested the stock page each one sits under (<code>/us/stocks/&lt;exchange&gt;/&lt;ticker&gt;</code>). Of the 76 distinct stock pages, 62 returned 200, 13 returned 404 and one reset the connection. Separately, in a browser, today's article “Why Bullish stock is up today” shows the breadcrumb “Bullish”, linking to <code>/us/stocks/nyse/blsh</code>, which returns 404, while a covered stock such as <code>/us/stocks/nasdaq/aapl</code> loads. A reader who clicks the company name for the full picture lands on an error page.</p>",
+  "heads": [
+   "Stock page (linked from its articles)",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/us/stocks/nyse/blsh (Bullish, today's article)",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/us/stocks/nyse/fcx",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/us/stocks/nyse/cien",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/us/stocks/nasdaq/crwv",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/us/stocks/nyse/joby",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "9 more from the sample: acls, ant, asst, bull, mdgl, ntsk, skhy, dpc, gfi",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/us/stocks/nasdaq/aapl",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://stockstory.org/us/stocks/nyse/blsh   <span class=\"c\"># 404</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://stockstory.org/us/stocks/nyse/blsh/news/why-up-down/why-bullish-stock-is-up-today   <span class=\"c\"># 200</span></pre>"
+ },
+ "fix": {
+  "h2": "Publish a stock page whenever an article is published, or don't link it.",
+  "body": "<p>Either generate at least a basic stock page for every ticker an article covers, or render the breadcrumb as plain text when the page doesn't exist. A nightly check that requests every stock page referenced from the news sitemap would catch new gaps.</p>"
+ }
+}

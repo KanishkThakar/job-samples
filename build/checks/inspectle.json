@@ -1,0 +1,21 @@
+{
+ "domain": "inspectle.online",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.inspectle.com/, title “Food Safety Inspection Software | Inspectle Food”"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "103 URLs listed; the 15 I requested all answered 200"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.inspectle.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.",
+  "the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that."
+ ]
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inspection record checks: find the gaps before the auditor does · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Inspectle: a synthetic bakery&#x27;s hygiene rounds and non-conformity register with gaps planted on purpose, and a rule-based check that flags each gap and recomputes the on-time closure rate.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Inspectle</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Inspectle</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Inspection record checks · sample for Inspectle</div>
+  <h1>A closed non-conformity should <em>still be closed</em> when the auditor reads it.</h1>
+  <p class="lede">Forty non-conformities from thirteen weekly hygiene rounds at an invented bakery, each with its evidence photos, corrective action, owner, due date and requirement. Seventeen gaps are planted in the records, and a check reads the register the way an auditor would and flags them.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the register</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on inspectle.online.</h2>
+  <p>Before building the tool, I looked at inspectle.online the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.inspectle.com/, title “Food Safety Inspection Software | Inspectle Food”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>103 URLs listed; the 15 I requested all answered 200</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.inspectle.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which records would not survive the audit?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Inspectle Food enables “quick and effective resolution of non-conformities in food production and simplifies the process of conducting quality and safety inspections”. Quick resolution only counts at audit time if the records show it, so this miniature checks the records. The register belongs to an invented bakery: findings such as flour moth larvae in a torn bag, a cracked light cover above a cooling rack or sesame rolls next to plain rolls, each from a hygiene walk, glass and plastic inspection, cleaning and equipment check or 5S and GMP audit. The planted gaps are findings with no evidence photo, items closed with no photo of the fix, corrective actions with no owner or due date, items marked closed after the due date with no extension, and findings mapped to the wrong requirement or to a requirement from another scheme. Pick the scheme the plant is certified to, filter by area, and read why each record was flagged. The check catches 16 of the 17 gaps with no false flags; the one it misses is a door propped open, mapped to waste management, because no keyword rule recognises that text. It also shows the on-time closure rate falling from 94% by status field to 76% once late, unevidenced or unowned closures stop counting.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Plant certified to <select id="in-scheme"></select></label><label class="small" style="flex:1;min-width:200px">Area <select id="in-area"></select></label><label class="small" style="flex:1;min-width:200px;display:flex;gap:8px;align-items:center;margin-top:18px"><input type="checkbox" id="in-only"> Show only records with a flag or a missed gap</label></div><div class="grid3" id="in-stats"></div><div class="label" style="margin-top:18px">The check against the planted gaps</div><div class="tablewrap" id="in-score"></div><div class="label" style="margin-top:18px">Non-conformity register, as an auditor would read it</div><div class="tablewrap" id="in-reg"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The plant, findings, roles, dates and gaps are synthetic, and the requirement codes (such as IFS-PC) are placeholders invented for this demo, not clause numbers from SQF, IFS or FSSC 22000. The check reads finding text with English keyword rules, so it cannot judge findings it has no rule for and would need other languages added. A paid-trial version would run on an anonymised export of real rounds and non-conformities, use the real clause map for each scheme agreed with a QA lead, and report gaps per area and inspector before each audit.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Inspectle%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/inspectle">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Inspectle. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Inspectle.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

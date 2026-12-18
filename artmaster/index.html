@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Piano feedback test set: missed mistakes and false alarms per setup · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ArtMaster: simulated piano takes with mistakes placed on purpose, played on different pianos and heard through different microphones, with two feedback engine versions scored on missed mistakes and false alarms per condition.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ArtMaster</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ArtMaster</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Piano feedback test set · sample for ArtMaster</div>
+  <h1>An AI teacher earns trust by <em>marking what a teacher would mark</em>.</h1>
+  <p class="lede">Four short course-style exercises, played as 36 simulated takes on three pianos and through three microphones, half of them clean and half with mistakes placed on purpose. Two versions of a feedback engine mark each take, and the scorer counts the mistakes they miss and the marks they invent, for each piano and microphone.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the test set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on artmaster.com.</h2>
+  <p>Before building the tool, I looked at artmaster.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.artmaster.com/, title “Music lessons online - courses by the best teachers - ArtMaster”</td></tr><tr><td>Sitemap</td><td>117 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>27 of 27 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>13 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.artmaster.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which setups make the feedback engine wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “our Ai piano teacher Artie”. Feedback like that only helps if it holds up on the student's own piano and microphone, and this miniature is a small test set for exactly that. Each take is a list of notes as the student played them: clean, or with two planted mistakes (a wrong note, a missed chord tone, an early or late entry, a rushed or dragged bar). A simulated front-end then hears it through one of nine setups: a grand in tune, a bright upright that adds octave overtones, or an upright 45 cents flat, recorded on a USB mic, a laptop mic that drops quiet chord tones, or a phone mic with 140 ms of input delay that loses low notes. Engine v1 assumes 60 ms of delay and an in-tune piano and times entries against the metronome; v2 estimates delay and tuning from the take, ignores octave overtones, times entries against the student's own pulse, and forgives a missing bass note below C3 because phones lose them. Switch versions to see the grid change: v2 cuts false alarms from 291 to 20 and catches 32 of 36 mistakes, but the bass rule hides 4 real missed chord tones, and most of its remaining false alarms come from the laptop mic. Pick a take to see the piano roll, the teacher's marks and the engine's marks side by side.</p></div>
+  <div class="tool"><div class="tabs" id="am-tabs"></div><div class="label">Mistakes caught and false alarms, by piano and microphone (4 takes per cell)</div><div class="tablewrap" id="am-grid"></div><div class="row" style="margin:16px 0 10px;gap:10px"><label class="small" style="flex:1;min-width:280px">Take <select id="am-pick"></select></label><button class="btn ghost small" id="am-play" style="align-self:flex-end">Hear the take (simple synth)</button></div><div class="card" id="am-take"></div><div class="label" style="margin-top:18px">Both versions over all 36 takes</div><div class="tablewrap" id="am-sum"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> There is no audio or real model here: the takes, the pianos, the microphones and the transcription front-end are simple simulations from fixed seeds, the exercises were written for this demo, and the two engines are invented stand-ins, not Artie. A paid-trial version would record real takes of course pieces on real pianos and devices, have a teacher label each mistake, and run every Artie release over the set to report missed mistakes and false alarms per piano, device and piece.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ArtMaster%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/artmaster">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ArtMaster. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ArtMaster.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
