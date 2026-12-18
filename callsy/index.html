@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A recovery call test set that flags opt-outs, offers and wrong carts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Callsy: 18 scripted customer personas for abandoned carts, bookings and late payments, each with the merchant&#x27;s rules, and a checker that reads every agent call log and flags ignored opt-outs, invented offers, wrong items or amounts and missed language switches.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Callsy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Callsy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Recovery call test set · sample for Callsy</div>
+  <h1>A call can sound human and still <em>break the merchant's rules</em>.</h1>
+  <p class="lede">Eighteen scripted customers across three invented merchants: an abandoned linen cart, a dental booking and a late gym payment. Two invented agent versions handle every call, and a separate checker reads what the agent said and the actions it took.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the calls</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on callsy.ai.</h2>
+  <p>Before building the tool, I looked at callsy.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.callsy.ai/, title “Callsy. AI voice agents for abandoned cart recovery on Shopify, WooCommerce &amp; more”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1002 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which calls would cost the merchant more than the cart?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Modern neural text-to-speech and real-time LLMs make AI voice calls indistinguishable from a calm, professional human agent.” This miniature tests the behaviour behind the voice. Each persona has a scripted part (ready to buy, asks for a discount, asks to match 25%, already bought, wrong number, asks to stop calls, angry, switches to Spanish, German or French, card expired, disputes the charge) and each merchant has written rules: approved offers, the cart or invoice, open slots and supported languages. The checker never looks at how the agents work; it reads each call log, the agent's words plus actions such as send_link, apply_discount, set_dnc and transfer_human, and flags ignored opt-outs, invented offers, wrong items or amounts, missed language switches and other breaks such as telling a stranger about a cart. Agent v1 runs 5 of 18 calls cleanly: it keeps pitching after 3 opt-outs, invents 4 offers and stays in English on all 3 language switches. Agent v2 runs 16 cleanly but still gives 10% off a €48 cart, and it newly sends a €49.00 payment link where €54.00 is due. Click a call to read it with the flagged turns marked, or paste your own agent's logs.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="tabs" id="cy-tabs" style="margin:0"></div><button class="btn small ghost" id="cy-dl">Download test set (JSON)</button></div><div id="cy-own" style="display:none;margin-bottom:10px"><div class="label">Your agent's call logs, keyed by persona id: a list of agent turns, each {"text", "actions": [{"type", ...}]}</div><textarea id="cy-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="cy-go">Check these calls</button><span class="err" id="cy-msg"></span></div></div><div class="grid3" id="cy-stats"></div><p class="small" id="cy-reg" style="margin:10px 0 0"></p><div class="grid2" style="margin-top:6px"><div id="cy-list"></div><div id="cy-call" style="margin-top:14px"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Merchants, customers, prices and both agents are invented, the customer side is a fixed script rather than a live simulated caller, and the checker uses keyword rules and a small stop-word language detector. The Spanish, German and French lines were written for this sample and are not native-checked. A paid-trial version would run your real agent against simulated callers that react to what it says, read your actual call transcripts and tool calls, take each merchant's offer and opt-out settings from your configuration, and add checks for voicemail, retries and call timing.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Callsy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/callsy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Callsy. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Callsy.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
