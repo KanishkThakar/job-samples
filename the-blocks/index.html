@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A satellite takeoff test set scored by condition and bid impact · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for The Blocks: 22 synthetic roofs, parking lots and driveways with reference outlines, tagged by tree cover, shadow, roof pitch, image age and curved edges, and a scorer that checks each takeoff version on area and perimeter error and prices the misses.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.tb-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){.tb-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for The Blocks</b> · by Kanishk Thakar</span><span>Not made by or affiliated with The Blocks</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Satellite takeoff test set · sample for The Blocks</div>
+  <h1>Find the takeoffs that would <em>sink a bid</em> before they reach the estimate.</h1>
+  <p class="lede">Twenty-two synthetic sites, each with a reference outline standing in for a survey drawing or careful manual trace. Two invented takeoff versions measure what the image shows, and every area and perimeter error is grouped by condition and priced with a small invented cost catalog.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the takeoffs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on theblocks.app.</h2>
+  <p>Before building the tool, I looked at theblocks.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.theblocks.app/, title “AI-Powered Construction Business Software | The Blocks”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>60 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>27 of 27 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>34 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which conditions break the takeoff?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Accurate quantities flow straight into your estimates and budgets.” This miniature checks the quantities before they flow. It holds 10 roofs, 6 parking lots and 6 driveways, all invented, each tagged with the conditions that cause misreads: tree cover over an edge, a cast shadow beside the surface, roof pitch (roof surface area is plan area times the slope factor for its rise per 12), an image older than an addition, and curved edges. Takeoff v1 follows the canopy edge, counts the dark shadow strip as pavement and reports plan area for pitched roofs: 6 of 22 sites land within ±3% on both area and perimeter, and the errors move the priced line items by $18,900 in total. Takeoff v2 fixes those three and gets 15 of 22, but it simplifies outlines before export, which pushes D6, a wide driveway with a tight bend, out of tolerance where v1 had it right. Neither version can see the additions and new paving on the 4 sites that changed after the image was taken. Move the tolerances, click a worst case to see its outline on the map, or paste your own takeoff numbers to score them the same way.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="tabs" id="tb-tabs" style="margin:0"></div><button class="btn small ghost" id="tb-dl">Download test set (JSON)</button></div><div id="tb-own" style="display:none;margin-bottom:10px"><div class="label">Your takeoff numbers, keyed by case id (area_sqft is roof surface area for roofs)</div><textarea id="tb-ta-own" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="tb-go">Score these numbers</button><span class="err" id="tb-msg"></span></div></div><div class="row" style="gap:14px;margin:6px 0 12px"><label class="small" style="flex:1;min-width:220px">Area tolerance ±<b id="tb-tav"></b>%<input id="tb-ta" type="range" min="1" max="10" step="0.5" value="3" style="width:100%"></label><label class="small" style="flex:1;min-width:220px">Perimeter tolerance ±<b id="tb-tpv"></b>%<input id="tb-tp" type="range" min="1" max="10" step="0.5" value="3" style="width:100%"></label></div><div class="grid3 tb-stats" id="tb-stats"></div><div class="label" style="margin-top:18px">Error by condition</div><div class="tablewrap" id="tb-cond"></div><div class="grid2" style="margin-top:18px"><div id="tb-worst"></div><div><div class="label">Case on the map</div><select id="tb-pick" style="margin-bottom:8px"></select><div id="tb-view"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The outlines, conditions, image dates and prices are all synthetic, and the two takeoff versions are small rule-based stand-ins that edit the reference outline rather than reading real pixels. Pitch is one uniform rise per roof, perimeter is the plan outline, and hips, valleys, waste factors and parking islands are left out. A paid-trial version would use real sites with survey or carefully traced references, run your actual takeoff outputs through the same scorer on every release, and add tags such as roof complexity, image resolution and season.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=The Blocks%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/the-blocks">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for The Blocks. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with The Blocks.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

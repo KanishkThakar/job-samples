@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FuelFWD&#x27;s EU funding notice links to a host that doesn&#x27;t exist · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for FuelFWD: a synthetic two-quarter mass balance across three tanks with 13 planted errors and clean near-misses, and a script that scores each validation release on what it caught, missed and falsely flagged.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for FuelFWD</b> · by Kanishk Thakar</span><span>Not made by or affiliated with FuelFWD</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Mass balance test set · sample for FuelFWD</div>
+  <h1>The <em>Just Transition Fund</em> link in your EU funding notice goes nowhere.</h1>
+  <p class="lede">On fuelfwd.io/en/about, the funding notice “FuelFWD is partially financed by the European Union through the Just Transition Fund (JTF)” links “Just Transition Fund” to <code>just-transition.ec.europa.eu</code>, a name with no DNS record. The German and French pages have the same link. Below it is the mass balance test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a validation release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>The link uses an EU hostname that was never set up.</h2>
+  <div><p>On 18 Dec 2026 I clicked “Just Transition Fund” in the funding notice on the English About page; it opens <code>https://just-transition.ec.europa.eu</code> in a new tab, and three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answer NXDOMAIN for that name. The same link is on <code>/de/about</code> and <code>/fr/about</code>. The Commission's page for the fund is at <code>commission.europa.eu/…/just-transition-fund_en</code>, which loads. For a notice that tells readers where the money comes from, a dead link is the one thing a reviewer will click.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Target</th><th>Result</th></tr><tr><td>“Just Transition Fund” (/en, /de, /fr about)</td><td>just-transition.ec.europa.eu</td><td><span class="pill bad">no DNS</span></td></tr><tr><td>the fund's Commission page</td><td>commission.europa.eu/funding-and-tenders/…/just-transition-fund_en</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig just-transition.ec.europa.eu @1.1.1.1 | grep status   <span class="c"># NXDOMAIN</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point it at the Commission's fund page.</h2>
+  <div><p>Change the link on all three language versions to <code>https://commission.europa.eu/funding-and-tenders/find-funding/eu-funding-programmes/just-transition-fund_en</code>, or to the programme page of the managing authority that awarded JTF-00003.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which planted errors does this release miss?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the platform "continuously validates data, automates mass balancing" and "creates audit-ready reporting in real time". This miniature is a test set for that validation. The book holds 26 incoming PoS with bills of lading, supplier certificates, feedstock and GHG values, 19 outgoing PoS each linked to an incoming lot, and the Q1 to Q2 carry-over for each tank. Thirteen errors are planted: two over-allocations (one on a single lot while the tank still has room), two PoS numbers booked twice, two PoS quantities that do not match the bill of lading, two GHG values taken from the wrong batch, two broken chain-of-custody links, two expired certificates and one inflated carry-over. Three clean records sit right on the edge of a rule so that loose checks raise false alarms. Switch between the two synthetic releases, or build your own from the check settings, and paste any release's findings as JSON to score them.</p></div>
+  <div class="tool"><div class="tabs" id="ff-tabs"></div><div class="grid2" style="margin-bottom:12px"><div class="card"><div class="label">Checks in this release</div><div id="ff-cfg"></div></div><div class="card"><div class="label">Mass balance as booked</div><div id="ff-balance"></div><button class="btn small ghost" id="ff-dl" style="margin-top:8px">Download test set (JSON)</button></div></div><details style="margin-bottom:12px"><summary>Look at the book (receipts, sales, carry-over)</summary><div id="ff-ledger" style="margin-top:10px"></div></details><details style="margin-bottom:12px"><summary>This release's findings (edit them or paste your own as [{"id", "type"}])</summary><textarea id="ff-ta" spellcheck="false" style="margin-top:10px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ff-score">Score these findings</button><span class="note" id="ff-msg"></span></div></details><div id="ff-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every supplier, buyer, certificate, quantity and GHG value is invented, the 0.5% volume tolerance is a chosen setting rather than a scheme rule, and each outgoing PoS links one incoming lot, so splits across several lots, unit conversions and scheme-specific rules under ISCC, REDcert and 2BSvs are left out. A paid trial would build the planted errors from anonymised real books and the rules you already configure, add multi-lot allocation and GHG give-away checks, and run the set against each release in CI.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=FuelFWD%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fuelfwd">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for FuelFWD. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with FuelFWD.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

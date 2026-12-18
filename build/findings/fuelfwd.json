@@ -1,0 +1,31 @@
+{
+ "title": "FuelFWD's EU funding notice links to a host that doesn't exist",
+ "h1": "The <em>Just Transition Fund</em> link in your EU funding notice goes nowhere.",
+ "lede": "On fuelfwd.io/en/about, the funding notice “FuelFWD is partially financed by the European Union through the Just Transition Fund (JTF)” links “Just Transition Fund” to <code>just-transition.ec.europa.eu</code>, a name with no DNS record. The German and French pages have the same link. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The link uses an EU hostname that was never set up.",
+  "body": "<p>On 18 Dec 2026 I clicked “Just Transition Fund” in the funding notice on the English About page; it opens <code>https://just-transition.ec.europa.eu</code> in a new tab, and three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answer NXDOMAIN for that name. The same link is on <code>/de/about</code> and <code>/fr/about</code>. The Commission's page for the fund is at <code>commission.europa.eu/…/just-transition-fund_en</code>, which loads. For a notice that tells readers where the money comes from, a dead link is the one thing a reviewer will click.</p>",
+  "heads": [
+   "Link",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“Just Transition Fund” (/en, /de, /fr about)",
+    "just-transition.ec.europa.eu",
+    "<span class=\"pill bad\">no DNS</span>"
+   ],
+   [
+    "the fund's Commission page",
+    "commission.europa.eu/funding-and-tenders/…/just-transition-fund_en",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig just-transition.ec.europa.eu @1.1.1.1 | grep status   <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Point it at the Commission's fund page.",
+  "body": "<p>Change the link on all three language versions to <code>https://commission.europa.eu/funding-and-tenders/find-funding/eu-funding-programmes/just-transition-fund_en</code>, or to the programme page of the managing authority that awarded JTF-00003.</p>"
+ }
+}

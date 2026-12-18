@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A missing space turned “Policy.You” into a dead link in Narfin&#x27;s privacy policy · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Narfin: synthetic pawn loan, lease and supply chain finance configurations, an independent reference model, and a regression check of two simulated API releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.nf-row{cursor:pointer}.nf-row:hover td,.nf-row.on td{background:var(--accent-soft)}#nf-detail td{white-space:nowrap}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Narfin</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Narfin</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Product configuration regression tests · sample for Narfin</div>
+  <h1>Your privacy policy links to a website called <em>Policy.You</em>.</h1>
+  <p class="lede">In the changes section of narfin.co/privacy-policy, “…at the top of this Privacy Policy.You are advised…” has no space after the full stop, so the page renders “Policy.You” as a link to <code>http://policy.you/</code>, a name that does not exist. Below it is the product configuration regression tests my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the regression</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>Two sentences ran together and became a link.</h2>
+  <div><p>On 18 Dec 2026 I read narfin.co/privacy-policy in a browser. In the paragraph that starts “We may update our Privacy and Cookies Policy from time to time”, the text “Privacy Policy.You are advised to review our policies periodically” is missing the space after the full stop. The page turns “Policy.You” into a clickable link to <code>http://policy.you/</code>. Three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answer NXDOMAIN for <code>policy.you</code>, so anyone who clicks gets “site can't be reached”. The same paragraph has other joined sentences (“on this page.We will let you know”), which suggests the text was pasted without its line breaks.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Text on /privacy-policy</th><th>Link</th><th>Result</th></tr><tr><td>“…this Privacy Policy.You are advised…”</td><td>http://policy.you/</td><td><span class="pill bad">no DNS</span></td></tr><tr><td>“…on this page.We will let you know…”</td><td>none</td><td><span class="pill warn">missing space</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://narfin.co/privacy-policy | grep -o 'href="http://Policy.You"'
+dig policy.you @1.1.1.1 | grep status   <span class="c"># NXDOMAIN</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add the missing spaces.</h2>
+  <div><p>Put a space after the full stops in that paragraph (“Privacy Policy. You are advised”, “on this page. We will let you know”). The link disappears once the text no longer looks like a domain name.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What did the release change that nobody configured?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Using our solutions, our clients have full control over a wide range of product parameters, fees and charges, and business rules.” This miniature checks that control after each release. It holds three synthetic configurations, each split into product parameters, fees and charges, and business rules: a pawn loan (1.5% a month on ACT/365, a 70% loan-to-value cap, at least 30 interest days), an equipment lease (9% over 36 months, 10% residual, a documentation fee and a monthly service fee) and a supply chain finance programme (90% advance, 8% discount on ACT/360, 120-day maximum tenor, supplier and programme limits). Seven cases run through an independent reference model and through two simulated releases of a lending API, and every differing value is filed under interest, fees, due dates, limit checks or balances. Release 4.2 rolls 31 October plus four months to 3 March instead of 28 February, and checks the supplier limit against the start-of-day balance, so a third drawdown on the same day takes an invented supplier to 154,800 against a 150,000 limit. Release 4.3 fixes both but charges pawn interest on 30/360 (27.00 instead of 25.45 in case PW1) and charges the 150 documentation fee again when the lease service fee changes at instalment 7. Click a case to see the request, the response and each difference, or edit a configuration and re-run: switch the pawn day count to 30/360 and release 4.3 agrees with the model again.</p></div>
+  <div class="tool"><div class="tabs" id="nf-rel"></div><div class="grid3" id="nf-stats"></div><div class="label" style="margin-top:18px">Differing values by case and category (click a case)</div><div class="tablewrap" id="nf-matrix"></div><div class="grid2" style="margin-top:18px"><div><div class="label">Configuration <span id="nf-code" class="mono"></span></div><textarea id="nf-cfg" spellcheck="false" style="min-height:290px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="nf-run">Re-run with this configuration</button><button class="btn small ghost" id="nf-reset">Restore</button><span class="note" id="nf-msg"></span></div></div><div><div class="label">Request and response (simulated API, invented endpoint)</div><pre id="nf-api" style="max-height:340px;margin:0"></pre></div></div><div class="label" style="margin-top:18px" id="nf-dlabel"></div><div id="nf-detail"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The configurations, cases, suppliers, amounts and both releases are synthetic, the endpoint names are invented, and the conventions used (interest days, end-of-month roll, limits checked on advanced amounts) are this sample's assumptions, not a description of any real product. The reference model is JavaScript so it runs in the page, and the API it is compared with is simulated in the same file. A paid-trial version would write the reference model in Python, call your documented RESTful APIs in a test environment after each release, and generate cases from the configuration ranges and edge dates your clients actually use.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Narfin%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/narfin">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Narfin. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Narfin.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

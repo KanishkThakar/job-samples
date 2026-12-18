@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Conversation feedback test set for beginner English learners · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Prendi: short written and spoken learner answers with teacher-marked errors, and a scorer that checks each version of AI feedback for missed errors, false corrections and explanations a beginner cannot follow.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pd-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.pd-stats .stat{font-size:28px}@media(max-width:860px){.pd-stats{grid-template-columns:repeat(2,1fr)}}.pd-ans{font-size:17px;margin:8px 0}.pd-err{text-decoration:underline wavy var(--bad);text-decoration-thickness:1.5px;text-underline-offset:4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Prendi</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Prendi</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Conversation feedback test set · sample for Prendi</div>
+  <h1>Feedback for a beginner has to be <em>right</em> before it is long.</h1>
+  <p class="lede">Nineteen short answers to work-English lesson prompts, written and spoken, with the errors a teacher marked next to answers that are already correct. Pick a version of the AI feedback and see every real mistake it let through, every correct sentence it marked wrong and every explanation a beginner would not follow.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the feedback</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on prendi.cv.</h2>
+  <p>Before building the tool, I looked at prendi.cv the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.prendi.cv/en-US, title “Prendi - Learn the English You Need at Work”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>9 of 9 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version would you put in front of a first-week learner?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “At the end of each lesson you practise conversation and get feedback.” This miniature tests that feedback. It holds 19 invented answers to beginner work-English prompts (14 written, 5 spoken transcripts): 15 errors a teacher marked by type (verb forms, word order, false friends from Portuguese, missing articles, a missing subject) and 5 answers that are already correct. The scorer reads any feedback version as JSON and counts errors caught with a right fix, mistakes let through, false corrections, wrong fixes and explanations that use grammar terms or run past 22 words. Feedback v1 catches 11 of 15 with a right fix, lets 3 through and marks 3 of the 5 correct answers wrong, including a spoken self-repair. Feedback v2 catches 14 and is fully safe on 16 of 19 answers instead of 8, but it newly marks the polite ‘Can you help me with this report, please?’ as wrong. Open the editor to paste your own version.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="tabs" id="pd-tabs" style="margin:0"></div><button class="btn small ghost" id="pd-dl">Download test set (JSON)</button></div><details style="margin-bottom:14px"><summary>The feedback being scored (edit it, or paste your own JSON keyed by answer id)</summary><textarea id="pd-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="pd-go">Score this feedback</button><span class="note" id="pd-msg"></span></div></details><div id="pd-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The prompts, answers, teacher labels and both feedback versions are invented in the style of a beginner work-English lesson; they are not Prendi lessons or outputs, the spoken answers are typed transcripts with no audio or speech recognition, and the Portuguese words in the teacher notes are not native-checked. Matching works on the flagged words and the corrected sentence, and the explanation check is a fixed list of grammar terms plus a word limit, which is cruder than asking learners. A paid trial would use your real lesson prompts and transcripts, labels from two of your teachers with their disagreements kept, and a check of explanations against what beginners actually understood.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Prendi%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/prendi">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Prendi. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Prendi.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

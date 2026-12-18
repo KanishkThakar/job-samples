@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Translation fidelity checks for safety-relevant training modules · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Get More Brain: 60 synthetic translated training units checked against their master for numbers and units, product names, warnings, step order and changed meaning.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.gmb-q{background:var(--accent-soft);border-radius:4px;padding:0 3px;font-family:var(--mono);font-size:13px}.gmb-q.bad{background:var(--bad-soft);color:var(--bad);font-weight:650}.gmb-cell{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 8px;cursor:pointer;font:inherit;text-align:left;min-width:110px}.gmb-cell.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}tr.gmb-bad td{background:#fffafa}#gmb-mod{margin-bottom:10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Get More Brain</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Get More Brain</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Translation fidelity checks · sample for Get More Brain</div>
+  <h1>A translated module must say <em>what the master says</em> where it matters.</h1>
+  <p class="lede">Three synthetic training modules, four languages and a back-translation for every unit. Each translated unit is compared with the master, and each language gets a list of what blocks release and what a reviewer should read.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the translations</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on about.getmorebrain.com.</h2>
+  <p>Before building the tool, I looked at about.getmorebrain.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://about.getmorebrain.com/, title “Get More Brain – Transform Content, Maximize Revenue”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>92 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>24 of 24 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>27 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which languages are safe to publish?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Training material in one language quietly excludes the people who need it most.” Translation only closes that gap if the safety-relevant parts arrive intact. This miniature has three synthetic master modules (cooling cooked rice in a kitchen, diluting an invented floor disinfectant for cleaning staff, setting an invented anchor on a job site), each a warning plus four steps, translated into German, French, Italian and Spanish with a back-translation for every unit. The checks compare all 60 translated units with the master: quantities and units exactly (decimal commas and local abbreviations such as ‘Std.’ are read correctly), product names verbatim, the warning’s signal word, step order, and the back-translation for a lost or softened prohibition or a changed instruction. They find 9 issues that block release, among them 40 Nm turned into 45 Nm, 25 ml into 250 ml, 75 °C into 75 °F, ‘Never mix’ back-translated as ‘Avoid mixing’ and two cooling steps swapped, plus 2 items for a reviewer to read. Click a cell to see that module side by side, or edit a translation in the box and re-check it.</p></div>
+  <div class="tool"><div class="grid3" id="gmb-stats"></div><div class="row" style="justify-content:space-between;margin:18px 0 8px"><div class="label" style="margin:0">Issues per language and module (click a cell)</div><button class="btn small ghost" id="gmb-csv">Download report (CSV)</button></div><div class="tablewrap" id="gmb-matrix"></div><div class="label" style="margin-top:18px">Side by side</div><div class="tabs" id="gmb-lang"></div><div class="tabs" id="gmb-mod"></div><div class="tablewrap" id="gmb-units"></div><details style="margin-top:12px"><summary>Edit this translation and re-check (JSON: one [translation, back-translation] pair per unit, in delivered order)</summary><textarea id="gmb-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="gmb-go">Re-check</button><button class="btn small ghost" id="gmb-reset">Restore the sample</button><span class="note" id="gmb-msg"></span></div></details><div class="label" style="margin-top:20px">Reviewer report: <span id="gmb-rl"></span></div><div id="gmb-report"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The modules, products, translations and back-translations are synthetic; the German, French, Italian and Spanish text was written for this demo and is not native-checked, and the numbers in the modules are illustrative, not food-safety or product guidance. Meaning checks here use word overlap plus short lists of negation and hedging words on an English back-translation, and the signal-word table is the common DANGER, WARNING, CAUTION convention with this sample's own per-language equivalents. A paid-trial version would run on real modules and their translation output, back-translate with a second engine, compare meaning with multilingual sentence embeddings instead of word overlap, and keep a per-language glossary and a reviewer sign-off log.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Get More Brain%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/get-more-brain">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Get More Brain. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Get More Brain.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

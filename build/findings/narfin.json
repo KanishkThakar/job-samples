@@ -1,0 +1,31 @@
+{
+ "title": "A missing space turned “Policy.You” into a dead link in Narfin's privacy policy",
+ "h1": "Your privacy policy links to a website called <em>Policy.You</em>.",
+ "lede": "In the changes section of narfin.co/privacy-policy, “…at the top of this Privacy Policy.You are advised…” has no space after the full stop, so the page renders “Policy.You” as a link to <code>http://policy.you/</code>, a name that does not exist. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two sentences ran together and became a link.",
+  "body": "<p>On 18 Dec 2026 I read narfin.co/privacy-policy in a browser. In the paragraph that starts “We may update our Privacy and Cookies Policy from time to time”, the text “Privacy Policy.You are advised to review our policies periodically” is missing the space after the full stop. The page turns “Policy.You” into a clickable link to <code>http://policy.you/</code>. Three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answer NXDOMAIN for <code>policy.you</code>, so anyone who clicks gets “site can't be reached”. The same paragraph has other joined sentences (“on this page.We will let you know”), which suggests the text was pasted without its line breaks.</p>",
+  "heads": [
+   "Text on /privacy-policy",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“…this Privacy Policy.You are advised…”",
+    "http://policy.you/",
+    "<span class=\"pill bad\">no DNS</span>"
+   ],
+   [
+    "“…on this page.We will let you know…”",
+    "none",
+    "<span class=\"pill warn\">missing space</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://narfin.co/privacy-policy | grep -o 'href=\"http://Policy.You\"'\ndig policy.you @1.1.1.1 | grep status   <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Add the missing spaces.",
+  "body": "<p>Put a space after the full stops in that paragraph (“Privacy Policy. You are advised”, “on this page. We will let you know”). The link disappears once the text no longer looks like a domain name.</p>"
+ }
+}

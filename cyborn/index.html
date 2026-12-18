@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>One marketplace path, built end to end and gated by tests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cyborn&#x27;s Forward Deployed Engineer (Full Stack &amp; Mobile) role: list a product, buy it on a phone, see the order in the seller&#x27;s account, with four acceptance tests that decide which build ships.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.cy-stage{display:grid;grid-template-columns:250px 250px 1fr;gap:16px;align-items:start}@media(max-width:860px){.cy-stage{grid-template-columns:1fr 1fr}.cy-stage>.card{grid-column:1/-1}}@media(max-width:560px){.cy-stage{grid-template-columns:1fr}}.cy-phone{border:9px solid #17181c;border-radius:30px;min-height:420px;padding:14px 12px;background:#fff}.cy-bar{font-size:12px;font-weight:700;text-align:center;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}.cy-item{border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0}.cy-order{font-size:13px;padding:6px 0;border-bottom:1px solid var(--line)}.cy-toast{margin-top:10px;padding:8px 10px;border-radius:9px;font-size:13.5px;font-weight:650}.cy-toast.ok{background:var(--good-soft);color:var(--good)}.cy-toast.no{background:var(--warn-soft);color:var(--warn)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cyborn</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cyborn</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">End-to-end checkout slice · sample for Cyborn</div>
+  <h1>One task, working on a phone, <em>with a test that proves it</em>.</h1>
+  <p class="lede">A seller lists a product, a buyer buys it, and the order appears in the seller's account. Two phones, a server and a database run in this page, so you can cut the connection at the worst moment and watch what each build does.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the path</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cyborn.in.</h2>
+  <p>Before building the tool, I looked at cyborn.in the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://cyborn.in/, title “Cyborn | Independent software studio for AI-assisted development”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>1 of 1 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>4 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the order show up once, and only once?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We build that path end to end before filling out the rest of the product.” This is one such path, small enough to read in a sitting. Two phones share one simulated server: list the product on the seller’s phone, buy it on the buyer’s, and the seller’s orders refresh. Tick the box to lose the receipt after the server has saved, or double-tap Buy, and the message diagram shows every request, lost reply and database write. Below, four acceptance tests run every build: the first cut passes 1 of 4 and charges the buyer three times when two receipts are lost, the same-key retry passes 2 of 4 but still saves two orders for a double tap, and only the build where the database holds the key and lowers stock in one step passes all 4.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:14px;align-items:flex-end"><label class="small" style="flex:1;min-width:240px">Build running on both phones <select id="cy-build"></select></label><label class="small row" style="gap:6px;flex:1;min-width:240px"><input id="cy-lose" type="checkbox"> Lose the receipt: cut the connection after the server saves, on the first try and the first retry</label><button class="btn small ghost" id="cy-reset">Reset both phones</button></div><div class="cy-stage"><div class="cy-phone" id="cy-seller"></div><div class="cy-phone" id="cy-buyer"></div><div class="card small"><div class="label">Try this</div><ol style="margin:0;padding-left:18px"><li>List the product on the seller's phone.</li><li>Tick <b>Lose the receipt</b>, then tap <b>Buy now</b> on the buyer's phone.</li><li>Count the orders on the seller's phone and the charges on the buyer's.</li><li>Switch to Build 3 and do it again, then try <b>Double-tap Buy</b> with stock set to 1.</li></ol></div></div><div id="cy-trace" class="card" style="margin-top:14px"></div><div class="label" style="margin-top:26px">Acceptance tests: a build ships only when all four pass</div><div id="cy-matrix"></div><div id="cy-detail" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything runs as a deterministic simulation in this page with fixed 25 ms network latency, an invented product and an in-memory database; there is no real phone build, payment provider or SQL. The unique constraint and the conditional stock update are modelled, not executed on a database. A paid trial would build the same path as a real mobile test build and API, run these four tests in CI against a real database with real concurrent requests, and add the release plan and the undo step before the rest of the product is filled out.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cyborn%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cyborn">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cyborn. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cyborn.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

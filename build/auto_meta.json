@@ -2594,5 +2594,149 @@
    "humangraph",
    "aitools"
   ]
+ },
+ "sensoneo": {
+  "company": "Sensoneo",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M705"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "stockstory": {
+  "company": "StockStory",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. My research draft holds 1,100 source-linked evidence entries across five issuers, and I am researching source-linked extraction from takeover documents with open-source LLMs.",
+  "entries": [
+   "M706"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "artmaster": {
+  "company": "ArtMaster",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built local voice prototypes on streaming Whisper, Qwen and Kokoro with turn detection and interruption handling.",
+  "entries": [
+   "M707"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "inspectle": {
+  "company": "Inspectle",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review.",
+  "entries": [
+   "M708"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "first-light-solutions": {
+  "company": "First Light Solutions",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M709"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "the-blocks": {
+  "company": "The Blocks",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review.",
+  "entries": [
+   "M710"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "stray-blocks": {
+  "company": "Stray Blocks",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M711"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "callsy": {
+  "company": "Callsy",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built local voice prototypes on streaming Whisper, Qwen and Kokoro with turn detection and interruption handling, and built Human Graph, a voice agent with action-bound approvals and artifact receipts.",
+  "entries": [
+   "M712"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "get-more-brain": {
+  "company": "Get More Brain",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an on-device speech-to-speech system that handles English, Hindi and Gujarati, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review.",
+  "entries": [
+   "M713"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "narfin": {
+  "company": "Narfin",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and as CFO I run finance and business planning at Soul Yatri.",
+  "entries": [
+   "M714"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "cequence": {
+  "company": "Cequence",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I am researching source-linked extraction from takeover documents with open-source LLMs, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review.",
+  "entries": [
+   "M715"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "eagronom": {
+  "company": "eAgronom",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M716"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "fuelfwd": {
+  "company": "FuelFWD",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. My research draft holds 1,100 source-linked evidence entries across five issuers, and I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M718"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "glucosolutions": {
+  "company": "GlucoSolutions",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M719"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "mai": {
+  "company": "mAI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I work with Yatri Media, a UGC and AI UGC agency that turns one shoot into 20 to 50 versions per ad, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review.",
+  "entries": [
+   "M720"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "cyborn": {
+  "company": "Cyborn",
+  "me": "I am a B.Tech Data Science student at NMIMS MPSTME in Mumbai (2025 to 2028) and build with Claude Code, Cursor, GitHub Copilot and Codex every day. Things I have already built:\n- Web and mobile products for multiple US clients at Taiuo Tech, including skin-analysis workflows on Next.js, Expo / React Native and FastAPI with photo-quality gates and response validation before results reach users.\n- Human Graph, a voice-agent project on Ollama and Playwright with action-bound approvals, cancellation and artifact receipts.\n- An NMIMS exam timetable generator with a React front end on OR-Tools CP-SAT, checked by an independent validator. I can join immediately and work remotely.",
+  "entries": [
+   "M721"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "prendi": {
+  "company": "Prendi",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built local voice prototypes on streaming Whisper, Qwen and Kokoro with turn detection and interruption handling, and built an on-device speech-to-speech system that handles English, Hindi and Gujarati.",
+  "entries": [
+   "M722"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "aio": {
+  "company": "ÄIO",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M723"
+  ],
+  "checked": "18 Dec 2026"
  }
 }
