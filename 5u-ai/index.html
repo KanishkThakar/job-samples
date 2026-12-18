@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RFQ extraction test set: scored fields, re-priced quotes · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for 5U AI: fourteen synthetic road-freight RFQ emails in English and German, some with PDF or Excel attachments, labelled with the shipment details a forwarder would enter, and a scorer that checks every field and re-prices each extraction against a small rate sheet.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for 5U AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with 5U AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">RFQ extraction test set · sample for 5U AI</div>
+  <h1>An instant quote is only as good as the <em>details it was priced from</em>.</h1>
+  <p class="lede">Fourteen invented RFQs, from a plain Berlin to Munich request to a German packing list where three rows hold seven pallets. Each extraction is scored field by field and then priced on a synthetic pallet rate sheet, so you see which mistakes change the quote and by how much.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an extraction</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on 5u.ai.</h2>
+  <p>Before building the tool, I looked at 5u.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://5u.ai/, title “5U AI - AI Workforce | Built for Freight Teams”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>22 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which quotes would go out wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the Rate Manager “handles incoming RFQs - reads emails, extracts shipment details, pulls rates from sheets or portals, and replies instantly”. This miniature tests the middle of that chain. The test set has 14 synthetic RFQ emails, 9 in English and 5 in German, three of them with key details only in an attached PDF booking request or Excel packing list. Each is labelled with origin, destination, weight in kg, pallets, dimensions, pickup date, incoterm and cargo type, and the traps are the ones a freight desk sees: 2,640 lbs from a US sender, ‘1.250 kg’ in German format, ‘05/04/2027’ from a UK sender, ‘Mailand’ for Milano, a thread where the latest reply changes the pallet count, weight given per pallet, net next to gross. Every extraction is priced on the same rate sheet as the labelled details. Release 1 gets 2 of 14 RFQs fully right and would send 7 wrong quotes; Release 2 gets 10 right and sends 3 wrong, one of them newly broken by a PDF reader that reads ‘9,200 kg’ as 9.2. Paste your own JSON to score another version.</p></div>
+  <div class="tool"><div class="tabs" id="fu-tabs"></div><div class="grid3" id="fu-stats"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Accuracy by field</div><div id="fu-fields"></div></div><div class="card"><div class="label">RFQs fully right, by case type</div><div id="fu-tags"></div></div></div><div class="label" style="margin-top:18px">Every RFQ, quoted from the labelled details and from this extraction</div><div class="tablewrap" id="fu-quotes"></div><div class="label" style="margin-top:18px">Read one RFQ</div><label class="small">RFQ <select id="fu-case"></select></label><div class="grid2" style="margin-top:10px"><div class="card" id="fu-email"></div><div class="card" id="fu-summary"></div></div><div class="label" style="margin-top:18px">Synthetic rate sheet</div><div class="tablewrap" id="fu-rates"></div><details style="margin-top:14px"><summary>Extraction being scored (edit it, or paste your own JSON keyed by RFQ id)</summary><textarea id="fu-json" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="fu-go">Score this extraction</button><span class="note" id="fu-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Emails, senders, companies, rates and both releases are synthetic, and the German emails were written by a non-native speaker and have not been checked by one. Attachments are shown as their text and cells, not as real PDF or Excel files, and the rate sheet is a simple pallet tariff with a few surcharges; incoterms are scored but do not change the price. A paid-trial version would build the set from anonymised real RFQs and the forwarder's own rate sheets, add more languages, portals and multi-leg or sea and air requests, and run on every release before it reaches customers.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=5U AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/5u-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for 5U AI. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with 5U AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

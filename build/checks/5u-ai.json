@@ -1,0 +1,30 @@
+{
+ "domain": "5u.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://5u.ai/, title “5U AI - AI Workforce | Built for Freight Teams”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "14 of 14 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "22 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

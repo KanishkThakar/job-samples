@@ -2738,5 +2738,37 @@
    "M723"
   ],
   "checked": "18 Dec 2026"
+ },
+ "circuithub": {
+  "company": "CircuitHub",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M725"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "5u-ai": {
+  "company": "5U AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review.",
+  "entries": [
+   "M726"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "bigged": {
+  "company": "Bigged",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M727"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "manugy": {
+  "company": "Manugy",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M728"
+  ],
+  "checked": "18 Dec 2026"
  }
 }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Changeover recipe checks for a multi-variant cell line · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Manugy: synthetic recipe files and run logs for three pouch-cell variants on one line, with nine deviations planted on purpose, and a check that compares every run with its own recipe and lab baseline and reports where each deviation began.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Manugy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Manugy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Changeover recipe checks · sample for Manugy</div>
+  <h1>On a line that runs many variants, the risk sits <em>at the changeover</em>.</h1>
+  <p class="lede">Twelve synthetic runs of three invented pouch-cell variants share one line, from electrode coating to the final seal. Nine carry a planted deviation, and the check compares each run with its own recipe and lab baseline and dates each deviation to the step and minute it began.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the runs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on manugy.com.</h2>
+  <p>Before building the tool, I looked at manugy.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.manugy.com/, title “Manugy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>11 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which runs left their own recipe, and when?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “As demand fragments into application-specific cells, our mission is to give manufacturers the equipment to produce many variants in one system.” This miniature checks runs on such a system. Three invented variants (a 12 Ah NMC811 drone cell, an 8 Ah LFP robotics cell and a 5 Ah NMC622 high-power cell) each have a recipe file with a target and window for every parameter of nine steps, and a lab baseline for loading, electrode thickness and fill mass. The twelve run logs include the wrong recipe loaded after a changeover, a tab-welding energy and a layer count carried over from the previous variant, coating loading and stacking alignment drifting out of one variant's window while still inside another's, a skipped wetting rest, drying and stacking swapped, a dew-point excursion in the filling mini-environment, and a pilot run whose fill mass sits inside its window but 0.35 g above the lab baseline. Checked against each run's own recipe, all 9 are caught with no false alarms. With one line-wide window per parameter only 3 are caught. Switch the onset method to see why the start matters: the first sample outside the window comes on average 19 minutes after a drift began, and a CUSUM brings that to 5.</p></div>
+  <div class="tool"><div class="tabs" id="mg-tabs"></div><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="min-width:280px">Date a window breach from <select id="mg-onset"><option value="cusum" selected>where the CUSUM says the shift began</option><option value="first">the first sample outside the window</option></select></label></div><div class="grid3" id="mg-stats"></div><div class="label" style="margin-top:18px">Every run, its planted deviation and what the check reported</div><div class="tablewrap" id="mg-runs"></div><div class="label" style="margin-top:18px">Look inside one run</div><div class="row" style="gap:14px"><label class="small" style="flex:1;min-width:220px">Run <select id="mg-run"></select></label><label class="small" style="flex:2;min-width:260px">Parameter <select id="mg-param"></select></label></div><div class="card" style="margin-top:10px"><div id="mg-chart"></div><div id="mg-seq" style="margin-top:8px"></div></div><details style="margin-top:14px"><summary>Recipe files, lab baselines and line-wide windows</summary><div class="tablewrap" id="mg-recipes" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Variants, recipes, windows, lab baselines and run logs are synthetic and not checked against real cell chemistry or equipment; each run is a single lot of 20 cells with one value per sample, and each run carries at most one planted deviation. The check covers setpoints, windows, step order and a mean-against-baseline test; it does not model interactions between steps, cell quality outcomes or FPY and Cpk. A paid-trial version would read real recipe files and run logs from the line, agree windows and baseline tolerances with process engineers, and measure how early each deviation is flagged across many changeovers.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Manugy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/manugy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Manugy. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Manugy.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>BOM upload check test set: planted errors, scored checks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CircuitHub: thirteen synthetic design uploads (BOM, placement file, assembly notes) with 15 planted errors, each labelled with the fix an engineer would ask for, and upload checks scored on errors caught, missed and false alarms.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CircuitHub</b> · by Kanishk Thakar</span><span>Not made by or affiliated with CircuitHub</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">BOM upload check test set · sample for CircuitHub</div>
+  <h1>An upload check is only as good as the errors it <em>catches before kitting</em>.</h1>
+  <p class="lede">Thirteen invented board uploads, each with a BOM, a placement file and assembly notes, carry 15 errors planted on purpose. Run two versions of the upload checks over them, or build your own, and see which errors each one catches, which it misses and where it raises a false alarm.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the upload checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on circuithub.com.</h2>
+  <p>Before building the tool, I looked at circuithub.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.circuithub.com/, title “CircuitHub - On-demand circuit board assembly”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>213 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>26 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which errors would reach kitting?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “by using software and automation it's possible to get boards into engineers hands much more quickly and efficiently with fewer errors”. This miniature tests the software that reads a customer's upload. The test set is thirteen synthetic uploads in KiCad and Altium style, against an invented part library: an 0805 capacitor on 0603 pads, a regulator on a SOT-23-5 footprint, quantities that disagree with the designators or the placement file, a designator renamed after export, DNP instructions written only in the assembly notes, MPNs that match two packages, and obsolete parts. Each planted error carries the fix an engineer would ask the customer for. The checks are real rule code. Version 1 catches 7 of 15 and raises 8 false alarms on IPC-7351 footprint names and through-hole parts left out of SMD-only exports. Version 2 catches all 15 but reads the note ‘DNP parts are already flagged in the BOM, but J3 and C30 must be fitted for this build’ as a DNP instruction for J3 and C30. Switch the DNP parser to strict and it misses two instructions written after the designators; try the clause setting to fix both. Pick an upload below to see its BOM, placement file and flags.</p></div>
+  <div class="tool"><div class="tabs" id="ch-tabs"></div><details style="margin-bottom:12px"><summary>Rules in this version (change any to build your own)</summary><div id="ch-rules" style="margin-top:10px"></div></details><div class="grid3" id="ch-stats"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Caught by error type</div><div id="ch-types"></div></div><div class="card"><div class="label">False alarms (flags on correct files)</div><div id="ch-fa"></div></div></div><div class="row" style="justify-content:space-between;margin-top:18px"><div class="label">The 15 planted errors and the fix each one needs</div><button class="btn small ghost" id="ch-dl">Download test set (JSON)</button></div><div class="tablewrap" id="ch-errs"></div><div class="label" style="margin-top:18px">Look at one upload</div><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:2;min-width:260px">Upload <select id="ch-up"></select></label><label class="small" style="flex:1;min-width:200px;display:flex;gap:8px;align-items:center;margin-top:18px"><input type="checkbox" id="ch-planted"> Show the planted errors</label></div><div class="card" id="ch-meta" style="margin-bottom:10px"></div><div class="tablewrap" id="ch-bom"></div><div class="label" style="margin-top:12px">Placement file as uploaded</div><pre id="ch-xy" style="max-height:260px"></pre></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every board, part number, manufacturer and note is synthetic, the library has 29 invented parts, and each upload is one small top-side board. The checks compare text and package codes only; they do not read Gerbers, pad geometry, polarity or rotation, and the note parser knows a handful of English DNP phrasings. A paid-trial version would build the test set from anonymised real uploads and the questions engineers actually sent back, add rotation, polarity and footprint-geometry checks, and run every new version of the checks against it before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CircuitHub%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/circuithub">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CircuitHub. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CircuitHub.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
