@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stack degradation backtest with repair cycles and planted faults · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Spiral Hydrogen: four synthetic electrolyser stacks with redeposition cycles and planted faults, replayed hour by hour to compare a raw voltage trend with a cleaned, normalised one, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Spiral Hydrogen</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Spiral Hydrogen</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Stack degradation backtest · sample for Spiral Hydrogen</div>
+  <h1>Judge a degradation estimate by what it knew <em>at the time</em>.</h1>
+  <p class="lede">Four synthetic stacks, 3,000 hours each, logged per cell, with operating sessions, catalyst redeposition cycles between sessions, and faults planted on purpose. Two estimators replay every hour using only the data logged so far, and are scored against the known truth: when they flag a stack, how often they cry wolf, and what rate and recovery they report around each redeposition.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the stacks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on spiralhydrogen.com.</h2>
+  <p>Before building the tool, I looked at spiralhydrogen.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.spiralhydrogen.com/, title “Spiral Hydrogen - New paradigm in hydrogen production”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>10 URLs listed; the 10 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which stack needs attention, and when would you have known?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “In-situ catalyst redeposition rebuilds the active surface, extending stack life.” A claim like that is only as good as the degradation rate it rests on, so this miniature replays four synthetic stacks hour by hour. The raw estimator fits a line to the stack's mean cell voltage. The cleaned one drops start-up and settling hours and readings identical to the hour before, corrects each hour to 1.0 A/cm² and 70 °C with a commissioning curve, sets aside any cell channel that walks away from its neighbours, and fits per operating hour since the last redeposition. Across the four stacks the raw trend raises 2,047 false attention hours and misses 188; the cleaned replay raises 17 and misses none. On Stack K-4 a drifting channel that is re-zeroed during the redeposition cycle makes the raw trend report 20.6 mV of recovery against a true 10.3. Pick a stack and drag the hour slider to see what each replay knew at that moment.</p></div>
+  <div class="tool"><div class="tabs" id="sh-tabs"></div><p class="small note" id="sh-what" style="margin-top:0"></p><div class="card" style="padding:12px"><div id="sh-chart"></div><label class="small" style="display:block;margin-top:10px">Replay to hour <b id="sh-tv"></b><input id="sh-t" type="range" min="0" max="2999" step="1" value="2400" style="width:100%"></label></div><div class="grid2" style="margin-top:14px"><div><div class="label">At the replay hour</div><div id="sh-now"></div></div><div><div class="label">Rate before and after redeposition</div><div id="sh-rep"></div></div></div><div class="label" style="margin-top:18px">Scores across all four stacks (operating hours only)</div><div id="sh-sum"></div><p class="small note">A stack needs attention when its projected level reaches 50 mV above beginning of life within 500 operating hours. Truth uses the synthetic degradation the data was built from; the replays never see it.</p></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All data is synthetic: the polarisation model, its coefficients, the degradation rates, the recoveries and the 50 mV limit are invented for the demo and say nothing about any real stack. Degradation is modelled as a voltage offset that grows linearly per operating hour and drops by a fixed share at each redeposition, which is far simpler than real catalyst and membrane behaviour. A paid-trial version would run on anonymised pilot logs, fit the polarisation correction from the data, handle shutdown and start-up cycling as its own stressor, and add uncertainty bands to each projected attention date.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Spiral Hydrogen%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/spiral-hydrogen">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Spiral Hydrogen. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Spiral Hydrogen.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

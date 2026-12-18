@@ -1,0 +1,31 @@
+{
+ "title": "The “Open APIs” link on Isometric's products page returns 404",
+ "h1": "The <em>Open APIs</em> link on your products page goes to a 404.",
+ "lede": "Under “Open API” on isometric.com/products, the “Open APIs” link goes to <code>docs.isometric.com/introduction</code>, which returns 404; the docs now start at <code>/getting-started</code>, which the “Documentation” link on the same page already uses. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One docs link uses an old path.",
+  "body": "<p>On 18 Dec 2026 I followed the links on isometric.com/products in a browser. The “Open APIs” link in the Open API section points to <code>https://docs.isometric.com/introduction</code>, which returns 404. The docs root redirects (308) to <code>/getting-started</code>, and the page's other docs link, “Documentation”, already goes there. A developer who clicks through to the API from the product page lands on an error.</p>",
+  "heads": [
+   "Link on /products",
+   "Target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“Open APIs” (Open API section)",
+    "docs.isometric.com/introduction",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "“Documentation”",
+    "docs.isometric.com/getting-started",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://docs.isometric.com/introduction   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Point it at the current docs, and redirect the old path.",
+  "body": "<p>Link “Open APIs” to the API section of the current docs (or <code>/getting-started</code>), and add a redirect from <code>/introduction</code> on the docs site so older links keep working.</p>"
+ }
+}

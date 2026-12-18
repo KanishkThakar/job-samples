@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The “Open APIs” link on Isometric&#x27;s products page returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Isometric: fourteen synthetic biochar data packages with planted errors and judgement calls, two rule-based agent versions run on them, and a scorer for errors caught, false flags and hand-offs to a human, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Isometric</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Isometric</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Verification agent test set · sample for Isometric</div>
+  <h1>The <em>Open APIs</em> link on your products page goes to a 404.</h1>
+  <p class="lede">Under “Open API” on isometric.com/products, the “Open APIs” link goes to <code>docs.isometric.com/introduction</code>, which returns 404; the docs now start at <code>/getting-started</code>, which the “Documentation” link on the same page already uses. Below it is the verification agent test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the agents</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>One docs link uses an old path.</h2>
+  <div><p>On 18 Dec 2026 I followed the links on isometric.com/products in a browser. The “Open APIs” link in the Open API section points to <code>https://docs.isometric.com/introduction</code>, which returns 404. The docs root redirects (308) to <code>/getting-started</code>, and the page's other docs link, “Documentation”, already goes there. A developer who clicks through to the API from the product page lands on an error.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on /products</th><th>Target</th><th>Result</th></tr><tr><td>“Open APIs” (Open API section)</td><td>docs.isometric.com/introduction</td><td><span class="pill bad">404</span></td></tr><tr><td>“Documentation”</td><td>docs.isometric.com/getting-started</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://docs.isometric.com/introduction   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point it at the current docs, and redirect the old path.</h2>
+  <div><p>Link “Open APIs” to the API section of the current docs (or <code>/getting-started</code>), and add a redirect from <code>/introduction</code> on the docs site so older links keep working.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which errors reach the registry, and which calls reach a human?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the agents work “alongside human verifiers, reviewing every data point so expert judgment is freed for the calls that matter.” This miniature tests that split. Nine packages carry ten planted findings: application tickets weighed in kg and entered as tonnes, organic carbon entered as a fraction in a percent field, a ticket claimed in two periods that also cites the wrong batch (two findings), a ticket listed twice in one period, organic carbon of 104.2 %, a 2,150 °C reactor reading, a lab report from the previous batch, a feedstock lot with no delivery record, and a claim that leaves out the LCA emissions. Two packages are judgement calls for a human: H/Corg 0.69 against a 0.70 demo limit with ±0.03 lab uncertainty, and a 30 h sensor gap with a maintenance note. Agent v1 catches 6 of the 10 findings, hands neither judgement call to a human, and passes three packages with errors, one of them overstating removal by 19,771 t CO₂e. Agent v2 catches 9, hands both calls over and passes none, but flags a plausible 58 % feedstock moisture as an error and, after a refactor, reports a same-period duplicate as a mass-balance gap instead of double counting. Click any row to open the package, or paste your own agent's output.</p></div>
+  <div class="tool"><div class="tabs" id="is-tabs"></div><div id="is-own" style="display:none;margin-bottom:14px"><div class="label">Output JSON keyed by package id: findings (codes UNIT, DOUBLE, RANGE, EVIDENCE, ARITH) and route (pass, finding or human)</div><textarea id="is-json" spellcheck="false" style="min-height:200px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="is-score">Score</button><span class="err" id="is-err"></span></div></div><div id="is-out"></div><div class="label" style="margin-top:18px">Package</div><div id="is-detail"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Projects, packages, thresholds and emission factors are synthetic, and the net removal formula is a simplified demo calculation, not any registry's protocol. The two agents are short rule sets written to show different blind spots, not language-model agents, and each package carries one or two planted issues where real packages mix many. A paid-trial version would build packages per pathway from anonymised evidence, label findings with a verifier, run the real agent versions, and track hand-off quality and reviewer time alongside catch rate.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Isometric%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/isometric">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Isometric. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Isometric.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

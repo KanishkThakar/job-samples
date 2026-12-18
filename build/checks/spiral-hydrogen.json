@@ -1,0 +1,34 @@
+{
+ "domain": "spiralhydrogen.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.spiralhydrogen.com/, title “Spiral Hydrogen - New paradigm in hydrogen production”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "10 URLs listed; the 10 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "25 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

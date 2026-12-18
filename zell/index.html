@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Call scoring agreement test set: reviewers, reruns and evidence · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Zell: eight synthetic cold-call transcripts scored against a sample playbook by three reviewers, with hard cases planted, and two scoring versions measured on agreement, rerun stability, supporting lines and who to coach next, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zell</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zell</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Call scoring agreement test set · sample for Zell</div>
+  <h1>A call score is worth acting on when it <em>matches the reviewers</em> and holds on a rerun.</h1>
+  <p class="lede">Eight synthetic cold calls from four invented reps, scored line by line against a five-criterion playbook by three reviewers. Two scoring versions are each run three times, and the page measures how far they sit from the reviewers per criterion, how much they move between runs, which scores cite no valid line, and whether the rep to coach next and each rep's one focus stay the same.</p>
+  <div class="btns"><a class="btn" href="#tool">Compare the versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getzell.com.</h2>
+  <p>Before building the tool, I looked at getzell.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getzell.com/, title “Zell | AI Sales Coaching Built on Your Playbook”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>65 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>30 of 30 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to getzell.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would the same calls send you to the same rep twice?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Score every call against your playbook and see which rep to coach next.” This miniature checks whether a scorer earns that. The sample playbook is a cold-call scorecard with five weighted criteria and a 0 to 10 rubric. The calls include discovery questions that are only hinted (‘I guess you're probably juggling routes in spreadsheets like everyone?’), an objection raised after the demo is booked and never answered, crosstalk over the next-step ask, a prospect who is mostly inaudible, and a rep whose value statement the transcript garbles. Version 1 credits the hints, scores the late objection as handled and cites a line from before it, and drifts on the poor-audio call: 85 % of its scores are within a point of the reviewers, 9 of 39 scores move by 2 or more between runs, and run 2 sends coaching to a different rep than the reviewers would. Version 2 reaches 95 % and agrees with the reviewers on the rep in all three runs, but marks down the garbled value statement without citing any line, which moves one rep's focus to the wrong criterion. Pick a call to see the transcript, every reviewer score and every run.</p></div>
+  <div class="tool"><div class="tabs" id="ze-tabs"></div><div id="ze-sum"></div><div class="label" style="margin-top:18px">Call</div><select id="ze-pick" style="max-width:520px;margin-bottom:10px"></select><div id="ze-call"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Calls, reps, the prospect firms, the playbook and the reviewer scores are synthetic, and there is no audio: poor audio, crosstalk and accents appear only as transcript tags and garbled words. The two versions are synthetic outputs with written-down error profiles and seeded rerun noise, not a real scoring model. A paid-trial version would use real or role-played calls with audio, have several experienced reviewers score each criterion with the supporting line, run the real scoring versions many times per call, and report agreement with confidence intervals per criterion, call type and market.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zell%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zell">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zell. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zell.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

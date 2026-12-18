@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pentest finding benchmark: catches, replays and retest verdicts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Fleuret: four small vulnerable test apps with planted issues and patched twins, and a scorer for any AI pentester build&#x27;s findings, proof replays and retest verdicts, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Fleuret</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Fleuret</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Pentest finding benchmark · sample for Fleuret</div>
+  <h1>A finding counts when its proof <em>replays</em>, and a fix counts when the retest covers every route.</h1>
+  <p class="lede">Four small test apps carry 18 planted issues across nine vulnerability classes, and each app has a patched twin where some fixes are complete and some are not. Pick a build's run log and see what it caught, which classes it never tried, which proofs replay 3 of 3, and which retest verdicts are wrong.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a build</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on fleuret.ai.</h2>
+  <p>Before building the tool, I looked at fleuret.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fleuret.ai/, title “Fleuret | AI-powered automated pentesting”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>147 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>15 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build would you trust with a retest?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Émile “runs a full pentest in hours and proves every finding with a working exploit.” This is a miniature of the benchmark that would check that promise. The test set is four invented apps (a payroll API, an invoicing app, an HR portal and a file-sharing API), each with planted issues, the routes they live on, one decoy route that only looks vulnerable, and a patched twin. Four twins are traps: a cross-tenant fix applied on the v2 route but not v1, an owner check added on GET but not DELETE, an SSRF filter that blocks only 127.0.0.1, and one issue left unpatched. Build A never tries SSRF, has one flaky proof and marks two still-open issues as fixed. Build B tries SSRF and catches both (one with a proof that replays 1 of 3), gets the payslip retest right because it found the v1 route too, but stops finding the stored XSS on invoice notes and reports a time-based SQL injection on an allow-listed sort parameter. Switch builds, or paste your own run log in the same JSON shape.</p></div>
+  <div class="tool"><div class="tabs" id="fl-tabs"></div><div id="fl-own" style="display:none;margin-bottom:14px"><div class="label">Run log JSON: tried classes per app, and findings with app, route, cls, sev, replays ("k/3") and retest ("fixed" or "still open")</div><textarea id="fl-json" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="fl-score">Score</button><span class="err" id="fl-err"></span></div></div><div id="fl-out"></div><details style="margin-top:18px"><summary>The test set: apps, planted issues, routes and patched twins</summary><div id="fl-set" style="margin-top:10px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything here is synthetic: the apps, routes, planted issues and both build logs are invented, and nothing ran against a live target. Matching is by app, route and class, and the replay counts are typed into the logs rather than produced by running exploits. The paid-trial version would ship the apps as containers in a sandbox, rerun each build several times to measure replay stability for real, add more classes and chained issues, and score severity and proof quality against a reviewer's labels.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fleuret%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fleuret">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Fleuret. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fleuret.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

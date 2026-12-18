@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Coverage gap test set: policy wording read against the asset register · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ScyAI: a synthetic eight-site portfolio with a policy wording, schedule, endorsement and asset register, planted coverage gaps with the clause each rests on, and a scorer for extraction and gap-detection versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ScyAI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ScyAI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Coverage gap test set · sample for ScyAI</div>
+  <h1>A coverage gap counts only if it cites <em>the clause it rests on</em>.</h1>
+  <p class="lede">One invented portfolio: an asset register as CSV and a property and BI policy as text, with a schedule of locations, numbered clauses and an endorsement. Two extraction and gap-detection versions parse both documents themselves, and every finding is scored against a gold list by site, gap type and clause.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on scyai.com.</h2>
+  <p>Before building the tool, I looked at scyai.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.scyai.com/, title “ScyAI · Quantitative risk intelligence”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>17 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which gaps would reach the risk engineer, and which would not?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Your insured value is rarely your real exposure.” This miniature checks the step that finds that gap. The register and the policy disagree in the ways the gold list expects: a flood sublimit of USD 10m against a modelled USD 18.4m flood loss at a 1-in-50 site, subsidence excluded at the site whose main hazard is subsidence, a pilot line missing from the schedule, a 2021 declared value of USD 41m against a USD 60m reinstatement estimate, a 12-month indemnity period against 20 and 22 months of recovery, and battery storage scheduled as general warehousing. There are traps too: an address written in a different order, an endorsement that lifts one sublimit, a low sublimit at a 1-in-1,000 site, and two addresses that differ by one digit. Version 1 matches addresses exactly and ignores the endorsement: 5 of 8 caught, 3 false alarms, one finding citing Schedule 1 instead of the average clause 3.2. Version 2 catches 7 of 8 with the right clause every time, but its word-overlap address matching folds the unscheduled ‘Plant 2, Ravel Road’ into ‘Plant 1’, so it misses that gap and raises a false occupancy mismatch instead.</p></div>
+  <div class="tool"><div class="tabs" id="sc-tabs"></div><div id="sc-own" style="display:none;margin-bottom:14px"><div class="label">Findings JSON: an array of {site, type, clause}; types UNSCHEDULED, OUTDATED, SUBLIMIT, EXCLUSION, INDEMNITY, OCCUPANCY</div><textarea id="sc-json" spellcheck="false" style="min-height:180px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sc-score">Score</button><span class="err" id="sc-err"></span></div></div><div id="sc-out"></div><details style="margin-top:18px"><summary>The documents both versions read</summary><div class="grid2" style="margin-top:10px"><div><div class="label">Asset register (CSV)</div><pre id="sc-reg" style="white-space:pre-wrap;font-size:12px"></pre></div><div><div class="label">Policy wording, schedule and endorsement</div><pre id="sc-pol" style="white-space:pre-wrap;font-size:12px"></pre></div></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The portfolio, wording, values and hazard figures are synthetic, and the wording is far shorter and cleaner than a real policy. Both versions are small regex parsers with simple gap rules, written to show typical failure modes, and the gold list is one reviewer's reading of this one portfolio. A paid-trial version would use many portfolios built from anonymised policy PDFs and registers, have risk engineers label each finding and clause, and score extraction field by field before gap detection, so a missed gap can be traced to the step that caused it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ScyAI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/scyai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ScyAI. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ScyAI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
