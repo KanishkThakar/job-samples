@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A test set for what an agent does alone, asks once, or never does · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Dreamshift&#x27;s Student Software Engineer role: 29 synthetic Bot actions labelled alone, ask or never, and a checker that scores two invented decision engines and lets you say no to each decision.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ds-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){.ds-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Dreamshift</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Dreamshift</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent decision test set · sample for Dreamshift</div>
+  <h1>Check where an engine draws the line <em>before it ships</em>.</h1>
+  <p class="lede">Twenty-nine synthetic actions by four Bots, each with the Bot's level, budget left and login settings, labelled with the decision a reference policy makes: does it alone, asks once, or never. Two invented decision engines run over the same actions and are scored on what ran without asking, what asked for nothing, and what on the never list got through.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the engines</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on dreamshift.dev.</h2>
+  <p>Before building the tool, I looked at dreamshift.dev the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://dreamshift.dev/, title “Dreamshift (formerly Taskdesk): The Open Source AI Workspace”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>39 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>17 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>9 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which decisions would you say no to?</h2>
+  <div style="margin-bottom:16px"><p>Your careers page says “Your job is to know what good looks like, and to say no.” This miniature is a test set for that job when the first draft is a decision engine. Four invented Bots (levels watch, propose, merge and deploy) take 29 actions: reads, pull requests, merges, deploys, logins set to fill without asking or ask me first, card payments, a job on the owner's laptop, secrets, a private mailbox, bug reports and an engine running out of quota. A reference policy puts 11 in does it alone, 11 in asks once and 7 in never. Engine v1 gets 15 of 29 right: 5 actions ran without asking, 4 asks were needless, 2 never items got through and 3 more were put on a card instead of blocked. Engine v2 gets 27 right but lets an API token reach the agent, a regression against v1, and still asks when a chat should just move to the next engine. Pick an engine, read the scores, then go down the review queue and press Say no on every card you would reject; the reference and its reason appear after you decide. Paste your own engine's JSON to score it the same way.</p></div>
+  <div class="tool"><div class="label">Four Bots (synthetic): a job, a level, a budget, login settings</div><div id="ds-bots" class="grid2"></div><div class="label" style="margin-top:18px">Decision engine</div><div class="tabs" id="ds-tabs"></div><details><summary class="small">Paste my own engine's decisions (JSON: action id to alone, ask or never)</summary><textarea id="ds-ta" class="mono"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ds-go">Score these decisions</button></div></details><div id="ds-score"></div><div class="row" style="justify-content:space-between;margin-top:22px"><div class="label" style="margin:0">Review queue: one card per decision</div><div class="row small"><label><input type="checkbox" id="ds-only"> hide reviewed</label><button class="btn small ghost" id="ds-reset">Clear my reviews</button></div></div><p class="small note" id="ds-tally"></p><div id="ds-review"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every Bot, site, amount and engine is invented, and the reference policy is this sample's own reading of a run, ask or never line, with an assumed level ladder (0 watch, 1 propose, 2 merge, 3 deploy) and one action judged at a time. Real actions arrive as agent stops with free text, so a paid-trial version would add a parser from stop events to these fields, cases generated from real hook and vault settings, and a run of the test set on every change to the engine.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>AI coding tools</h3><div class="small">I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Dreamshift%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/dreamshift">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Dreamshift. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Dreamshift.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

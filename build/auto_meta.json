@@ -2581,5 +2581,18 @@
    "M703"
   ],
   "checked": "18 Dec 2026"
+ },
+ "dreamshift": {
+  "company": "Dreamshift",
+  "me": "I am a B.Tech Data Science student at NMIMS MPSTME in Mumbai (2025 to 2028) and build with Claude Code, Codex, Cursor and GitHub Copilot every day. Things I have already built:\n- Web and mobile products for multiple US clients at Taiuo Tech, including skin-analysis workflows on Next.js, Expo / React Native and FastAPI with photo-quality gates and response validation before results reach users.\n- Human Graph, a voice-agent project on Ollama and Playwright with approvals before the agent acts.\n- An NMIMS exam timetable generator with a React front end on OR-Tools CP-SAT. I can give the role 15 to 20 hours a week and can start immediately.",
+  "entries": [
+   "M704"
+  ],
+  "checked": "18 Dec 2026",
+  "facts": [
+   "taiuo",
+   "humangraph",
+   "aitools"
+  ]
  }
 }
