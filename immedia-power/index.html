@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Immedia Power&#x27;s glossary links to an NREL page on a domain that no longer resolves · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Immedia Power: synthetic 15-minute load for a data center, an EV fleet hub and an off-grid industrial site, sized from earlier months and checked against the first summer.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#imq-out .callout{margin-top:8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Immedia Power</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Immedia Power</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site load sizing backtest · sample for Immedia Power</div>
+  <h1>Your glossary's “NREL's overview” link points at <em>a domain that no longer resolves</em>.</h1>
+  <p class="lede">On immediapower.com/glossary, the entry for grid-forming inverter ends with “See NREL's overview”, linking to a 2020 article on <code>www.nrel.gov</code>. That host no longer returns an address, so the click fails with a browser error. The lab now publishes at nlr.gov. Below it is the site load sizing backtest my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>The one outside reference in that entry leads nowhere.</h2>
+  <div><p>On 19 Dec 2026 I opened the glossary in a browser. The grid-forming inverter entry, which also explains that your DOR architecture includes a planned grid-forming inverter, links to <code>www.nrel.gov/news/program/2020/technical-roadmap-guides-research-direction-grid-forming-inverters</code>. Public resolvers return no address for www.nrel.gov or nrel.gov, so the link cannot load. The same path on the lab's current domain, nlr.gov, returns 404, so the article needs to be found again under its new address.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL</th><th>Where</th><th>Result</th></tr><tr><td>www.nrel.gov/news/program/2020/…grid-forming-inverters</td><td>Glossary, grid-forming inverter</td><td><span class="pill bad">no DNS address</span></td></tr><tr><td>www.nlr.gov (same path)</td><td></td><td><span class="pill bad">404</span></td></tr><tr><td>www.nlr.gov</td><td>lab's current site</td><td><span class="pill ok">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig +short @1.1.1.1 www.nrel.gov   <span class="c"># empty: no address</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Relink to the article's new home, or to another grid-forming reference.</h2>
+  <div><p>Find the grid-forming inverter roadmap on nlr.gov and update the link, or point to another stable reference on grid-forming inverters. It's worth a quick check for any other nrel.gov links on the site.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the sizing still hold in the first summer?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “It is designed to run alongside the grid and add power as the load rises, or run on its own where there is no grid.” This backtest sizes on-site units for both cases: two grid-connected sites where the units add only the load above the grid limit, and one site with no grid where they carry the selected loads alone. A cleaner masks blanks, runs of zeros and isolated spikes, finds the step when new load arrives, and rebases older months to the new level. A peak-plus-margin rule takes the metered peak as it is. With the defaults, the data center's new racks arrive in a mild April, so the peak rule installs 5 units and leaves 10.89 MWh unserved over 134 hours of the held-out summer; the step-aware rule installs 8 and serves all of it. At the industrial site a single 2,600 kW reading pushes the peak rule to 15 units where 6 cover the summer. At the EV hub, a 13-day zero-filled outage sits on top of the new chargers: masked, the detector finds an 88 kW step; left in, it reports 400 kW. Change the unit size and the two margins to see where each rule breaks.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;align-items:flex-end"><label class="small" style="flex:2;min-width:240px">Site <select id="imq-site"></select></label><label class="small" style="flex:1;min-width:150px">Unit size <b id="imq-unit-v"></b> kW<input id="imq-unit" type="range" min="100" max="500" step="50" value="200" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Peak rule margin <b id="imq-mn-v"></b>%<input id="imq-mn" type="range" min="0" max="40" step="1" value="15" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Cleaned rule margin <b id="imq-mc-v"></b>%<input id="imq-mc" type="range" min="0" max="30" step="1" value="5" style="width:100%"></label></div><p class="note small" id="imq-site-note" style="margin:10px 0 0"></p><div id="imq-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All load, weather, grid limits, the unit size and the fuel curve are synthetic placeholders, not product or site figures, and the check assumes units start instantly and share load evenly. The step detector looks for one step and the trend term is a straight line through monthly means, so a site with phased growth or load added after the cutoff would still be undersized. A paid-trial version would run on real interval data with weather, model start-up time, minimum loading and maintenance outages, take planned load additions as an input, and report results across many sites rather than three.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Immedia Power%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/immedia-power">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Immedia Power. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Immedia Power.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

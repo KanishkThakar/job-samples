@@ -3098,5 +3098,29 @@
    "M773"
   ],
   "checked": "19 Dec 2026"
+ },
+ "passu": {
+  "company": "Passu",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I wrote a research draft with 1,100 source-linked evidence entries on earnings adjustments across five issuers, and I am researching open-source LLMs for source-linked extraction from takeover documents.",
+  "entries": [
+   "M774"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "immedia-power": {
+  "company": "Immedia Power",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M775"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "reconero": {
+  "company": "Reconero",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens, an OCR pipeline on PaddleOCR, Tesseract and OpenCV for reading legal documents, and I am researching open-source LLMs for source-linked extraction from takeover documents.",
+  "entries": [
+   "M776"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

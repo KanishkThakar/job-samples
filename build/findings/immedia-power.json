@@ -1,0 +1,36 @@
+{
+ "title": "Immedia Power's glossary links to an NREL page on a domain that no longer resolves",
+ "h1": "Your glossary's “NREL's overview” link points at <em>a domain that no longer resolves</em>.",
+ "lede": "On immediapower.com/glossary, the entry for grid-forming inverter ends with “See NREL's overview”, linking to a 2020 article on <code>www.nrel.gov</code>. That host no longer returns an address, so the click fails with a browser error. The lab now publishes at nlr.gov. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The one outside reference in that entry leads nowhere.",
+  "body": "<p>On 19 Dec 2026 I opened the glossary in a browser. The grid-forming inverter entry, which also explains that your DOR architecture includes a planned grid-forming inverter, links to <code>www.nrel.gov/news/program/2020/technical-roadmap-guides-research-direction-grid-forming-inverters</code>. Public resolvers return no address for www.nrel.gov or nrel.gov, so the link cannot load. The same path on the lab's current domain, nlr.gov, returns 404, so the article needs to be found again under its new address.</p>",
+  "heads": [
+   "URL",
+   "Where",
+   "Result"
+  ],
+  "rows": [
+   [
+    "www.nrel.gov/news/program/2020/…grid-forming-inverters",
+    "Glossary, grid-forming inverter",
+    "<span class=\"pill bad\">no DNS address</span>"
+   ],
+   [
+    "www.nlr.gov (same path)",
+    "",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "www.nlr.gov",
+    "lab's current site",
+    "<span class=\"pill ok\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig +short @1.1.1.1 www.nrel.gov   <span class=\"c\"># empty: no address</span></pre>"
+ },
+ "fix": {
+  "h2": "Relink to the article's new home, or to another grid-forming reference.",
+  "body": "<p>Find the grid-forming inverter roadmap on nlr.gov and update the link, or point to another stable reference on grid-forming inverters. It's worth a quick check for any other nrel.gov links on the site.</p>"
+ }
+}
