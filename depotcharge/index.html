@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Charging session billing checks for shared e-truck depots · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Depotcharge: a month of synthetic OCPP session logs from three depots with billing faults planted on purpose, each depot&#x27;s access and price rules, and a checker that reconciles every session to its invoice line and gives the reason for each mismatch.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Depotcharge</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Depotcharge</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Charging session billing checks · sample for Depotcharge</div>
+  <h1>Every session on a fleet's monthly invoice should <em>trace back to the charger log</em>.</h1>
+  <p class="lede">A synthetic month at three e-truck depots: 193 charging sessions, 7,893 OCPP messages and the invoice lines a simple billing engine made from them. The checker rebuilds each session from the raw messages, prices it under the depot's own access and price rules, and says why any invoice line disagrees.</p>
+  <div class="btns"><a class="btn" href="#tool">Reconcile the month</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on depotcharge.com.</h2>
+  <p>Before building the tool, I looked at depotcharge.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.depotcharge.com/de, title “Depotcharge”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>614 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which invoice lines would a depot operator have to correct?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “You decide who can charge, when, and at what price – with flexible rules and a complete overview of all transactions.” This miniature checks the billing those rules produce. Three invented depots share their chargers with four invented fleets: one has a night tariff from 22:00, one changes its price list at midnight on 15 February, one adds a session fee, and two limit when certain fleets may charge. Ten problems are planted in February's logs: two lost StopTransactions, a charger reboot that restarts the meter register, three hours without MeterValues across 22:00, two StartTransactions sent twice, two RFID cards used outside their access window, a blocked card accepted from the charger's local cache, and a session charging across the price-list change. The checker flags all ten, with no clean session flagged, and puts the three access cases on hold for the depot operator rather than billing them. Raise the tolerance to see which tariff errors a loose check would let through, and click any row to see its meter curve and raw messages.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Fleet <select id="dc-fleet"></select></label><label class="small" style="flex:1;min-width:200px">Amount tolerance per line <b id="dc-tol-v"></b><select id="dc-tol"><option value="0.01" selected>€0.01</option><option value="1">€1</option><option value="6">€6</option><option value="12">€12</option><option value="25">€25</option></select></label><label class="small row" style="gap:6px;flex:1;min-width:200px"><input type="checkbox" id="dc-only" checked> Show flagged sessions only</label></div><div class="grid3" id="dc-stats"></div><div class="label" style="margin-top:18px">Monthly invoice per fleet</div><div class="tablewrap" id="dc-fleets"></div><div class="grid2" style="margin-top:18px"><div><div class="label">Sessions and their invoice lines (click a row)</div><div class="tablewrap" id="dc-rows" style="max-height:520px;overflow-y:auto"></div></div><div class="card" id="dc-detail"></div></div><div class="label" style="margin-top:18px">Planted problems and what the checker said</div><div class="tablewrap" id="dc-truth"></div><details style="margin-top:14px"><summary>Depot access and price rules</summary><div class="tablewrap" id="dc-rules" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Depots, fleets, RFID cards, prices and the OCPP logs are synthetic; messages follow the OCPP 1.6 action and field names in simplified form, with one connector per charger and depot local time instead of UTC. The billing engine is invented to show typical shortcuts, and a meter gap is split in proportion to time, which is an estimate. A paid-trial version would replay your real message logs and invoice exports, cover reservations, idle fees, roaming cards and VAT, and agree with depot operators what happens to sessions outside their access rules.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Depotcharge%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/depotcharge">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Depotcharge. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Depotcharge.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

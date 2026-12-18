@@ -1,0 +1,26 @@
+{
+ "title": "Eterny's terms of service link to the EU dispute platform that has closed",
+ "h1": "Your terms point users to <em>an EU platform that no longer exists</em>.",
+ "lede": "The terms of service at eterny.io/terms-of-use say “The User has the right to use the European platform for online dispute resolution (ODR)” and link to it; that link now returns 404 because the EU closed the ODR platform on 20 July 2025. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The ODR platform was shut down by EU regulation.",
+  "body": "<p>On 18 Dec 2026 I clicked the ODR link in eterny.io's terms of service. It goes to <code>https://webgate.ec.europa.eu/odr/main/index.cfm?event=main.home.chooseLanguage</code>, which returns 404. Regulation (EU) 2024/3228 repealed the ODR Regulation, and the platform closed on 20 July 2025, so traders are no longer required to link to it and the link can't work. The sentence now promises users a route that doesn't exist.</p>",
+  "heads": [
+   "Text in /terms-of-use",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“…European platform for online dispute resolution (ODR)”",
+    "webgate.ec.europa.eu/odr/…",
+    "<span class=\"pill bad\">404 (platform closed)</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sL -o /dev/null -w '%{http_code}\\n' 'https://webgate.ec.europa.eu/odr/main/index.cfm?event=main.home.chooseLanguage'   <span class=\"c\"># 404</span></pre>"
+ },
+ "fix": {
+  "h2": "Remove the ODR sentence.",
+  "body": "<p>Remove the ODR sentence and link from the terms. Whether to name a national consumer dispute body instead is a question for your legal adviser; the platform itself is gone.</p>"
+ }
+}

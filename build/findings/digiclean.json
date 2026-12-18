@@ -1,0 +1,32 @@
+{
+ "title": "www.digiclean.se fails the secure connection; only digiclean.se works",
+ "h1": "Anyone who types <em>www.digiclean.se</em> gets a connection error.",
+ "lede": "digiclean.se loads, but www.digiclean.se points at Webflow without a certificate for that name, so the secure connection fails. Even http://www.digiclean.se redirects to that broken https address. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The www name is pointed at Webflow but not set up there.",
+  "body": "<p>On 18 Dec 2026 three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) return <code>www.digiclean.se</code> as a CNAME to <code>cdn.webflow.com</code>. A TLS connection to that name ends in a handshake failure (alert 40), so curl and the browser both refuse to load it. <code>http://www.digiclean.se/</code> answers with a 301 to <code>https://www.digiclean.se/</code>, so it ends in the same error. <code>https://digiclean.se/</code> returns 200. People typing “www”, and links or signatures that include it, reach an error instead of the site.</p>",
+  "heads": [
+   "Address",
+   "Result"
+  ],
+  "rows": [
+   [
+    "https://digiclean.se/",
+    "<span class=\"pill good\">200</span>"
+   ],
+   [
+    "http://www.digiclean.se/",
+    "<span class=\"pill warn\">301 → https://www</span>"
+   ],
+   [
+    "https://www.digiclean.se/",
+    "<span class=\"pill bad\">TLS handshake failure</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sv https://www.digiclean.se/ -o /dev/null 2>&amp;1 | grep -i 'handshake failure'</pre>"
+ },
+ "fix": {
+  "h2": "Add www as a domain in Webflow.",
+  "body": "<p>In the Webflow project's hosting settings, add <code>www.digiclean.se</code> as a custom domain (Webflow then issues its certificate) and set one of the two names as the default so the other redirects to it.</p>"
+ }
+}

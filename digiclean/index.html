@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>www.digiclean.se fails the secure connection; only digiclean.se works · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Digiclean: six weeks of synthetic concentration and temperature readings from four process baths with faults planted on purpose, and a replay that scores each alert and dosing rule against the reference and a manual-sampling baseline.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Digiclean</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Digiclean</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Fluid sensor alert backtest · sample for Digiclean</div>
+  <h1>Anyone who types <em>www.digiclean.se</em> gets a connection error.</h1>
+  <p class="lede">digiclean.se loads, but www.digiclean.se points at Webflow without a certificate for that name, so the secure connection fails. Even http://www.digiclean.se redirects to that broken https address. Below it is the fluid sensor alert backtest my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the rules</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>The www name is pointed at Webflow but not set up there.</h2>
+  <div><p>On 18 Dec 2026 three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) return <code>www.digiclean.se</code> as a CNAME to <code>cdn.webflow.com</code>. A TLS connection to that name ends in a handshake failure (alert 40), so curl and the browser both refuse to load it. <code>http://www.digiclean.se/</code> answers with a 301 to <code>https://www.digiclean.se/</code>, so it ends in the same error. <code>https://digiclean.se/</code> returns 200. People typing “www”, and links or signatures that include it, reach an error instead of the site.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Address</th><th>Result</th></tr><tr><td>https://digiclean.se/</td><td><span class="pill good">200</span></td></tr><tr><td>http://www.digiclean.se/</td><td><span class="pill warn">301 → https://www</span></td></tr><tr><td>https://www.digiclean.se/</td><td><span class="pill bad">TLS handshake failure</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sv https://www.digiclean.se/ -o /dev/null 2>&amp;1 | grep -i 'handshake failure'</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add www as a domain in Webflow.</h2>
+  <div><p>In the Webflow project's hosting settings, add <code>www.digiclean.se</code> as a custom domain (Webflow then issues its certificate) and set one of the two names as the default so the other redirects to it.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which rule catches deviations without crying wolf?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Yet process fluids remain one of the least visible parts of many production processes.” This miniature asks what happens once they are visible. The history is synthetic and recorded under manual practice: an alkaline degreaser, a phosphate pretreatment bath, an ultrasonic cleaning tank and a machining fluid central system, each titrated at 07:00 on weekdays and dosed back to target, with lab samples on Tuesdays and Thursdays. Out of range for 45 minutes or more counts as a deviation; there are 35. Manual sampling catches 28 of them with a median delay of 11 hours. Raw sensor limits catch 33 but raise 109 false alarms, many of them on mixing spikes, top-up spikes, drift and the bath change. A confirm window plus health checks (lab-offset and trend correction, stuck-reading detection, a hold after logged doses and top-ups, silence during a bath change) catches 34 with 16 false alarms, and its dose advice is off by 0.95 L per check against 8.44 L for the titration routine. Switch the tuning to the judged weeks and the same rule reports 7 false alarms: that is the leak to avoid. Pick a bath and rule to see the readings, the lab samples and every alert.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:2;min-width:260px">Tune the confirm window k on <select id="dg-tune"><option value="walk" selected>earlier weeks only (walk-forward, as it would run live)</option><option value="leaky">the same week it is judged on (leaky)</option></select></label></div><div class="grid3" id="dg-stats"></div><div class="label" style="margin-top:18px">Every rule, replayed over 6 weeks and 4 baths</div><div class="tablewrap" id="dg-table"></div><div class="callout warn" id="dg-leak" style="margin-top:14px"></div><div class="tablewrap" id="dg-weeks" style="margin-top:10px"></div><div class="label" style="margin-top:18px">Look at one bath</div><div class="row" style="gap:14px"><label class="small" style="flex:2;min-width:240px">Bath <select id="dg-bath"></select></label><label class="small" style="flex:2;min-width:240px">Alerts from <select id="dg-rule"></select></label><label class="small" style="flex:1;min-width:150px">Show <select id="dg-kind"><option value="conc" selected>concentration (%)</option><option value="temp">temperature (°C)</option></select></label></div><div class="card" style="margin-top:10px"><div id="dg-chart"></div><div class="small" id="dg-bathnote" style="margin-top:8px"></div></div><div class="label" style="margin-top:18px">Planted problems and what each rule did with them</div><div class="tablewrap" id="dg-faults"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Baths, operating ranges, consumption rates, sensor faults, lab samples and titrations are synthetic; the reference concentration is known exactly here, while in a plant it would come from lab samples and extra sampling around suspected faults. The replay is open loop on a recorded history, so alerts do not change what the operators did, and the dose formula assumes a 100 % concentrate and a constant bath volume. A paid-trial version would replay your recorded sensor, dosing and lab data per bath, agree the deviation definition and the cost of a false alarm with process engineers, and tune each rule walk-forward per bath type.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Digiclean%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/digiclean">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Digiclean. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Digiclean.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

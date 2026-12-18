@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Eterny&#x27;s terms of service link to the EU dispute platform that has closed · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Eterny: fifteen synthetic household documents in several layouts, labelled field by field, two synthetic engine releases scored against them, and the gaps, risks and deadlines an adviser would flag derived from each release, with missed findings and false alarms listed.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.et-doc{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px;background:#fcfbf8;font-size:13.5px}.et-doc .et-h{margin-bottom:6px}.et-doc table{font-size:13px}.et-doc td{padding:4px 8px}.et-doc .et-f{margin-top:6px;color:var(--muted)}.et-doc dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin:0}.et-doc dt{color:var(--muted)}.et-doc dd{margin:0}.et-letter p{margin:6px 0}.et-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Eterny</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Eterny</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Financial records extraction test set · sample for Eterny</div>
+  <h1>Your terms point users to <em>an EU platform that no longer exists</em>.</h1>
+  <p class="lede">The terms of service at eterny.io/terms-of-use say “The User has the right to use the European platform for online dispute resolution (ODR)” and link to it; that link now returns 404 because the EU closed the ODR platform on 20 July 2025. Below it is the financial records extraction test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 18 Dec 2026</div>
+  <h2>The ODR platform was shut down by EU regulation.</h2>
+  <div><p>On 18 Dec 2026 I clicked the ODR link in eterny.io's terms of service. It goes to <code>https://webgate.ec.europa.eu/odr/main/index.cfm?event=main.home.chooseLanguage</code>, which returns 404. Regulation (EU) 2024/3228 repealed the ODR Regulation, and the platform closed on 20 July 2025, so traders are no longer required to link to it and the link can't work. The sentence now promises users a route that doesn't exist.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Text in /terms-of-use</th><th>Link</th><th>Result</th></tr><tr><td>“…European platform for online dispute resolution (ODR)”</td><td>webgate.ec.europa.eu/odr/…</td><td><span class="pill bad">404 (platform closed)</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sL -o /dev/null -w '%{http_code}\n' 'https://webgate.ec.europa.eu/odr/main/index.cfm?event=main.home.chooseLanguage'   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Remove the ODR sentence.</h2>
+  <div><p>Remove the ODR sentence and link from the terms. Whether to name a national consumer dispute body instead is a question for your legal adviser; the platform itself is gone.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which misread field sends the adviser the wrong way?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “Extraction and analysis that turns those records into a live picture, and the picture into findings – gaps, risks and deadlines worth acting on.” This miniature tests both steps. The documents carry the traps that cause misreads: last year's policy dates printed before this year's, an account-opened date next to the statement date, an initial sum assured above the current one, a recent cover letter around a 2014 valuation, a projected pension value next to the current one, day-first dates, a monthly premium and a lapsed life policy. As of 1 March 2027 the gold fields produce 11 findings across five finding rules. Engine v1 gets 8 of 15 documents fully right and, through its misreads, misses 4 findings and raises 2 false alarms, including a rate-above-reference alarm built on the 2024 statement. Engine v2 fixes most of that but reads the lapsed policy's original end date, so it misses the protection gap and the expired cover for one household. Move the reference rate or the deadline horizon to see how the findings change, or paste your own release output into the scorer.</p></div>
+  <div class="tool"><div class="label">Field-by-field scoring</div><div id="et-scorer"></div><div class="label" style="margin-top:22px">Findings derived from each release</div><div class="tabs" id="et-rel"></div><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:220px">Reference mortgage rate <b id="et-mkt-v"></b>% (alarm at +0.75 pp)<input id="et-mkt" type="range" min="3" max="6" step="0.05" value="4.5" style="width:100%"></label><label class="small" style="flex:1;min-width:220px">Flag dates due within <b id="et-hz-v"></b> days<input id="et-hz" type="range" min="15" max="180" step="1" value="90" style="width:100%"></label></div><div class="grid3" id="et-fstats"></div><div id="et-hh" style="margin-top:12px"></div><div class="note small" style="margin-top:8px">Rules: rate above reference uses each lender's latest statement; protection gap means life cover in force below half the mortgage balance; cover expired applies to insurance whose end date has passed; a valuation older than 3 years is out of date. The findings panel scores the two built-in releases; the JSON editor above scores fields only.</div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Households, providers, people, documents and the reference rate are synthetic, and the documents are rendered as HTML rather than scanned PDFs, so layout and OCR noise are much milder than in real files. The five finding rules and their thresholds are illustrative, not advice, and each household has at most four documents. A paid-trial version would label a sample of your real document types and layouts, version the test set alongside each engine release, and agree the finding rules and thresholds with your advisers.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Eterny%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eterny">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Eterny. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Eterny.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

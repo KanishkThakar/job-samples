@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Robot task log replay checks for a live-warehouse pilot · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Logibot: four synthetic shifts of WMS and robot task logs from a two-vendor picking pilot with problems planted on purpose, and a replay that checks every handoff between the WMS and each robot type and compares verified throughput with a manual baseline on the same order mix.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Logibot</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Logibot</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Robot task log replay checks · sample for Logibot</div>
+  <h1>The pilot report should count <em>verified picks</em>, not done messages.</h1>
+  <p class="lede">Four invented shifts, two human-like robot types from two invented vendors, 24,336 logged messages between the WMS, the robot adapters, the wrist scanners and the people who take exceptions. The replay checks each handoff, flags what went wrong with the reason, and measures throughput against manual pickers on the same order mix.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the shifts</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on logibot.eu.</h2>
+  <p>Before building the tool, I looked at logibot.eu the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.logibot.eu/, title “Choose, train, and deploy human-like robots without rebuilding your warehouse — Logibot”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>16 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How fast is the pilot once every handoff is checked?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “It fails when integration is underestimated and hardware decisions come too early.” This miniature replays the evidence for such a decision. The WMS releases order lines in waves every 30 minutes; two bipedal and two wheeled robots pick them to totes, scan each tote and hand exceptions to people. Planted in the logs: 10 assignments that are never acknowledged or closed, 15 assignments re-sent after a lost acknowledgement and picked twice, 15 timeouts handed to a person while the robot finished the line anyway, 23 picks confirmed with no scan, 11 scans of the wrong tote, and 14 adapter stalls that leave a robot idle while lines queue. The replay flags every one, with no false flags, and tolerates scans that arrive a second or two after the pick confirmation. The pilot's order mix leans on front aisles and light items: counting every TASK_DONE on that mix against the manual site average suggests 72% of manual speed, while verified picks on the site's own mix give 60%. Switch shift, robot type or order mix, read the timeline, and click a flagged line to see its messages.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Shift <select id="lb-shift"></select></label><label class="small" style="flex:1;min-width:200px">Robot type <select id="lb-type"></select></label><label class="small" style="flex:1;min-width:200px">Compare on <select id="lb-mix"><option value="site" selected>the site's order mix (manual logs)</option><option value="pilot">the pilot's order mix</option></select></label></div><div class="grid3" id="lb-stats"></div><div class="label" style="margin-top:18px">Per robot type, against manual pickers</div><div class="tablewrap" id="lb-types"></div><details style="margin-top:10px"><summary>Order mix and seconds per line by stratum</summary><div class="tablewrap" id="lb-strata" style="margin-top:8px"></div></details><div class="label" style="margin-top:18px">Timeline: <span id="lb-tl-label"></span></div><div class="card" id="lb-tl"></div><div class="label" style="margin-top:18px">Planted problems and what the replay flagged</div><div class="tablewrap" id="lb-truth"></div><div class="grid2" style="margin-top:18px"><div><div class="label">Flagged lines (click one)</div><div class="tablewrap" id="lb-issues" style="max-height:360px;overflow-y:auto"></div></div><div id="lb-msgs"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The site, robots, vendors, message formats, durations, exception rates and manual logs are synthetic, and the task is a single pick-to-tote flow split into four aisle and weight strata. Robot-hours exclude charging but ignore set-up, safety stops and travel between zones, and the timeline view shows one shift at a time. A paid-trial version would replay your real WMS and robot adapter logs for each robot type, agree the handoff rules and the manual baseline with site operations, and track the same checks shift by shift as the pilot widens to harder aisles.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Logibot%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/logibot">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Logibot. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Logibot.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
