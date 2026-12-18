@@ -2914,5 +2914,29 @@
    "M748"
   ],
   "checked": "18 Dec 2026"
+ },
+ "happysignals": {
+  "company": "HappySignals",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M750"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "elonroad": {
+  "company": "Elonroad",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M751"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "3awater": {
+  "company": "3AWater",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, with a study of domain shift and calibration.",
+  "entries": [
+   "M752"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

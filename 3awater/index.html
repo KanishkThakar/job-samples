@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The “Read more” link in 3AWater&#x27;s FAQ about MWAS training returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic paired on-site analyser and lab results for dissolved metals at four invented water sites, with drift, a matrix effect, an offset and near-limit values planted on purpose, and a script that reports bias and limits of agreement, flags drift from earlier weeks only, and ranks the next samples to send to the lab.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for 3AWater</b> · by Kanishk Thakar</span><span>Not made by or affiliated with 3AWater</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Analyser and lab agreement checks · sample for 3AWater</div>
+  <h1>The <em>Read more</em> link under “Is special training required to use MWAS?” goes to a 404.</h1>
+  <p class="lede">On 3awater.com/faq, the answer to “Is special training required to use MWAS?” ends with “Read more....”, linking to a getting-started blog post that returns 404. Below it is the analyser and lab agreement checks my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the agreement</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>The getting-started post the FAQ promises isn't there.</h2>
+  <div><p>On 19 Dec 2026 I opened www.3awater.com/faq in a browser. The answer says anyone can learn to use the technology in about 30 minutes and ends with “Read more....”, linking to <code>/blog/how-to-get-started-with-the-multimetal-water-analysis-system-mwas-</code>. That address returns 404, and so does the same slug without the trailing hyphen. The blog index loads. For a buyer deciding whether their team can run MWAS, this is the one link that answers the question.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>FAQ answer</th><th>Link</th><th>Result</th></tr><tr><td>“Is special training required to use MWAS?”</td><td>“Read more....” → /blog/how-to-get-started-with-the-…-mwas-</td><td><span class="pill bad">404</span></td></tr><tr><td>blog index</td><td>/blog/</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.3awater.com/blog/how-to-get-started-with-the-multimetal-water-analysis-system-mwas-   <span class="c"># 404</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Publish the post or point the link elsewhere.</h2>
+  <div><p>If the getting-started post was renamed or unpublished, link the FAQ to where it lives now (or to the MWAS product page), or republish it at that address.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which on-site results can operators still act on, and which need a lab check first?</h2>
+  <div style="margin-bottom:16px"><p>Your site says operators can “obtain accurate results in under 15 minutes”. This miniature is the check that keeps those results trusted. The four invented sites are mine drainage, a plating rinse, a treated wastewater outlet and a groundwater well, measured for Mn, Fe, Ni, Cu, Zn, As and U. Planted on purpose: Ni at the mine drifts upward from week 13 and Cu in the rinse drifts downward from week 17, Fe and Mn read about a fifth low in the wastewater, Ni there carries a constant 6 µg/l offset, and three metals in the well sit close to the synthetic 4 µg/l reporting limit. At the default settings the script flags all five planted problems and raises no alarm on any other series: the drift alarms fire in weeks 16 and 18, and the three well metals are reported in µg/l rather than as a percentage. Weeks 27 and 28 have on-site results only; set the number of lab slots to see which samples it would send and why. Move the thresholds to see where honest series start to raise alarms.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Thresholds</div><div class="row" style="gap:18px"><label class="small" style="flex:1;min-width:150px">Bias limit ±<b id="aw3-bias-v"></b>%<input id="aw3-bias" type="range" min="5" max="25" step="1" value="10" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Limits of agreement within ±<b id="aw3-loa-v"></b>%<input id="aw3-loa" type="range" min="15" max="50" step="1" value="30" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Drift alarm at CUSUM <b id="aw3-h-v"></b><input id="aw3-h" type="range" min="3" max="8" step="0.5" value="5" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Lab slots: <b id="aw3-slots-v"></b><input id="aw3-slots" type="range" min="2" max="12" step="1" value="6" style="width:100%"></label></div></div><div id="aw3-tabs" class="tabs"></div><div id="aw3-table" class="tablewrap" style="margin-bottom:16px"></div><div class="label">Planted problems and what the script reported</div><div id="aw3-plant" class="tablewrap" style="margin-bottom:16px"></div><div class="label">One series in detail</div><select id="aw3-ser" style="margin-bottom:10px"></select><div id="aw3-plots" class="grid2 card" style="margin-bottom:16px"></div><div class="label">Send to the lab next</div><div id="aw3-next" class="tablewrap" style="margin-bottom:14px;padding:10px"></div><button id="aw3-dl" class="btn small ghost">Download the pairs (CSV)</button></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Sites, concentrations, action limits, the 4 µg/l reporting limit and the noise of both methods are synthetic, and each problem is planted in one series only. Agreement uses Bland-Altman on log ratios, which assumes errors in proportion to concentration, so values below 12 µg/l are compared in µg/l instead; the drift CUSUM (baseline of 10 weeks, allowance 0.75) was tuned on 30 synthetic runs, where the default threshold gave about one false alarm in three runs and a median delay of 7 weeks. A paid-trial version would use real anonymised split samples, model precision against concentration for each metal and matrix, and agree action limits and lab budgets with each site.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=3AWater%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/3awater">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for 3AWater. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with 3AWater.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

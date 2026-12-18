@@ -1,0 +1,36 @@
+{
+ "title": "The “Experience Level Agreements” link on HappySignals' XLA Institute page returns 404",
+ "h1": "On your XLA Institute page, the <em>Experience Level Agreements</em> link goes to a 404.",
+ "lede": "In the quote “As a Founding Member of the XLA Institute, we are proud to support the continued development of Experience Level Agreements worldwide” on happysignals.com/xla-institute, the linked words go to <code>/moving-from-slas-to-xlas-in-itsm</code>, which redirects twice and ends on a 404 page. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two internal links point at pages that are gone.",
+  "body": "<p>On 19 Dec 2026 I followed the links on www.happysignals.com/xla-institute in a browser. The visible link “Experience Level Agreements” in the partnerships quote points to <code>/moving-from-slas-to-xlas-in-itsm</code>. That redirects (301) to <code>/challenges/…</code> and then to <code>/use-cases/moving-from-slas-to-xlas-in-itsm</code>, which returns 404; none of the three addresses is in your sitemap. Your sitemap has several XLA guides it could point to instead, for example <code>/xla-experience-level-agreement-how-to-guide</code> and <code>/why-you-need-xlas-and-how-to-get-started</code>. A second link of the same kind is in the blog post “It’s Time for Your IT Service Desk Strategies to Refocus from Cost to Business Value”, where “please check out this blog” goes to <code>/blog/how-to-create-the-business-case-for-it-experience-management-thirdera</code>, also 404.</p>",
+  "heads": [
+   "Page",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/xla-institute",
+    "“Experience Level Agreements” → /moving-from-slas-to-xlas-in-itsm → /challenges/… → /use-cases/…",
+    "<span class=\"pill bad\">301 → 404</span>"
+   ],
+   [
+    "/blog/refocus-from-cost-to-business-value",
+    "“please check out this blog” → /blog/how-to-create-the-business-case-…-thirdera",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/xla-experience-level-agreement-how-to-guide",
+    "(in sitemap)",
+    "<span class=\"pill good\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' https://www.happysignals.com/moving-from-slas-to-xlas-in-itsm   <span class=\"c\"># 404 …/use-cases/…</span></pre>"
+ },
+ "fix": {
+  "h2": "Re-point both links, and redirect the old paths.",
+  "body": "<p>Point the XLA Institute link at one of the current XLA guides and the blog link at the current business-case page, and add 301s from the two old paths in case other sites link to them.</p>"
+ }
+}

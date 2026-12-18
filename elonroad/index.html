@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Charging session log checks for automatic conductive charging · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic day of rail contact, meter and vehicle state-of-charge logs from an invented terminal and depot, with faults planted on purpose, and a checker that rebuilds every session, reconciles delivered energy and reports uptime, failed connections and minutes lost per vehicle and charging point.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Elonroad</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Elonroad</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Charging session log checks · sample for Elonroad</div>
+  <h1>When nobody plugs in, the logs have to show <em>every minute that was lost</em>.</h1>
+  <p class="lede">One synthetic day of logs from automatic charging at an invented container terminal and an invented depot: 553 stops at seven charging points by eleven vehicles, written as 3,349 raw lines. A checker rebuilds every session from those lines alone, reconciles the rail meter against the vehicle's own state of charge, and reports uptime, failed connections and minutes lost.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the day&#x27;s logs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on elonroad.com.</h2>
+  <p>Before building the tool, I looked at elonroad.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://elonroad.com/, title “Electric Fleet Charging with Zero Downtime | Elonroad”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>32 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>34 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which stops lost charging time, and would the energy figures survive a dispute?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Vehicles connect the moment they park, without cables, manual handling or wasted minutes.” This miniature checks that claim the only way it can be checked when nobody plugs in: from the logs. Terminal tractors stop at two quay-side wait points and drive a 120 m dynamic lane, reachstackers top up on a queue-lane rail during breaks, and delivery trucks charge while they load at three depot bays. Each stop is written as PARK or LANE_ENTER, CONTACT_ON and CONTACT_OFF with the rail meter, DRIVE_OFF or LANE_EXIT, plus two state-of-charge reports from the vehicle. 37 faults are planted, from contact drops of a few seconds to a stuck meter, a frozen state of charge, duplicate lines and a missing DRIVE_OFF, and the checker finds all of them without seeing the plant list. Tighten the energy tolerance or change the assumed charger-to-battery efficiency to see when honest sessions start to look like disputes, and click a flagged stop to read its raw lines.</p></div>
+  <div class="tool"><div id="elr-stats" class="grid3" style="margin-bottom:14px"></div><div class="card" style="margin-bottom:14px"><div class="label">Energy reconciliation settings</div><div class="row" style="gap:18px"><label class="small" style="flex:1;min-width:200px">Flag when meter and vehicle differ by more than <b id="elr-tol-v"></b>% (and at least 0.5 kWh)<input id="elr-tol" type="range" min="2" max="20" step="1" value="10" style="width:100%"></label><label class="small" style="flex:1;min-width:200px">Assumed charger-to-battery efficiency <b id="elr-eff-v"></b><input id="elr-eff" type="range" min="0.85" max="1" step="0.01" value="0.93" style="width:100%"></label></div></div><div class="label">Planted faults and what the checker found</div><div id="elr-plant" class="tablewrap" style="margin-bottom:16px"></div><div id="elr-tabs" class="tabs"></div><div id="elr-table" class="tablewrap" style="margin-bottom:16px"></div><div class="label">Stops on one charging point</div><div class="row" style="margin-bottom:8px"><select id="elr-pt" style="flex:2;min-width:220px"></select><select id="elr-h" style="flex:1;min-width:150px"></select></div><div id="elr-strip" class="card" style="margin-bottom:16px"></div><div class="label">Flagged stops (click one for its raw log lines)</div><div id="elr-list" style="max-height:480px;overflow:auto;margin-bottom:14px"></div><button id="elr-dl" class="btn small ghost">Download the raw log (TXT)</button></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The sites, vehicles, power ratings, battery sizes, the 60 mm rail offset tolerance, the 93 % efficiency and every log line are synthetic, and the log format is a simplified invention, not any real protocol. Faults are planted one per stop, energy is a flat power times time with a taper, and uptime here is contact time on the rail with a 20 s allowance per stop. A paid-trial version would read the real controller and vehicle telemetry exports, learn the handshake times and efficiency per vehicle type from clean sessions, and agree the uptime definition with operations before any figure is reported.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Elonroad%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/elonroad">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Elonroad. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Elonroad.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

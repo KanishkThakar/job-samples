@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The “Experience Level Agreements” link on HappySignals&#x27; XLA Institute page returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic ITSM test set with repeat tickets and look-alikes planted on purpose, gold links for every pair, and a scorer that compares three matcher versions on repeats caught, false matches and the lost time they attribute, by customer, channel and gap.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for HappySignals</b> · by Kanishk Thakar</span><span>Not made by or affiliated with HappySignals</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Repeat ticket detection test set · sample for HappySignals</div>
+  <h1>On your XLA Institute page, the <em>Experience Level Agreements</em> link goes to a 404.</h1>
+  <p class="lede">In the quote “As a Founding Member of the XLA Institute, we are proud to support the continued development of Experience Level Agreements worldwide” on happysignals.com/xla-institute, the linked words go to <code>/moving-from-slas-to-xlas-in-itsm</code>, which redirects twice and ends on a 404 page. Below it is the repeat ticket detection test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the matchers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>Two internal links point at pages that are gone.</h2>
+  <div><p>On 19 Dec 2026 I followed the links on www.happysignals.com/xla-institute in a browser. The visible link “Experience Level Agreements” in the partnerships quote points to <code>/moving-from-slas-to-xlas-in-itsm</code>. That redirects (301) to <code>/challenges/…</code> and then to <code>/use-cases/moving-from-slas-to-xlas-in-itsm</code>, which returns 404; none of the three addresses is in your sitemap. Your sitemap has several XLA guides it could point to instead, for example <code>/xla-experience-level-agreement-how-to-guide</code> and <code>/why-you-need-xlas-and-how-to-get-started</code>. A second link of the same kind is in the blog post “It’s Time for Your IT Service Desk Strategies to Refocus from Cost to Business Value”, where “please check out this blog” goes to <code>/blog/how-to-create-the-business-case-for-it-experience-management-thirdera</code>, also 404.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>/xla-institute</td><td>“Experience Level Agreements” → /moving-from-slas-to-xlas-in-itsm → /challenges/… → /use-cases/…</td><td><span class="pill bad">301 → 404</span></td></tr><tr><td>/blog/refocus-from-cost-to-business-value</td><td>“please check out this blog” → /blog/how-to-create-the-business-case-…-thirdera</td><td><span class="pill bad">404</span></td></tr><tr><td>/xla-experience-level-agreement-how-to-guide</td><td>(in sitemap)</td><td><span class="pill good">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sL -o /dev/null -w '%{http_code} %{url_effective}\n' https://www.happysignals.com/moving-from-slas-to-xlas-in-itsm   <span class="c"># 404 …/use-cases/…</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Re-point both links, and redirect the old paths.</h2>
+  <div><p>Point the XLA Institute link at one of the current XLA guides and the blog link at the current business-case page, and add 301s from the two old paths in case other sites link to them.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which matcher finds the tickets that came back, without blaming the wrong ones?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “A ticket closed too early usually comes back as a new one.” This miniature is a test set for finding those returns. Each invented customer logs tickets differently: Quorvia Freight's tickets mostly start with a self-service catalogue title, Brindlecoast Retail's store managers raise many till and printer tickets, and Halvexa Insurance's phone and walk-in tickets carry an employee number where the portal uses an e-mail address. Besides the 94 repeats there are 60 look-alikes (same person and service, another symptom) and 31 faults that came back weeks after a real fix, which should not count. The text matcher v2 was tuned on Quorvia: it catches 25 of 40 repeats there and 3 of 32 at Brindlecoast. The concept matcher v3 catches 74 of 94 but makes 55 false matches, 46 of them at Brindlecoast, where the same person often reports a new, separate fault. Move the window, threshold and service setting to retune v3, and open the failure list to see each pair side by side.</p></div>
+  <div class="tool"><p id="hsg-set" class="small" style="margin:0 0 14px"></p><div class="card" style="margin-bottom:14px"><div class="label">Retune v3</div><div class="row" style="gap:18px"><label class="small" style="flex:1;min-width:190px">Window after closure: <b id="hsg-win-v"></b> days<input id="hsg-win" type="range" min="1" max="45" step="1" value="21" style="width:100%"></label><label class="small" style="flex:1;min-width:190px">Concept overlap at least <b id="hsg-thr-v"></b><input id="hsg-thr" type="range" min="0" max="0.6" step="0.05" value="0.15" style="width:100%"></label><label class="small" style="min-width:170px"><input id="hsg-svc" type="checkbox" checked> require the same service</label></div></div><div id="hsg-sum" class="tablewrap" style="margin-bottom:16px"></div><div class="label">Repeats caught, by customer</div><div id="hsg-chart" class="card" style="margin-bottom:16px"></div><div class="label">By customer (caught / planted, false matches)</div><div id="hsg-cust" class="tablewrap" style="margin-bottom:16px"></div><div class="label">By channel of the new ticket</div><div id="hsg-chan" class="tablewrap" style="margin-bottom:16px"></div><div class="label">By gap after closure, and by channel change</div><div id="hsg-gap" class="tablewrap" style="margin-bottom:16px"></div><div class="label">Failures, pair by pair</div><div id="hsg-tabs" class="tabs"></div><div id="hsg-fails" style="max-height:460px;overflow:auto;margin-bottom:14px"></div><button id="hsg-dl" class="btn small ghost">Download the test set (JSON)</button></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Customers, employees, tickets, texts and reported lost time are synthetic, and the gold links are set by construction when each repeat is planted, not by a reviewer; whether a store manager's second till fault is a separate incident is decided by the generator. The matchers are simple rules and word or concept overlap, with no embeddings or learned model. A paid-trial version would label real anonymised pairs with two reviewers and an agreement check, add reopened tickets and feedback comments as signals, and score each matcher release per customer before it goes live.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=HappySignals%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/happysignals">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for HappySignals. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with HappySignals.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
