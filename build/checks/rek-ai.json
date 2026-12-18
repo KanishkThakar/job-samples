@@ -1,0 +1,32 @@
+{
+ "domain": "rek.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://rek.ai/en, title “AI-Driven Website Personalization and Search | Rek.ai”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Sitemap",
+   "271 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "21 of 21 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "25 checked; none returned 404"
+  ]
+ ],
+ "suggestions": [
+  "a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines."
+ ]
+}

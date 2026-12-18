@@ -2906,5 +2906,13 @@
    "M745"
   ],
   "checked": "18 Dec 2026"
+ },
+ "rek-ai": {
+  "company": "Rek.ai",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M748"
+  ],
+  "checked": "18 Dec 2026"
  }
 }

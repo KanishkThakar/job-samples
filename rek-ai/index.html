@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site search relevance test set for Swedish and English queries · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A labelled site search test set for two invented Swedish sites, three toy model versions and a scorer for top-result accuracy, NDCG@5 and zero-result rate, split by query type and days since installation.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Rek.ai</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Rek.ai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site search relevance test set · sample for Rek.ai</div>
+  <h1>Did the visitor land on the page they <em>actually needed</em>?</h1>
+  <p class="lede">Sixty-eight labelled queries on an invented municipal site and an invented outdoor shop, covering misspellings, missing å/ä/ö, synonyms, compound words, English queries and queries with no good answer. Three toy model versions are scored on each, by query type and by days since installation, and against the click log itself to show how much that flatters a model that learns from clicks.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the model versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on rek.ai.</h2>
+  <p>Before building the tool, I looked at rek.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://rek.ai/en, title “AI-Driven Website Personalization and Search | Rek.ai”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>271 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>21 of 21 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which model version finds the right page, and from which day?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Semantic keyword suggestions that understand visitor intent and make it faster and easier to find the right content.” This miniature tests exactly that. Each query is labelled with the page the visitor needed (grade 3), useful pages (2) and related ones (1), so a search for “bygglov” only counts as right when the application form comes first, not the news story about it. M1 matches exact words. M2 adds å/ä/ö folding, synonyms and English terms, compound splitting and typo tolerance. M3 adds learning from a simulated click log in which a launch-week news story draws many early clicks. Change the day to see M3 change, and switch the labels to ‘clicks as labels’ to see how it looks when judged on the clicks it learned from. Type any query in the box to see all three rankings and how M2 expanded each word.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:200px">Site <select id="rk-site"></select></label><label class="small" style="flex:1;min-width:140px">Days since installation <select id="rk-day"></select></label><label class="small" style="flex:1;min-width:240px">Labels <select id="rk-eval"></select></label></div><div id="rk-stats" class="grid3"></div><p id="rk-seen" class="note small" style="margin:10px 0 16px"></p><div class="label">By query type</div><div id="rk-types" class="tablewrap" style="margin-bottom:18px"></div><div class="label">Top-result accuracy by days since installation (both label sources)</div><div id="rk-chart" class="card" style="margin-bottom:18px"></div><div class="label">Queries each model gets wrong</div><div id="rk-tabs" class="tabs"></div><div id="rk-fails" style="max-height:420px;overflow:auto;margin-bottom:18px"></div><div class="label">Try a query</div><div class="row" style="margin-bottom:10px"><select id="rk-tsite" style="flex:1;min-width:180px"></select><input id="rk-q" type="text" style="flex:2;min-width:220px" placeholder="e.g. bygglv, dagis, rain jacket"></div><div id="rk-try" class="grid3"></div><div class="row" style="margin-top:14px"><button id="rk-dl" class="btn small ghost">Download the test set (JSON)</button></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The sites, pages, queries, labels and click log are all synthetic and small (35 pages, 68 queries, a simulated 30-day log); the Swedish titles and queries were written by a non-native speaker and are not native-checked. The models are simple BM25 plus hand-written rules, not embeddings, and the click simulation uses fixed probabilities for need, position bias and a news story's pull. A paid-trial version would label queries sampled from real search logs on several installed sites, with two annotators and agreement checks, score each model release on a held-out set by install cohort, and track no-answer queries and fallback suggestions separately.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Rek.ai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rek-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Rek.ai. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Rek.ai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
