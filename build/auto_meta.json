@@ -2994,5 +2994,21 @@
    "M759"
   ],
   "checked": "19 Dec 2026"
+ },
+ "vind-ai": {
+  "company": "Vind AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls on NASA POWER and IMD data, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M760"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "sisusemi": {
+  "company": "SisuSemi",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
+  "entries": [
+   "M761"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

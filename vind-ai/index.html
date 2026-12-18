@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A yield estimate backtest with input checks for wind parks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Vind AI: ten synthetic operating wind parks with planted input faults, input checks that find them, and a backtest of yield estimates against metered production per park, season and model version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Vind AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Vind AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Yield estimate backtest · sample for Vind AI</div>
+  <h1>A yield model should be judged on parks it <em>has never seen</em>.</h1>
+  <p class="lede">Ten invented wind parks, each with a pre-construction mast year, a reference wind series, a declared power curve, a curtailment log and two years of metered production. Four inputs are broken on purpose; the checks find them, then every park is re-estimated from pre-construction data and scored against what it actually produced.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on vind.ai.</h2>
+  <p>Before building the tool, I looked at vind.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.vind.ai/, title “Vind AI | Renewable Energy Project Assessment Software”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>175 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which estimate would you have trusted before the park was built?</h2>
+  <div style="margin-bottom:16px"><p>Your site says that when the design changes, “everything connected updates with it”. That also means one bad input moves every number downstream. This miniature has ten synthetic parks (WP-901 to WP-910) and four planted faults: a mast gap filled with 0 m/s, a mast logger six hours behind its reference, a power curve entered at 1.225 kg/m³ for a site at 950 m, and night noise curtailment that was never logged. Step 1 runs four input checks on what an analyst would receive. Step 2 re-estimates each park with a measure-correlate-predict step on its mast year, a power curve corrected to site air density, availability and logged curtailment, and three model versions: v1.0 with a fixed 7% wake loss, and v2.0 with a wake loss regression tuned either on all ten parks or on the other nine. Step 3 splits the error by season. Untick the repair box to see the faults travel: the tuned wake model absorbs them and the leave-one-out error on the six parks with clean inputs rises from 1.4% to 4.2%, with clean WP-910 moving from +0.9% to +14.1%.</p></div>
+  <div class="tool"><div class="row" style="gap:18px;margin-bottom:12px"><label class="small" style="display:flex;gap:8px;align-items:center"><input id="vd-repair" type="checkbox" checked> Repair flagged inputs before estimating</label><label class="small" style="flex:1;min-width:240px;max-width:360px">Season table for <select id="vd-ver"><option value="0">v1.0 fixed wake</option><option value="1">v2.0 wake tuned on all parks</option><option value="2" selected>v2.0 wake tuned leave-one-park-out</option></select></label></div><div id="vd-checks"></div><div id="vd-stats" class="grid3" style="margin-top:16px"></div><div id="vd-chart" class="card" style="margin-top:16px"></div><div id="vd-park" style="margin-top:16px"></div><div id="vd-season" style="margin-top:16px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: winds come from a seeded random process, the power curve is a generic cubic shape rather than any turbine's, and wake loss is one number per park from a three-term regression, not a wake model over a layout. Checks run on hourly data only and the curtailment repair assumes a single fixed cap. A paid-trial version would run on public operating data or your own backtest set, use your yield chain in place of these stand-ins, add uncertainty bands per park and track every model version's backtest over time.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Vind AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/vind-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Vind AI. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Vind AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
