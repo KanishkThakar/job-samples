@@ -3082,5 +3082,21 @@
    "M770"
   ],
   "checked": "19 Dec 2026"
+ },
+ "flowfuse": {
+  "company": "FlowFuse",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M772"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "tector": {
+  "company": "Tector",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and studied Electrical, Electronics and Communications Engineering at diploma level.",
+  "entries": [
+   "M773"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

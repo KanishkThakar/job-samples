@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OEE test set: planted log faults, worked answers, flow checks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for FlowFuse: synthetic machine logs with planted faults, each shift&#x27;s availability, performance and quality worked out, and a checker that scores flow versions against them.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#fwo-opts select{margin-top:4px}#fwo-table th{white-space:nowrap}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for FlowFuse</b> · by Kanishk Thakar</span><span>Not made by or affiliated with FlowFuse</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">OEE calculation test set · sample for FlowFuse</div>
+  <h1>Check every OEE flow against shifts <em>worked out by hand</em>.</h1>
+  <p class="lede">Twelve synthetic shifts from four machines at two invented plants, each with a fault planted in the raw log: a counter reset, a signed counter wrap, a drifting device clock, micro-stops, a changeover logged as a breakdown, repeats after a reconnect. Each flow version computes availability, performance and quality from the raw messages and is scored against the worked answer for every shift.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the flow versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on flowfuse.com.</h2>
+  <p>Before building the tool, I looked at flowfuse.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://flowfuse.com/, title “FlowFuse | Deploy Proven Industrial Solutions at Every Site”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>906 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>37 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which shifts does this flow version get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “FlowFuse delivers proven solutions to critical manufacturing problems using the equipment you already run.” This miniature tests the OEE figure that comes out of that equipment. Each shift's raw log is what a device would publish: state changes with reason codes, a polled 16-bit part counter, reject events, job changes and a clock sync message. Flow v1 was written against the invented Zellmoor plant and gets 6 of 12 shifts right; the counter reset in S02 reads as a burst of 49,670 extra parts. Flow v2 gets all 6 Zellmoor shifts right, but at Quistrow it still gets 3 of 6 wrong, and one of them, S07, was right under v1: PRESS-1's signed counter wrap is now read as a reset and performance drops by about 1 point. Change the five settings to build your own version, click a shift to see its timeline and raw messages, or paste a dashboard's numbers to score them.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="tabs" id="fwo-tabs"></div><label class="small" style="width:auto">Tolerance <select id="fwo-tol" style="width:auto;display:inline-block"><option value="0.25">±0.25 pt</option><option value="0.5" selected>±0.5 pt</option><option value="1">±1 pt</option></select></label></div><div id="fwo-opts" class="grid3" style="margin-bottom:6px"><label class="small">Counter drop read as<select id="fwo-cnt"><option value="wrap">a 16-bit wrap (add 65,536)</option><option value="reset">a reset (count from the new value)</option><option value="size">size check: drop over 32,768 is a wrap, else a reset</option></select></label><label class="small">Timestamps<select id="fwo-clk"><option value="device">device clock as sent</option><option value="sync">corrected with the clock sync message</option></select></label><label class="small">Stops under 2 min<select id="fwo-mic"><option value="0">count as downtime</option><option value="120">count as small stops (performance)</option></select></label><label class="small">Changeovers<select id="fwo-co"><option value="reason">trust the reason code</option><option value="job">a stop with a job change is a changeover</option></select></label><label class="small">Repeated messages<select id="fwo-dup"><option value="keep">keep them</option><option value="drop">drop repeated sequence numbers</option></select></label></div><div id="fwo-paste" style="display:none"><div class="label">Per-shift percentages from a dashboard (edit, then score)</div><textarea id="fwo-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="fwo-score">Score these numbers</button><span class="note" id="fwo-msg"></span></div></div><div id="fwo-sum" class="grid3" style="margin-top:12px"></div><div class="tablewrap" style="margin-top:14px"><table id="fwo-table"></table></div><div class="note" style="margin-top:6px">Click a shift to see its timeline, the numbers behind it and the raw messages.</div><div id="fwo-detail" class="card" style="margin-top:12px"></div><div class="row" style="margin-top:12px"><button class="btn small ghost" id="fwo-dl">Download logs and answers (JSON)</button><span class="note">Synthetic data, generated in your browser.</span></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All plants, machines, logs and answers are synthetic and generated in the browser from fixed seeds. The rules are one plant's choices (breaks and changeovers are planned time, stops under 2 minutes are a speed loss), and the size check that tells a wrap from a reset would misread a reset from above 32,768, where a real version would read the PLC's reset event. A paid trial would use the message formats of the devices you actually connect and the outputs of your real flows, add gaps, out-of-order counts and shift-pattern changes, and run the check on every flow change before it reaches another site.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=FlowFuse%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/flowfuse">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for FlowFuse. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with FlowFuse.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
