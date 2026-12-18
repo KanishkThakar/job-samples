@@ -2850,5 +2850,37 @@
    "M738"
   ],
   "checked": "18 Dec 2026"
+ },
+ "decade-energy": {
+  "company": "Decade Energy",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M739"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "festina-finance": {
+  "company": "Festina Finance",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I hold the CFA Institute Investment Foundations Certificate, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M740"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "one-ware": {
+  "company": "ONE WARE",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images, and compared quantization settings for quality against inference cost in an on-device speech-to-speech system on Apple Silicon.",
+  "entries": [
+   "M741"
+  ],
+  "checked": "18 Dec 2026"
+ },
+ "arctis-ai": {
+  "company": "Arctis AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that keep evidence for human review.",
+  "entries": [
+   "M742"
+  ],
+  "checked": "18 Dec 2026"
  }
 }

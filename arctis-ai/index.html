@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bid leveling test set for subcontractor bid evaluation agents · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Arctis AI: three synthetic trade packages with planted bid issues, a hand-built leveling sheet for each, and a scorer that grades agent versions line by line on issues found, wrong normalisations and the bid they would award.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Arctis AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Arctis AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bid leveling test set · sample for Arctis AI</div>
+  <h1>The cheapest bid should be cheapest <em>after leveling</em>, not just on paper.</h1>
+  <p class="lede">Three synthetic trade packages, nine subcontractor bids in PDF-style pages and Excel-style bid forms, twelve planted issues and a hand-built leveling sheet for each package. Two simulated agent versions are scored line by line, and you can paste your own agent's output in the same JSON.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agents</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on arctisai.com.</h2>
+  <p>Before building the tool, I looked at arctisai.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://arctisai.com/, title “Arctis AI: The Multi-Agent System for Preconstruction”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>40 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>21 of 21 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>33 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would the agent award the right bid?</h2>
+  <div style="margin-bottom:16px"><p>Your site says your agents work “from finding the right projects to leveling and awarding bids”. This miniature is a test set for the leveling step. Each package (drywall and acoustical ceilings, electrical and fire alarm, cast-in-place concrete) has a scope baseline and three bids with issues planted on purpose: an item missing with no mention, an item marked ‘incl.’ that a clause on page 5 or 6 excludes, ceilings priced per square yard and concrete per cubic metre against a baseline in square feet and cubic yards, a lump sum that does not match its own lines, and alternates carried into the base price. The leveling sheet prices every line at the baseline quantity with correct unit factors and plugs missing or excluded items with the median of the other bids. Agent v1 reads only the first three pages of a PDF, never converts units and trusts the stated total: it finds 2 of 12 issues and awards 1 of 3 packages correctly. Agent v2 reads every page and recomputes the lines: it finds 11 of 12, but it converts cubic metres with 0.9144 instead of 0.764555, which lifts the cheapest concrete bid from $304,056 to $331,559 and sends the award to the wrong subcontractor. Both raise one false flag on a clause that says ‘excluded from our warranty only’.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="tabs" id="ar-tabs"></div><label class="small" style="min-width:260px">Package <select id="ar-pkg"></select></label></div><div id="ar-out"></div><details style="margin-top:14px"><summary>Agent output being scored (edit it, or paste your own JSON keyed by package and bidder)</summary><textarea id="ar-json" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ar-go">Score this output</button><span class="note" id="ar-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Packages, subcontractors, prices and documents are invented, the bids are rendered as text rather than real PDF and Excel files, and the two agent versions are short simulations with deliberate habits, not real agents. The plug rule (median of the other bids) is one common choice; teams also plug with the highest bid or their own estimate. A paid trial would build packages from real, anonymised bid sets in their original files, score your Evaluate outputs and bid tabs directly, and add checks for the traceable reference behind each flag.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arctis AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arctis-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arctis AI. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arctis AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
