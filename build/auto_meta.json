@@ -2938,5 +2938,45 @@
    "M752"
   ],
   "checked": "19 Dec 2026"
+ },
+ "mazepay": {
+  "company": "Mazepay",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and as CFO I run finance and business planning at Soul Yatri.",
+  "entries": [
+   "M753"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "proximi-io": {
+  "company": "Proximi.io",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M754"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "spindrive": {
+  "company": "SpinDrive",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M755"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "vividworks": {
+  "company": "VividWorks",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M756"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "zoined": {
+  "company": "Zoined",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and as CFO I run finance and business planning at Soul Yatri.",
+  "entries": [
+   "M757"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

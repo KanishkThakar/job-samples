@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proximi.io&#x27;s home page carries 157 hidden links to casino sites · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Two synthetic multi-floor venues with map errors planted on purpose, nine labelled trips and seven search phrases, and a script that replays every map and search version&#x27;s answers against the surveyed venue to find unreachable places, inaccessible routes and wrong search results.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Proximi.io</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Proximi.io</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Indoor route and search test set · sample for Proximi.io</div>
+  <h1>Your home page HTML contains <em>157 hidden links to casino and betting sites</em>.</h1>
+  <p class="lede">Right after the header on proximi.io, a block of 157 links to online casino and betting sites is hidden from visitors with CSS tricks. Search engines that read the HTML see them; that pattern is typical of SEO spam injected into a site. Below it is the indoor route and search test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the route checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>Hidden spam links sit between the header and the page content.</h2>
+  <div><p>On 19 Dec 2026 I loaded proximi.io in a browser and read the page. Immediately after the closing <code>&lt;/header&gt;</code> there is a <code>&lt;div&gt;</code> holding 157 links to casino and betting domains, for example <code>crore-bets.org</code>. None of them is visible: each is pushed off-screen (<code>text-indent: -3036px</code>, <code>left: 9225px</code>), sized to zero, or set to transparent zero-size text. The same block is in the HTML returned to a plain request with a browser user-agent. I found it on the home page only; /about-us/ and /contact/ don't have it, and a request with Googlebot's user-agent got a version without it, so Search Console may not show the problem.</p><p>Hidden outbound links like these are what search engines penalise as link spam, and on a WordPress site they usually mean a theme file, plugin or database entry has been modified by someone other than your team.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>What I checked</th><th>Result</th></tr><tr><td>Home page HTML (browser and browser user-agent)</td><td><span class="pill bad">157 hidden casino/betting links</span></td></tr><tr><td>Visible on screen</td><td>0 of 157</td></tr><tr><td>/about-us/, /contact/</td><td><span class="pill good">none</span></td></tr><tr><td>Home page with Googlebot user-agent</td><td><span class="pill warn">none (served differently)</span></td></tr></table></div>
+  <pre><span class="c"># reproduce (count hidden casino/betting links on the home page)</span>
+curl -sL -A 'Mozilla/5.0 Chrome/131' https://proximi.io/ | grep -oiE 'href="https?://[^"]*(casino|bet|slot|spin)[^"]*"' | grep -v proximi | wc -l   <span class="c"># 157</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Treat it as a compromise, not a content edit.</h2>
+  <div><p>Find where the block is injected (the theme's header template, a must-use or recently changed plugin, or a database option that outputs HTML after the header), remove it, rotate WordPress admin, hosting and database passwords, update core, theme and plugins, and then ask search engines to recrawl. Because the block is served differently by user-agent, check the fix with a plain browser request, not only with Search Console.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which routes and search results would send a visitor the wrong way?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Intelligent routing guides the user through multiple floors or even buildings to their destination.” This miniature tests that on two synthetic venues: a campus of two three-floor buildings joined by an exit-only ground-floor door and a floor 1 skybridge, with three lifts and two stair cores, and a mall with a car park level, a lift, stairs and escalators. Planted in the map versions on purpose: the exit-only door drawn as two-way, an out-of-service lift still marked open, floor 2 of building A not linked to its stairs and lift, the ramped skybridge marked as having steps, an up escalator drawn as two-way, and in the re-import the car park stop of the mall lift dropped. There are 9 trips (4 step-free) and 7 search phrases such as ‘toilets’, ‘wc’ and ‘x-ray’, each labelled with the route or place a visitor needs, worked out on the surveyed venue. Release 1 gets 6 of 9 trips and 5 of 7 searches wrong. Release 2 fixes the door, the floor links and the bridge, but still sends step-free visitors to the closed lift, newly cuts the car park off for step-free visitors, and sends someone at Physiotherapy to a café two floors down instead of the coffee corner on their own floor. Mix any map and search version, and click a trip to draw it on the floor schematic.</p></div>
+  <div class="tool"><div id="prx-sum" style="margin-bottom:16px"></div><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:220px">Map version <select id="prx-map"></select></label><label class="small" style="flex:1;min-width:220px">Search version <select id="prx-search"></select></label></div><div id="prx-stats" class="grid3" style="margin-bottom:14px"></div><div class="card" style="margin-bottom:14px"><div class="label">Map data against the surveyed venue</div><div id="prx-plant"></div><div class="label" style="margin-top:12px">Places cut off from the entrance on this map</div><div id="prx-reach"></div></div><div class="label">Trips (click one to draw it)</div><div id="prx-routes" class="tablewrap" style="margin-bottom:14px"></div><div id="prx-svg" class="card" style="margin-bottom:14px"></div><div class="label">Search phrases</div><div id="prx-searchtab" class="tablewrap"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Both venues, all distances and the walking cost of stairs (15 m), lifts (25 m) and escalators (12 m) per floor are invented, and each floor is reduced to one corridor. The router is plain Dijkstra and search is substring matching over names and synonyms, with no positioning, snapping or step-by-step instructions. A paid-trial version would load real venue map data, take live lift and door status, add many more trips and phrases per venue, and run on every map and routing release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Proximi.io%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/proximi-io">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Proximi.io. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Proximi.io.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

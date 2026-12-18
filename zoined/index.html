@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI analyst answer checks on synthetic retail POS data · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eight weeks of synthetic POS, webshop and footfall data for a six-store chain with planted data gaps, a return spike, a price cut, a campaign and a public holiday, seven retailer questions with answers worked out from the data, and a checker that scores each AI analyst version on figures, causes and unsupported claims.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zoined</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zoined</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI analyst answer checks · sample for Zoined</div>
+  <h1>Every answer about what changed and why should <em>match the numbers underneath</em>.</h1>
+  <p class="lede">A synthetic six-store chain with a webshop, eight weeks of POS, order, footfall and returns data, and events planted on purpose. Seven retailer questions are answered from the data, and every analyst answer is checked on its figure, its cause and each factual claim it makes.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the answers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on zoined.com.</h2>
+  <p>Before building the tool, I looked at zoined.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://zoined.com/, title “Retail &amp; Restaurant Analytics | Zoined Analytics”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>224 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>32 of 32 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which analyst answers would send a retailer after the wrong fix?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Connect your POS and other systems into one place.” This miniature checks what an AI analyst says once the data is in one place. The synthetic chain has six stores and a webshop with daily POS rows, webshop orders, footfall and a returns ledger. Planted on purpose: Eastfield (S3) has visitors but no POS export on one day of week 6, a 4,200 € batch sold in week 7 is returned at Riverside (S5) on the Monday of week 8, Millgate (S2) cuts prices 15 % from week 5, stores close for a public holiday in week 7, and week 8 runs a campaign. Gold answers come from the data: chain net sales rose 31.0 % in week 8 but per trading day the store lift was 13.1 %, and Eastfield's week 6 was up 4.4 % like for like although its raw total fell 11.0 %. Analyst v1 gets 2 of 7 answers fully right and 3 of its 5 claims have no support, such as an 11 % footfall fall that the data does not show. Analyst v2 gets 5 of 7, but newly reports Millgate's sales change (+9.0 %) when asked about units (+32.2 %) and invents a +68.2 % webshop order figure where the data shows +34.1 %. Paste your own analyst's answers as JSON to check them the same way.</p></div>
+  <div class="tool"><div id="zoi-chart" class="card" style="margin-bottom:14px"></div><details style="margin-bottom:14px"><summary class="small">Weekly net sales by store</summary><div id="zoi-data" class="tablewrap" style="margin-top:8px"></div></details><div class="label">Analyst versions at a glance</div><div id="zoi-sum" class="tablewrap" style="margin-bottom:14px"></div><div id="zoi-tabs" class="tabs"></div><div id="zoi-own"><div class="label">Your analyst's answers: JSON keyed by question id, each with figure, cause (list) and claims (store, week, metric, value)</div><textarea id="zoi-ta" spellcheck="false"></textarea><div class="row" style="margin:8px 0"><button id="zoi-go" class="btn small">Check these answers</button><span id="zoi-msg" class="note"></span></div></div><div id="zoi-qs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The chain, stores, prices and every number are synthetic, and the two analyst versions are structured answers built to make realistic mistakes, not outputs of a real model. Causes are compared as labels from a fixed list and claims are limited to nine metrics the checker can recompute, so free-text answers would first need to be parsed into that form. A paid-trial version would use anonymised real POS and footfall exports, a larger question set written with retailers, and an extraction step that turns each analyst answer into checkable figures and claims.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zoined%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zoined">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zoined. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zoined.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Supplier onboarding test set with a pre-ERP data gate · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Thirteen synthetic long-tail supplier onboarding cases from eight EU countries with planted duplicates, VAT and country mismatches, bank field errors and missing fields, two extraction and matching pipelines scored field by field, and a rule gate that shows which wrong records would still reach the ERP.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mazepay</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mazepay</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Supplier onboarding data test set · sample for Mazepay</div>
+  <h1>Long-tail supplier data should be right <em>before</em> it reaches the ERP.</h1>
+  <p class="lede">Each case holds a purchase request form, the invoice text and, where needed, a registration extract or a bank confirmation letter, with the record a buyer would approve. Two synthetic pipelines read the documents in your browser, and every field they produce is scored against the buyer's record and run through format, checksum, duplicate and bank-change rules.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the pipelines</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on mazepay.com.</h2>
+  <p>Before building the tool, I looked at mazepay.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.mazepay.com/, title “Mazepay | Modernise your long-tail spend”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>81 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.mazepay.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which wrong supplier records would still reach the ERP?</h2>
+  <div style="margin-bottom:16px"><p>Your site promises “clean data flowing straight into your ERP”. This miniature checks the data on its way there. It has 13 synthetic onboarding cases from Denmark, Sweden, Germany, the Netherlands, Finland, France, Austria and Belgium, matched against a five-supplier vendor master. Planted on purpose: an existing vendor requested under its trading name, an Austrian supplier on a form left on Germany, an IBAN copied with one wrong digit, IBAN and BIC pasted into each other's fields, a missing IBAN, a namesake in another country, a new bank account printed on an invoice, a BIC from the wrong country and a Chamber of Commerce number in the VAT field. Each case is labelled create, link to an existing vendor, or hold, with the corrected fields. Pipeline v1 gets 4 of 13 cases fully right and v2 gets 10, but v2 newly merges the Finnish Bramvik Catering Oy into the Swedish vendor V-90012. The gate table shows the records that pass every rule and are still wrong: 1 from v1 and 2 from v2, which is why the labels matter. Edit a release's JSON, or paste your own output keyed by case id, to score it.</p></div>
+  <div class="tool"><div id="mzp-master" style="margin-bottom:16px"></div><div id="mzp-gate"></div><div id="mzp-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All suppliers, VAT numbers, IBANs and bank codes are invented (bank codes start with ZZ or 999, and the IBAN check digits are computed so that correct numbers pass mod-97). VAT numbers are checked for their EU shape only, not against national check digits or VIES, and the two pipelines are small rule sets written to make realistic mistakes, not models; the gate only runs on the two built-in releases. A paid-trial version would use anonymised real requests and invoices, add per-country check digits and registry lookups, and score each extraction and matching version you ship.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mazepay%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mazepay">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mazepay. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mazepay.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

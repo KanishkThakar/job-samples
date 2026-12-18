@@ -1,0 +1,36 @@
+{
+ "title": "Proximi.io's home page carries 157 hidden links to casino sites",
+ "h1": "Your home page HTML contains <em>157 hidden links to casino and betting sites</em>.",
+ "lede": "Right after the header on proximi.io, a block of 157 links to online casino and betting sites is hidden from visitors with CSS tricks. Search engines that read the HTML see them; that pattern is typical of SEO spam injected into a site. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Hidden spam links sit between the header and the page content.",
+  "body": "<p>On 19 Dec 2026 I loaded proximi.io in a browser and read the page. Immediately after the closing <code>&lt;/header&gt;</code> there is a <code>&lt;div&gt;</code> holding 157 links to casino and betting domains, for example <code>crore-bets.org</code>. None of them is visible: each is pushed off-screen (<code>text-indent: -3036px</code>, <code>left: 9225px</code>), sized to zero, or set to transparent zero-size text. The same block is in the HTML returned to a plain request with a browser user-agent. I found it on the home page only; /about-us/ and /contact/ don't have it, and a request with Googlebot's user-agent got a version without it, so Search Console may not show the problem.</p><p>Hidden outbound links like these are what search engines penalise as link spam, and on a WordPress site they usually mean a theme file, plugin or database entry has been modified by someone other than your team.</p>",
+  "heads": [
+   "What I checked",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Home page HTML (browser and browser user-agent)",
+    "<span class=\"pill bad\">157 hidden casino/betting links</span>"
+   ],
+   [
+    "Visible on screen",
+    "0 of 157"
+   ],
+   [
+    "/about-us/, /contact/",
+    "<span class=\"pill good\">none</span>"
+   ],
+   [
+    "Home page with Googlebot user-agent",
+    "<span class=\"pill warn\">none (served differently)</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce (count hidden casino/betting links on the home page)</span>\ncurl -sL -A 'Mozilla/5.0 Chrome/131' https://proximi.io/ | grep -oiE 'href=\"https?://[^\"]*(casino|bet|slot|spin)[^\"]*\"' | grep -v proximi | wc -l   <span class=\"c\"># 157</span></pre>"
+ },
+ "fix": {
+  "h2": "Treat it as a compromise, not a content edit.",
+  "body": "<p>Find where the block is injected (the theme's header template, a must-use or recently changed plugin, or a database option that outputs HTML after the header), remove it, rotate WordPress admin, hosting and database passwords, update core, theme and plugins, and then ask search engines to recrawl. Because the block is served differently by user-agent, check the fix with a plain browser request, not only with Search Console.</p>"
+ }
+}

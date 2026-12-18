@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bearing diagnostics alert backtest on synthetic AMB data · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A year of synthetic daily controller summaries for six machines with planted sensor drift, imbalance growth, load steps and harmless operating-point changes, and a script that replays each alert rule week by week on past data only and reports missed faults, false alarms and warning lead time against a fixed-limit baseline.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SpinDrive</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SpinDrive</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bearing diagnostics alert backtest · sample for SpinDrive</div>
+  <h1>An alert rule should be judged on <em>weeks it has not seen yet</em>.</h1>
+  <p class="lede">Six synthetic machines, a year of daily controller summaries and faults planted on purpose. Every rule is replayed week by week with only the data it would have had at the time, then scored on missed faults, false alarms and how many days of warning it gave.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the alerts</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on spindrive.fi.</h2>
+  <p>Before building the tool, I looked at spindrive.fi the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://spindrive.com/, title “SpinDrive - Active Magnetic Bearings (AMBs) SpinDrive”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>95 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>24 of 24 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which alert rule would operators still trust after a year?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The AMB controller measures rotor position thousands of times per second and continuously monitors vibration, load and operating conditions.” This miniature backtests alert rules on a synthetic year of daily summaries from that kind of stream for six machines: three turbo blowers, two compressors and a flywheel. Each day carries speed, load, the 1x rotor orbit amplitude, the rotor position offset and the speed and load setpoints. Planted on purpose: imbalance that grows (TB-11), a position sensor that drifts slowly (TB-12), a sudden imbalance step some months after a harmless load step (C-22), a slow imbalance that starts in week 11 and is followed by a lower speed setpoint (TB-13), a speed increase that is not a fault (C-21), and a flywheel whose daily speed swings past a structural mode (F-31). At the default settings the fixed-limit baseline warns of 3 of 4 faults with a median lead of 32 days and raises 8 false alarm episodes covering 37 weeks. The operating-point normalised rule warns of all 4 with a median lead of 58 days and no false alarms, but on TB-13 it goes quiet for 15 weeks after the speed change, because its new reference already contains the growing imbalance; at a ratio limit of 1.4 it misses that fault. The last table shows how tuning on the machines being judged flatters the fixed limit: 1 false alarm episode in-sample, 11 when each half of the fleet is judged with a limit tuned on the other half. Move the sliders and click a machine to see its signals and weekly alerts.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Alert settings</div><div class="row" style="gap:18px"><label class="small" style="flex:1;min-width:150px">Fixed 1x orbit limit <b id="spd-vlim-v"></b> µm<input id="spd-vlim" type="range" min="14" max="40" step="1" value="28" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Fixed offset limit <b id="spd-olim-v"></b> µm<input id="spd-olim" type="range" min="3" max="12" step="0.5" value="6" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Normalised ratio limit <b id="spd-ratio-v"></b>×<input id="spd-ratio" type="range" min="1.05" max="2" step="0.05" value="1.3" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Offset shift limit <b id="spd-doff-v"></b> µm<input id="spd-doff" type="range" min="1" max="8" step="0.5" value="3" style="width:100%"></label></div></div><div id="spd-score" class="grid2" style="margin-bottom:14px"></div><div id="spd-table" class="tablewrap" style="margin-bottom:14px"></div><div id="spd-chart" class="card" style="margin-bottom:14px"></div><div class="label">Tuning on the machines being judged</div><div id="spd-tune" class="tablewrap" style="padding:6px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Machines, signal levels, the critical points (twice the starting unbalance, or 8 µm of sensor drift) and the structural mode near 93 % speed are invented, vibration follows a simple speed-squared model with noise, and the stream is reduced to one summary per day. Each machine has at most one fault and the two rules are hand-written examples, so the numbers say nothing about real AMB diagnostics. A paid-trial version would replay real anonymised controller histories with maintenance records as labels and score each candidate rule only on machines it was not tuned on.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SpinDrive%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/spindrive">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SpinDrive. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SpinDrive.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

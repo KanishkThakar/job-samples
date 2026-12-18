@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Configuration rule test suite for a modular product · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic modular shelving system with six product rules and a price table, a generator that walks every combination, a pairwise suite and a set of setup clicks, and a checker that finds buildable-but-blocked designs, unbuildable-but-allowed ones and quotes that disagree with the price table in each configurator and pricing release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for VividWorks</b> · by Kanishk Thakar</span><span>Not made by or affiliated with VividWorks</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Configuration rule test suite · sample for VividWorks</div>
+  <h1>The risky configurations are the ones <em>nobody clicked</em> during setup.</h1>
+  <p class="lede">One synthetic modular shelving system with 1,728 possible configurations, six product rules and a price table written out as order lines. Two configurator and pricing releases are checked against every combination, and each failure is grouped into the one rule or price line that explains it.</p>
+  <div class="btns"><a class="btn" href="#tool">Walk the combinations</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on vividworks.com.</h2>
+  <p>Before building the tool, I looked at vividworks.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.vividworks.com/, title “VividWorks | 3D Product Configuration &amp; Instant Quoting”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>539 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which configurations does each release get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the platform is “Built to handle modular and complex products with thousands of possible variations”. This miniature is the test suite for that: a synthetic shelving system with 1 to 4 bays, three widths, three heights, two depths, three finishes, four insert modules and optional wall fixing. That is 1,728 configurations, of which 870 are buildable under the six rules. Release 1 has four planted mistakes: the 320 cm rail limit written as a strict limit (84 buildable runs blocked), drawer units at 100 cm blocked for every finish although oak is made (30 blocked), the rule that a 260 cm run must be wall-fixed missing (108 unbuildable designs allowed), and the white lacquer surcharge at 100 cm missing from the price list (60 quotes too low). Release 2 fixes those, but opens oak drawers at 100 cm by deleting the drawer rule, which lets 54 lacquer and steel designs through that the factory cannot build, and prices glass doors at 100 cm from the 80 cm row (42 quotes 30 too low). The 10 setup clicks find none of this, and an 18-configuration pairwise suite misses the deleted drawer rule; only the full walk finds every mistake. Switch suites to compare, and build one configuration below to see its order lines and what each release does with it.</p></div>
+  <div class="tool"><div id="vvw-rules" class="card" style="margin-bottom:14px"></div><label class="small" style="display:block;max-width:360px;margin-bottom:10px">Test suite <select id="vvw-suite"></select></label><div id="vvw-sum" style="margin-bottom:14px"></div><div id="vvw-detail" class="grid2" style="margin-bottom:18px"></div><div class="label">Build one configuration</div><div id="vvw-pick" class="row" style="gap:10px;margin-bottom:12px"></div><div id="vvw-one" class="card"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The shelving system, its rules, prices and SKUs are invented, and the option space is small enough to enumerate completely; there is no 3D geometry, so a module that fits in 3D but breaks a rule is reduced to a rule check. The releases are two hand-written rule sets with planted bugs, and failures are grouped by simple keys (rail length, rule id, price line). A paid-trial version would read a real product's rule and price exports, walk its option space with constraint solving or sampling where it is too large to enumerate, and run on every configurator and price list release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=VividWorks%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/vividworks">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for VividWorks. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with VividWorks.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
