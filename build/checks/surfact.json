@@ -1,0 +1,34 @@
+{
+ "domain": "surfact.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://surfact.com/, title “Cold Chain Monitoring &amp; Temperature Tracking | Surfact”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "42 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "28 of 28 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "13 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

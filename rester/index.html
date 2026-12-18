@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Textile batch traceability checks: from fiber lot back to delivery · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Rester: synthetic delivery notes, gate receipts, storage batches and processing runs with planted problems, and checks that trace every fiber lot back to its source deliveries.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rst-stats .stat{font-size:28px}#rst-graph svg text{font-family:var(--sans)}#rst-sup td,#rst-issues td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Rester</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Rester</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Textile batch traceability checks · sample for Rester</div>
+  <h1>A fiber lot is only as traceable as <em>the weakest delivery</em> in it.</h1>
+  <p class="lede">Five invented suppliers send end-of-life workwear, linen, towels and production side streams, with problems planted in the paperwork and in the warehouse. The checks flag each problem, follow every output fiber lot back to its deliveries by mass, and report yield and composition by supplier.</p>
+  <div class="btns"><a class="btn" href="#tool">Trace a fiber lot</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on rester.fi.</h2>
+  <p>Before building the tool, I looked at rester.fi the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://rester.fi/en/, title “Rester - Helping the world recover. Fiber by fiber.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>49 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which fiber lots can still be traced back to their deliveries?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our materials are sourced from traceable origins and aligned with REACH regulations.” This miniature checks, one fiber lot at a time, how far traceability holds on synthetic records: 18 delivery notes (waybill, material category, extra information such as Elastane free, material type, pallets, kilos, origin), 16 gate receipts with weighed kilos and a measured composition sample, 10 storage batches where deliveries are merged or split, 7 processing runs and 8 fiber lots, from spinnable recycled cotton to short fiber for nonwoven. Planted problems include a Cotton delivery whose sample is 66% cotton and 31% polyester, a supplier with the origin blank on 2 of 6 deliveries, a gate weight 17.1% under the paperwork, a delivery split into storage batches that total 96 kg more than arrived, 140 kg of sacks without an ID-sticker merged into a batch, and the same shipment notified under two waybills. With the default settings 4 of 8 lots trace back cleanly and 5,510 kg of 10,570 kg fiber cannot be traced; one traced lot is 82.7% cotton against a 90% product spec. Click any lot in the graph to see its sources, move the sliders to change the tolerances, or edit the records and run the checks again.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:200px">Gate vs paperwork weight tolerance ±<b id="rst-wt-v"></b>%<input id="rst-wt" type="range" min="1" max="20" step="1" value="3" style="width:100%"></label><label class="small" style="flex:1;min-width:200px">Single-fiber categories (Cotton, Polyester) need at least <b id="rst-pure-v"></b>% of that fiber<input id="rst-pure" type="range" min="60" max="99" step="1" value="90" style="width:100%"></label><label class="small" style="flex:1.4;min-width:240px">Fiber lot to trace<select id="rst-lot"></select></label></div><div class="grid3" id="rst-stats"></div><div class="card" style="margin-top:14px"><div id="rst-graph"></div></div><div class="grid2" style="margin-top:14px"><div class="card" id="rst-trace"></div><div class="card"><div class="label">Lots that cannot be traced, and why</div><div id="rst-untr"></div></div></div><div class="label" style="margin-top:16px">Problems flagged</div><div class="tablewrap" id="rst-issues"></div><div class="label" style="margin-top:16px">Yield and composition by supplier</div><div class="tablewrap" id="rst-sup"></div><div class="label" style="margin-top:16px">Records being checked: suppliers, delivery notes, gate receipts, storage batches, processing runs, fiber lots</div><textarea id="rst-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="rst-go">Run checks on these records</button><button class="btn ghost small" id="rst-reset">Restore synthetic records</button><button class="btn ghost small" id="rst-dl">Download records (JSON)</button><span class="note" id="rst-msg"></span></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every supplier, waybill, origin, weight and composition here is synthetic, and the composition thresholds and product specs are placeholders set on this page. Each delivery note has one material row, composition comes from a single gate sample, and fiber mass is shared out by weight within a run, which assumes the batches mix evenly; REACH substance data is not checked. A paid-trial version would read your real delivery notifications, gate scale and sampling records, warehouse moves and processing logs, handle multi-row deliveries and partly used batches, and produce a per-lot trace report a customer could be sent.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Rester%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rester">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Rester. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Rester.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
