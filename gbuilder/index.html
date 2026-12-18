@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GBuilder&#x27;s sitemap lists two internal working pages for search engines · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for GBuilder: consistency checks that read synthetic buyer selection and BOQ exports and report late confirmations, conflicting options, price gaps and missing BOQ lines by apartment, trade and deadline.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.gbc-c{border:1px solid var(--line);background:#fff;border-radius:6px;min-width:34px;padding:2px 8px;cursor:pointer;font:600 12.5px var(--sans);color:var(--muted)}.gbc-c.bad{background:var(--bad-soft);color:var(--bad);border-color:#efc2bd}.gbc-c.warn{background:var(--warn-soft);color:var(--warn);border-color:#f0dcae}.gbc-c.on{outline:2px solid var(--ink)}.gbc-grid th,.gbc-grid td{padding:5px 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for GBuilder</b> · by Kanishk Thakar</span><span>Not made by or affiliated with GBuilder</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Choices and extras consistency checks · sample for GBuilder</div>
+  <h1>Your sitemap tells search engines to index <em>“Deleted Sections from task”</em>.</h1>
+  <p class="lede">gbuilder.com/sitemap.xml lists <code>/internal/deleted-sections-from-task</code> and <code>/internal/save-page</code>. Both load publicly, neither has a noindex tag, and robots.txt doesn't block them, so a page titled “Deleted Sections from task” can show up in search next to your product pages. Below it is the choices and extras consistency checks my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the exports</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>Working pages from the site build are public and in the sitemap.</h2>
+  <div><p>On 19 Dec 2026 I read gbuilder.com's sitemap. Among the product and resource pages it lists two URLs under <code>/internal/</code>. In a browser, <code>/internal/deleted-sections-from-task</code> loads with the title “Deleted Sections from task” and contains copies of old marketing sections (customer portal, interactive 3D, personalisation). <code>/internal/save-page</code> loads with the title “Save page”. Neither page has a robots meta tag or an X-Robots-Tag header, and robots.txt only declares the sitemap, so nothing stops search engines from indexing them as duplicate, half-finished content.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL (in sitemap)</th><th>Title</th><th>Indexable</th></tr><tr><td>/internal/deleted-sections-from-task</td><td>Deleted Sections from task</td><td><span class="pill bad">yes, no noindex</span></td></tr><tr><td>/internal/save-page</td><td>Save page</td><td><span class="pill bad">yes, no noindex</span></td></tr><tr><td>robots.txt</td><td></td><td><span class="pill warn">declares sitemap only</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://gbuilder.com/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*internal[^&lt;]*'</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Exclude the /internal/ pages from the sitemap and from search.</h2>
+  <div><p>In Webflow, turn off “include in sitemap” for both pages and set them to noindex (or password-protect or delete them), so only finished pages are offered to search engines.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which choices would turn into a fix on site?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Manage materials, options, schedules, deadlines and confirmations”. This miniature checks that data after buyers confirm. The synthetic project has two stairwells and 24 apartments of three types with a room schedule, a catalogue of 15 options across five trades (two price changes, one exclusion rule, two required pairs), choice deadlines per trade and stairwell, and two exports dated 1 April 2027: 185 buyer selection lines and 180 options BOQ lines. Fourteen problems are planted on purpose: late confirmations, conflicting options, prices and totals that disagree with the catalogue, quantities that disagree with the room schedule, and selections missing from the BOQ or replaced by stale lines. The checks report 13 errors and 2 warnings in 14 apartments, including €234.20 of extras charged below catalogue. Click any cell of the apartment by trade grid to see that apartment’s selection lines, switch the report between apartment, trade and deadline, or edit either export and run the checks again.</p></div>
+  <div class="tool"><div class="grid2" style="margin-bottom:14px"><div><div class="label">Option catalogue and rules (synthetic)</div><div id="gbc-cat"></div></div><div><div class="label">Exports</div><p class="small note">Two CSV exports as of the export date: buyer selections (one line per option per room, with status, confirmation time and any site approval) and the options BOQ written for the trades.</p><details><summary class="small">Edit the selection export or the BOQ export</summary><div class="label" style="margin-top:8px">Buyer selections (CSV)</div><textarea id="gbc-sel" spellcheck="false" style="font-size:12px"></textarea><div class="label" style="margin-top:8px">Options BOQ (CSV)</div><textarea id="gbc-boq" spellcheck="false" style="font-size:12px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="gbc-run">Run the checks again</button><button class="btn small ghost" id="gbc-reset">Reset exports</button></div></details><p id="gbc-err" class="err"></p><details style="margin-top:6px"><summary class="small">Answer key: the planted problems</summary><div id="gbc-key" style="margin-top:6px"></div></details></div></div><div id="gbc-sum"></div><div class="label" style="margin-top:18px">Problems by apartment and trade (column heads show the choice deadline for stairwells A and B)</div><div id="gbc-grid"></div><div class="tabs" id="gbc-views" style="margin-top:14px"></div><div class="grid2"><div id="gbc-list"></div><div id="gbc-apt"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The project, apartments, room areas, options, prices, dates and approval references are synthetic, and the checks expect one CSV layout per export. The BOQ here lists only options and extras, not standard materials, and the rules are a handful written by hand. A paid trial would read your real selection and BOQ exports, take rules, prices and deadlines from the project setup instead of a fixed list, and give each trade its list of problems before its deadline.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=GBuilder%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/gbuilder">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for GBuilder. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with GBuilder.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

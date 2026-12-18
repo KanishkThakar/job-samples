@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A modulator test data pipeline that checks every sweep file · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for HyCom Core: a test data pipeline that checks synthetic modulator sweep files against a setup log, re-links or excludes bad runs and compares designs, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for HyCom Core</b> · by Kanishk Thakar</span><span>Not made by or affiliated with HyCom Core</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Modulator test data pipeline · sample for HyCom Core</div>
+  <h1>Check every measurement file <em>before</em> comparing designs.</h1>
+  <p class="lede">Fifty-five synthetic sweep files for three modulator designs, with mislabelled temperatures, swapped wavelength channels, cut-short sweeps and outlier runs planted in them. The pipeline links each file to its device and conditions, says which runs it re-linked or excluded and why, and builds one comparison table per design.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the pipeline</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on hycomcore.com.</h2>
+  <p>Before building the tool, I looked at hycomcore.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.hycomcore.com/, title “HyCom Core - Connecting AI clusters”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1 URLs listed; the 1 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>1 of 1 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which runs should a design be judged on?</h2>
+  <div style="margin-bottom:16px"><p>Your site says HyCom Core is developing “broadband optical links built on a proprietary photonics and new electro-optic waveguide technologies”. This miniature checks modulator measurements before designs are compared. It holds 55 synthetic sweep files: three invented designs, two devices each, four wavelength channels from 1271 to 1331 nm in every file, stage temperatures of 25, 55 and 85 °C and three repeats, with 10 problems planted on purpose (temperature and wavelength labels that disagree with the setup log, swapped channels, truncated sweeps, outlier runs and one file missing from the log). The pipeline reads each file as text, keeps 45, re-links 4 and excludes 6, extracts Vπ, extinction ratio, insertion loss and bit error rate, and builds one table per design. With the default limit of 1e-9, averaging BER over every run of a channel fails designs A and B because of one coupling fault each, and passes design C at 1271 and 1291 nm although it fails at 85 °C. Switch designs with the tabs, open any file in the inspector, or edit one and run the pipeline again.</p></div>
+  <div class="tool"><div class="grid2" style="margin-bottom:14px"><div><div class="label">Setup log (first lines)</div><pre id="hyc-log" style="margin:0;max-height:160px;font-size:12px"></pre></div><div><label class="small">BER limit, applied to every run <select id="hyc-lim"><option value="1e-10">1e-10</option><option value="1e-9" selected>1e-9</option><option value="1e-8">1e-8</option></select></label><p class="note">Each file is one bias sweep of one device at one stage temperature, with four wavelength channels side by side, a wavemeter reading per column and error counts from a BER run. Zero errors in 1e12 bits is reported as below 3e-12.</p></div></div><div id="hyc-sum"></div><div id="hyc-designs"></div><h3 style="margin-top:20px">Comparison table per design</h3><div class="tabs" id="hyc-tabs"></div><div id="hyc-table"></div><div class="grid2" style="margin-top:14px"><div id="hyc-excl"></div><div id="hyc-naive"></div></div><div class="card" style="margin-top:14px"><div class="label">File inspector</div><select id="hyc-file"></select><div class="grid2" style="margin-top:10px"><div><div id="hyc-plot"></div><textarea id="hyc-raw" spellcheck="false" style="min-height:200px;font-size:12px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="hyc-recheck">Re-run the pipeline with my edit</button><button class="btn small ghost" id="hyc-reset">Reset all files</button></div></div><div id="hyc-checks"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All files, devices and numbers are synthetic: transmission follows a textbook Mach-Zehnder curve with Vπ proportional to wavelength, temperature effects are invented per design, and BER comes from a Gaussian Q model with Poisson error counts. The checks cover one file format, one setup log layout and fixed thresholds (1.5 dB insertion loss, 5% Vπ, 3 °C sensor agreement). A paid trial would read your real instrument files and setup logs, set thresholds from repeat runs, add the measurements your team actually reports, and keep an audit trail of every exclusion.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=HyCom Core%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/hycom-core">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for HyCom Core. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with HyCom Core.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
