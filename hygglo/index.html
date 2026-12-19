@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rental trust and damage claim test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Hygglo: 16 synthetic listings, booking requests and Guarantee claims with planted traps, marked by hand, and a scorer for verification and claims versions on fraud caught, honest users blocked and payouts decided right.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.hyg-split{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}@media (max-width:760px){.hyg-split{grid-template-columns:1fr}}.hyg-list{max-height:680px;overflow-y:auto;padding-right:4px}.hyg-item{cursor:pointer}.hyg-sel{border-color:var(--accent)!important;background:var(--accent-soft)!important}.hyg-ph{display:inline-block;width:118px;vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Hygglo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Hygglo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Rental trust and claim test set · sample for Hygglo</div>
+  <h1>A good check stops the copied camera photo <em>and still lets the honest renter through</em>.</h1>
+  <p class="lede">Sixteen synthetic cases from a rental flow: new listings, booking requests and damage claims, each with a trap planted on purpose and a decision marked by hand. Two simulated check versions decide every case from the evidence, and each decision is scored against the hand mark.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a check version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on hygglo.com.</h2>
+  <p>Before building the tool, I looked at hygglo.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://hygglo.com/uk, title “Hygglo UK — Lend your things and borrow from others”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which cases does each check version get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Hygglo handles verification and payments, making sharing safe and effortless.” This miniature tests the checks behind that line on 16 synthetic cases: 4 new listings, 6 booking requests and 6 Guarantee damage claims. The traps are a camera photo copied from an invented shop page, a lens photo copied from another member, a member reusing their own photo, a different washer that just looks alike, a 1-day-old account asking for 3 items worth £4,800 in one weekend, two accounts on one device and card, flatmates on one address, a long-standing renter booking at 02:10 from abroad, a claim photo taken 41 hours before pickup, an inflated claim, an owner and renter who are the same person, and a ‘not returned’ claim on a confirmed return. Photo matches come from a 64-bit difference hash of the drawn photos, links from shared identifiers, and dates from the rental timeline. Pick a version, then click a case to see the evidence and why the version decided as it did. Checks v1 matches 6 of 16 hand marks, catches 5 of 8 risky cases, blocks 4 of 8 honest users and pays £2,630 it should not. Checks v2 matches 14 of 16 and blocks no one, but it tightened the photo threshold from 10 to 6 bits to pass the honest washer (7 bits) and so newly misses the copied shop photo (8 bits); it also still pays £450 on a projector claim with a £140 repair quote.</p></div>
+  <div class="tool"><div class="tabs" id="hyg-tabs"></div><div class="grid3" id="hyg-stats"></div><div class="grid2 hyg-split" style="margin-top:14px"><div><div class="label">16 cases (click one)</div><div id="hyg-list" class="hyg-list"></div><div class="card" id="hyg-traps" style="margin-top:12px"></div></div><div id="hyg-detail"></div></div><details style="margin-top:14px"><summary>Decisions being scored (edit them, or paste your own JSON keyed by case id)</summary><div class="note small" style="margin:6px 0">Listings: publish or hold. Booking requests: approve, verify or decline. Claims: pay, pay part, reject or investigate, with a payout in £.</div><textarea id="hyg-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="hyg-go">Score these decisions</button><span class="note" id="hyg-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every member, item, value, date and photo is invented; the photos are simple drawn scenes, and the payout rule used for the hand marks (pay the repair quote, capped at the declared value, nothing for damage that predates the rental) is this test set's own simplification, not Hygglo's terms. The two check versions are simulated rule sets with deliberate weaknesses, and 16 cases is far too few to measure rates. A paid-trial version would score your real verification and claims outputs, grow the set per market and per category, use a crop-robust photo match against real listing photos, and weight each mistake by what it costs: a lost item, a wrong payout or a good customer turned away.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Hygglo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/hygglo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Hygglo. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Hygglo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

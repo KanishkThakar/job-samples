@@ -1,0 +1,32 @@
+{
+ "domain": "www.drev.tech",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.drev.tech/, title “DREV - Beyond Clean”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "15 of 15 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "39 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": [
+  "the home page has an <code>og:image</code> tag with no image set (and no <code>twitter:image</code>), so links to www.drev.tech shared in Slack, LinkedIn or X show no preview image. Pointing that tag at a 1200×630 image would fix it."
+ ]
+}

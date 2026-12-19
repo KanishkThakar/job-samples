@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>End-of-line supercapacitor test data set with planted problems · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ligna Energy: 240 synthetic end-of-line readings across six rolls, each unit marked pass, fail or retest by hand, and a scorer for pass/fail and process-alarm versions.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.lig-split{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}@media (max-width:760px){.lig-split{grid-template-columns:1fr}}.lig-item{cursor:pointer}.lig-sel{border-color:var(--accent)!important;background:var(--accent-soft)!important}#lig-chart svg{display:block}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ligna Energy</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ligna Energy</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">End-of-line test data set · sample for Ligna Energy</div>
+  <h1>A warm unit or a worn fixture can <em>scrap a good cell or ship a weak one</em>.</h1>
+  <p class="lede">Six synthetic rolls of an invented thin pouch cell, 240 logged units with capacitance, ESR and leakage readings, and problems planted on purpose. Every unit is marked pass, fail or retest with the reason, and two simulated pass/fail and process-alarm versions are scored against those marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.lignaenergy.com.</h2>
+  <p>Before building the tool, I looked at www.lignaenergy.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.lignaenergy.com/, title “Ligna Energy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>55 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>38 of 38 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which units and rolls would each version get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Roll-to-roll production offers cost advantages at scale and enables efficient scaling while maintaining quality”. At the end of the line that depends on reading the test log correctly, so this miniature plants the problems that make a log mislead: ten warm units measured straight off the line, a fixture that wears partway through roll R2 and adds contact resistance to every ESR reading on it, eight leakage readings taken after 60 s instead of the full hold, a slow capacitance drift on R4 and a slow ESR drift on R6, one real defect on R3, eight units from R5 logged under R6, and a roll (R1) whose wider spread is in fact normal. The hand marks come from the hidden true values and the known test conditions: 195 pass, 19 fail, 26 retest. Pick a version, click a roll and switch between capacitance, ESR and leakage; ringed dots are units the version judged differently. Line rules v1 judges 209 of 240 units right, passes 1 weak unit, scraps 30 good ones and raises both drift alarms at unit 36, two units after the limit was crossed. Line rules v2 judges 238 right and catches both drifts early (units 15 and 26), but it raises 2 false alarms, never notices the roll mix-up, and sends the real defect back for retest as a ‘measurement glitch’.</p></div>
+  <div class="tool"><div class="tabs" id="lig-tabs"></div><div class="note small" id="lig-note" style="margin:-4px 0 12px"></div><div class="grid3" id="lig-stats"></div><div class="grid2 lig-split" style="margin-top:14px"><div><div class="label">6 synthetic rolls (click one)</div><div id="lig-rolls"></div><div class="card" id="lig-spec" style="margin-top:12px"></div></div><div><div class="tabs" id="lig-params"></div><div class="card" id="lig-chart"></div><div id="lig-alarms" style="margin-top:12px"></div></div></div><div id="lig-diff" style="margin-top:14px"></div><details id="lig-log" style="margin-top:10px"></details><details style="margin-top:10px"><summary>Version output being scored (edit it, or paste your own JSON: verdicts keyed by unit, plus alarms)</summary><textarea id="lig-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="lig-go">Score this output</button><span class="note" id="lig-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The cell, its limits (340–460 mF, 1.5 Ω, 4 µA after a 1,800 s hold), the temperature coefficients, the leakage decay curve and the 0.55 Ω fixture offset are simplified placeholders, not values from any datasheet or test standard, and all 240 readings come from a seeded model. The hand marks are computed from the hidden true values and the known test conditions, and both versions are simulated rule sets. A paid-trial version would replay real end-of-line logs with known retest outcomes, use your own limits and temperature data, add reference cells per fixture, and measure alarm delay in metres of roll as well as in units.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ligna Energy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ligna-energy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ligna Energy. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ligna Energy.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Group consolidation test set with planted intercompany traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Symfio: four synthetic groups of companies on different accounting systems and currencies, marked by hand, and a scorer for consolidation runs on figures matched, differences explained and items flagged for a person.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sym-split{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}@media (max-width:760px){.sym-split{grid-template-columns:1fr}}.sym-item{cursor:pointer}.sym-sel{border-color:var(--accent)!important;background:var(--accent-soft)!important}.sym-tree{line-height:1.9}.sym-trap td{background:var(--warn-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Symfio</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Symfio</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Group consolidation test set · sample for Symfio</div>
+  <h1>A consolidation can add up and still carry <em>a difference nobody can trace</em>.</h1>
+  <p class="lede">Four synthetic groups in CZK and EUR, booked in five different accounting systems, with traps planted on purpose and every group marked by hand. Three simulated consolidation runs are scored on figures matched, differences explained and the items a person should have seen.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a run</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on symfio.app.</h2>
+  <p>Before building the tool, I looked at symfio.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://symfio.app/, title “Symfio - Symfonie ve finančním řízení”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>351 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which differences would reach the group statements?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Intercompany eliminations, any number of ownership levels and each company in its own currency.” This miniature tests those three things on four synthetic groups of two or three companies each, booked in Pohoda, Helios, Money S3, ABRA Flexi and Business Central. Ten traps and look-alikes are planted on purpose: an intercompany invoice booked in December by one company and January by the other, a sales invoice imported twice, a EUR loan the borrower never revalued, a company held 60% through a holding held 80%, a 35% stake, two EUR companies whose revenue needs the average rate, a central kitchen invoice booked without a partner code, a CZK 4 rounding difference and two genuine invoices that only look like duplicates. Each group is marked by hand with its ownership, eliminations, adjustments and what needs a person, and a reference consolidation computes the right figures from those marks. Pick a run, click a group, and open ‘From group to document’ to see the ledger lines behind each trap. Engine v1 matches 8 of 32 figures and explains none of the 5 differences. Engine v2 matches 25, but its duplicate check drops a genuine second invoice (‘Catering, večeře’) and it cannot find the counterpart of the central kitchen invoice. The AI review pass finds it, matches 28 of 32 and flags all 3 items that need a person, with 2 false flags.</p></div>
+  <div class="tool"><div class="tabs" id="sym-tabs"></div><div class="note small" id="sym-note" style="margin:-4px 0 12px"></div><div class="grid3" id="sym-stats"></div><div class="grid2 sym-split" style="margin-top:14px"><div><div class="label">4 synthetic groups (click one)</div><div id="sym-list"></div><div class="card" id="sym-rates" style="margin-top:12px"></div></div><div id="sym-detail"></div></div><details style="margin-top:14px"><summary>Run output being scored (edit it, or paste your own JSON keyed by group id)</summary><textarea id="sym-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sym-go">Score this output</button><span class="note" id="sym-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The groups, companies, ledgers, documents, EUR/CZK rates and the CZK 100 materiality threshold are invented; ledgers are period totals plus the documents that carry the traps, the account numbering per company is made up, and the Czech chart of accounts and consolidation rules (effective-share NCI, equity method at 50% or less, no goodwill, equity or unrealised-profit eliminations) are simplified placeholders, not Czech accounting or IFRS guidance. The Czech account names, company names and booking texts were written by a non-native speaker and have not been native-checked, and the three runs are simulated rule sets. A paid-trial version would score real consolidation and AI review outputs on groups built from anonymised structures, add equity elimination, goodwill and translation reserves, and record which document a person had to open to clear each difference.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Symfio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/symfio">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Symfio. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Symfio.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

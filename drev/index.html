@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Autonomous cleaning run test set with planted floor traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for DREV: eight synthetic dry-room maps with planted traps, a simulated dry-brush unit driven by two navigation and reporting versions, and a scorer for coverage, missed strips, zone violations and runs reported done when they were not.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.drv-split{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}@media (max-width:760px){.drv-split{grid-template-columns:1fr}}.drv-list{max-height:560px;overflow-y:auto;padding-right:4px}.drv-item{cursor:pointer}.drv-sel{border-color:var(--accent)!important;background:var(--accent-soft)!important}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for DREV</b> · by Kanishk Thakar</span><span>Not made by or affiliated with DREV</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Autonomous cleaning run test set · sample for DREV</div>
+  <h1>A run log that says done should mean <em>the floor is clean</em>.</h1>
+  <p class="lede">Eight synthetic floor maps of a battery-factory dry room, each with a trap planted on purpose. Two simulated navigation and reporting versions drive a dry-brush unit over every map, and each run is checked against the area marked by hand as the area that should have been cleaned.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay a cleaning run</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.drev.tech.</h2>
+  <p>Before building the tool, I looked at www.drev.tech the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.drev.tech/, title “DREV - Beyond Clean”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>15 of 15 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>39 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page has an <code>og:image</code> tag with no image set (and no <code>twitter:image</code>), so links to www.drev.tech shared in Slack, LinkedIn or X show no preview image. Pointing that tag at a 1200×630 image would fix it.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which runs would each version report as done when they were not?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Reduce the need for human intervention in restricted and highly contaminated areas.” Nobody walks the floor afterwards, so the run report has to be right. This miniature has 8 synthetic runs on a 13 m × 7 m dry-room map with four production lines: a routine run, a cable tray across an aisle that also closes off a corner bay, a pallet moved since the map was made, glossy floor, heavy black dust on a dark floor, a no-go zone next to line D from 09:00 to 13:00, a canister that fills part way through, and a run whose position log drops out behind line C. Each map is marked by hand with the cells that should be cleaned and the report that should come back. Pick a version, click a run, and drag the slider to replay it. Nav v1 reports done at 100% on all 8 runs but gets only 2 right: it really covers 92.4% of the marked area, leaves 141 cells (35.25 m²) dirty in 10 strips, enters the no-go zone 32 times from 09:09, and keeps brushing after its canister fills at 22:48 in R7, leaving 70 cells dirty. Nav v2 gets 6 of 8 right and covers 99.7%, but it never re-checks the pallet's old spot (6 cells, still reported done), and because it builds its report from the position log it newly calls the complete run R8 partial at 94.1%.</p></div>
+  <div class="tool"><div class="tabs" id="drv-tabs"></div><div class="grid3" id="drv-stats"></div><div class="grid2 drv-split" style="margin-top:14px"><div><div class="label">8 runs (click one)</div><div id="drv-list" class="drv-list"></div><div class="card" id="drv-traps" style="margin-top:12px"></div></div><div id="drv-detail"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Maps, dust loads, canister sizes and run times are invented, and the 0.5 g/m² residual dust target, the 80% removal per brush pass and the 25% optical contrast on dark floor are simplified placeholders, not real product figures or safety or exposure limits. The unit is a one-cell brush on a 0.5 m grid with perfect odometry and a one-cell sensor range, and both versions are simulated rule sets with deliberate weaknesses. A paid-trial version would score your real maps and run logs against a coverage layer marked from post-run contamination readings, add sensor noise and many more layouts, and track each version's missed strips and false done reports release by release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DREV%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/drev">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DREV. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DREV.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
