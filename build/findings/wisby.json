@@ -1,0 +1,36 @@
+{
+ "title": "Wisby's “sales team” link in a blog post opens a 404 instead of an email",
+ "h1": "The “Contact the Wisby <em>sales team</em>” link in your PP Silver post opens a 404.",
+ "lede": "In the post “How to “premium” up the label”, the sentence inviting readers to ask about PP Silver links “sales team” to <code>sales@wisby.eu</code> without <code>mailto:</code>. Browsers treat that as a page address, so the click lands on <code>/how-to-premium-up-the-label/sales@wisby.eu</code>, which returns 404, right at the point a brewery is ready to ask. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One missing “mailto:” on the post's call to action.",
+  "body": "<p>On 19 Dec 2026 I opened the post in a browser. The sentence “Contact the Wisby sales team to get more information about PP Silver…” links the words “sales team”. Its href is the bare text <code>sales@wisby.eu</code>, which resolves to a path under the post and returns 404. The “Order FREE samples” button and the footer address on the same page use <code>mailto:</code> and work.</p>",
+  "heads": [
+   "Link on the post",
+   "href",
+   "Result"
+  ],
+  "rows": [
+   [
+    "“sales team” (article body)",
+    "sales@wisby.eu",
+    "<span class=\"pill bad\">404 page</span>"
+   ],
+   [
+    "“Order FREE samples”",
+    "mailto: sales@wisby.eu?subject=…",
+    "<span class=\"pill ok\">opens email</span>"
+   ],
+   [
+    "Footer sales@wisby.eu",
+    "mailto:sales@wisby.eu",
+    "<span class=\"pill ok\">opens email</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://wisby.eu/how-to-premium-up-the-label/sales@wisby.eu | head -1</pre>"
+ },
+ "fix": {
+  "h2": "Add “mailto:” to that link.",
+  "body": "<p>Change the href to <code>mailto:sales@wisby.eu</code> (with a subject like the samples button, if you want to know where the lead came from). A quick search of other posts for links starting with “sales@” would catch any repeats.</p>"
+ }
+}

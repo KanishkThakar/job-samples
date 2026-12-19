@@ -1,0 +1,34 @@
+{
+ "domain": "stoa.money",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.stoa.money/, title “Stoa | Turn your Savings into Perks - make your money work harder for you”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "64 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "30 of 30 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

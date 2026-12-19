@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wisby&#x27;s “sales team” link in a blog post opens a 404 instead of an email · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Wisby: ten synthetic can and bottle label files with planted problems, a preflight that marks each problem on the artwork, and a score against a hand-made list.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#wsb-find .case{margin:6px 0}#wsb-tabs{margin-bottom:10px}@media (max-width:760px){#wsb-art,#wsb-find{grid-column:1/-1}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Wisby</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Wisby</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Label artwork preflight · sample for Wisby</div>
+  <h1>The “Contact the Wisby <em>sales team</em>” link in your PP Silver post opens a 404.</h1>
+  <p class="lede">In the post “How to “premium” up the label”, the sentence inviting readers to ask about PP Silver links “sales team” to <code>sales@wisby.eu</code> without <code>mailto:</code>. Browsers treat that as a page address, so the click lands on <code>/how-to-premium-up-the-label/sales@wisby.eu</code>, which returns 404, right at the point a brewery is ready to ask. Below it is the label artwork preflight my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Preflight the files</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>One missing “mailto:” on the post's call to action.</h2>
+  <div><p>On 19 Dec 2026 I opened the post in a browser. The sentence “Contact the Wisby sales team to get more information about PP Silver…” links the words “sales team”. Its href is the bare text <code>sales@wisby.eu</code>, which resolves to a path under the post and returns 404. The “Order FREE samples” button and the footer address on the same page use <code>mailto:</code> and work.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on the post</th><th>href</th><th>Result</th></tr><tr><td>“sales team” (article body)</td><td>sales@wisby.eu</td><td><span class="pill bad">404 page</span></td></tr><tr><td>“Order FREE samples”</td><td>mailto: sales@wisby.eu?subject=…</td><td><span class="pill ok">opens email</span></td></tr><tr><td>Footer sales@wisby.eu</td><td>mailto:sales@wisby.eu</td><td><span class="pill ok">opens email</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://wisby.eu/how-to-premium-up-the-label/sales@wisby.eu | head -1</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add “mailto:” to that link.</h2>
+  <div><p>Change the href to <code>mailto:sales@wisby.eu</code> (with a subject like the samples button, if you want to know where the lead came from). A quick search of other posts for links starting with “sales@” would catch any repeats.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which files would come back from the printer?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Wisby is the biggest and most experienced Craft Beer label provider in the Nordics." With that many breweries sending their own artwork, each file needs the same checks before it goes to a print house. This miniature holds ten invented label files (made-up breweries, beers and die-cut sizes) for metal cans and bottles, each with an order: product, market and finishes such as white mask, matte laminate or sandpaper varnish. Fourteen problems are planted and listed by hand. At the default settings the preflight finds 13 of them with 1 false alarm: it reports a missing alcohol strength on L8, where the ‘8.0 % vol’ line was converted to outlines, and it misses the tiny ingredients baked into a picture on L9, because it cannot read text inside images. Pick a file to see each problem outlined, move a threshold to see the trade-off (a 400 ppi minimum raises 11 false alarms), edit a file's values and re-check, or try a PNG or JPG of your own.</p></div>
+  <div class="tool"><div class="row" style="gap:16px;margin-bottom:12px"><label class="small" style="flex:1;min-width:150px">Minimum image resolution <b id="wsb-ppi-v"></b> ppi<input id="wsb-ppi" type="range" min="150" max="450" step="10" value="300" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Safe margin <b id="wsb-safe-v"></b> mm<input id="wsb-safe" type="range" min="1" max="5" step="0.5" value="3" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Minimum x-height <b id="wsb-xh-v"></b> mm<input id="wsb-xh" type="range" min="0.6" max="1.6" step="0.1" value="1.2" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Total ink limit <b id="wsb-tac-v"></b>%<input id="wsb-tac" type="range" min="240" max="400" step="10" value="300" style="width:100%"></label></div><div class="label">Synthetic label files</div><div class="tabs" id="wsb-tabs"></div><div class="grid2" style="grid-template-columns:3fr 2fr"><div id="wsb-art"></div><div id="wsb-find"></div></div><div class="label" style="margin-top:18px">Score on all ten files</div><div id="wsb-score"></div><details style="margin-top:16px"><summary>Edit this file and check it again</summary><p class="small note">The file as the preflight reads it: order, trim size in mm, and every object with its position, pixels, colour values, text and point size. Change a value (say, the trim height or a point size) and re-check; the hand-made list is not used for edited files.</p><textarea id="wsb-json" spellcheck="false" style="min-height:260px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="wsb-run">Re-check</button><button class="btn small ghost" id="wsb-reset">Reset</button><span id="wsb-jerr" class="err"></span></div></details><details style="margin-top:10px"><summary>Check a PNG or JPG of your own (stays in your browser)</summary><div class="row" style="margin-top:10px"><label class="small" style="min-width:200px">Ordered product <select id="wsb-uprod"></select></label><input type="file" id="wsb-file" accept="image/png,image/jpeg"></div><canvas id="wsb-canvas" style="max-width:100%;margin-top:10px;border:1px solid #e3e1da;border-radius:8px"></canvas><div id="wsb-uout"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The label files, breweries, die-cut sizes, seam width and market warning rules are invented for this demo; the 1.2 mm minimum x-height, the "% vol" form and keeping name, volume and alcohol strength in one field of vision follow general EU food-labelling rules, simplified here (one view is taken as a third of the wrap, and the exception for very small packs is left out). The synthetic files are object lists rather than real PDFs, and the upload path only checks size, resolution, sharp detail near the cut and seam, and very saturated colours, because a flat picture has no text objects. A paid-trial version would read the print PDFs themselves (fonts, separations, overprint, ink coverage per pixel against the real print profile), use your real die-cut and finishing specs, add OCR for text inside images, and grow the hand-checked set from past reprints.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Wisby%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/wisby">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Wisby. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wisby.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

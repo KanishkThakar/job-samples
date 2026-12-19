@@ -3218,5 +3218,21 @@
    "M788"
   ],
   "checked": "19 Dec 2026"
+ },
+ "stoa": {
+  "company": "Stoa",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I hold the CFA Institute Investment Foundations Certificate and Bloomberg Market Concepts, and as CFO I run finance and business planning at Soul Yatri.",
+  "entries": [
+   "M789"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "wisby": {
+  "company": "Wisby",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that screen package labels and keep image-region evidence for human review, and I have shipped web and mobile products for US clients on FastAPI and Next.js.",
+  "entries": [
+   "M790"
+  ],
+  "checked": "19 Dec 2026"
  }
 }
