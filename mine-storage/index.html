@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pumped-storage dispatch backtest test set with an independent checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Mine Storage: eight synthetic market days with planted traps, a feasible revenue ceiling per day, and a checker that scores dispatch model versions on rule breaks, leaked information and revenue.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mine Storage</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mine Storage</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Storage dispatch backtest test set · sample for Mine Storage</div>
+  <h1>A backtest should only count revenue the plant <em>could have earned</em>.</h1>
+  <p class="lede">Eight synthetic market days for an invented pumped-storage plant in a mine, each with one trap planted on purpose. Three model versions and a simple rule submit schedules, and a separate checker re-simulates the water, re-settles every interval and shows which revenue was real.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checker</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.minestorage.com.</h2>
+  <p>Before building the tool, I looked at www.minestorage.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.minestorage.com/, title “Enabler Of A Sustainable Energy Transition - MINESTORAGE”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>83 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much of the backtest revenue could the plant really earn?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Mine Storage is “building pumped hydropower systems in unused mines to store energy and balance the grid”. A business case for such a plant leans on backtests, so this miniature tests the backtest. The plant is invented: 480 m of head, a 648,000 m3 upper reservoir, a 99.27 MW turbine and a 96.52 MW fixed-speed pump, with a 77.1% round trip computed from head loss and efficiencies. Eight synthetic market days each carry one trap: a canary price spike the gate-closure forecast never saw (D2, D8), an end-of-day reservoir level, alternating hours that tempt a direct pump-to-turbine switch, reserve stacked on full output, a 15-minute day, an SE3/SE4 split and a plain day. A dynamic programme marks each day's best feasible revenue; the checker, which shares no code with it, re-simulates the water in m3 and re-settles every interval. Model v2 claims €236,396 over the eight days and settles at €117,738; Model v1 settles at 213.2% of the ceiling, which no valid plan can do. Pick a version tab and a day to see why, or open Paste my own to check a schedule of your own.</p></div>
+  <div class="tool"><div id="mns-plant" class="note" style="margin-bottom:14px"></div><div class="label">All versions over the eight days</div><div id="mns-sum"></div><div class="tabs" id="mns-tabs" style="margin-top:20px"></div><p id="mns-vnote" class="small" style="margin-top:0"></p><div class="row" style="margin-bottom:10px"><label class="small" style="flex:1;min-width:280px">Market day <select id="mns-day"></select></label></div><div class="grid2"><div id="mns-daycard"></div><div id="mns-verdict"></div></div><div id="mns-own" style="display:none;margin-top:12px"><textarea id="mns-ta" spellcheck="false"></textarea><button id="mns-check" class="btn small" style="margin-top:8px">Check this dispatch</button></div><div id="mns-chart" style="margin-top:12px"></div><div id="mns-matrix"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Prices, the plant, grid events and the canary spikes are invented, and the forecast is the cleared price plus noise. The reserve product (50 MW up-regulation, sold only while generating at part load and backed by one interval of full-output water), the standstill rule between pump and turbine mode, the start at standstill and the fixed efficiency per mode are simplified placeholders, not real Nordic market or machine rules. A paid trial would load real historical day-ahead and reserve prices for the right price area, use the plant's actual machine limits and transition times, add intraday and imbalance settlement, and run your own model versions through the same checker.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mine Storage%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mine-storage">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mine Storage. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mine Storage.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
