@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PFAS lab report extraction test set with compliance calls · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eleven synthetic PFAS analysis reports from five invented labs with traps planted on purpose, every compound value labelled in ng/L with the permit sum and compliance call, and a scorer for extraction releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.chf-site{margin-bottom:8px}.chf-doc{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.4}.chf-doc table{font-size:13px}.chf-doc td,.chf-doc th{padding:4px 6px}.chf-dh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:2px solid #333;padding-bottom:4px;margin-bottom:6px}.chf-a .chf-dh{border-color:#2b6e8f}.chf-b{font-family:Georgia,serif}.chf-b .chf-dh{border-bottom:3px double #555}.chf-c .chf-dh{background:#eef3ec;padding:4px 6px;border:0}.chf-d{font-family:var(--mono);font-size:12px}.chf-e .chf-dh{border-color:#7a4b8c}.chf-scan{background:repeating-linear-gradient(0deg,#f4f2ec,#f4f2ec 2px,#ecebe4 2px,#ecebe4 4px);filter:grayscale(1);transform:rotate(-.4deg);font-family:var(--mono)}.chf-faint{opacity:.15}.chf-sum td{font-weight:650;border-top:2px solid var(--line)}.chf-fn{font-size:12px;color:var(--muted);margin-top:4px}.chf-meta{font-size:12.5px;color:#444;margin-bottom:6px}.chf-row{cursor:pointer}.chf-row:hover{background:#faf9f5}.chf-open{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Chromafora</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Chromafora</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">PFAS lab report extraction test set · sample for Chromafora</div>
+  <h1>A leachate can look compliant because <em>one cell was misread</em>.</h1>
+  <p class="lede">Eleven invented water analysis reports in five lab layouts, with mixed units, below-LOQ notations, split PFOS isomers, lab sums built on the wrong compound list and a scan with faint decimal points. Pick an extraction release and see which values it misreads, which compliance calls it gets wrong and how far off the daily PFAS load comes out.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on chromafora.com.</h2>
+  <p>Before building the tool, I looked at chromafora.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://chromafora.com/, title “Chromafora – Turning wastewater into renewable resources”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>59 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>21 of 21 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>27 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which misread would make a leachate look compliant?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Chromafora combines technical expertise with proprietary and established treatment technologies to develop tailored solutions for PFAS removal, heavy metal treatment and metal recovery.” A tailored solution starts from the water analysis, so this miniature tests the step that reads it. Each of the 11 reports carries what that analysis needs: the water matrix (raw leachate, groundwater, effluent after GAC or flocculation, RO concentrate), the flow rate, the PFAS concentrations and a discharge requirement. All 108 compound values are labelled by hand in ng/L, together with the permit sum (values below LOQ count as zero) and the call against a stated synthetic limit. The scorer also turns each release's values into a daily load in g/d, the figure this sample treats as the sizing load for a treatment train. Start with v1: it misses 4 exceedances, including report S7, where it takes only the linear PFOS row. Then switch to v2, which fixes 7 reports and newly breaks S8 by adding an ‘of which linear PFOS’ row to the PFOS total. Click any row to see the report as received next to its labels, or paste your own release as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="chf-tabs"></div><p class="note small" id="chf-note" style="margin:-4px 0 12px"></p><div class="grid3" id="chf-stats"></div><div class="card" style="margin-top:14px"><div class="label">Reports (click a row to open it below)</div><div class="tablewrap" id="chf-table" style="border:0"></div></div><div class="card" style="margin-top:14px"><div class="label">Daily PFAS load: release divided by label, log scale (green band: within 10%)</div><div id="chf-chart"></div></div><div class="row" style="margin:16px 0 8px"><label class="small" style="flex:1;min-width:260px">Open report <select id="chf-case"></select></label></div><div class="grid2"><div><div class="label">The lab report as received</div><div id="chf-doc"></div></div><div><div class="label">Hand labels against the release</div><div id="chf-cmp"></div></div></div><details style="margin-top:16px"><summary>Release output being scored (edit it, or paste your own JSON)</summary><p class="note small">One entry per report id: <code>{"S1": {"values": {"PFOA": 210, "PFNA": null}, "permit_sum": 628, "call": "exceeds"}}</code>. Values in ng/L, null for below LOQ, call as complies or exceeds (S10 has no permit: use n/a).</p><textarea id="chf-ta" spellcheck="false" style="min-height:260px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="chf-go">Score</button><span class="note" id="chf-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All labs, sites, permits, limits and values are invented, and the two releases come from a small simulated parser with planted rules, not from any real extractor or lab. The compliance rule is simplified to one lower-bound sum against one limit, the load is total quantified PFAS times flow, and the scan is imitated with styled text plus a separate OCR text layer. A paid-trial version would run on real PDF and scanned lab reports through OCR, cover more labs, compound lists, isomer conventions and heavy metals, add upper-bound and LOQ checks, and track scores across extractor versions.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Chromafora%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/chromafora">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Chromafora. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Chromafora.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

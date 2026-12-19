@@ -1,0 +1,36 @@
+{
+ "title": "Chargetrip's Hertz case-study card on the rental page opens a raw storage error",
+ "h1": "Your Hertz case-study card opens a <em>“404 Not Found · NoSuchKey”</em> page.",
+ "lede": "On chargetrip.com/rental, the card “Powering the EV customer journey across 6 countries for Hertz” links to <code>hertz-production.discover.chargetrip.com</code>. That host now serves a bare storage-bucket error (“Code: NoSuchKey … Key: index.html”) with status 404, so the reference a rental prospect is most likely to click shows an error instead of the demo. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The flagship customer demo was taken down but the card still links to it.",
+  "body": "<p>On 19 Dec 2026 I opened the rental page in a browser and followed both case-study cards. The Porsche card's demo loads. The Hertz card's target returns 404 and shows the raw error XML from the storage bucket behind it, including a request ID. Separately, chargetrip.com/sitemap.xml lists <code>https://www.chargetrip.com/404</code> itself as a page to index.</p>",
+  "heads": [
+   "Link",
+   "Where",
+   "Result"
+  ],
+  "rows": [
+   [
+    "hertz-production.discover.chargetrip.com",
+    "/rental, Hertz case-study card",
+    "<span class=\"pill bad\">404, NoSuchKey</span>"
+   ],
+   [
+    "porsche-production.discover.chargetrip.com/plan-route",
+    "/rental, Porsche card",
+    "<span class=\"pill ok\">loads</span>"
+   ],
+   [
+    "www.chargetrip.com/404",
+    "sitemap.xml",
+    "<span class=\"pill warn\">error page listed for indexing</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://hertz-production.discover.chargetrip.com/ | head -1</pre>"
+ },
+ "fix": {
+  "h2": "Point the Hertz card at a case-study page, or restore the demo.",
+  "body": "<p>If the Hertz demo was retired on purpose, link the card to a written case study instead. Configure the bucket's error document so a missing demo shows a branded page rather than raw XML, and drop /404 from the sitemap.</p>"
+ }
+}

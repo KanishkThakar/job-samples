@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chargetrip&#x27;s Hertz case-study card on the rental page opens a raw storage error · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Chargetrip: 12 synthetic EV trips on an invented corridor, a reference check of whether a valid plan exists, and a scorer that replays each routing engine version&#x27;s plans with the true physics.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Chargetrip</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Chargetrip</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">EV route plan validation test set · sample for Chargetrip</div>
+  <h1>Your Hertz case-study card opens a <em>“404 Not Found · NoSuchKey”</em> page.</h1>
+  <p class="lede">On chargetrip.com/rental, the card “Powering the EV customer journey across 6 countries for Hertz” links to <code>hertz-production.discover.chargetrip.com</code>. That host now serves a bare storage-bucket error (“Code: NoSuchKey … Key: index.html”) with status 404, so the reference a rental prospect is most likely to click shows an error instead of the demo. Below it is the EV route plan validation test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the plans</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>The flagship customer demo was taken down but the card still links to it.</h2>
+  <div><p>On 19 Dec 2026 I opened the rental page in a browser and followed both case-study cards. The Porsche card's demo loads. The Hertz card's target returns 404 and shows the raw error XML from the storage bucket behind it, including a request ID. Separately, chargetrip.com/sitemap.xml lists <code>https://www.chargetrip.com/404</code> itself as a page to index.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Where</th><th>Result</th></tr><tr><td>hertz-production.discover.chargetrip.com</td><td>/rental, Hertz case-study card</td><td><span class="pill bad">404, NoSuchKey</span></td></tr><tr><td>porsche-production.discover.chargetrip.com/plan-route</td><td>/rental, Porsche card</td><td><span class="pill ok">loads</span></td></tr><tr><td>www.chargetrip.com/404</td><td>sitemap.xml</td><td><span class="pill warn">error page listed for indexing</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://hertz-production.discover.chargetrip.com/ | head -1</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the Hertz card at a case-study page, or restore the demo.</h2>
+  <div><p>If the Hertz demo was retired on purpose, link the card to a written case study instead. Configure the bucket's error document so a missing demo shows a branded page rather than raw XML, and drop /404 from the sitemap.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which plans hold up on the road?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Every charge decision has a direct impact on your bottom line.” So this test set checks charge decisions the way a driver meets them. The corridor runs 600 km over a pass with 14 invented stations, each with a carriageway side, connectors, listed and delivered power, and per-kWh or per-minute prices. Twelve trips plant the traps: two cold trips, a station on the other carriageway, a CHAdeMO van variant, a trip with no valid plan, a station listed at 150 kW that delivers 60, a skipped stop that reaches a charger below the 10% reserve, and two winter trips that are fine and only look tight. A reference planner with the true physics decides whether a valid plan exists and what the arrival battery and charge cost should be. Engine v1 gets 5 of 12 trips right: 7 of its plans fail on the road, with 5 wrong stations between them, and on the plans that hold up it underestimates the charge cost by 19%. Engine v2 fixes all of that, but its new winter buffer tells the driver on T10 there is no route when the reference plan arrives with 13%, and makes three winter trips €9.16 dearer in total. Click a trip to see the battery the engine expected next to the replay.</p></div>
+  <div class="tool"><div class="label">Routing engine version</div><div class="tabs" id="ctrp-tabs"></div><p class="small note" id="ctrp-note"></p><div id="ctrp-stats"></div><div class="label" style="margin-top:16px">Every trip, checked by replaying the plan (click a row)</div><div class="tablewrap" id="ctrp-table"></div><div class="card" style="margin-top:14px"><label class="small">Trip <select id="ctrp-sel"></select></label><div id="ctrp-trip" style="margin-top:8px"></div></div><details style="margin-top:14px"><summary class="small">The 14 stations on the corridor</summary><div class="tablewrap" id="ctrp-st"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The corridor, stations, vehicles, tariffs and trips are invented, and the consumption, temperature, charging-curve and charger-efficiency numbers are made-up stand-ins; only the m·g·h climb energy is a real formula. The planner works on a single road in whole-percent battery steps, with no traffic, speed, wind or charger availability. A paid trial would replay your engine's real plans for a few hundred trips the same way, use observed session power instead of listed power, and grow the trap list from cases where a driver could not finish a plan.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Chargetrip%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/chargetrip">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Chargetrip. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Chargetrip.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
