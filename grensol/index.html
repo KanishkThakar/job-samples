@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ASR fraction quality test set for metal, mineral and polymer lots · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Grensol: eighteen synthetic lots from shredder residue batches, with planted data problems, hand-marked release, hold or re-test calls per buyer grade, and a scorer for any quality model version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Grensol</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Grensol</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">ASR fraction quality test set · sample for Grensol</div>
+  <h1>Would every recovered lot be <em>graded honestly</em> before it reaches a buyer?</h1>
+  <p class="lede">Six synthetic shredder residue batches run through two invented drop-in units, each giving a metal concentrate, a mineral fraction and a hydrocarbon residue lot with a scale weight, a sample seal and a lab sheet. Problems are planted on purpose, and every lot is marked by hand with its real composition and a release, hold or re-test call for each buyer grade.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a quality model</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on grensolgroup.com.</h2>
+  <p>Before building the tool, I looked at grensolgroup.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://grensolgroup.com/, title “Welcome - Grensol”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>63 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which lots would ship off spec, and which good lots would sit in the yard?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Grensol pioneers advanced recycling to turn industrial waste into high-value resources.” This test set checks the grading step that decides whether a recovered lot can replace virgin material. Each invented ASR batch splits into three lots: metal recovery gives a Cu and Al concentrate, mineral extraction gives a glass byproduct for cement, and the hydrocarbon residue goes into big bags as photolysis feed. Planted in it: a batch from a pre-2000 car mix whose chlorine was carried forward from a different mix, one bag of brominated plastic hidden under a lot average, a single split carrying a metal nugget, a wet mineral lot whose yield reads 3 points high on wet mass, and two lab sheets swapped at a shift change. Next to them are two unusual lots that are in spec. Pick a lot to see its production log, lab sheet, duplicate splits, batch mass balance and the reference working. Version 1 grades 12 of 18 lots correctly, names 1 of 7 planted problems and releases 6 grade calls on 4 lots (9.9 t) whose real composition fails. Version 2 grades 15 of 18 and names 6, but still ships the changed-mix mineral lot to both cement grades, and its new anomaly check holds back the two unusual good lots (2.3 t).</p></div>
+  <div class="tool"><div class="label">Batches, units and buyer grades (synthetic)</div><div id="gsl-ref"></div><div class="row" style="margin:16px 0 10px"><label class="small" style="flex:1;min-width:280px">Lot <select id="gsl-lot"></select></label></div><div class="grid2"><div id="gsl-rec"></div><div id="gsl-chart"></div></div><div id="gsl-work"></div><div class="label" style="margin-top:22px">Score a quality model version</div><div class="tabs" id="gsl-tabs"></div><p class="note small" id="gsl-vdesc"></p><details style="margin-bottom:10px"><summary class="small">Paste my own model output (JSON keyed by lot id: calls per grade, problems, dry_yield_pct, key_value)</summary><p class="note small">Calls: release, hold or re-test. Problem names: mix change, hidden contaminant, outlier sample, wet yield, wrong lot. key_value is Cu+Al % for metal lots, metal % for mineral lots and lot Br mg/kg for hydrocarbon residue lots, all dry basis.</p><textarea id="gsl-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="gsl-go">Score this version</button></div></details><div id="gsl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All batches, units, buyers, grades, limits and lab values are invented, and the rules are simplified placeholders: the grade limits, the chlorine carry-forward policy, the duplicate tolerances and the 3 sd anomaly check come from no standard, and nothing here reflects EU end-of-life vehicle, waste classification, persistent organic pollutant or recycled-content rules (total bromine alone does not say which flame retardant is present). The mass balance is a plain dry-basis balance with one moisture value per lot and no element balance across fractions. A paid-trial version would use your real lot records, lab sheets, buyer specifications and sampling plans, add element balances across the three fractions, and grow the set from lots your team has already graded.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Grensol%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/grensol">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Grensol. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Grensol.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
