@@ -1,0 +1,34 @@
+{
+ "domain": "pupil-labs.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://pupil-labs.com/, title “Eye tracking technology - Gain insight into human behavior - Pupil Labs”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "302 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "35 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

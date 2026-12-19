@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A B2B search relevance test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Relewise: 33 hand-judged Danish and English trade buyer queries against a synthetic wholesale catalogue, scoring any ranking version on relevance at the top, forbidden items shown and queries with no useful result.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rlw-feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:2px 16px}#rlw-traps td{min-width:120px}#rlw-res .case{margin:0 0 6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Relewise</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Relewise</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">B2B search relevance test set · sample for Relewise</div>
+  <h1>The right part on the first page, and <em>nothing the buyer can't order</em>.</h1>
+  <p class="lede">Thirty-three buyer queries, each judged by hand with the items that must, may and must never appear for that buyer. Switch search features on and off and see which traps each ranking version falls into.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the rankings</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on relewise.com.</h2>
+  <p>Before building the tool, I looked at relewise.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.relewise.com/, title “B2B &amp; B2C AI E-commerce Personalization Engine | Relewise”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>99 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which queries does each ranking version get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about handling “the messy reality of real-world search”. This miniature is a test set for that, in B2B form. The catalogue is an invented wholesaler with 44 items, 8 of them listed in English only, and three invented trade buyers: a plumbing installer and an electrical contractor, each with their own agreement items, and a facility service team that may not order gas parts. Each of the 33 queries is judged by hand for one buyer, with traps planted on purpose: part numbers typed as ‘kh2034’ or ‘NRD KH-2034’ next to a valve numbered KH-2043, Danish compounds such as ‘sikkerhedssko’ for shoes listed only in English, trade words like ‘unbrakonøgle’ and ‘strips’, size variants that should collapse, typos such as ‘manomter’, and four queries whose right answer is no result. The rankings come from a small search engine in the page whose features you can switch. Version 1 (plain keywords) passes 5 of 33. Version 2 adds part number normalisation, compound splitting, synonyms, typo tolerance, the assortment filter and variant collapse, and passes 24, but now answers ‘kaffemaskine’ with machine screws and a typo match on the part number puts valve KH-2043 next to KH-2034. Version 3 passes 31; it still offers water valves to the team searching ‘gaskuglehane 1/2’, and its minimum-match rule drops the angle grinder that plain keyword search found for ‘vinkelsliber 125’, because the dictionary has no entry for that word. Open any query to see why each result is there, or paste your own rankings as JSON.</p></div>
+  <div class="tool"><p class="callout warn small" style="margin:0 0 14px">Everything here is invented: the catalogue, part numbers, supplier prefixes, buyers and agreements. The Danish product text has not been checked by a native speaker.</p><div class="tabs" id="rlw-tabs"></div><p class="note small" id="rlw-note" style="margin:-4px 0 12px"></p><div class="card" style="margin-bottom:14px"><div class="label">Ranking switches (change any to make your own version)</div><div id="rlw-feats"></div></div><div class="grid3" id="rlw-stats"></div><div class="label" style="margin-top:18px">Queries passed by planted trap, every version side by side</div><div class="tablewrap" id="rlw-traps"></div><div class="label" style="margin-top:18px">Open a query: the buyer, the hand judgement and this version's top 10</div><select id="rlw-q" style="margin-bottom:10px"></select><div class="grid2"><div class="card" id="rlw-qinfo"></div><div id="rlw-res"></div></div><div class="label" style="margin-top:18px">Every query this version fails, and why</div><div class="tablewrap" id="rlw-fails"></div><details style="margin-top:16px"><summary>Catalogue and buyers (44 items)</summary><div id="rlw-cat" style="margin-top:10px"></div></details><details style="margin-top:10px"><summary>Rankings being scored (edit them, or paste your own engine's top 10 per query)</summary><p class="note small">Format: {"Q01": ["9102", ...], "Q02": [...]}. Item ids are in the catalogue above; missing queries count as empty results.</p><textarea id="rlw-ta" spellcheck="false" style="min-height:240px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="rlw-go">Score these rankings</button><span class="note" id="rlw-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The catalogue, buyers, agreements, part numbers and judgements are synthetic, and the engine is a toy written for this page (token matching, a hand-made compound and synonym dictionary, edit-distance typos), not a model of any real search product. The Danish product names and queries were written by a non-native speaker and have not been checked. A paid-trial version would build the test set from real query logs and catalogue exports, have queries judged by people who know the trade, cover thousands of queries per language and customer type, and run against your actual ranking versions through their API.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Relewise%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/relewise">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Relewise. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Relewise.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
