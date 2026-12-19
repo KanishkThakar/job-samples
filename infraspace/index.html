@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alignment constraint check: a validator for generated alternatives · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Four synthetic corridors with terrain, map layers and generated road and rail alternatives, planted rule traps, hand marks, and an independent validator that re-checks every alternative and scores each engine version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Infraspace</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Infraspace</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Alignment constraint check test set · sample for Infraspace</div>
+  <h1>An optimizer that explores thousands of alignments will find <em>any gap in the rules</em> it is given.</h1>
+  <p class="lede">Four synthetic corridors, thirteen generated alternatives and an independent validator that rebuilds each alignment from its tangents, curves and profile, re-checks every rule against the terrain and map layers, and recomputes earthworks, cost and carbon. Pick an engine version and see which breaches it let through and whether its top pick is the known best route.</p>
+  <div class="btns"><a class="btn" href="#tool">Check an engine version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on infraspace.tech.</h2>
+  <p>Before building the tool, I looked at infraspace.tech the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://infraspace.tech/, title “Generative Design for Infrastructure | Infraspace”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>30 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>39 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would the top alternative survive a planner's first look?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our AI software can explore thousands of possible solutions - in minutes - with automatically generated 3D models and detailed analysis.” This is a miniature of the check that should sit behind that list. Four invented corridors carry planted traps: a 60 m stretch at 9 % on a road whose 400 m averages stay under 6 %, a 180 m curve that passes at 60 km/h but not on an 80 km/h road, a route through a protected wetland coded as ordinary soil, a route over a terrain gap that hides a ridge, a rail line that crosses a power line at 87° but 21 m from a mast, a valley crossing that needs a 335 m bridge, and a clean access-road case with a close known best. The validator reproduces all 13 hand marks and all 4 best routes. Engine v1 passes all 5 rule breaches as compliant, reports the bridge route's carbon 47 % low and picks the known best in 1 of 4 corridors. Engine v2 catches 4 of 5 breaches and gets 2 of 4, but still trusts the terrain gap and, with cut and fill slopes swapped, flips the access-road ranking on cost errors under 2 %. Pick a corridor to see the plan, the profile and the validator's findings, or paste your own engine output as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="ifr-tabs"></div><div id="ifr-stats"></div><div class="row" style="margin-top:18px;justify-content:space-between"><label class="small" style="min-width:300px">Corridor <select id="ifr-case"></select></label><div id="ifr-rank"></div></div><div id="ifr-plan" style="margin-top:10px"></div><div class="note small" style="margin-top:4px">Plan view, north up. Green: known best. Red: breaks a rule. Blue: meets the rules. Green dashed: protected wetland. Purple: power line, masts and their clearance circles. Hatched: no terrain data. Click a line or a table row to see its profile.</div><div id="ifr-prof"></div><details style="margin-top:16px"><summary>Design rules and placeholder parameters</summary><div id="ifr-rules" style="margin-top:10px"></div></details><details style="margin-top:10px"><summary>Engine output being checked (edit it, or paste your own JSON keyed by corridor and alternative)</summary><p class="note small">Per alternative: <code>compliant</code> (true or false), <code>breaches</code> (list), <code>cost</code> (EUR) and <code>co2</code> (t CO₂e). The validator recomputes everything from the geometry and terrain.</p><textarea id="ifr-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="ifr-go">Check this output</button><span class="note" id="ifr-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Terrain, wetland, power line, unit rates, carbon factors and design limits are invented placeholders, not values from any road or rail standard; the radius formulas are the textbook ones with assumed parameters. Alignments are tangents and circular curves without transition curves, profiles have no vertical curves, and earthworks use average end areas on simple trapezoid sections; the engine is a stand-in written for this page. A paid trial would use real open terrain and map layers for a test corridor, your rule sets per road and rail class, imported alignments, and run the validator on every engine release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Infraspace%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/infraspace">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Infraspace. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Infraspace.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

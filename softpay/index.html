@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tap failure triage test set: true causes, wrong blame, outages · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Softpay: one synthetic trading day of 734 SoftPOS tap attempts with planted traps and hand-marked causes, scoring triage rule sets on causes found, wrong blame, device models flagged by mistake and minutes to spot an acquirer outage, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Softpay</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Softpay</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Tap failure triage test set · sample for Softpay</div>
+  <h1>Every failed tap shows the same error. <em>The cause</em> decides who should get the ticket.</h1>
+  <p class="lede">One synthetic trading day across seven invented merchants, five invented device models, four countries and three invented acquirers. Each of the 165 failed taps is marked by hand with its true cause and owning team; pick a triage release, or write your own rules, and see where the tickets would have gone.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a triage release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on softpay.io.</h2>
+  <p>Before building the tool, I looked at softpay.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://softpay.io/, title “Softpay | SoftPOS and Tap to Pay on any device”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>91 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>37 of 37 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which team would each failed tap have been sent to?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Softpay works in every country your acquirer supports.” That also means a failed tap can come from the device, the shopper's phone, the issuer, the acquirer or the shop's own network, and the terminal shows one generic error for all of them. This miniature is a test set for the rules that sort those failures out. The log follows the flow your site describes (enter amount, tap to pay, enter PIN if the card asks, approved) and carries what a rule could read: attestation verdict, NFC read losses, the wallet's ‘see phone’ outcome, the PIN timer, the acquirer response code and timing. The planted traps: 05 ‘do not honour’ declines from an acquirer that reports them like faults, a fitting-room handheld whose NFC antenna sits under the assistant's hand, second Charges on an already-paid card, Lumiq P12 units that fail attestation after an overnight OS update, phone wallets asking the shopper to unlock, PIN pads timing out on small screens, a 45-minute Wi-Fi drop in one Dutch shop and a Tarnvik Acquiring outage in Denmark only, from 19:40 to 20:25, while the festival bars on that link run on one phone model. v1.0 sends 135 of the 165 failures to the wrong team and flags three device models that have no hardware problem. v2.0 gets 161 right and spots the outage in 2 minutes, but calls four repeat issuer declines duplicates and pages the acquirer team for the Dutch shop's Wi-Fi. Open ‘Your rules’ to change any rule and click a row to see the raw log line and the hand mark.</p></div>
+  <div class="tool"><div class="tabs" id="sfp-tabs"></div><div class="card" id="sfp-rules" style="margin-bottom:14px"></div><div class="grid3" id="sfp-stats"></div><div class="card" id="sfp-chart" style="margin-top:14px"></div><div class="grid2" style="margin-top:14px"><div><div class="label">Failures by true cause</div><div class="tablewrap"><table id="sfp-causes"></table></div></div><div><div class="label">Device models: who got blamed</div><div class="tablewrap"><table id="sfp-models"></table></div></div></div><div class="row" style="margin-top:18px;justify-content:space-between"><div class="label" style="margin:0">Failed attempts: hand mark vs this release (click a row)</div><div class="row"><span class="small note" id="sfp-count"></span><select id="sfp-filter" style="width:auto"></select></div></div><div class="tablewrap" style="max-height:420px;overflow-y:auto;margin-top:8px"><table id="sfp-table"></table></div><div class="grid2" style="margin-top:14px"><div class="card" id="sfp-why"></div><div><div class="label">Raw log line the rules saw</div><pre id="sfp-log" style="max-height:420px;margin:0"></pre></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All merchants, terminals, device models, acquirers, cards, tokens and amounts are invented; card numbers are fake masked placeholders, and scheme names only label synthetic cards. Response codes (05, 51, 55, 91, 94), the 60-second PIN timer, the PIN amount threshold and the wallet ‘see phone’ outcome are simplified placeholders, not a statement of any scheme's, acquirer's or EMV kernel's real rules, and one day of 734 attempts is a demo, not a benchmark. A paid-trial version would replay anonymised real triage logs per acquirer and country, add many more device models, OS builds and app versions, and score outage detection on many replayed incidents with confidence intervals.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Softpay%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/softpay">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Softpay. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Softpay.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

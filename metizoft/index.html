@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Metizoft&#x27;s Korean “Chemicals” menu item ends on a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic Material Declarations and SDoCs with planted traps, hand-marked hazardous materials, part matches and routing, a reference rule screener and a scorer for any screening version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mtz-doc{background:#fffdf7;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:8px;font-size:14px}.mtz-dh{font-weight:700;letter-spacing:.02em}.mtz-t td,.mtz-t th{padding:5px 8px;font-size:13.5px}.mtz-scan{transform:rotate(-2.2deg);filter:grayscale(1) contrast(.92);background:#efede6;box-shadow:inset 0 0 28px rgba(0,0,0,.09);margin:10px 4px 14px}.mtz-cut td{color:transparent;text-shadow:0 0 7px rgba(0,0,0,.6);background:linear-gradient(180deg,#d9d6cc,#efede6)}.mtz-sdoc{background:#f6f8ff}.mtz-po{background:#f5faf6}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Metizoft</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Metizoft</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Material Declaration screening test set · sample for Metizoft</div>
+  <h1>On your Korean pages, the menu item “화학물질 관리 (Chemicals)” lands on “Page not found”.</h1>
+  <p class="lede">metizoft.com/ko/chemicals returns 404, and 15 of the 19 Korean pages in your sitemap link to it from the solutions menu, including /ko and /ko/about-us/our-people. The English /chemicals already redirects to the Chemical Management System page. Separately, on all six language versions of “Our global partners”, one office phone number is linked as a page path instead of a <code>tel:</code> link, so tapping it opens a 404. Below it is the material Declaration screening test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a screener</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 20 Dec 2026</div>
+  <h2>The Korean menu kept an old path that the English site redirects.</h2>
+  <div><p>On 20 Dec 2026 I loaded metizoft.com/ko/about-us/our-people in a headless browser. The solutions menu shows “화학물질 관리 (Chemicals)”, linked to <code>/ko/chemicals?hsLang=ko</code>, which returns 404. I then fetched the 19 Korean URLs in your sitemap.xml (254 URLs in all): 15 carry that link. The Korean page it should reach, /ko/solutions/chemical-management-system, exists and returns 200, and the English /chemicals already redirects to /solutions/chemical-management-system.</p><p>On /our-global-partners and its /no, /ko, /ja, /zh-cn and /pt-br versions, the Hamburg partner's “+49-40-55 007 318 (Office)” has <code>href="+49-40-55%20007%20318"</code>. Without <code>tel:</code> the browser treats it as a relative page, so a tap on a phone opens metizoft.com/+49-40-55%20007%20318, which is a 404. The partner's mobile number on the same card is linked correctly with <code>tel:</code>.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Goes to</th><th>Result</th></tr><tr><td>화학물질 관리 (Chemicals), Korean menu</td><td>/ko/chemicals?hsLang=ko</td><td><span class="pill bad">404</span></td></tr><tr><td>Chemicals, English</td><td>/chemicals → /solutions/chemical-management-system</td><td><span class="pill ok">works</span></td></tr><tr><td>Korean Chemical Management System page</td><td>/ko/solutions/chemical-management-system</td><td><span class="pill ok">200</span></td></tr><tr><td>+49-40-55 007 318 (Office), 6 partner pages</td><td>/+49-40-55%20007%20318</td><td><span class="pill bad">404</span></td></tr><tr><td>+49-177-4 55 33 06 (Mobile), same card</td><td>tel:+49-177-4553306</td><td><span class="pill ok">works</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://metizoft.com/ko/chemicals
+curl -s https://metizoft.com/our-global-partners | grep -o 'href="+49[^"]*"'</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>One menu link and one href.</h2>
+  <div><p>Point the Korean menu item at /ko/solutions/chemical-management-system, or add the same redirect for /ko/chemicals that /chemicals already has; one change in the Korean menu fixes all 15 pages. On the partners module, change the office number's href to <code>tel:+494055007318</code>, which fixes all six language versions at once.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which declarations would a screener wave through?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We help bring together and structure data from vessels, systems, suppliers and teams, so it can be used across different needs.” Supplier declarations are where that data starts, so this is a test set for screening them. Eleven invented declarations carry planted traps: a scan with the asbestos row cut off, a form where ‘-’ means not tested next to rows of ‘0’, percent by weight and ppm on one form, grams of lead in a 0.8 kg sheath, a part number one revision letter off the order, an SDoC older than the redesign, declarations in Chinese and Korean for parts ordered in English, and clean ones that should pass. A reference rule screener re-reads every document and reproduces all eleven hand marks, step by step. Screener v1 would mark 7 declarations clean that are not and finds 2 of 5 hazardous materials. Screener v2 finds all 5 and sends 3 of the 4 right cases to a human, but still reads the ‘-’ as zero, flags a primer at 900 mg/kg as 9,000, and rejects a part number that differs only by dashes. Pick a declaration to see the document, the hand mark, the version's output and the rule trace, or paste your own output as JSON.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="tabs" id="mtz-tabs" style="margin:0"></div><label class="small" style="min-width:260px">Declaration <select id="mtz-case"></select></label></div><div id="mtz-stats"></div><div id="mtz-view" style="margin-top:16px"></div><details style="margin-top:16px"><summary>Placeholder thresholds and the substance names the rules read</summary><div id="mtz-thr" style="margin-top:10px"></div></details><details style="margin-top:10px"><summary>Screening output being scored (edit it, or paste your own JSON keyed by M1 … M11)</summary><p class="note small">Per declaration: <code>found</code> (substances at or above threshold, mg/kg), optional <code>below</code> (amounts read but under threshold), <code>part</code> (match, revision mismatch, mismatch) and <code>route</code> (clean, contains, human).</p><textarea id="mtz-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="mtz-go">Score this output</button><span class="note" id="mtz-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Suppliers, parts, orders and amounts are invented, and the six thresholds are simplified placeholders, not the values of the IMO guidelines, EU SRR or any class rule; check the current tables before relying on any figure. Documents are rendered text rather than scanned PDFs, and the Chinese and Korean declarations were written by a non-native speaker and are not native-checked. A paid trial would use real anonymised MD and SDoC layouts with OCR images, the full current material lists, more languages and supplier formats, and run every extraction release against the set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Metizoft%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/metizoft">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Metizoft. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Metizoft.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

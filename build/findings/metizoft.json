@@ -1,0 +1,46 @@
+{
+ "title": "Metizoft's Korean “Chemicals” menu item ends on a 404",
+ "h1": "On your Korean pages, the menu item “화학물질 관리 (Chemicals)” lands on “Page not found”.",
+ "lede": "metizoft.com/ko/chemicals returns 404, and 15 of the 19 Korean pages in your sitemap link to it from the solutions menu, including /ko and /ko/about-us/our-people. The English /chemicals already redirects to the Chemical Management System page. Separately, on all six language versions of “Our global partners”, one office phone number is linked as a page path instead of a <code>tel:</code> link, so tapping it opens a 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The Korean menu kept an old path that the English site redirects.",
+  "body": "<p>On 20 Dec 2026 I loaded metizoft.com/ko/about-us/our-people in a headless browser. The solutions menu shows “화학물질 관리 (Chemicals)”, linked to <code>/ko/chemicals?hsLang=ko</code>, which returns 404. I then fetched the 19 Korean URLs in your sitemap.xml (254 URLs in all): 15 carry that link. The Korean page it should reach, /ko/solutions/chemical-management-system, exists and returns 200, and the English /chemicals already redirects to /solutions/chemical-management-system.</p><p>On /our-global-partners and its /no, /ko, /ja, /zh-cn and /pt-br versions, the Hamburg partner's “+49-40-55 007 318 (Office)” has <code>href=\"+49-40-55%20007%20318\"</code>. Without <code>tel:</code> the browser treats it as a relative page, so a tap on a phone opens metizoft.com/+49-40-55%20007%20318, which is a 404. The partner's mobile number on the same card is linked correctly with <code>tel:</code>.</p>",
+  "heads": [
+   "Link",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "화학물질 관리 (Chemicals), Korean menu",
+    "/ko/chemicals?hsLang=ko",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Chemicals, English",
+    "/chemicals → /solutions/chemical-management-system",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "Korean Chemical Management System page",
+    "/ko/solutions/chemical-management-system",
+    "<span class=\"pill ok\">200</span>"
+   ],
+   [
+    "+49-40-55 007 318 (Office), 6 partner pages",
+    "/+49-40-55%20007%20318",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "+49-177-4 55 33 06 (Mobile), same card",
+    "tel:+49-177-4553306",
+    "<span class=\"pill ok\">works</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s -o /dev/null -w '%{http_code}\\n' https://metizoft.com/ko/chemicals\ncurl -s https://metizoft.com/our-global-partners | grep -o 'href=\"+49[^\"]*\"'</pre>"
+ },
+ "fix": {
+  "h2": "One menu link and one href.",
+  "body": "<p>Point the Korean menu item at /ko/solutions/chemical-management-system, or add the same redirect for /ko/chemicals that /chemicals already has; one change in the Korean menu fixes all 15 pages. On the partners module, change the office number's href to <code>tel:+494055007318</code>, which fixes all six language versions at once.</p>"
+ }
+}

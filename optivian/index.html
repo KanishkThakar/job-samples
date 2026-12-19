@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Deal update test set: scoring suggested CRM updates against the call · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic test set of deals with calls, emails, team chat and price lists, hand-marked CRM updates with the line that justifies each, and a scorer for any version&#x27;s suggested updates.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.opv-sig{border:1px solid var(--line);border-radius:9px;padding:8px 11px;margin:6px 0;background:#fff;font-size:14.5px}.opv-sig .meta{font-size:12.5px;color:var(--muted)}.opv-sig.opv-gold{border-left:4px solid var(--good)}.opv-sig.opv-cited{background:var(--warn-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Optivian</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Optivian</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Deal update test set · sample for Optivian</div>
+  <h1>A suggested CRM update is only safe to approve if it reflects <em>what the buyer meant</em>.</h1>
+  <p class="lede">Eight synthetic cases (nine deals), each with call lines, emails, team chat or price lists, and the CRM changes a careful rep would approve. Pick a version, see every suggested update marked right, wrong or missed, and what approving all of them would do to the quarter's commit number.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on optivian.ai.</h2>
+  <p>Before building the tool, I looked at optivian.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://optivian.ai/, title “Ollie, the AI sales co-worker for your whole team | Optivian”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>56 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>31 of 31 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>15 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which suggested updates would a rep approve by mistake?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Ollie turns emails, calls, and meetings into a live picture of every deal, then gets to work on what comes next.” The step after a call is a list of suggested updates a rep approves, so this is a test set for that list. Eight invented cases carry planted traps: a close date the buyer only hoped for (‘maybe after the board meets’), a former CFO at another company, a competitor named to rule it out, a deck already sent from a personal account, a seat price quoted from last quarter's list, an email thread synced to the wrong deal at the same customer, a check-in where nothing should change, and one clean call. Fifteen updates are marked by hand with the lines that justify them. Version 1 gets 8 right, suggests 6 wrong updates and would put the Q1 commit at €305,960 instead of €208,840. Version 2 gets 13 right but still duplicates the deck to-do and newly changes the stage on the no-change call. Click a deal to see the CRM record, the raw signals, each suggestion with its cite, and the answer key, or paste your own suggestions as JSON.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:6px"><div class="tabs" id="opv-tabs" style="margin:0"></div><label class="small" style="min-width:260px">Deal <select id="opv-case"></select></label></div><div id="opv-stats"></div><div id="opv-deal" style="margin-top:16px"></div><details style="margin-top:16px"><summary>Suggested updates being scored (edit them, or paste your own JSON keyed by D1 … D8)</summary><p class="note small">Each suggestion is <code>{"field", "to", "cite"}</code>, plus <code>"deal"</code> when a case has two deals. Fields: stage, close_date, amount, forecast, economic_buyer, competitor_add, competitor_remove, task_close, task_create.</p><textarea id="opv-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="opv-go">Score these updates</button><span class="note" id="opv-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All deals, people, prices and both versions' outputs are invented and short: real calls run to hundreds of lines and the matching here is by field, value and keywords rather than meaning. The commit figure assumes a rep approves every suggestion and counts Commit plus Closed won deals closing in the quarter. A paid trial would build the set from your own anonymised call, email and CRM histories, add your qualification framework's fields, grade cites at sentence level, and run it on every release of the update step.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Optivian%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/optivian">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Optivian. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Optivian.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
