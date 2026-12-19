@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Outreach grounding test set: is every opening line true? · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for MailMoo: synthetic leads with planted research traps, hand-labelled snippets, and a scorer that checks which claims in each Agent version&#x27;s opening lines the sources support, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mmo-row{cursor:pointer}.mmo-row:hover td{background:#faf9f5}.mmo-sel td{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for MailMoo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with MailMoo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Outreach grounding test set · sample for MailMoo</div>
+  <h1>Every personalised first line should be <em>backed by a source</em>.</h1>
+  <p class="lede">Sixteen synthetic leads, 32 research snippets and 19 traps planted on purpose. Each snippet is labelled by hand as supported, unsupported or contradicted, so every opening line an Agent version writes can be checked claim by claim.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an Agent version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on mailmoo.io.</h2>
+  <p>Before building the tool, I looked at mailmoo.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://mailmoo.io/, title “All-in-one Sales Automation Platform | MailMoo”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>107 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>28 of 28 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which opening lines would go out with a claim that is not true?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Sales shouldn't be a burden, it should run while you build.” That only holds if the lines the Agent writes from its research are true. This miniature is a lead table of 16 invented leads (name, title, company, domain, city, as a lead search would return them) with the snippets a research agent would see: funding and launch news, cached profiles, posts and company pages. Traps are planted next to genuine snippets: look-alike company names, stale titles, competitor news that names the lead's company, old offices, and posts by a different person with the same name. Six leads have no snippet that supports any claim, so the right line for them is the generic one. Two synthetic Agent versions run as code. v1 gets 13 of its 28 claims supported, sends 4 of 15 personalised lines with every claim true, and personalises 5 of the 6 leads that should stay generic. v2 checks domains, profile ids and titles, so it reaches 13 of 20 and 7 of 14, but it now counts a company that is only mentioned in news as the company that launched, falls for all 4 competitor launches, and still uses old office cities. Click a lead to see each snippet, its hand label and the source that decides it, or paste your own Agent's choices as JSON.</p></div>
+  <div class="tool"><div class="note" style="margin-bottom:10px">Lead Finder → Lead Enrichment → <b>Research Agent writes the opening line (scored here)</b> → Sequence: LinkedIn message or email</div><div class="tabs" id="mmo-tabs"></div><div id="mmo-paste" style="display:none;margin-bottom:12px"><div class="label">Your Agent's choices: lead id → snippet ids it used (empty list = generic line)</div><textarea id="mmo-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="mmo-go">Score this</button><span id="mmo-msg"></span></div></div><div id="mmo-stats"></div><div class="grid2" style="margin-top:14px"><div class="card" id="mmo-chart"></div><div class="card" id="mmo-traps"></div></div><div class="label" style="margin-top:18px">The 16 synthetic leads (click one to open its research)</div><div class="tablewrap"><table><thead><tr><th>Lead</th><th>Research</th><th>Opening line</th><th>Claims</th></tr></thead><tbody id="mmo-rows"></tbody></table></div><div class="card" id="mmo-detail" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All leads, companies, snippets and posts are invented, and each snippet carries one claim with structured metadata (domain, profile id, date) so the labels can be re-checked by a rule; real research is free text where the entity has to be resolved first. The two Agent versions are simple rule sets standing in for a model, and lines are built from templates. A paid-trial version would sample real research traces and generated lines from past campaigns, label claims in free text with the deciding source, and track the score per Agent release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Operations</h3><div class="small">As Head of Operations at Go Shoonya I ran commercial execution, operations control and marketing strategy.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=MailMoo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mailmoo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for MailMoo. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MailMoo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

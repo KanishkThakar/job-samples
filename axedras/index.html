@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bar surface fingerprint test set: false matches and rejections · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for aXedras: synthetic bar and coin capture pairs with planted variation, hand labels (same item, different item, retake), and a scorer for fingerprint matcher versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.axd-row{cursor:pointer}.axd-row:hover td{background:#faf9f5}.axd-sel td{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for aXedras</b> · by Kanishk Thakar</span><span>Not made by or affiliated with aXedras</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bar surface fingerprint test set · sample for aXedras</div>
+  <h1>Recognise the same bar years later, and <em>refuse its mould sibling</em>.</h1>
+  <p class="lede">Twenty-four synthetic capture pairs of invented bars and coins, each labelled by hand as same item, different item or retake. Two matcher versions run as code on the same captures and are scored on false matches, false rejections and the captures they should have sent back.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a matcher version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.axedras.com.</h2>
+  <p>Before building the tool, I looked at www.axedras.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.axedras.com/, title “aXedras - Connecting and Digitalizing the Precious Metal Industry | Gold | Zug”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>97 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>17 of 17 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.axedras.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which pairs would a matcher accept, reject or decide when it should ask for a retake?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI-powered software that captures a unique digital fingerprint of each physical bar or coin based solely on its natural surface characteristics.” This miniature follows one bar from enrolment at a refiner or vault to a later check at resale. Each face is modelled as surface keypoints: a natural texture unique to the piece, plus stamping that every bar from the same mould or coin from the same die shares. The set has nine invented bars and coins from two invented refiners and two deliberate substitutes stamped to copy a genuine serial, in 24 enrolment versus later-capture pairs with variation planted on purpose: vault camera against dealer phone, low light, glare, new scratches, fingerprint smudges, rotation and crop, and consecutive pieces from one mould. Twelve pairs are the same item, eight are different and four are captures that should go back for a retake; a ground-truth check agrees with all 24 labels. xBiometrics v1 here matches the whole face: no false rejections, but it accepts 6 of the 8 different-item pairs, because mould siblings and substitutes share the stamping, and it decides on all 4 retake captures. v2 ignores the stamping area and checks glare: no false matches and 19 of 24 calls right, but it only searches rotations within 15 degrees, so it rejects 2 turned coins and an upside-down bar, and it still decides on a heavy smudge and a crop to the stamping. Click a pair to see both captures and the keypoints that agree, or paste your own matcher's calls as JSON.</p></div>
+  <div class="tool"><div class="note" style="margin-bottom:10px">Refiner or vault: capture at enrolment → resale at a dealer: capture again → <b>fingerprint matcher (scored here)</b>: same item, different item, or retake</div><div class="tabs" id="axd-tabs"></div><div id="axd-paste" style="display:none;margin-bottom:12px"><div class="label">Your matcher: pair id → same, different or retake</div><textarea id="axd-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="axd-go">Score this</button><span id="axd-msg"></span></div></div><div id="axd-stats"></div><div class="grid2" style="margin-top:14px"><div class="card" id="axd-pair"></div><div class="card" id="axd-strip"></div></div><div class="label" style="margin-top:18px">The 24 synthetic pairs (click one to open it)</div><div class="tablewrap"><table><thead id="axd-head"></thead><tbody id="axd-rows"></tbody></table></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The captures are synthetic keypoint sets drawn as shapes, not photographs: surface texture, stamping, camera loss, glare, smudges and scratches are simulated with invented rates, and the refiners, serials and pieces are made up. The two versions are a plain descriptor matcher with a rotation and shift fit, standing in for a real model; they are not aXedras software. A paid-trial version would use real enrolment and resale photographs of bars and coins, including consecutive pieces from one mould and prepared substitutes, labelled by hand, and score each matcher release on the same pairs.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=aXedras%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/axedras">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for aXedras. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with aXedras.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
