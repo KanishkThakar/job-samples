@@ -1,0 +1,30 @@
+{
+ "domain": "www.lingio.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.lingio.com/, title “Lingio | Frontline worker training | Employee training software”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "88 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ]
+ ],
+ "suggestions": []
+}

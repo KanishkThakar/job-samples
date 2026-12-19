@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accuracy test set for courses generated from SOPs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Lingio: four synthetic SOPs with hand-marked facts, two synthetic generated courses for each, and a checker that scores every course on facts kept, facts changed, safety steps dropped, unsupported quiz answers and meaning lost in plain language.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.lng-phone{max-width:330px;margin:0 auto;border:9px solid #17181c;border-radius:30px;padding:10px;background:#f7f6f2;max-height:560px;overflow:auto}.lng-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px}.lng-opt{border:1px solid var(--line);border-radius:8px;padding:5px 9px;margin-top:6px;font-size:13.5px}.lng-ans{border-color:var(--good);background:var(--good-soft)}.lng-mark{background:var(--warn-soft);border-radius:6px;padding:4px 6px}#lng-ta{min-height:220px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Lingio</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Lingio</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Course accuracy test set · sample for Lingio</div>
+  <h1>A course built from an SOP is only safe if it teaches <em>what the document says</em>.</h1>
+  <p class="lede">Four synthetic SOPs from cleaning, elderly care, transport and hospitality, each marked by hand with the facts a course must keep. A checker reads every generated course, card by card, and reports dilutions that changed, steps out of order, a “never” that became “avoid”, local rules given to every customer, quiz answers the source does not support, and meaning lost in the plain-language cards.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the generated courses</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.lingio.com.</h2>
+  <p>Before building the tool, I looked at www.lingio.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.lingio.com/, title “Lingio | Frontline worker training | Employee training software”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>88 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would this course train staff to do the right thing?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Save valuable time by letting AI create and customise courses for your needs." This miniature checks the courses before they go out to learners' phones. Each source SOP has hand marks: dilution ratios, quantities with units, step orders, hard prohibitions, a named detail, a local rule that holds for one invented municipality only, and trivia that should never become a quiz question. The checker parses ratios written as 1:20 or as 50 ml in 1 litre, follows the order of steps through the lesson cards, grades rule words, tests each marked quiz answer against the source text, and compares each plain-language card with its source passage, point by point and by LIX readability. Generator v1 keeps 10 of 15 facts: it merges the two cleaning dilutions into one 1:50, turns ‘Never use the hoist alone’ into ‘Avoid using the hoist alone’, reorders the hoist steps, applies two local rules to everyone, quizzes trivia and loses 8 of 12 meaning points in its plain cards. Generator v2 fixes most of that but drops the parking-brake step from the ramp procedure and marks ‘10 minutes’ as the right quiz answer when the source says 5. Pick a sector, compare the source with the course on the phone, or edit the course JSON and score your version.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:6px;align-items:flex-end"><div style="flex:2;min-width:260px"><div class="label">Source SOP</div><div class="tabs" id="lng-src"></div></div><label class="small" style="flex:1;min-width:220px">Generated course <select id="lng-rel"></select></label></div><div class="grid2"><div class="card" id="lng-doc"></div><div id="lng-phone"></div></div><div class="label" style="margin-top:18px">Hand-marked facts for this source, checked in the course</div><div id="lng-facts"></div><div class="label" style="margin-top:18px">Scorecard</div><div id="lng-score"></div><details style="margin-top:16px"><summary>Edit this course and score your version</summary><p class="small note">Cards are <code>lesson</code> or <code>plain</code> (with <code>ref</code>) with <code>text</code>, or <code>quiz</code> with <code>q</code>, <code>options</code> and the index of the marked <code>answer</code>.</p><textarea id="lng-ta"></textarea><div class="row" style="margin-top:8px"><button id="lng-run" class="btn small">Score my version</button></div><div id="lng-own" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The SOPs, firms, municipalities and both generators are invented, the courses are written by hand to show typical mistakes, and none of it is Lingio data or output; the text is English only, so nothing here tests Swedish or other learner languages. The checks are pattern rules (regular expressions for ratios, units, step phrases and rule words, word overlap for quiz support), and LIX is a Swedish readability index applied to English as a rough guide. A paid trial would run real generated courses from real customer documents, add checks in the learners' languages with native-speaker review, and use a language model judge, checked against human marks, for meaning that patterns cannot see.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Lingio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lingio">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Lingio. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Lingio.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

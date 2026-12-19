@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Activation signal test set: moving, stuck or unclear, per team · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Zebrain: 14 synthetic teams in two invented organisations with planted traps and hand-marked true states, scoring analytics versions on correct calls, false stuck flags, false progress and saying unclear when the data is too thin, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>@media (max-width: 760px) { #zbn-stats { grid-template-columns: 1fr 1fr !important; } }</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zebrain</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zebrain</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Activation signal test set · sample for Zebrain</div>
+  <h1>A team flagged as stuck should <em>really be stuck</em>.</h1>
+  <p class="lede">Two invented organisations, one strategic initiative each, 14 teams and 16 weeks of synthetic activation data next to a baseline and follow-up diagnostic. Each team is marked by hand as moving, stuck or unclear; pick an analytics version, or set your own rules, and see which teams it would send a leader to fix.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an analytics version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.zebrain.se.</h2>
+  <p>Before building the tool, I looked at www.zebrain.se the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.zebrain.se/en/, title “Zebrain | Activating strategic initiatives into everyday work”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>94 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>35 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which teams would this version send a leader to fix?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the platform shows data “surfacing where movement is happening, where it's stuck, and what to act on next”. This miniature tests the call behind that. Each synthetic person has weekly activation events in the app, some teams log team sessions, and the diagnostic is answered at baseline (week 18) and follow-up (week 33) on the initiative's key behaviors. The traps: a customer service team that practises in a weekly session instead of the app, a transport manager who clicks through 64 nudges in one week before a review, a finance diagnostic answered by 5 of 40, a sales team merged with a more active group in week 26, an engineering team split in half, a reworded 1:1 item in one organisation's follow-up survey, company summer weeks 27 to 30 plus one team on leave from week 30, and three teams that are plainly stuck. v1.0 gets 7 of 14 right, flags 4 teams as stuck that are not, and celebrates 3 that are not moving. v2.0 gets 12 right with no false flags and says unclear on both thin teams, but also says unclear for the team that works in meetings, which v1.0 called right, and for the team on late leave. Open ‘Your rules’ to count team sessions or skip each team's own quiet weeks, and click a team to see its weeks.</p></div>
+  <div class="tool"><div class="tabs" id="zbn-tabs"></div><div class="card" id="zbn-rules" style="margin-bottom:14px"></div><div class="grid2" id="zbn-stats" style="grid-template-columns:repeat(4,1fr)"></div><div class="label" style="margin-top:18px">14 teams: this version's call vs the hand mark (line = this version's activation measure, weeks 18 to 33; shaded = company summer weeks; blue ticks = weeks compared). Click a team.</div><div class="grid3" id="zbn-grid"></div><div class="card" id="zbn-team" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All organisations, teams, people, behaviors, survey items and numbers are invented, activation is a simple weekly share with random action counts, and the 20% activation, 0.3-point diagnostic and 50% response cut-offs are simplified placeholders. The rules were written against these same 14 teams, so a version that scores well here proves little until it is tried on new cases; the Swedish place and organisation names were written by a non-native speaker and not checked by one. A paid-trial version would add many more teams per trap, paired per-person diagnostic comparisons, leave and reorganisation data from HR systems, and confidence intervals on every call.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zebrain%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zebrain">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zebrain. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zebrain.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
