@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>CaseCraft AI&#x27;s guide pages link “Terms and Conditions” to a 404 · a job sample by Kanishk Thakar</title>
+<title>A claim deadline and eligibility test set for a claim builder · a job sample by Kanishk Thakar</title>
 <meta name="description" content="A job sample for CaseCraft AI: sixteen synthetic small claims with planted traps, worked out under a placeholder rulebook, and two versions of a claim builder scored on eligibility, value, time limits, respondent and referrals.">
 <link rel="stylesheet" href="../assets/style.css">
 
@@ -14,24 +14,17 @@
 <div class="wrap">
 <header class="hero">
   <div class="kicker">Claim deadline and eligibility test set · sample for CaseCraft AI</div>
-  <h1>On your guide pages, the footer's <em>Terms and Conditions</em> link opens “Page not found”.</h1>
-  <p class="lede">The footer on casecraft.ai's home page links “Terms and Conditions” to the terms inside the app, which load. Most guide and blog pages use a different footer whose link goes to <code>casecraft.ai/terms-and-conditions/</code>, which shows “Page not found”. On a legal-help site, readers of a small-claims guide who check the terms hit a dead end. Below it is the claim deadline and eligibility test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the claim builders</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <h1>Before a claim is filed, check it was <em>allowed to be confident</em>.</h1>
+  <p class="lede">Sixteen synthetic claims across flight delays, tenancy deposits, faulty goods, unpaid loans and subscriptions, each with a trap planted on purpose. A reference engine works every claim out from its evidence under a simplified placeholder rulebook, and each claim builder version is scored on the five answers that decide whether a claim should go ahead.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the claim builders</a><a class="btn ghost" href="#finding">What I checked</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
-  <h2>Two footers, one pointing at a page that doesn't exist.</h2>
-  <div><p>On 19 Dec 2026 I sampled 14 of the 206 URLs in casecraft.ai's sitemap. 8 of them, including “Witness Statement Template for Small Claims Court (UK)” and “Start a Small Claim Against a Business”, have a visible footer link “Terms and Conditions” to <code>https://casecraft.ai/terms-and-conditions/</code>. In a browser that page is titled “Page not found - CaseCraft AI” and returns 404, as do /terms and /terms-of-service/. The home page's footer links to <code>app.casecraft.ai/terms-and-conditions</code>, which shows the full terms.</p></div>
-  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Footer link</th><th>Used on</th><th>Result</th></tr><tr><td>casecraft.ai/terms-and-conditions/</td><td>8 of 14 sampled pages (guides, blog posts)</td><td><span class="pill bad">Page not found</span></td></tr><tr><td>app.casecraft.ai/terms-and-conditions</td><td>home page and 4 others</td><td><span class="pill ok">terms load</span></td></tr></table></div>
-  <pre><span class="c"># reproduce</span>
-curl -sI https://casecraft.ai/terms-and-conditions/ | head -1</pre>
-</section>
-
-<section id="fix">
-  <div class="label">The fix</div>
-  <h2>Point the guide footer at the app's terms, or redirect the old path.</h2>
-  <div><p>Update the footer template the guide pages use so “Terms and Conditions” goes to app.casecraft.ai/terms-and-conditions, or add a 301 from /terms-and-conditions/ to it so every page is covered at once.</p></div>
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on casecraft.ai.</h2>
+  <p>Before building the tool, I looked at casecraft.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://casecraft.ai/, title “AI-Driven Small Claims Resolution Platform - CaseCraft AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>205 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>2 found; each has mail servers (MX)</td></tr></table></div>
+  
 </section>
 
 <section id="tool">
