@@ -1,0 +1,41 @@
+{
+ "title": "Windar Photonics' four DTU paper covers on the Resources page link to 404s",
+ "h1": "Clicking a paper's cover on your Resources page <em>opens a 404</em>.",
+ "lede": "On windarphotonics.com/resources, each of the four DTU research papers on WindEye and semiconductor lidar shows a cover image and a Download button. The buttons work. The cover images still link to the old <code>/f/f1/</code> PDF paths, which all return 404, so a reader who clicks the paper itself gets an error. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The papers moved to /wp-content/uploads/, but the cover links didn't.",
+  "body": "<p>On 19 Dec 2026 I opened the Resources page in a browser. The four paper covers are visible, clickable images (about 153×210 px). Each links to a PDF under <code>/f/f1/</code>, and each of those returns 404. The Download button next to each cover links to a copy under <code>/wp-content/uploads/2025/11/</code>, which loads. The brochures and presentation higher on the page are fine.</p>",
+  "heads": [
+   "Cover links to",
+   "Status",
+   "Download button"
+  ],
+  "rows": [
+   [
+    "/f/f1/An_evaluation_of_the_WindEye_wind_lidar.pdf",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "/f/f1/DTU_Detecting-wind-turbine-wakes-with-nacelle-lidars_Held_2017.pdf",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "/f/f1/Field-performance_semiconductor_lidar_PJRodrigo_2014.pdf",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "/f/f1/comparative_study_semiconductor_lidars_PJRodrigo_2012.PDF",
+    "<span class=\"pill bad\">404</span>",
+    "<span class=\"pill ok\">works</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://windarphotonics.com/f/f1/An_evaluation_of_the_WindEye_wind_lidar.pdf | head -1</pre>"
+ },
+ "fix": {
+  "h2": "Point each cover at the same PDF as its Download button.",
+  "body": "<p>In the Brizy editor, set each cover image's link to the /wp-content/uploads/2025/11/ file its button already uses, or add 301s from the four /f/f1/ paths so older links elsewhere keep working too.</p>"
+ }
+}

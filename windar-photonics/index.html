@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Windar Photonics&#x27; four DTU paper covers on the Resources page link to 404s · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Windar Photonics: one synthetic year of LiDAR and SCADA records for six turbines with planted yaw, icing, curtailment, gap, clock and wake events, and a scorer that rates each monitoring version on losses found, energy estimated and false alarms.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Windar Photonics</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Windar Photonics</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Turbine performance monitoring test set · sample for Windar Photonics</div>
+  <h1>Clicking a paper's cover on your Resources page <em>opens a 404</em>.</h1>
+  <p class="lede">On windarphotonics.com/resources, each of the four DTU research papers on WindEye and semiconductor lidar shows a cover image and a Download button. The buttons work. The cover images still link to the old <code>/f/f1/</code> PDF paths, which all return 404, so a reader who clicks the paper itself gets an error. Below it is the turbine performance monitoring test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the monitors</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>The papers moved to /wp-content/uploads/, but the cover links didn't.</h2>
+  <div><p>On 19 Dec 2026 I opened the Resources page in a browser. The four paper covers are visible, clickable images (about 153×210 px). Each links to a PDF under <code>/f/f1/</code>, and each of those returns 404. The Download button next to each cover links to a copy under <code>/wp-content/uploads/2025/11/</code>, which loads. The brochures and presentation higher on the page are fine.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Cover links to</th><th>Status</th><th>Download button</th></tr><tr><td>/f/f1/An_evaluation_of_the_WindEye_wind_lidar.pdf</td><td><span class="pill bad">404</span></td><td><span class="pill ok">works</span></td></tr><tr><td>/f/f1/DTU_Detecting-wind-turbine-wakes-with-nacelle-lidars_Held_2017.pdf</td><td><span class="pill bad">404</span></td><td><span class="pill ok">works</span></td></tr><tr><td>/f/f1/Field-performance_semiconductor_lidar_PJRodrigo_2014.pdf</td><td><span class="pill bad">404</span></td><td><span class="pill ok">works</span></td></tr><tr><td>/f/f1/comparative_study_semiconductor_lidars_PJRodrigo_2012.PDF</td><td><span class="pill bad">404</span></td><td><span class="pill ok">works</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://windarphotonics.com/f/f1/An_evaluation_of_the_WindEye_wind_lidar.pdf | head -1</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point each cover at the same PDF as its Download button.</h2>
+  <div><p>In the Brizy editor, set each cover image's link to the /wp-content/uploads/2025/11/ file its button already uses, or add 301s from the four /f/f1/ paths so older links elsewhere keep working too.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which monitoring version gets the verdict right?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “nacelle-mounted LiDAR sensors for wind turbines”. This miniature tests what sits after the sensor: the monitoring logic that turns readings into a verdict. It holds one synthetic year (2025) of 10-minute records for six turbines of three invented types, with events planted on purpose: yaw misalignment of 3°, 7° and 12° (the 12° after maintenance), a farm-wide icing spell in January and a shorter one on the two K42 units in December, six days of logged grid curtailment, ten nights of unlogged curtailment on T03, four data gaps, a SCADA clock on T03 that drifts to 30 minutes behind the LiDAR clock, and wake on two turbines. The 11 faults lost 770.5 MWh in total. At the default 3% threshold, v1 (SCADA anemometer curve) finds 8 of them, estimates 316.3 MWh and raises 48 false alarms; v2 (LiDAR curve) finds 10 with 29 false alarms, mostly wake; v3 finds all 11, estimates 730.5 MWh, raises none, and names the right cause for 10 (December icing on T06 overlaps its 3° yaw fault and is called yaw). Change the threshold, open the switches to build your own version, and hover the timeline for details.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:220px">Monitoring version <select id="wdp-ver"><option value="v1">v1 SCADA power curve</option><option value="v2">v2 LiDAR power curve</option><option value="v3" selected>v3 LiDAR with checks</option><option value="custom">Custom (change any switch)</option></select></label><label class="small" style="flex:1;min-width:200px">Alarm when actual energy falls more than <b id="wdp-thr-v"></b> below expected<input id="wdp-thr" type="range" min="1" max="8" step="1" value="3" style="width:100%"></label></div><details style="margin-bottom:14px"><summary class="small">Switches inside the selected version</summary><div class="grid2" style="margin-top:10px"><div><label class="small">Reference wind <select id="wdp-ref"><option value="scada">SCADA nacelle anemometer (transfer function)</option><option value="lidar">Own LiDAR wind speed</option></select></label><label class="small">Curtailment <select id="wdp-curt"><option value="none">not handled</option><option value="flag">skip records with a logged setpoint</option><option value="flat">logged setpoint or flat-topped power</option></select></label><label class="small">Missing readings <select id="wdp-gaps"><option value="zero">missing power counted as 0</option><option value="pair">skip records missing either source</option></select></label></div><div><label class="small" style="display:block"><input type="checkbox" id="wdp-o-density"> Normalise wind speed to 1.225 kg/m³ air density (from SCADA temperature)</label><label class="small" style="display:block"><input type="checkbox" id="wdp-o-align"> Check the SCADA clock against the LiDAR clock and shift SCADA back</label><label class="small" style="display:block"><input type="checkbox" id="wdp-o-yaw"> Yaw check: 3-day median LiDAR direction relative to the nacelle beyond ±2°</label><label class="small" style="display:block"><input type="checkbox" id="wdp-o-wake"> Skip records with LiDAR wake intensity above 0.05</label><label class="small" style="display:block"><input type="checkbox" id="wdp-o-scale"> Extrapolate lost energy over records it had to skip (gaps, wake)</label><label class="small" style="display:block"><input type="checkbox" id="wdp-o-cause"> Name the likely cause (yaw, icing)</label></div></div></details><div class="label">Every version against the answer key</div><div id="wdp-cmp" style="margin-bottom:14px"></div><div class="label">Planted events and alarms, 2025</div><div class="card" id="wdp-time" style="margin-bottom:14px"></div><div id="wdp-split" style="margin-bottom:14px"></div><div class="grid2" style="margin-bottom:14px"><div><div class="label">Planted faults with true lost energy</div><div id="wdp-faults"></div></div><div><div class="label">False alarms and what caused them</div><div id="wdp-fa"></div><div id="wdp-lag"></div></div></div><div class="label">Power curve view</div><div class="row" style="margin-bottom:8px"><select id="wdp-turb" style="max-width:180px"></select><select id="wdp-month" style="max-width:160px"></select></div><div class="card" id="wdp-pc"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All turbines, types, power curves and weather are synthetic, and the physics is simplified: a cubic curve with a smooth knee, yaw loss through wind speed times the cosine of the yaw error, icing as a flat 30 to 40% power cut, wake as a fixed speed deficit with a 7% power penalty, and LiDAR given as 10-minute averages rather than raw readings. The answer key comes from the generator, so it is exact in a way hand labels on real data never are. A paid-trial version would run on real records with periods labelled by your engineers, use each type's warranted curve and real transfer functions, and add checks such as sensor drift, pitch faults and a second wind reference.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Windar Photonics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/windar-photonics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Windar Photonics. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Windar Photonics.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
