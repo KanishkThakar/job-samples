@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Carbon deal pack risk review test set with evidence scoring · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Oka: twelve synthetic carbon and loan deal packs with risks planted on purpose, hand marks naming the record or clause behind each, and a scorer for any review version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.oka-doc{padding:14px 16px}.oka-ln{font-size:13.5px;line-height:1.45;padding:4px 6px;margin:2px 0;border-left:3px solid transparent;border-radius:4px}.oka-ln.hit{background:var(--warn-soft);border-left-color:var(--warn)}.oka-cite{display:inline-block;min-width:64px;margin-right:8px;color:var(--muted);font-size:12px}.oka-cell{text-align:center;white-space:nowrap}#oka-show{width:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Oka</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Oka</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Carbon credit risk review test set · sample for Oka</div>
+  <h1>A review that flags a risk should also <em>cite the clause</em> that shows it.</h1>
+  <p class="lede">Twelve synthetic deal packs, each a registry extract and a purchase agreement plus, where the deal has them, a letter of authorisation, a registry notice and a facility agreement, with risks planted on purpose. Score any review version's output to see which risks it found, which it missed, what it flagged without support and whether the records it cites actually show the risk.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a review</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on carboninsurance.co.</h2>
+  <p>Before building the tool, I looked at carboninsurance.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://carboninsurance.co/, title “Oka | Carbon &amp; climate project insurance”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>122 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to carboninsurance.co shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which planted risks does each review version catch, and on what evidence?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Oka provides cover for carbon and clean-energy deals so more capital can reach climate solutions.” A review of the deal documents earns its place when it catches what would otherwise leave “a risk on the book that the underwriting notes never mentioned”, and when it points at the record that proves it. This miniature holds twelve invented deal packs with 13 risks planted on purpose: two vintage mismatches, three authorisation scope gaps, two buffer contributions counted twice, two reversal clauses that end before the crediting period, two revised methodologies and two issuance-dependent loan covenants, plus three clean packs that carry decoys. Each pack is marked by hand with the risk and the record or clause ids that show it, and a rule checker re-derives those marks from the document fields. Pick a pack and read it with the hand marks hidden or shown, then score Review v1, Review v2 or your own JSON: v2 finds 12 of 13 risks against 10 for v1, but loses one that v1 caught and flags a clean pack.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:6px"><label class="small" style="flex:3;min-width:280px">Deal pack <select id="oka-pack"></select></label><label class="small row" style="flex:1;min-width:170px;gap:6px"><input id="oka-show" type="checkbox" checked> Show hand marks</label></div><p class="note small" style="margin:4px 0">Synthetic test data: every project, registry, country, firm, rule and figure is invented. It is a test set for a review model, not a quote or advice.</p><p class="small" id="oka-agree" style="margin:4px 0 12px"></p><div class="grid2" id="oka-docs"></div><div id="oka-marks" style="margin-top:12px"></div><div style="margin-top:26px"><div class="label">Score a review version</div><div class="tabs" id="oka-tabs"></div><textarea id="oka-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="oka-go">Score this JSON</button><span class="note small" style="flex:1;min-width:260px">Risk types: <span class="mono">vintage_mismatch, loa_scope_gap, buffer_double_count, short_reversal_clause, revised_methodology, issuance_covenant</span>. Cite the record or clause ids shown in the documents.</span></div><div id="oka-out"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All packs, projects, registries, host countries, buyers, lenders and figures are invented, and the risk rules (which intended uses need a letter of authorisation, how the buffer is netted, the 90-day covenant window, when a methodology revision applies) are simplified placeholders, not any registry's, scheme's or insurer's actual rules. The documents are short structured records rather than real deal PDFs, and nothing here prices cover or gives insurance or investment advice. A paid-trial version would run on real-format deal documents, cite text spans rather than record ids, add trap types such as partial deliveries and counterparty name mismatches, and have two people mark each pack independently with an agreement check.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Oka%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/oka">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Oka. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Oka.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
