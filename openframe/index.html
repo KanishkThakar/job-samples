@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Certification evidence check test set for project folders · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic project folders for three invented buildings with EPDs, data sheets and energy calculations filed under placeholder criteria, planted problems, hand labels, and a scorer for checking versions.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ofr-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media (max-width:760px){.ofr-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Openframe</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Openframe</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Certification evidence check test set · sample for Openframe</div>
+  <h1>A criterion is documented only when <em>the document proves it</em>.</h1>
+  <p class="lede">Three invented buildings, 20 documents and 11 criterion filings, each criterion marked by hand as documented, partly documented or missing, with the documents that prove it. Run a checking version and see which criteria it would pass that an auditor would not.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a checking version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on openframe.org.</h2>
+  <p>Before building the tool, I looked at openframe.org the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://openframe.org/da, title “Forside | Openframe”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>138 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>22 of 22 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which criteria would fail in the auditor’s review?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “both management and specialists always have an up-to-date foundation for their decisions”. This miniature tests the evidence under that foundation. Each project folder has an order log and documents filed under placeholder criteria (invented for this demo, not the wording of DGNB, BREEAM or any other scheme). Planted problems: an EPD that expired before the concrete was ordered, a tap data sheet for the neighbouring product variant, an insulation EPD giving carbon per m² where the criterion wants per kg, an energy calculation from concept design, and a concrete EPD filed under a second criterion it does not prove. Two filings look wrong but are valid: an EPD that has expired today but was valid on the order date, and a product-family EPD that covers the size ordered. Check v1 only looks for the right document type and passes 5 criteria that are not documented. Check v2 reads each document and catches all 5 planted problems, but checks validity against today and wants exact product names, so it flags both valid filings and holds back one documented criterion. Edit the JSON or paste your own checker’s output to score it.</p></div>
+  <div class="tool"><div class="tabs" id="ofr-tabs"></div><div id="ofr-out"></div><details style="margin-top:16px"><summary>The project folders, order logs and placeholder criteria</summary><div id="ofr-folders" style="margin-top:10px"></div></details><div class="label" style="margin-top:16px">Checking output being scored (edit it, or paste your own: a status and proof per project and criterion, plus the filings flagged)</div><textarea id="ofr-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="ofr-go">Score this check</button><span class="note" id="ofr-msg"></span></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Buildings, products, documents, dates and limits are invented, the criteria and their limits are placeholders rather than any certification scheme’s wording, and the Danish project and product names were coined by a non-native speaker. Documents are structured records here, not PDFs, so reading values out of an EPD or a calculation is not tested. A paid-trial version would use real-format project folders with EPDs, data sheets and calculations, the criteria as your platform stores them, and hand labels from a certification specialist, so each new checking version is scored before it marks anything as documented.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Openframe%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/openframe">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Openframe. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Openframe.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contextual and audience segment test set for Nordic publishers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic Swedish, Norwegian and Danish articles and reader journeys with planted traps, hand labels, and a scorer for categories, unsafe placements, wrong audience members and audience size error.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.smh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media (max-width:760px){.smh-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Samhub</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Samhub</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Contextual and audience segment test set · sample for Samhub</div>
+  <h1>An audience is only worth its CPM if <em>every reader in it belongs there</em>.</h1>
+  <p class="lede">Eighteen synthetic articles from three invented Nordic publishers and forty synthetic readers on 81 devices, each marked by hand. Score a model version and see which articles it would sell ads against wrongly and which readers it would put in an audience they should not be in.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a model version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on samhub.io.</h2>
+  <p>Before building the tool, I looked at samhub.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://samhub.io/, title “First-Party Data Platform for Publishers and Media | Samhub”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>37 of 37 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version would you let into an audience deal?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Samhub “collects, unifies and activates your first-party data in one EU-based platform”. This miniature tests the last two steps. Each article carries a hand label for category, brand-safety call and language, with traps planted: a plane crash, a market crash and a crash test, ‘brann’ (fire), ‘bombesikker’ (foolproof), sarcasm, and an English quote opening a Norwegian article. Each reader has devices, logins and consent events; the hand-marked audiences (Interest and Intent) count one person once and drop readers whose latest consent is withdrawn. Version 1 gets 14 of 18 categories right, calls 2 unsafe articles safe and puts 5 readers into audiences they do not belong in, with a 50% mean audience size error. Version 2 fixes the crash words and pools devices by login, but now reads a travel piece with prices as finance and still counts a reader with an unlinked work laptop twice. Edit the JSON or paste your own version’s output to score it.</p></div>
+  <div class="tool"><div class="tabs" id="smh-tabs"></div><div id="smh-out"></div><details style="margin-top:16px"><summary>The planted reader journeys</summary><div id="smh-readers" style="margin-top:10px"></div></details><div class="label" style="margin-top:16px">Version output being scored (edit it, or paste your own: article labels plus audience lists of device, login or reader ids)</div><textarea id="smh-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="smh-go">Score this version</button><span class="note" id="smh-msg"></span></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All articles, publishers, places, readers and devices are invented, and the Swedish, Norwegian and Danish headlines were written by a non-native speaker and not checked by one. The audience rule is a single threshold (two articles in the category, consent granted) and the two model versions are hand-written outputs, not trained models. A paid-trial version would use a few hundred real-format articles per language labelled by native speakers, your own audience taxonomy and rules, and journeys replayed from consent and ID-graph logs, so a new model or builder version is scored before it reaches a deal.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Operations</h3><div class="small">As Head of Operations at Go Shoonya I ran commercial execution, operations control and marketing strategy.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Samhub%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/samhub">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Samhub. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Samhub.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
