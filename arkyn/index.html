@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Weekly maintenance schedule test set with an independent validator · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Arkyn: six invented weekly maintenance backlogs with planted traps and the constraints a valid plan must meet, scheduling versions and a reference search, and a validator that scores every plan on rule breaks, unworkable hours and priority work left out.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ark-cell{min-width:78px;padding:4px 5px!important;border-left:1px solid var(--line)}.ark-chip{display:inline-block;margin:1px 0;cursor:pointer;font-size:11.5px;white-space:nowrap}.ark-chip.ark-on{outline:2px solid var(--ink);outline-offset:1px}#ark-back .ark-chip{margin:2px 2px}#ark-table tbody tr:hover{background:#f3f2ee}#ark-board table{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Arkyn</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Arkyn</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Maintenance schedule test set · sample for Arkyn</div>
+  <h1>A weekly plan is only full if it can be <em>worked on Monday morning</em>.</h1>
+  <p class="lede">Six invented weekly backlogs for one plant, each with traps planted on purpose and a list of the constraints a valid plan must meet. Every scheduling version is checked line by line by a validator that shares no code with it.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the plans</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.arkyn.io.</h2>
+  <p>Before building the tool, I looked at www.arkyn.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.arkyn.io/, title “SAP EAM software for planning, execution, and insights | Arkyn”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>161 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which plan falls apart on Monday?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Arkyn's FastApps make it easier for maintenance teams to plan, do, and record their work in SAP.” This is a small test set for the planning part. It holds six invented weekly backlogs, 72 operations in all, for one made-up dairy plant with seven technicians on day and late shifts and a two-person contractor crew on site Tuesday to Thursday. Each week plants traps: three priority electrical jobs and one electrician per shift, a hot-work permit still pending and other permits valid only later in the week, a homogeniser overhaul split into three operations that must run in order inside a line shutdown, a contractor order that settles to a projects cost centre, two technicians on leave who still show as capacity, and two easy weeks. Each week lists the constraints a valid plan must meet, and a validator that shares no code with the planners checks every line. v1 plans by day against the capacity table: 26 rule breaks, 144 of its 292 planned person-hours cannot be worked, and only the first easy week is clean. v2 plans per person and shift and breaks no rule, but it only trusts permits already valid on Monday, so it leaves out 24 h of priority work, including a flow switch job v1 had placed validly on Tuesday. A reference search fits every priority hour the constraints allow in all six weeks, so the left-out figure is measured against a plan that exists. Pick a week to see the board and its bottlenecks, edit a copy by moving operations between shifts, or paste your own plan.</p></div>
+  <div class="tool"><div class="tabs" id="ark-tabs"></div><p class="small note" id="ark-vnote" style="margin:0 0 10px"></p><div class="grid3" id="ark-stats"></div><div class="small" id="ark-reg" style="margin:12px 0;line-height:2"></div><div class="tablewrap"><table id="ark-table"></table></div><div class="row" style="margin-top:16px;justify-content:space-between"><label class="small" style="min-width:300px;flex:1">Week <select id="ark-week"></select></label><div id="ark-editbar" class="row"></div></div><div class="grid2" style="margin-top:12px"><div class="card" id="ark-marks"></div><div class="card" id="ark-val"></div></div><div class="tablewrap" id="ark-board" style="margin-top:14px"></div><div class="card" id="ark-back" style="margin-top:10px"></div><details style="margin-top:14px"><summary>Score your own plan</summary><p class="small note">One week at a time: <code>week</code> (W1 to W6) and <code>lines</code>, each with <code>op</code> (order/operation), <code>shift</code> (<code>Mon D</code> to <code>Fri L</code>; D is 06-14, L is 14-22), <code>techs</code> (person ids T01 to T07, X01, X02) and <code>cc</code> (cost centre the hours are booked to). Prefilled with v1's plan for W2.</p><textarea id="ark-json" style="min-height:200px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ark-score">Check it</button><span id="ark-err" class="err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The plant, crew, orders, permits and figures are invented, and the routine preventive work is drawn at random from a short list. Work centre codes, the priority scale, number formats, shift times and the rule that every operation fits inside one shift are simplified placeholders, not SAP's or any product's conventions, and there are no materials, tools, qualifications or travel. A paid-trial version would use anonymised real backlogs with the constraints marked by experienced planners, and run every scheduling build through the same validator.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arkyn%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arkyn">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arkyn. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arkyn.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

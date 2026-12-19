@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anchor drag alarm test set: ten planted nights, two detectors · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Swiss Ocean Tech: ten invented anchoring nights with planted traps and per-minute labels, a real chain catenary, and a scorer for drag alarm versions on drags caught, time to alarm and false alarms per night.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sot-plan svg,#sot-time svg,#sot-cat svg{width:100%;height:auto;display:block}#sot-table tbody tr:hover{background:#f3f2ee}#sot-tunebox input,#sot-cd,#sot-cb,#sot-cl,#sot-ck,#sot-ca,#sot-cw,#sot-co{width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Swiss Ocean Tech</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Swiss Ocean Tech</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Anchor drag alarm test set · sample for Swiss Ocean Tech</div>
+  <h1>A drag alarm has to ring on the drag and <em>stay quiet the rest of the night</em>.</h1>
+  <p class="lede">Ten invented nights at anchor, each with one situation planted on purpose and every minute labelled holding, dragging or re-set. Each detection version is scored on drags caught, minutes to alarm, false alarms per night and how it behaves once an anchor re-sets.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the alarm versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on swissoceantech.com.</h2>
+  <p>Before building the tool, I looked at swissoceantech.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://swissoceantech.com/, title “Swiss Ocean Tech – Safe anchoring for sailor, ship and sea”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>44 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to swissoceantech.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version would the crew stop trusting?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Providing safety during anchoring by identifying in real-time the dangerous dragging of the anchor.” This is a small test set for that. It holds ten invented nights at anchor from 22:00 to 06:00, from a 10 m sailing yacht to an 89 m coaster on 6 shackles, with a GPS fix every 15 seconds and one situation planted in each: the push swinging nearly 200° as the tide turns, chain snatching in gusts, GPS jumps under cliffs, a slow drag in soft mud, crossed chains, a drag that re-sets, a squall break-out, a swing that pulls the anchor out, and two calm nights. Every minute is labelled holding, dragging or re-set from the simulator's known anchor position. Two detection versions see only the fixes and the crew's setup. v1, a circle the length of the chain around the position where it was armed, catches 3 of 4 drags but gives 55 false alarms (38 on the gusty night) and keeps ringing for 563 minutes after anchors have re-set. v2, centred on the drop point and sized from the chain geometry, cuts that to 1 false alarm and flags all 3 re-sets, but its 1.5 m/min speed floor misses the mud drag v1 caught, and it needs 26 minutes on the coaster, whose GPS antenna sits 70 m aft of the bow roller. Use the tuned tab to trade these off, click a night to see its track and catenary, or paste your own detector's per-minute output.</p></div>
+  <div class="tool"><div class="tabs" id="sot-tabs"></div><p class="small note" id="sot-vnote" style="margin:0 0 10px"></p><div id="sot-tunebox" class="row small" style="gap:14px;margin-bottom:12px"><label style="flex:1;min-width:170px">Margin beyond the swing circle <b id="sot-mv"></b> m<input id="sot-m" type="range" min="0" max="30" step="1" value="10"></label><label style="flex:1;min-width:170px">Minutes outside before ringing <b id="sot-pv"></b><input id="sot-p" type="range" min="1" max="10" step="1" value="3"></label><label style="flex:1;min-width:170px">Minimum drag speed <b id="sot-sv"></b> m/min<input id="sot-s" type="range" min="0" max="3" step="0.1" value="0.3"></label></div><div class="grid3" id="sot-stats"></div><div class="small" id="sot-reg" style="margin:12px 0;line-height:2"></div><div class="tablewrap"><table id="sot-table"></table></div><label class="small" style="display:block;margin-top:14px">Night <select id="sot-night"></select></label><div class="grid2" style="margin-top:12px"><div class="card" id="sot-plan"></div><div class="card" id="sot-info"></div></div><div class="card" id="sot-time" style="margin-top:14px"></div><details style="margin-top:14px"><summary>Scope and swing circle: the chain catenary for the selected night</summary><p class="small note">How far the bow lies from the anchor for a given depth, chain and wind load, from the catenary equations. Move the wind to see the chain lift off the seabed. Values load from the night you pick above.</p><div class="grid2"><div class="small"><label style="display:block">Depth <b id="sot-cdv"></b> m<input id="sot-cd" type="range" min="2" max="40" step="0.5" value="6"></label><label style="display:block">Bow roller above the water <b id="sot-cbv"></b> m<input id="sot-cb" type="range" min="0.5" max="10" step="0.1" value="1.2"></label><label style="display:block">Chain out <b id="sot-clv"></b> m<input id="sot-cl" type="range" min="5" max="250" step="0.5" value="35"></label><label style="display:block">Chain weight in air <b id="sot-ckv"></b> kg/m<input id="sot-ck" type="range" min="1" max="70" step="0.1" value="2.3"></label><label style="display:block">Windage Cd×A <b id="sot-cav"></b> m²<input id="sot-ca" type="range" min="2" max="300" step="0.5" value="6"></label><label style="display:block">Wind <b id="sot-cwv"></b> kn<input id="sot-cw" type="range" min="0" max="60" step="1" value="9"></label><label style="display:block">GPS antenna aft of the bow roller <b id="sot-cov"></b> m<input id="sot-co" type="range" min="0" max="80" step="0.5" value="6"></label></div><div id="sot-cat"></div></div></details><details style="margin-top:14px"><summary>Score your own detector output</summary><p class="small note">One string per night (N01 to N10), 480 characters, one per minute from 22:00: <code>h</code> holding, <code>d</code> dragging (alarm ringing), <code>r</code> re-set. Prefilled with v2's output.</p><textarea id="sot-json" style="min-height:180px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sot-score">Score it</button><span id="sot-err" class="err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every vessel, anchorage, track and figure is synthetic: the tracks come from a simple model (a real catenary for the chain, the plain drag formula with invented windage, sinusoidal sheer, invented gusts and GPS noise), chain weights are approximate, the labels come from the simulator rather than a person, and the 5:1 scope hint is a simplified placeholder, not seamanship advice. The two versions use GPS fixes and the crew's setup only; no anchor-side sensor, heading or wind input is modelled. A paid-trial version would replay your recorded anchoring nights and sensor channels, labelled minute by minute by your team, and score every detection build on the same counts.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Swiss Ocean Tech%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/swiss-ocean-tech">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Swiss Ocean Tech. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Swiss Ocean Tech.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
