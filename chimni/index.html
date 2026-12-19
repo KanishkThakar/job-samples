@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Handover pack filing test set for property logbooks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Chimni: 22 synthetic handover documents for three property logbooks, hand-marked with the right home, product, type and dates, and a scorer for any filing version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#chm-books .card h3{margin:2px 0 4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Chimni</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Chimni</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Handover pack filing test set · sample for Chimni</div>
+  <h1>A logbook document only helps if it sits against <em>the right home and product</em>.</h1>
+  <p class="lede">One synthetic upload batch of 22 scanned documents for two new-build plots and a resale home, with traps planted on purpose. Pick a filing version and see what it placed correctly, which dates it misread, and which missing documents it hid behind a wrong filing.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a filing version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on chimni.com.</h2>
+  <p>Before building the tool, I looked at chimni.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://chimni.com/, title “Chimni Pro - digital logbooks for professionals”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>30 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>9 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to chimni.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would a buyer end up relying on the wrong document?</h2>
+  <div style="margin-bottom:16px"><p>Your site says a Chimni log is a way to ensure buyers have “the right documentation, data, links and sources for all the products and systems built into a home”. This test set checks that for a filing step. Three invented logbooks (plots 14 and 41 on a new-build development, and a resale home) list six installed products; 22 documents arrive in one batch, each marked by hand with its home, product, type, document date and end date. The traps: a boiler manual for the model one up, a gas safety record whose file name says plot 41 but whose text says plot 14, warranties that run from installation or from handover, a warranty card with the serial and plot cut off, an EPC replaced by a later one, a warranty that ran out before the sale, two heat pumps called AirSource 8 and AirSource 8i, and day-first dates. A simplified checklist of 25 items says what each logbook should hold; 6 are missing from the batch. Switch tabs to compare versions: Filer v1 places 18 of 22 correctly, misreads 6 of 28 dates and leaves 3 missing items looking filled; Filer v2 places 21 but types the inverter warranty as a manual, so the missing inverter manual looks filled. Paste your own filing as JSON to score it the same way.</p></div>
+  <div class="tool"><div class="tabs" id="chm-tabs"></div><div id="chm-paste" style="display:none;margin-bottom:12px"><div class="label">Your filing as JSON, keyed by document id (prefilled with Filer v2). Each entry: home, product, type, issued, expires, flags.</div><textarea id="chm-json" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="chm-run">Score this filing</button><span class="err" id="chm-err"></span></div></div><div class="grid3" id="chm-stats"></div><div id="chm-reg"></div><div class="label" style="margin-top:20px">The three logbooks as this version files them <span style="text-transform:none;letter-spacing:0;font-weight:500">(checklist is a simplified placeholder, not regulatory wording)</span></div><div class="grid3" id="chm-books"></div><div class="label" style="margin-top:20px">Documents in the batch</div><div id="chm-docs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every home, developer, brand, model, serial and date is invented, and the checklist of what a logbook should hold is a simplified placeholder, not the wording of any regulation, scheme or warranty provider. Documents are short text stand-ins for scans, so there is no OCR step, and each version's missing list is worked out from its own filing with one rule. A paid-trial version would use real-looking PDFs and phone photos, whole developments with dozens of plots, documents that cover several products, and per-trap results tracked across every filing version you ship.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Chimni%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/chimni">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Chimni. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Chimni.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

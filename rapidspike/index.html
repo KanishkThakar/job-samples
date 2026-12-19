@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RapidSpike&#x27;s blog sends readers to a Magecart detection page that returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for RapidSpike: 13 synthetic checkout changes across four invented stores, marked compromised or clean, replayed through detection versions to score attacks caught, minutes to alert and false alerts per store.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rsk-cases td{font-size:13.5px}#rsk-own label{margin:3px 0}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for RapidSpike</b> · by Kanishk Thakar</span><span>Not made by or affiliated with RapidSpike</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Checkout skimming detection test set · sample for RapidSpike</div>
+  <h1>On 22 of your blog posts, the <em>Magecart Detection</em> link leads to “Page not found”.</h1>
+  <p class="lede">Posts such as the JM Bullion and FabFitFun breach write-ups link “Magecart Detection”, “Attack Detection” and similar text to <code>/security-magecart-detection/</code>, which returns 404. Your live product page is <code>/magecart-attack-detection/</code> (CartShark). The reader most ready to buy, the one who just read about a breach, hits an error. Below it is the checkout skimming detection test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a detection version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>Old product URLs were retired without redirects.</h2>
+  <div><p>On 19 Dec 2026 I read every blog post in your sitemap (574) and checked each link inside the article body that points back to rapidspike.com. 60 posts carry at least one internal link that returns 404, across 25 dead addresses. The biggest is /security-magecart-detection/, linked from 22 posts; in a browser the “Attack Detection” link on the JM Bullion post is visible and lands on “Page not found - RapidSpike”, while /magecart-attack-detection/ loads the current CartShark page. Other retired paths include /uptime-monitoring/ (6 posts) and /synthetic-website-monitoring/ (3 posts). None of these old URLs redirects.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Dead address</th><th>Blog posts linking it</th><th>Result</th></tr><tr><td>/security-magecart-detection/</td><td>22</td><td><span class="pill bad">404</span></td></tr><tr><td>/uptime-monitoring/</td><td>6</td><td><span class="pill bad">404</span></td></tr><tr><td>/synthetic-website-monitoring/</td><td>3</td><td><span class="pill bad">404</span></td></tr><tr><td>/performance-intelligent-page-monitoring/</td><td>3</td><td><span class="pill bad">404</span></td></tr><tr><td>/kb/webhook-notifications/</td><td>3</td><td><span class="pill bad">404</span></td></tr><tr><td>20 more addresses</td><td>1 to 2 each</td><td><span class="pill bad">404</span></td></tr><tr><td>/magecart-attack-detection/ (current page)</td><td></td><td><span class="pill ok">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s -o /dev/null -w '%{http_code}\n' https://www.rapidspike.com/security-magecart-detection/</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Add 301s from the retired product paths.</h2>
+  <div><p>A redirect map of about 25 lines fixes every post at once: /security-magecart-detection/ to /magecart-attack-detection/, /uptime-monitoring/ and /synthetic-website-monitoring/ to their current pages, and the old /kb/ articles to their new homes. Your own synthetic journeys could then include one blog post per category, so a retired URL shows up as a failed check rather than a lost lead.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which skimmers does each version miss, and how fast does it catch the rest?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Instant security for ecommerce checkouts. Detect web skimming in under 5 minutes.” This test set measures both halves of that for any detection version. Four invented stores (a Shopify-style, a Magento-style and two custom checkouts, all on .example hosts) each have an authorised script inventory. Seven planted skimmers cover a payment-step-only loader, one served only to shoppers in Germany and the Netherlands, a look-alike of the analytics host, one that waits for the card field to lose focus, one inside the tag manager container, one that hides from headless browsers and a trusted widget update. Six benign changes sit next to them: a payment iframe that moves host, a chat widget that reads name and email, an analytics subdomain, an A/B test, a bundle deploy and an address lookup. Detector v1 watches with headless synthetic journeys only: it catches 3 of 7 with a median of 3 minutes and raises 4 false alerts. Detector v2 adds real shopper sessions and stricter host rules: it catches 6 of 7 with 1 false alert, but the geo-targeted skimmer takes 49 minutes and the tag manager skimmer that v1 caught is now missed. Use ‘Tune your own’ to switch rules on and off and watch the trade-offs.</p></div>
+  <div class="tool"><div class="tabs" id="rsk-tabs"></div><p class="note" id="rsk-desc" style="margin:0 0 10px"></p><div id="rsk-own" style="display:none"></div><div class="grid3" id="rsk-stats"></div><div id="rsk-reg"></div><div class="label" style="margin-top:20px">Per store</div><div class="tablewrap" id="rsk-per"></div><div class="label" style="margin-top:20px">The 13 planted checkout changes</div><div class="tablewrap" id="rsk-cases"></div><details style="margin-top:16px"><summary>The four stores and their authorised script inventories</summary><div class="grid2" id="rsk-inv" style="margin-top:10px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Stores, vendors, hosts and traffic are invented, and each planted change is reduced to a few observable signals (which hosts load, where data goes, which fields are read) rather than real page code, so there is no browser, no script parsing and no attack code here. The traffic is one seeded simulation, so times for rare cases such as the geo-targeted skimmer rest on a handful of sessions. A paid-trial version would replay recorded checkout pages in real browsers from several regions, add many variants of each trap and benign change, and track every detection version's results per store over time.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RapidSpike%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rapidspike">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RapidSpike. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RapidSpike.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
