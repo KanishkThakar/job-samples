@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reserve and supply reconciliation test set for a CHF stablecoin · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Safirum: two weeks of synthetic bank statements and mint and burn events with planted problems, hand-labelled days, and a scorer for attestation versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sfr-tabs button{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Safirum</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Safirum</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Reserve reconciliation test set · sample for Safirum</div>
+  <h1>A daily 1:1 check has to tell <em>timing</em> from a real gap.</h1>
+  <p class="lede">Two weeks of synthetic statements from three invented banks, each in its own layout, next to a synthetic mint and burn history. Every day is labelled by hand as matched, timing gap or real gap, and each attestation version is scored on the days it gets right and the real gaps it raises for review.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.safirum.com.</h2>
+  <p>Before building the tool, I looked at www.safirum.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.safirum.com/, title “Swiss Digital Currency Infrastructure | Safirum”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>24 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>7 of 7 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which days should a person have reviewed?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the CHF-S framework “ensures 1:1 backing with liquid assets held in Tier-1 Swiss institutions”. This miniature tests the daily check behind such a claim. It covers Mon 2 to Sun 15 Nov 2026 with three invented banks (a CSV export, a semicolon file that switches to a new column order on Wed 11 Nov, and a key=value file with a CHF account and a EUR sub-account) and 40 synthetic mints and burns to whitelisted wallets, with problems planted on purpose: mints signed before the credit lands, a redemption paid out before it is burned, a Friday credit with a Monday value date, a double mint, a credit that landed in EUR, a repeated statement line, a Saturday burn, and a CHF 1,840.00 fee taken from the reserve. The hand labels give 3 matched days, 7 timing gaps and 4 real gaps. Each version is a set of rules run on the raw statement text. Attestation v1 gets 5 of 14 days with 5 false alarms. Attestation v2 gets 11 and misses the double mint and the EUR credit. Attestation v3 gets 12 but raises neither day of the fee shortfall, because its CHF 2,500 tolerance absorbs it. In the Your rules tab, set the tolerance to 0 and all 14 days match. Click any day to see the statements, the chain events and how the version explained the difference.</p></div>
+  <div class="tool"><div class="tabs" id="sfr-tabs"></div><div id="sfr-rules" class="card" style="margin-bottom:12px"></div><div class="grid3" id="sfr-stats"></div><div id="sfr-chart" style="margin:14px 0"></div><div class="tablewrap"><table id="sfr-table"></table></div><p class="small note">Click a day to see the three raw statements, the on-chain events and how the version explained the difference.</p><div class="card" id="sfr-day"></div><details style="margin-top:14px"><summary>Score your own day labels</summary><p class="small">Paste a JSON object of date to label (matched, timing gap or real gap). It starts filled with Attestation v2's labels.</p><textarea id="sfr-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sfr-score">Score these labels</button></div><div id="sfr-own"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Banks, clients, wallets, signatures and amounts are invented, and the on-chain history is a synthetic list rather than real Solana data. The rules on value dates, CHF-only reserve lines and a two-business-day window for open references are simplified placeholders, not Swiss regulatory or audit requirements, and there are only 14 days with one label set. A paid trial would use statement layouts shaped like the real bank exports, read mint and burn history from the token's own records, cover several months with labels checked by two people, and run the actual attestation code as each version.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Safirum%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/safirum">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Safirum. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Safirum.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Company entity matching test set for attaching intelligence · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Sustema: synthetic company mentions from submissions, filings and news with planted traps, each matched by hand to a legal entity, and a scorer for matcher versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#stm-tabs button{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Sustema</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Sustema</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Entity matching test set · sample for Sustema</div>
+  <h1>Company intelligence is only useful on the <em>right legal entity</em>.</h1>
+  <p class="lede">Twenty-eight synthetic company mentions from submissions, filings and news, each matched by hand to one of sixteen invented legal entities, marked as no match, or marked for a person to confirm. Each matcher version runs on them and is scored on correct matches, wrong matches and the referrals it should have made.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sustema.io.</h2>
+  <p>Before building the tool, I looked at sustema.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://sustema.io/, title “Sustema | Trusted Intelligence About Companies”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>229 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>14 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to sustema.io shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which mentions land on the wrong legal entity?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Sustema provides “trusted actionable intelligence about company structures and corporate behaviours”, and that only holds if each mention reaches the right legal entity. This miniature has a register of 16 invented entities: three look-alike logistics subsidiaries in the UK, Germany and the Netherlands, a paint company renamed after a merger next to an unrelated company with a similar name, a dissolved trading company whose name was registered again, a retailer known by its trading name, a Greek shipping company, and UK and Australian engineering firms with the same name. The 28 mentions are labelled by hand: 24 to an entity, 2 to no match, 2 to a person. ENTITY v1 compares legal names only: 11 of 28 right and 10 wrong matches. ENTITY v2 adds trading and former names, abbreviations, country and registration numbers: 24 right and no wrong matches, but it sends three mentions to a person that did not need one (both Fennawick mentions and ‘Brightpenny Savings Club’) and misses the transliterated Greek name. ENTITY v3 adds date checks and transliteration and gets 26, but its new group roll-up rule attaches the ambiguous news mention ‘Quellmar Logistics’ to the group parent, which is a wrong match. In the Your rules tab, switch off the roll-up and set referral to 0.75 to get all 28. Click a mention to see its candidates and evidence, or type your own below.</p></div>
+  <div class="tool"><div class="tabs" id="stm-tabs"></div><div id="stm-rules" class="card" style="margin-bottom:12px"></div><div class="grid3" id="stm-stats"></div><div class="card" style="margin:14px 0"><div class="label">Handled correctly, by trap</div><div id="stm-tags"></div></div><div class="tablewrap"><table id="stm-table"></table></div><p class="small note">Click a mention to see the candidate entities, the evidence and the score behind the outcome.</p><div class="card" id="stm-ev"></div><div class="card" style="margin-top:14px"><div class="label">Try a mention with the current rules</div><div class="row"><input type="text" id="stm-try" placeholder="e.g. Quellmar Logistik" style="flex:3;min-width:220px;width:auto"><select id="stm-cty" style="flex:1;min-width:120px;width:auto"></select><input type="text" id="stm-date" placeholder="mention date, e.g. 2026-06-30" style="flex:1;min-width:160px;width:auto"></div><div id="stm-try-out" style="margin-top:8px"></div></div><details style="margin-top:14px"><summary>The synthetic register (16 legal entities)</summary><div class="tablewrap" style="margin-top:8px"><table id="stm-reg"></table></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All entities, registration numbers, mentions and labels are invented, and there are only 28 mentions. Matching is character-trigram similarity with hand-set bonuses and thresholds, and the Greek company name and its transliteration use a simplified letter mapping that has not been checked by a native speaker. A paid trial would build several hundred mentions shaped like real submissions, filings and news, take entity records from registry extracts, have two people label each mention, and run each ENTITY release as a version, adding traps such as branches, joint ventures and ownership changes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Sustema%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sustema">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Sustema. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Sustema.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
