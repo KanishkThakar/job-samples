@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Renewable project submission checks before investors compare them · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Frigg: synthetic solar, wind and hydro project submissions with data problems planted on purpose, and a script that flags each with the reason, shows how the fixes move an indicative debt size, and scores itself.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Frigg</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Frigg</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Renewable project data checks · sample for Frigg</div>
+  <h1>A project should not look better because of <em>a unit typo</em>.</h1>
+  <p class="lede">Twenty-five synthetic project submissions across solar, wind and hydro in six countries, with unit errors, swapped P50 and P90, implausible yields, dates out of order, capex outliers and missing documents planted on purpose. A script flags each one with the reason, fixes what it safely can, shows how the indicative debt moves, and scores itself against the labels.</p>
+  <div class="btns"><a class="btn" href="#tool">Screen the submissions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on frigg.eco.</h2>
+  <p>Before building the tool, I looked at frigg.eco the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.frigg.eco/, title “Frigg.eco: Get your renewable energy project financed”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>64 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>39 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which numbers would mislead an investor?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Frigg connects projects and investors through a seamless platform.” Investors then compare projects on the numbers developers enter. This miniature has 25 synthetic submissions (FX-901 to FX-925) with the fields a developer fills in: capacity, P50 and P90, capex, opex, revenue type and price, permit, grid connection and COD dates, and documents. 21 problems are planted. At the default 10% band tolerance the script finds 20 with no false alarms; the miss is a Kenyan solar yield inflated to 2,350 kWh/kWp that still sits inside the band, which only a site-specific yield check would catch. Set the tolerance to 0% and three genuine but unusual projects get flagged; widen it to 15% or more and planted problems start to slip through. Click a submission to see its checks and indicative debt, or edit its JSON and re-check it.</p></div>
+  <div class="tool"><div class="row" style="gap:16px;margin-bottom:12px"><label class="small" style="flex:1;min-width:260px;max-width:460px">Widen the yield, capacity factor and capex bands by <b id="fgx-tol-v"></b>%<input id="fgx-tol" type="range" min="0" max="40" step="5" value="10" style="width:100%"></label></div><div class="grid3" id="fgx-stats"></div><div class="tablewrap" id="fgx-bytype" style="margin-top:14px"></div><div class="label" style="margin-top:20px">Submissions · click one to open it</div><div class="tablewrap" id="fgx-list" style="max-height:440px;overflow-y:auto"></div><div class="grid2" style="margin-top:16px"><div><div class="card" id="fgx-card"></div><div class="label" style="margin-top:14px">Edit this submission and re-check</div><textarea id="fgx-json" spellcheck="false" style="min-height:260px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="fgx-run" type="button">Re-check</button><button class="btn small ghost" id="fgx-reset" type="button">Reset</button><span class="err" id="fgx-err"></span></div></div><div id="fgx-checks"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All 25 submissions, names, prices, dates and documents are synthetic, and the irradiation, capacity factor and capex bands are rounded indicative ranges for the demo, not values read from a dataset. The financing figure is a one-line debt sizing (P90 revenue minus opex, one DSCR, one rate and tenor, a gearing cap), not a cash-flow model, and the document rules are a short list by status. A paid trial would read each site's irradiation from a public dataset such as PVGIS or the Global Solar Atlas, take the bands from a benchmark set of comparable projects, and run the checks on real submission forms as they are uploaded.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Frigg%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/frigg">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Frigg. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Frigg.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

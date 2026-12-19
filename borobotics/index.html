@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bore-robot drilling telemetry checks with a clean borehole log · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Borobotics: synthetic bore-robot drilling runs with telemetry problems planted on purpose, a script that flags them and rebuilds a clean borehole log, scored by problem type and ground type.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Borobotics</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Borobotics</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Drilling telemetry checks · sample for Borobotics</div>
+  <h1>When the drilling happens underground, the log has to <em>match what was drilled</em>.</h1>
+  <p class="lede">Six synthetic bore-robot runs through three ground profiles, sampled every 10 seconds, with counter slips, pressure dropouts, stones, stuck bits, slow deviation and bit wear planted on purpose. A script flags each one, rebuilds a per-metre borehole log and scores itself against the labels, split by ground type.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the runs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.borobotics.ch.</h2>
+  <p>Before building the tool, I looked at www.borobotics.ch the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.borobotics.ch/, title “Geothermal Drilling | Borobotics”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>42 URLs listed; none of the 15 I requested returned 404</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>22 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.borobotics.ch shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which flags would you trust on site?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Grabowski replaces the conventional drill rig with a slim tube that does its work underground.” That leaves the telemetry as the only view of the hole. This miniature has six synthetic runs (GB-901 to GB-906, 50 to 110 m deep) through gravel and sand, clay, marl, sandstone and weathered granite, sampled every 10 s: depth counter, ROP, torque, thrust, pressure, inclination and power. The robot advances in 0.5 m strokes and re-grips between them, which is where the planted counter slips happen. 46 problems are labelled. With the default settings the script finds 42 of them and raises 1 false alarm (a 70 s stuck bit it reads as a stone), and its corrected bottom depth is off by 0.5 cm on average against 23.2 cm for the raw counter. Move the sliders to trade misses for false alarms, pick a run to see its traces, and click any row to zoom to it.</p></div>
+  <div class="tool"><div class="row" style="gap:16px;margin-bottom:12px;align-items:flex-end"><label class="small" style="flex:1;min-width:200px">Torque spike above <b id="gbw-f-v"></b>× the running median<input id="gbw-f" type="range" min="1.3" max="3" step="0.1" value="1.8" style="width:100%"></label><label class="small" style="flex:1;min-width:200px">Call it stuck if no progress for <b id="gbw-s-v"></b> s or more<input id="gbw-s" type="range" min="30" max="300" step="10" value="90" style="width:100%"></label><label class="small" style="flex:1;min-width:200px">Inclination limit <b id="gbw-i-v"></b>°<input id="gbw-i" type="range" min="0.5" max="2" step="0.1" value="1.0" style="width:100%"></label><label class="small" style="flex:1;min-width:200px">Call bit wear if ROP falls <b id="gbw-w-v"></b>% or more inside one ground segment<input id="gbw-w" type="range" min="5" max="60" step="5" value="25" style="width:100%"></label></div><div class="grid3" id="gbw-stats"></div><div class="grid2" style="margin-top:14px"><div class="tablewrap" id="gbw-bytype"></div><div class="tablewrap" id="gbw-byground"></div></div><div class="label" style="margin-top:22px">Run · ground profile</div><div class="tabs" id="gbw-tabs"></div><div class="small" id="gbw-runsum" style="margin-bottom:8px"></div><div class="row"><button class="btn small ghost" id="gbw-full" type="button">Whole run</button><span class="small note" id="gbw-win"></span></div><div id="gbw-chart"></div><div class="label" style="margin-top:16px">Planted problems and flags in this run</div><div class="tablewrap" id="gbw-events"></div><div class="label" style="margin-top:18px">Clean borehole log, per metre of corrected depth</div><div class="tablewrap" id="gbw-log" style="max-height:380px;overflow-y:auto"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All runs, ground profiles, sensor behaviour and labels are synthetic, and the labels come from the generator that planted the problems rather than from a driller reading real logs. The robot is simplified: fixed rotation speed, fixed 0.5 m strokes, one pressure channel, inclination without azimuth, and wear that starts only in the last layer of a run. A paid trial would run the same checks on real logged runs labelled by your drillers, tune the thresholds per ground type, and add checks such as water-table pressure steps and steering response.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Borobotics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/borobotics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Borobotics. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Borobotics.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
