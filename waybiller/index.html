@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Weighbridge record reconciliation test set for bulk waybills · a job sample by Kanishk Thakar</title>
+<meta name="description" content="One synthetic day of truck scale and loader scale tickets, e-waybills and a fleet tare register, with planted problems, hand-marked answers and a scorer for any matching and validation version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Waybiller</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Waybiller</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Weighbridge reconciliation test set · sample for Waybiller</div>
+  <h1>Every weighing on the <em>right waybill</em>, at the right net tonnage.</h1>
+  <p class="lede">A synthetic day at a grain terminal, a quarry with a loader scale and a waste transfer station: 56 truck scale tickets, 13 loader scale tickets and 34 e-waybills, with 11 problems planted and 7 odd records that are correct. Each matcher version is scored on waybills matched, net tonnage, errors caught, false alarms and the money it would put on invoices.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a matcher</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on waybiller.com.</h2>
+  <p>Before building the tool, I looked at waybiller.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://waybiller.com/, title “Bulk TMS Solution for End-to-End Management | Waybiller”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>245 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>34 of 34 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which weighings end up on which invoice?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Waybiller lets you “handle bulk shipments with precision and speed.” This miniature tests the precision part on one invented day. Every waybill is marked by hand with its gross and tare tickets (or the register tare), its loader tickets and its net tonnage. Planted: stale tares, a truck weighed twice on the way in, a loader scale gap, a moisture deduction applied twice, plates read as 9O4 OKR and 93B LXE, and one load split across two waybills; seven odd records are correct. Matcher v1 pairs tickets by exact plate and time. It alerts on 2 of 11 problems, bills the split load as 26.40 t on both waybills, holds two waybills it cannot match, and its 60-minute duplicate rule drops a real second trip, which then takes a later load's weighing (+4.15 t). Matcher v2 alerts on 10 of 11, misses a re-weigh six minutes apart, and raises one false alarm on a 1.6% loader gap that is inside the 2% site tolerance. Pick a version, open the waybills, tickets and invoice lines, or paste your own results as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="wbl-tabs"></div><div id="wbl-own" style="display:none;margin-bottom:12px"><div class="small note" style="margin-bottom:6px">One entry per waybill: <span class="mono">{"WB-93101": {"tickets": ["T-91003", "T-91007"], "net": 20.41, "alerts": ["stale_tare"]}}</span>. Use <span class="mono">"stored:PLATE"</span> for a register tare. Alerts: duplicate_weighing, stale_tare, loader_gap, moisture_double, plate_misread, split_load (others count as alerts too). The box starts with the results of the version you had open.</div><textarea id="wbl-json"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="wbl-run">Score these results</button><span class="err" id="wbl-err"></span></div></div><div class="grid3" id="wbl-stats" style="margin-bottom:16px"></div><div class="grid2"><div><div class="label">By planted problem</div><div class="tablewrap" id="wbl-types"></div><div class="label" style="margin-top:16px">Waybills to look at</div><div id="wbl-fails" style="max-height:460px;overflow:auto"></div></div><div><div class="label">What reaches the invoice, against the marked net</div><div id="wbl-chart"></div></div></div><div class="label" style="margin-top:20px">The day, record by record</div><div id="wbl-data"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: sites, firms, trucks, plates, weights, prices and contract terms. The 14% base moisture and its shrink formula, the 2% loader tolerance and the 20 kg tonnage tolerance are simplified placeholders, not trade or legal values, and waste transfer documents and axle or weight limits are not modelled. A paid-trial version would replay a real site's scale and waybill export, have its weighbridge staff confirm the marks, and run every matching rule change against the set before it reaches invoicing or the accounting integration.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Waybiller%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/waybiller">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Waybiller. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Waybiller.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

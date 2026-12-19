@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Utility data quality test set for renewal prioritisation · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic water and wastewater network export with planted data problems and hand-marked fixes, plus a scorer that shows how far each cleaning version moves the renewal ranking and budget.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for APX10</b> · by Kanishk Thakar</span><span>Not made by or affiliated with APX10</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Utility data quality test set · sample for APX10</div>
+  <h1>Score data cleaning by <em>where the renewal money goes</em>.</h1>
+  <p class="lede">A small synthetic network export (GIS segments, break work orders, capital projects and flow meter days) with 19 problems planted on purpose and 6 odd records that are correct. Each cleaning version is scored on errors caught, false alarms and how far its renewal ranking moves from the one built on the hand-marked data.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a cleaning version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on apx10.com.</h2>
+  <p>Before building the tool, I looked at apx10.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://apx10.com/, title “APX10 | Don&#x27;t keep up. Leap ahead!”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>111 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to apx10.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which pipes does each cleaning version fund?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Bad data gives bad decisions. We fix that before you go live.” This miniature tests that step before go-live. The export is 32 water and sewer segments, 34 break work orders, 5 capital projects and 63 flow meter days, all invented, and every record is marked by hand: 19 carry a planted problem with the right value and fix, 6 look wrong but are correct. A version's fixes are applied to the export, each segment gets a simple likelihood times criticality score, and a $1.50M renewal budget is spent down the list. With no cleaning, W-9132 ranks first because a 1900 default install year makes a 1969 ductile iron trunk main look 126 years old, and $693k goes to pipes the marked data would not fund. Cleaning v2 flags all 19 problems (18 with the right fix) but clips one real storm surge at meter M2, and that alone still moves $263k. Click a version, read its misses and false alarms record by record, or paste your own flags as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="apx-tabs"></div><div id="apx-own" style="display:none;margin-bottom:12px"><div class="small note" style="margin-bottom:6px">One flag per record: <span class="mono">{"rec": "W-9103", "issue": "missing_year", "fix": 1958}</span>. Issues: missing_year, default_year, material_code, replaced_in_gis (fix <span class="mono">{"year": 2019, "material": "PVC"}</span>), wrong_segment (fix = segment id), duplicate_wo (fix "drop"), meter_gap (fix "exclude"), meter_spike (fix = flow). The box starts with the flags of the version you had open.</div><textarea id="apx-json"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="apx-run">Score these flags</button><span class="err" id="apx-err"></span></div></div><div class="grid2" id="apx-stats" style="margin-bottom:16px"></div><div class="grid2"><div><div class="label">By problem type</div><div class="tablewrap" id="apx-types"></div><div class="label" style="margin-top:16px">Missed, wrong fixes and false alarms</div><div id="apx-fails" style="max-height:440px;overflow:auto"></div></div><div><div class="label">Renewal ranking: marked data vs this version</div><div id="apx-chart"></div><div class="row" id="apx-ii" style="margin-top:8px"></div></div></div><div class="label" style="margin-top:20px">Top 12 after this version's cleaning</div><div class="tablewrap" id="apx-rank"></div><div class="label" style="margin-top:20px">The export, record by record</div><div id="apx-data"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: streets, pipes, crews, projects, flows and the risk model, whose material lives, weights and unit costs are placeholders rather than engineering values; I&amp;I is a plain wet-day to dry-day flow ratio. The two cleaning versions are short rule sets written to show typical mistakes, not anyone's real pipeline. A paid-trial version would run on a utility's own GIS, work order and meter exports, have the marks reviewed by its engineers, and score against the likelihood and consequence model actually used for renewal planning.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=APX10%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/apx10">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for APX10. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with APX10.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
