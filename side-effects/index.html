@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Generated assembly instruction test set with a fitting simulator · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Side Effects: synthetic CAD assembly trees with planted traps, hand-set step orders and a scorer for generated assembly instructions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Side Effects</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Side Effects</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Generated assembly instruction test set · sample for Side Effects</div>
+  <h1>A step list can animate cleanly and still be <em>impossible to follow</em> at the bench.</h1>
+  <p class="lede">Three synthetic machine modules, each with its CAD tree, a hand-set step order and traps planted on purpose. Replay a generated step list through a small fitting simulator and count steps out of order, missing and extra parts, parts on the wrong side and steps a technician could not carry out.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a build</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sideeffects.ch.</h2>
+  <p>Before building the tool, I looked at sideeffects.ch the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://sideeffects.ch/, title “AI-Powered Digital Twin Services | vSTAGE AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>15 of 15 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to sideeffects.ch shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which generated steps could a technician not carry out?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “With vSTAGE AI, you unlock the full potential of your CAD data throughout the entire product lifecycle.” When the instructions come out of that CAD data, the order and completeness of the steps decide whether anyone can follow them. This miniature has three synthetic machine modules (a belt drive, a pump head and a linear axis), each with its CAD tree as a naive export would list it, a parts list, a hand-set step order and 19 traps planted on purpose: parts that must go in before others, fasteners hidden inside subassemblies, mirrored left and right parts, entries the tree lists twice, nested subassemblies and steps blocked by a part already fitted. A small fitting simulator replays any step list part by part and flags a step when there is nothing to fit the part to yet or when a fitted part already covers it. Two invented generator builds are scored: Build A handles 2 of the 19 traps and has 8 steps a technician could not carry out; Build B handles 15 but now fits the coupling after its guard. Switch modules to see the CAD tree, a fitting grid and the check on every step, or paste your own steps as JSON.</p></div>
+  <div class="tool"><div class="note" style="margin-bottom:10px">Where a check like this sits: native CAD data → virtual twin and parts list → generated instruction steps → <b>step check (this page)</b> → technician at the machine</div><div class="tabs" id="sfx-tabs"></div><div id="sfx-stats"></div><div class="grid2" style="margin-top:14px"><div class="card" id="sfx-traps"></div><div class="card" id="sfx-reg"></div></div><div class="label" style="margin-top:18px">Machine module</div><div class="tabs" id="sfx-cases"></div><div id="sfx-what" class="small" style="margin-bottom:10px"></div><div class="grid2"><div class="card" id="sfx-tree"></div><div class="card" id="sfx-grid"></div></div><div id="sfx-steps"></div><details style="margin-top:14px"><summary>Paste my own steps (JSON)</summary><p class="small note">One list per module, for example {"BD-7": [{"fit": ["GB-HSG"], "text": "Clamp the housing."}], "PH-3": [...], "LX-2": [...]}. Parts fitted together share a step; mirrored parts take a side, as in "BRK-L@left".</p><textarea id="sfx-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sfx-run">Score this JSON</button><span id="sfx-err" class="small" style="color:var(--bad)"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The three modules, their CAD trees, parts, rules and both builds are invented and small. Parts are named items, not geometry, so the reach check is a hand-written list of which part covers which, not a clearance test, and tools, torques and the 3D animation itself are not checked. A paid-trial version would read real CAD assembly trees and generated step data, derive support and cover relations from the geometry, build the trap set from past corrections to generated instructions, and run on every new version.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Side Effects%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/side-effects">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Side Effects. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Side Effects.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

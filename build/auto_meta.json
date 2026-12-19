@@ -3418,5 +3418,13 @@
    "M813"
   ],
   "checked": "19 Dec 2026"
+ },
+ "side-effects": {
+  "company": "Side Effects",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and I have shipped web and mobile products for US clients on FastAPI, Next.js and Expo / React Native.",
+  "entries": [
+   "M814"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

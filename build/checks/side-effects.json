@@ -1,0 +1,32 @@
+{
+ "domain": "sideeffects.ch",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://sideeffects.ch/, title “AI-Powered Digital Twin Services | vSTAGE AI”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "15 of 15 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "19 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to sideeffects.ch shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that."
+ ]
+}
