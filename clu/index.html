@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Role-to-task mapping test set with traceable findings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eleven synthetic role records and fifteen source documents with planted traps, every role mapped by hand to its tasks with the line that evidences each one, and a scorer that grades a mapping version on correct tasks, invented tasks, missed or invented duplication and findings with no source line.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.clux-mx td,.clux-mx th{padding:5px 6px}.clux-c{text-align:center;font-family:var(--mono);font-size:13px;min-width:26px}.clux-fam{text-align:center;font-size:11px;border-left:1px solid var(--line)}.clux-ok{background:var(--good-soft);color:var(--good)}.clux-nos{background:var(--warn-soft);color:var(--warn);font-weight:700}.clux-inv{background:var(--bad-soft);color:var(--bad);font-weight:700}.clux-miss{color:var(--bad);box-shadow:inset 0 0 0 1px #efc2bd}.clux-key{display:inline-block;width:20px;text-align:center;border-radius:4px}.clux-mx tr[data-r]{cursor:pointer}tr.clux-on td{outline:none;background-color:var(--accent-soft)}tr.clux-on td.clux-ok,tr.clux-on td.clux-nos,tr.clux-on td.clux-inv{filter:brightness(.97)}.clux-doc{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:14px;line-height:1.45}.clux-h{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:650;margin-bottom:4px}.clux-ln{display:flex;gap:10px;padding:4px 6px;border-radius:6px;margin:2px 0}.clux-ln.clux-hit{background:var(--good-soft)}.clux-ln.clux-sup{background:var(--warn-soft);text-decoration:line-through;text-decoration-color:rgba(138,90,0,.45)}.clux-n{font:12px var(--mono);color:var(--muted);min-width:18px;text-align:right;padding-top:2px;flex:none}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Clu</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Clu</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Role-to-task mapping test set · sample for Clu</div>
+  <h1>A duplication finding is only as sound as <em>the line under each task</em>.</h1>
+  <p class="lede">Eleven invented position records from a regulated lender, the job specs, team glossaries and reorganisation memo behind them, and a hand map of 28 role-to-task links, each tied to its source line. Pick a mapping version and see which tasks it invents or misses, which duplication it finds, misses or makes up, and which findings it cannot trace back to a line.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a mapping version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.getaclu.io.</h2>
+  <p>Before building the tool, I looked at www.getaclu.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.getaclu.io/, title “Clu - Work Intelligence for Regulated Organisations | Audit-Grade, Defensible Transformation Enablement”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>45 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>3 of 3 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>2 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.getaclu.io shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which findings would reach the board on the wrong picture?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Clu models the work underneath your roles, task by task, from the data you already hold.” This miniature tests the mapping step underneath that. The structural inputs belong to an invented lender, Quarnley Mutual, which absorbed an invented savings firm, Tessmoor Savings: an HR export of 11 position records (title, business unit, grade, headcount, reporting line, spec references) and 15 source documents. The traps are planted on purpose: two Operations Analysts doing unrelated work, three complaints roles under three different titles, a Finance spec last updated before a reorganisation memo moved half its work away, the acronym CDD meaning a credit paper in one team and customer due diligence in another, one ex-Tessmoor position carrying two jobs, and a second-line credit reviewer whose spec reads like the first-line analyst it checks. Duplication (task overlap at or above the threshold) and combined-role findings are computed from whatever mapping you score, and a finding counts as traceable only if every task link under it cites a valid line. Version 1 gets 18 of 28 links right, misses 3 of the 4 real duplicate pairs and invents 5; version 2 gets 27 right and finds all four, but pairs the second-line reviewer with the analyst it checks. Click any record to see its source lines and citations, or paste your own mapping.</p></div>
+  <div class="tool"><div class="tabs" id="clux-tabs"></div><p class="note small" id="clux-note" style="margin:-4px 0 12px"></p><div class="row" style="margin-bottom:12px"><label class="small" style="flex:1;min-width:260px">Flag two records as duplicated when their task overlap (shared tasks / all tasks) is at least <b id="clux-th-v"></b><input id="clux-th" type="range" min="0.4" max="1" step="0.05" value="0.6" style="width:100%"></label></div><div class="grid3" id="clux-stats"></div><p class="small" id="clux-sum" style="margin:12px 0 0"></p><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Findings: hand map against this version</div><div id="clux-finds"></div></div><div class="card"><div class="label">Pay cost in records flagged as duplicated (invented reward data)</div><div id="clux-cost"></div></div></div><div class="card" style="margin-top:14px"><div class="label">Task fingerprint: role records by task (click a row to open it)</div><div id="clux-matrix"></div></div><div class="label" style="margin-top:18px">Structural input: HR export of position records (click a row to open its sources)</div><div class="tablewrap" id="clux-hr"></div><div class="row" style="margin:16px 0 8px"><label class="small" style="flex:1;min-width:260px">Open role record <select id="clux-role"></select></label></div><div class="grid2"><div><div class="label">Source lines for this record</div><div id="clux-src"></div></div><div><div class="label">Hand-mapped tasks against this version's citations</div><div id="clux-gold" class="tablewrap"></div></div></div><details id="clux-raw" style="margin-top:16px"><summary>Mapping version being scored (edit it, or paste your own JSON keyed by record id)</summary><p class="note small" id="clux-fmt"></p><textarea id="clux-ta" spellcheck="false" style="min-height:260px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="clux-go">Score this mapping</button><span class="note" id="clux-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything here is synthetic: the organisation, its position records, specs, headcounts and pay band midpoints are invented, and the two mapping versions are made-up outputs with planted mistakes, not results from any real system. The task library has 16 tasks in 7 families, duplication is a plain set overlap with one threshold, and a record counts as carrying more than one job when it has at least two tasks in each of two families. A paid-trial version would use a larger task library, many more records and source formats (pasted text, spreadsheets, PDFs), allow several valid evidence lines per task, and report agreement between two hand mappers so the test set itself can be trusted.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Clu%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/clu">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Clu. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Clu.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

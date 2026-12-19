@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Keeyns&#x27; “Try Keeyns” button on three platform pages opens a HubSpot sandbox 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Six synthetic entities in three invented European jurisdictions with planted traps, the 2026 filing calendar worked out with the rule and every shift behind each date, and a scorer that grades a calendar version on missed deadlines, wrong dates and deadlines that should not exist.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Keeyns</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Keeyns</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Multi-entity tax deadline test set · sample for Keeyns</div>
+  <h1>On your platform pages, one <em>Try Keeyns</em> button leads to a sandbox “Page not found”.</h1>
+  <p class="lede">On /platform/workspaces, /platform/user-management and /platform/workflows, the header's “Try Keeyns” goes to keeyns.com/demo, but the “Try Keeyns” button in the page body links to <code>keeyns-com.sandbox.hs-sites-eu1.com/contact</code>, a HubSpot sandbox address that shows “PAGE NOT FOUND”. A prospect reading about the product clicks the call to action and lands on an error on a sandbox domain. Below it is the multi-entity tax deadline test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a calendar</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>A sandbox URL leaked into the live pages.</h2>
+  <div><p>On 19 Dec 2026 I checked every page in keeyns.com's sitemap (151 URLs) for links to the sandbox host. Four pages have them: the three platform pages above, where the visible body button “Try Keeyns” points there, and /tax-governance. In a browser the sandbox URL returns 404 with “PAGE NOT FOUND. The page you were looking for at this URL could not be found.” The same button text in the site header goes to keeyns.com/demo and works.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>“Try Keeyns” target</th><th>Result</th></tr><tr><td>/platform/workspaces (body)</td><td>keeyns-com.sandbox.hs-sites-eu1.com/contact</td><td><span class="pill bad">404</span></td></tr><tr><td>/platform/user-management (body)</td><td>same</td><td><span class="pill bad">404</span></td></tr><tr><td>/platform/workflows (body)</td><td>same</td><td><span class="pill bad">404</span></td></tr><tr><td>/tax-governance</td><td>links the same sandbox host</td><td><span class="pill bad">404</span></td></tr><tr><td>Site header, every page</td><td>keeyns.com/demo</td><td><span class="pill ok">works</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://keeyns-com.sandbox.hs-sites-eu1.com/contact | head -1</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the module's button at /demo.</h2>
+  <div><p>The body button probably comes from a HubSpot module or template cloned from the sandbox portal. Change its link to keeyns.com/demo once in the module, and search the site for “sandbox.hs-sites” to catch any others.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which deadlines would this calendar get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Every filing, deadline and approval across your entities and advisors, recorded in one place as the work happens.” This miniature tests the step underneath that: generating each entity's deadlines right. The group is invented (Tavirel, six entities in three invented jurisdictions, Aldmark, Veloria and Corsenne), and so are the rules, which are simplified placeholders and not real law or tax advice. The gold calendar holds 45 filings due in 2026, each worked out from the entity's facts with the rule and every weekend or holiday shift written next to it. Traps are planted on purpose: a fiscal year ending in June, a filing date that is a holiday in Aldmark but an ordinary day in Corsenne, Veloria moving closed days back rather than forward, extension letter EXT-9041 for one Veloria company and not its sister, a switch from quarterly to monthly VAT in July, a company incorporated in March and one dissolved in August. Version 1 uses country templates only and gets 24 of 45 right, with 8 missed, 13 wrong dates and 9 deadlines that should not exist. Version 2 loads the entity facts and gets 43 right, but has no opening registration rule and applies the extension to the sister company too, which puts that return 94 days late. Open any entity to see its facts and calendar, or paste your own calendar as JSON.</p></div>
+  <div class="tool"><p class="callout warn small" style="margin:0 0 14px">Jurisdictions, holidays and due-date rules here are invented, simplified placeholders. They describe no real country's law and are not tax advice.</p><div class="tabs" id="kyn-tabs"></div><p class="note small" id="kyn-note" style="margin:-4px 0 12px"></p><div class="grid3" id="kyn-stats"></div><div class="card" style="margin-top:14px"><div class="label">2026 filing calendar by entity: this version against the worked-out dates</div><div id="kyn-time"></div></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Deadlines right, by planted trap</div><div id="kyn-traps"></div></div><div class="card"><div class="label">Open an entity dossier</div><select id="kyn-ent" style="margin-bottom:10px"></select><div id="kyn-facts"></div></div></div><div class="label" style="margin-top:18px">This entity's 2026 calendar, with the rule behind every date</div><div class="tablewrap" id="kyn-cal"></div><div class="label" style="margin-top:18px">Every deadline this version gets wrong, misses or invents</div><div class="tablewrap" id="kyn-fails"></div><details id="kyn-raw" style="margin-top:16px"><summary>Calendar version being scored (edit it, or paste your own JSON rows)</summary><p class="note small" id="kyn-fmt"></p><textarea id="kyn-ta" spellcheck="false" style="min-height:260px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="kyn-go">Score this calendar</button><span class="note" id="kyn-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything here is synthetic: the group, entities, advisors, extension letter, jurisdictions, holidays and due-date rules are invented, and the rules are simplified placeholders that describe no real country's law and are not tax advice. The two calendar versions are the same small generator with planted bugs switched on, not outputs of any real product, and the test set covers only VAT, corporate income tax, a final return and one registration filing for a single year. A paid-trial version would add more filing types (payroll, statutory accounts, transfer pricing), multi-year periods, payment dates separate from filing dates, and rule tables for real jurisdictions checked against official sources by a tax professional.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Keeyns%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/keeyns">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Keeyns. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Keeyns.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

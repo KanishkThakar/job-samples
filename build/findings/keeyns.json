@@ -1,0 +1,46 @@
+{
+ "title": "Keeyns' “Try Keeyns” button on three platform pages opens a HubSpot sandbox 404",
+ "h1": "On your platform pages, one <em>Try Keeyns</em> button leads to a sandbox “Page not found”.",
+ "lede": "On /platform/workspaces, /platform/user-management and /platform/workflows, the header's “Try Keeyns” goes to keeyns.com/demo, but the “Try Keeyns” button in the page body links to <code>keeyns-com.sandbox.hs-sites-eu1.com/contact</code>, a HubSpot sandbox address that shows “PAGE NOT FOUND”. A prospect reading about the product clicks the call to action and lands on an error on a sandbox domain. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A sandbox URL leaked into the live pages.",
+  "body": "<p>On 19 Dec 2026 I checked every page in keeyns.com's sitemap (151 URLs) for links to the sandbox host. Four pages have them: the three platform pages above, where the visible body button “Try Keeyns” points there, and /tax-governance. In a browser the sandbox URL returns 404 with “PAGE NOT FOUND. The page you were looking for at this URL could not be found.” The same button text in the site header goes to keeyns.com/demo and works.</p>",
+  "heads": [
+   "Page",
+   "“Try Keeyns” target",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/platform/workspaces (body)",
+    "keeyns-com.sandbox.hs-sites-eu1.com/contact",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/platform/user-management (body)",
+    "same",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/platform/workflows (body)",
+    "same",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/tax-governance",
+    "links the same sandbox host",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Site header, every page",
+    "keeyns.com/demo",
+    "<span class=\"pill ok\">works</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://keeyns-com.sandbox.hs-sites-eu1.com/contact | head -1</pre>"
+ },
+ "fix": {
+  "h2": "Point the module's button at /demo.",
+  "body": "<p>The body button probably comes from a HubSpot module or template cloned from the sandbox portal. Change its link to keeyns.com/demo once in the module, and search the site for “sandbox.hs-sites” to catch any others.</p>"
+ }
+}
