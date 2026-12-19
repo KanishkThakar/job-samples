@@ -1,0 +1,36 @@
+{
+ "title": "Binabik AI's share image returns 404 and www.binabik.ai doesn't resolve",
+ "h1": "Links to binabik.ai share with <em>no preview image</em>, and the www address goes nowhere.",
+ "lede": "binabik.ai's home page names <code>https://binabik.ai/og.png</code> as its og:image and twitter:image, and that file returns 404, so a link posted on LinkedIn, Slack or X shows no picture of the robot. Separately, <code>www.binabik.ai</code> has no DNS record, so anyone who types the www form gets an error. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two small gaps in how the site is reached and shared.",
+  "body": "<p>On 19 Dec 2026 I read the home page's meta tags. Both <code>og:image</code> and <code>twitter:image</code> point at <code>/og.png</code> (with alt text “Binabik AI | Humanoid robots for flexible automation”), and that URL returns 404. I also looked up <code>www.binabik.ai</code>: public DNS returns NXDOMAIN, while the bare domain loads fine.</p>",
+  "heads": [
+   "Check",
+   "Result",
+   ""
+  ],
+  "rows": [
+   [
+    "og:image / twitter:image → binabik.ai/og.png",
+    "<span class=\"pill bad\">404</span>",
+    ""
+   ],
+   [
+    "www.binabik.ai",
+    "<span class=\"pill bad\">NXDOMAIN</span>",
+    ""
+   ],
+   [
+    "binabik.ai",
+    "<span class=\"pill ok\">200</span>",
+    ""
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://binabik.ai/og.png | head -1\ndig +short @1.1.1.1 www.binabik.ai   <span class=\"c\"># empty</span></pre>"
+ },
+ "fix": {
+  "h2": "Ship og.png and add a www record.",
+  "body": "<p>Add a 1200×630 og.png at the site root (or point the tags at an image that exists), then check a link in LinkedIn's Post Inspector. For www, add a CNAME to the bare domain or a redirect, so both forms work.</p>"
+ }
+}

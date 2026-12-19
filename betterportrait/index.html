@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Portrait input and identity test set for selfie-to-portrait pipelines · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for betterPortrait: sixteen synthetic selfies with planted problems and hand-set accept, fix or retake calls, plus before and after pairs scored for identity drift and set consistency, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.bpt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.bpt-grid .case{margin:0}.bpt-c{width:96px;height:120px;border-radius:6px;border:1px solid var(--line);display:block;margin-bottom:6px;background:#eee}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for betterPortrait</b> · by Kanishk Thakar</span><span>Not made by or affiliated with betterPortrait</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Portrait input and identity test set · sample for betterPortrait</div>
+  <h1>The finished portrait should still <em>be the same person</em>.</h1>
+  <p class="lede">Sixteen synthetic selfies, drawn in code, each with one problem planted on purpose and a hand-set accept, fix or retake call. Eight before and after pairs from one invented company, with skin tone, face shape, hair, crop and background measured from the pixels.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a pipeline version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.betterportrait.ch.</h2>
+  <p>Before building the tool, I looked at www.betterportrait.ch the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.betterportrait.ch/, title “Professionelle Mitarbeiterfotos ohne Fotograf | betterPortrait”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>342 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which selfies should go on, and did the portrait drift?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “a simple smartphone selfie becomes a professional employee photo”. This page tests the two checks around that step. The first part is an input gate that measures each selfie’s pixels (sharpness, background against face brightness, blown-out pixels over the eyes, 8×8 blockiness, a second face and a cut-off chin) and decides accept, fix or retake. The 16 test selfies come from a smartphone upload, a photo booth or an existing photo, and each has a hand-set call. Pipeline v1 gets 10 right. Its backlight check compares wall and face brightness, so it sends three clean selfies of people with darker skin to relighting, and it lets glare and heavy compression through. v2 fixes six of those but its new compression check sends back a lightly compressed selfie that was fine. The second part finishes eight accepted selfies from one invented company set and measures each portrait against its selfie in CIELAB. v1’s retouch pulls every skin tone toward one target, so three people with darker skin drift past ΔE 5, and the old wall colour leaks into six backgrounds. v2 keeps skin tone and backgrounds but slims three wider faces and crops one tall hairstyle off the top. Switch tabs to compare, or edit the settings and score them.</p></div>
+  <div class="tool"><div class="tabs" id="bpt-tabs"></div><h3>1. Input check: accept, fix or retake</h3><div id="bpt-gate-sum" style="margin-top:8px"></div><details style="margin-top:12px" open><summary>The 16 test selfies, the hand-set call and what fired</summary><div id="bpt-gate" style="margin-top:10px"></div></details><h3 style="margin-top:24px">2. Identity and consistency across one company set</h3><div id="bpt-id-sum" style="margin-top:8px"></div><div id="bpt-id" style="margin-top:12px"></div><div style="margin-top:18px"><div class="label">Pipeline version settings being scored (edit, then score)</div><textarea id="bpt-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="bpt-go">Score these settings</button><span class="note" id="bpt-msg"></span></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The people are cartoon shapes drawn in code at 96×120 pixels, the face boxes come from the generator instead of a real detector, and the two pipeline versions are simulated by a few settings, so their mistakes are planted. The face-shape measure has a noise floor of about 4% at this size and the thresholds (ΔE 5 for skin, 5% for shape, 10% ± 4% head-top margin) are choices made for this page. A paid-trial version would run on consented real test selfies with calls agreed with your team, use your own detector and segmentation, and track these numbers across every model release and preset.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=betterPortrait%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/betterportrait">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for betterPortrait. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with betterPortrait.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Market signal relevance test set for ranking versions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Gopf: three invented ecosystem maps, 23 synthetic source articles with planted traps and hand-set relevance, urgency and team, and a scorer for any ranking version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Gopf</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Gopf</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Market signal relevance test set · sample for Gopf</div>
+  <h1>The change that affects open orders should be <em>at the top</em>, once.</h1>
+  <p class="lede">Three invented manufacturers, each with customers, competitors, suppliers, markets, product groups and open orders. A stream of 23 synthetic articles with traps planted on purpose, each judged by hand for every map. A scorer that shows what a ranking put at the top, what it missed and which reposts it failed to merge.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a ranking</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on gopf.com.</h2>
+  <p>Before building the tool, I looked at gopf.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://gopf.com/, title “Gopf | Market Signals for Manufacturers in Teams &amp; SAP”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>16 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>10 of 10 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What reached the top of each team's feed?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI reads every change against your map and ranks it by relevance and urgency.” This test set checks that ranking against three invented ecosystem maps: a gearmotor maker, a maker of plastic housings and a valve maker. Two of them share a castings supplier with open orders. The 23 articles hide the traps that break a feed: one restructuring story reposted by five sites, a film studio and a cosmetics brand that share a name with a competitor and a customer, a supplier warning from 2023 resurfaced with today’s date, passing mentions, anonymous rumours, and price or duty changes that hit a grade or valve size the manufacturer does not use. Every article has a hand-set relevance, urgency and team for each map. Two synthetic rankers and a keyword-alert baseline run live in the page. Ranker v1 scores nDCG@10 0.72: the five reposts fill its top places, pushing a competitor’s new plant and a duty on stainless ball valves out of the top 10. Ranker v2 scores 0.88 and merges the reposts, but its ‘same company within 72 hours’ rule also swallows a separate fire at the same supplier, and it routes the duty news to strategy instead of sales. Pick a map to see its feed, or paste any ranking as JSON and score it.</p></div>
+  <div class="tool"><div class="tabs" id="gpf-tabs"></div><div id="gpf-sum"></div><h3 style="margin-top:24px">One map, as its team channel would see it</h3><div class="tabs" id="gpf-maps"></div><div id="gpf-map"></div><div class="grid2" style="margin-top:12px"><div><div class="label">Top 10 as ranked</div><div id="gpf-feed"></div></div><div><div class="label">Must-see changes left out</div><div id="gpf-missed"></div></div></div><div style="margin-top:18px"><div class="label">Ranking being scored (edit it, or paste your own JSON keyed by map id)</div><textarea id="gpf-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="gpf-go">Score this ranking</button><span class="note" id="gpf-msg"></span></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: the manufacturers, suppliers, sources, the Aldmark trade zone and every number are invented, and the article scope tags (product group, grade, size) are given rather than extracted. The rankers are short hand-written scoring rules, not models, and each map has only a handful of relevant stories, so one change moves the metrics a lot. A paid-trial version would build the test set from real public articles judged with your analysts, cover many more maps and languages, and score each ranking release on top-of-feed precision, misses, merges and team routing before it reaches a channel.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Gopf%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/gopf">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Gopf. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Gopf.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

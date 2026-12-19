@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Binabik AI&#x27;s share image returns 404 and www.binabik.ai doesn&#x27;t resolve · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Binabik AI: nine synthetic machine-tending demonstrations with planted problems, hand-set step boundaries and skill labels, and a scorer for any segmenter version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Binabik AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Binabik AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Demonstration segmentation test set · sample for Binabik AI</div>
+  <h1>Links to binabik.ai share with <em>no preview image</em>, and the www address goes nowhere.</h1>
+  <p class="lede">binabik.ai's home page names <code>https://binabik.ai/og.png</code> as its og:image and twitter:image, and that file returns 404, so a link posted on LinkedIn, Slack or X shows no picture of the robot. Separately, <code>www.binabik.ai</code> has no DNS record, so anyone who types the www form gets an error. Below it is the demonstration segmentation test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a segmenter</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>Two small gaps in how the site is reached and shared.</h2>
+  <div><p>On 19 Dec 2026 I read the home page's meta tags. Both <code>og:image</code> and <code>twitter:image</code> point at <code>/og.png</code> (with alt text “Binabik AI | Humanoid robots for flexible automation”), and that URL returns 404. I also looked up <code>www.binabik.ai</code>: public DNS returns NXDOMAIN, while the bare domain loads fine.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Check</th><th>Result</th><th></th></tr><tr><td>og:image / twitter:image → binabik.ai/og.png</td><td><span class="pill bad">404</span></td><td></td></tr><tr><td>www.binabik.ai</td><td><span class="pill bad">NXDOMAIN</span></td><td></td></tr><tr><td>binabik.ai</td><td><span class="pill ok">200</span></td><td></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://binabik.ai/og.png | head -1
+dig +short @1.1.1.1 www.binabik.ai   <span class="c"># empty</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Ship og.png and add a www record.</h2>
+  <div><p>Add a 1200×630 og.png at the site root (or point the tags at an image that exists), then check a link in LinkedIn's Post Inspector. For www, add a CNAME to the bare domain or a redirect, so both forms work.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the segmenter cut where the operator changed skills?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Demonstrate a task once and the robot learns it.” With one demonstration per task, every boundary matters, so this test set plants the problems that split or merge skills: a pause with a part in hand, a re-grasp after a slip, steps done in a different order on the second machine, teleoperation jitter, a failed grasp followed by a retry, and camera frames lost as the gripper closes or opens. The nine demonstrations cover loading the lathe, unloading the mill, carrying a part between machines and stacking a pallet, by teleoperation or by hand. Every boundary and skill label was set when the data was generated, and the send-back call is computed from the data: a demonstration goes back to the operator when no camera frames exist within 0.3 s of a gripper event. Pick a release tab to score it, move the tolerance down to 0.15 s to see v2's constant 0.17 s smoothing lag turn every boundary into a miss, and open any demonstration to see the joint speed, gripper trace, frame gaps and both segmentations on one time axis. The third tab is a simple baseline computed live from the signals, which cuts at every pause and gripper event.</p></div>
+  <div class="tool"><div class="tabs" id="bik-tabs"></div><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:240px">Boundary tolerance ± <b id="bik-tol-v"></b> s<input id="bik-tol" type="range" min="0.1" max="0.6" step="0.05" value="0.3" style="width:100%"></label></div><div id="bik-sum"></div><div style="margin-top:18px"><label class="small">Demonstration to inspect <select id="bik-demo"></select></label></div><div id="bik-plot" style="margin-top:10px"></div><div style="margin-top:16px"><div class="label">Segmenter output being scored (edit it, or paste your own JSON keyed by demo id)</div><textarea id="bik-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="bik-go">Score this output</button><span class="note" id="bik-msg"></span></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything here is synthetic: a made-up cell with seven stations, a 6-joint arm moving on minimum-jerk paths, one joint sample per camera frame, and two segmenter releases written by hand as edits of the correct answer, so their mistakes are planted rather than learned. The skill names are a small vocabulary invented for this page, not anyone's skill library. A paid-trial version would use real recordings with labels agreed with your team, score boundaries against the skills your library actually holds, check what each wrong cut does to training in simulation, and run on every new segmenter version.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Binabik AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/binabik-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Binabik AI. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Binabik AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
