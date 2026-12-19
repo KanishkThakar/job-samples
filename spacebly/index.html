@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Office listing data checks across five operator feeds · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for spacebly: five synthetic operator feeds for London, Manchester and Leeds with planted listing problems, a pipeline that merges duplicates, puts every price on one basis and flags listings to confirm, and a score against a hand check, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for spacebly</b> · by Kanishk Thakar</span><span>Not made by or affiliated with spacebly</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Office listing data checks · sample for spacebly</div>
+  <h1>One building, one price basis, and a flag <em>before</em> a tenant books a viewing.</h1>
+  <p class="lede">Five invented operators send 22 listings in five formats and five price bases. A small pipeline puts every price on £ per desk per month, merges listings of the same building, flags the ones an operator should confirm, and scores itself against a hand check of every listing.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on spacebly.com.</h2>
+  <p>Before building the tool, I looked at spacebly.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://spacebly.com/, title “Flexible Office Space in London and the UK | spacebly”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>8420 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which listings can a tenant trust as they stand?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Search flexible offices across London and the UK and deal directly with operators.” This checks the listing data behind that. Five invented operators send feeds for London, Manchester and Leeds, each with its own price basis: per desk per month, licence fee plus service charge, per office with or without VAT, per sq ft per year, and per desk per week. Problems are planted on purpose: five buildings listed twice under different names (one pair with a postcode typo), two different buildings that share a postcode, a Shoreditch building with a Farringdon postcode, a Leeds building with a Manchester postcode, two stale ‘Available now’ listings, desk counts that do not fit the floor area, and missing amenities. Every listing is checked by hand. With the default settings the pipeline puts all 22 prices on one basis (service charge in, VAT out), merges 4 of the 5 duplicate pairs, flags all 9 listings an operator should confirm, and gets two things wrong: it keeps the two Tallis Works listings apart because their postcodes differ, which moves the London median from £600 to £610, and it flags a coworking desk pool updated 40 days ago as stale. Drop the merge threshold to 0.50 and Tallis Works merges, but so do Corvel Yard and Corvel Yard East. Move the sliders to see what each check catches and what it gets wrong.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px;align-items:flex-end"><label class="small" style="flex:1;min-width:170px">Merge two listings when match score ≥ <b id="spy-merge-v"></b><input id="spy-merge" type="range" min="0.3" max="1" step="0.05" value="0.75" style="width:100%"></label><label class="small" style="flex:1;min-width:170px">Availability is stale after <b id="spy-stale-v"></b> days<input id="spy-stale" type="range" min="7" max="120" step="1" value="30" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Desks fit from <b id="spy-min-v"></b> sq ft per desk<input id="spy-min" type="range" min="20" max="80" step="5" value="45" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">up to <b id="spy-max-v"></b> sq ft per desk<input id="spy-max" type="range" min="100" max="300" step="10" value="150" style="width:100%"></label></div><div id="spy-sum"></div><h3 style="margin-top:24px">Median £ per desk per month by city, one price per building</h3><div class="card" id="spy-chart"></div><h3 style="margin-top:24px">Listings after merging, with the hand check</h3><div id="spy-table"></div><h3 style="margin-top:24px">Duplicate candidates and their match scores</h3><p class="note small">Score = 0.5 for the same full postcode (0.2 for the same postcode sector) + 0.3 for the same street with an overlapping number + 0.2 × how much the names overlap. Listings in different cities are never compared.</p><div id="spy-pairs"></div><h3 style="margin-top:24px">The operator feeds as received</h3><div class="tabs" id="spy-ftabs"></div><div id="spy-feed"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: five invented operators, 22 listings, invented streets and postcode endings. The postcode-to-area table is simplified for the demo, and the 45 to 150 sq ft per desk range is a rule of thumb set here, not a standard. A paid-trial version would run on real operator feeds, match buildings on geocodes and building records rather than postcode, street and name alone, and report what each check caught and missed every time a feed refreshes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=spacebly%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/spacebly">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for spacebly. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with spacebly.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

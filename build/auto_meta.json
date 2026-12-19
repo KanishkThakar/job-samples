@@ -3290,5 +3290,109 @@
    "M797"
   ],
   "checked": "19 Dec 2026"
+ },
+ "flare": {
+  "company": "Flare",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have shipped web and mobile products for US clients on FastAPI, Next.js and Expo / React Native, and built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator.",
+  "entries": [
+   "M798"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "spacebly": {
+  "company": "spacebly",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and wrote a research draft with 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M799"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "kelva-systems": {
+  "company": "Kelva Systems",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and studied Electrical, Electronics and Communications Engineering at diploma level.",
+  "entries": [
+   "M800"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "cotierra": {
+  "company": "Cotierra",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and co-authored LeafScope, a plant disease image study comparing internal and external accuracy.",
+  "entries": [
+   "M801"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "logol": {
+  "company": "Logol",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US, and wrote a research draft with 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M802"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "groundley": {
+  "company": "Groundley",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and I lead finance and business planning as co-founder and CFO.",
+  "entries": [
+   "M803"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "divizend": {
+  "company": "Divizend",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I wrote a research draft with 1,100 source-linked evidence entries across five issuers, and hold the CFA Institute Investment Foundations Certificate and Bloomberg Market Concepts.",
+  "entries": [
+   "M804"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "evolve": {
+  "company": "Evolve",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US, and led counselling drives for about 500 NMIMS students.",
+  "entries": [
+   "M805"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "brian": {
+  "company": "Brian",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I run held-out evaluation for model training (loss, WER and CER on data the model has not seen), and led counselling drives for about 500 NMIMS students.",
+  "entries": [
+   "M806"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "fibre-in-my-area": {
+  "company": "Fibre In My Area",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and I have shipped web products for US clients on FastAPI and Next.js.",
+  "entries": [
+   "M807"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "borobotics": {
+  "company": "Borobotics",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and studied Electrical, Electronics and Communications Engineering at diploma level.",
+  "entries": [
+   "M808"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "frigg": {
+  "company": "Frigg",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark on NASA POWER and IMD weather data with chronological evaluation, and wrote a research draft with 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M809"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "origin-gateway": {
+  "company": "Origin Gateway",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US, and wrote a research draft with 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M810"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

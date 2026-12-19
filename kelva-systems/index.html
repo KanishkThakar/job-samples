@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kelva Systems&#x27; logo on the Impressum page links to a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Kelva Systems: six weeks of synthetic charge and discharge data for a concrete thermal storage unit with known true stored energy, planted sensor and loss problems, and three state-of-charge models scored day by day, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Kelva Systems</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Kelva Systems</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Thermal storage model backtest · sample for Kelva Systems</div>
+  <h1>On your Impressum page, the Kelva logo <em>leads to a 404</em>.</h1>
+  <p class="lede">kelva-systems.ch/impressum has one link in its header, the Kelva Systems logo, and it points to <code>/old-home</code>, which returns 404. On the home page the logo works, so this looks like a leftover from a page rename, but a visitor on the Impressum has no way back except the browser button. Below it is the thermal storage model backtest my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>The only way back from the Impressum is a dead link.</h2>
+  <div><p>On 19 Dec 2026 I opened kelva-systems.ch/impressum in a browser. The header shows the Kelva Systems logo (about 160×88 px), linked to <code>/old-home</code>; there is no other navigation on the page. That URL returns 404. The logo on the home page links to the top of the page and works.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Logo links to</th><th>Result</th></tr><tr><td>/impressum</td><td>/old-home</td><td><span class="pill bad">404</span></td></tr><tr><td>/ (home)</td><td>#</td><td><span class="pill ok">works</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://www.kelva-systems.ch/old-home | head -1</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the Impressum logo at the home page.</h2>
+  <div><p>In Webflow, set the Impressum navbar's brand link to <code>/</code>, or add a 301 from /old-home to /. Either takes a minute.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which model would you trust to promise tomorrow's steam?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “This hot air passes through our proprietary concrete thermal storage blocks, heating them up to temperatures just below 600°C.” This backtest uses an invented unit of that kind, with a made-up layout: 200 t of concrete in two air channels of six blocks each, charged by electric heaters with air at up to 590 °C at night and around midday, and discharged with 140 °C return air to a steam generator. Every hour logs heater power, heat delivered, outside temperature and four block thermocouples at different depths. The page sets the true block temperatures, so the true stored energy is known, and plants the problems: a thermocouple drifting 0.15 K a day, a nine-hour logger gap during a night charge, a partly blocked channel from 24 Nov watched by only one of the four sensors, a heat meter reading 2% low, and a cold, windy week that raises losses and leaves the unit short of steam on three days. At the default settings the sensor average never over-promises steam but is 6.55 MWh off during the logger gap; the energy balance with a fixed loss ends 5.51 MWh low; and the balance with a loss model and sensor correction has the smallest stored-energy error (1.06 MWh on average) yet over-promised steam on 5 of the 6 days the unit ran short. Move the sliders to tune that third model and watch both scores change.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:6px"><label class="small" style="flex:1;min-width:220px">Sensor correction gain per hour <b id="kvs-k-v"></b><input id="kvs-k" type="range" min="0" max="0.3" step="0.01" value="0.05" style="width:100%"></label><label class="small" style="flex:1;min-width:220px">Weight of the one channel B sensor <b id="kvs-wb-v"></b><input id="kvs-wb" type="range" min="0" max="1" step="0.05" value="0.5" style="width:100%"></label></div><p class="note small" style="margin-top:0">Both sliders tune the third model only.</p><div class="card"><div class="label">Usable stored energy above 140 °C, true and estimated, hour by hour</div><div id="kvs-soc"></div></div><div class="card" style="margin-top:12px"><div class="label">Day-ahead heat promise minus heat actually delivered (MWh per day; above zero means steam was promised that the unit could not deliver)</div><div id="kvs-day"></div></div><div id="kvs-table" style="margin-top:12px"></div><h3 style="margin-top:24px">What was planted</h3><div id="kvs-plants"></div><h3 style="margin-top:24px">The logged data, one week at a time</h3><div class="tabs" id="kvs-wtabs"></div><div id="kvs-week"></div><h3 style="margin-top:24px">How the models work</h3><ul class="small"><li><b>Sensor average</b>: usable energy = 50 kWh/K × (mean of the four block sensors − 140 °C). A missing reading keeps its last value.</li><li><b>Energy balance, fixed loss</b>: starts from the sensor average, then adds heater input and subtracts metered heat and a constant loss fitted on week 2 (Sunday night to Sunday night, when the block is near full at both ends).</li><li><b>Balance + loss model + sensor correction</b>: the same balance with a loss proportional to block minus outside temperature (coefficient fitted on week 2), pulled each hour toward a sensor estimate by the correction gain. The sensor estimate weights channel B&#39;s single sensor by the second slider and channel A&#39;s three by the rest. Hours with a missing reading get no correction.</li><li><b>Day-ahead promise</b>: at midnight each model rolls its own estimate forward 24 hours as one lumped block, with the known heater plan, steam demand and outside temperature, and promises the heat it expects to deliver.</li></ul></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic and simplified: one invented 200 t unit with an assumed heat capacity of 0.9 kJ/(kg K), a 12-node air and block model, exact heater metering and a perfect weather forecast. The promise uses a one-node energy model, which is why even the promise fed the true stored energy misses on one day. A paid-trial version would run on your logged charge and discharge histories, take the true stored energy from a detailed block model or calorimetric tests, and score every state-of-charge and forecasting model release on the same rolling day-by-day backtest.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Kelva Systems%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kelva-systems">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Kelva Systems. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kelva Systems.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

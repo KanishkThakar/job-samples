@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rotating QR ticket and attendance check test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Flare: four synthetic group events with rotating QR tickets, offline syncs, check-ins, check-outs and points, worked out by hand, and a scorer for any validation and export version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Flare</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Flare</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Ticket and attendance check test set · sample for Flare</div>
+  <h1>A valid ticket at the door should <em>count once</em>, with the right points.</h1>
+  <p class="lede">Four synthetic group events with rotating QR tickets, host phones, offline syncs, check-ins and check-outs, each worked out by hand into who was really there and the points each member should get. Three validation and export versions run on the same 45 scans and are scored on tickets accepted or rejected, attendance and points totals.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on theflareapp.com.</h2>
+  <p>Before building the tool, I looked at theflareapp.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.theflareapp.com/, title “Flare – The ultimate app for groups”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>15 of 15 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>31 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.theflareapp.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version puts the right numbers into the points system?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Issue secure QR code tickets (that change every ~2s) that an event host can scan.” This test set checks what happens after the scan. Three invented groups (a robotics club, a rowing club and a chapter house, with two members in both the rowing club and the chapter) hold four events. The scan logs come from a hand-written truth with problems planted on purpose: a host phone whose clock is 9 s slow, an erg room phone that scans offline and only syncs at 08:41, more than 90 minutes later, a member already checked in offline who is scanned again on the other phone, a 21 s old screenshot from a member who stayed home, a live code forwarded to a second door 3 s later, a double scan, three missing check-outs and a joint event. Validator v1 gets 34 of 45 ticket decisions right: it rejects every check-in from the slow phone and every offline scan, because it checks codes against the phone clock and the sync time, and 10 of 27 points ledgers end up wrong. Validator v2 widens the code window to 60 s, which fixes the slow phone but accepts the screenshot, and it closes missing check-outs at the end of the event with full points: 43 of 45 decisions, 4 ledgers wrong. The reference rules get all 45. Pick a version and an event to see each scan, or paste any version&#39;s output as JSON and score it.</p></div>
+  <div class="tool"><div class="tabs" id="flr-vtabs"></div><div id="flr-cfg" class="small" style="margin-bottom:12px;line-height:2"></div><div id="flr-sum"></div><h3 style="margin-top:24px">House rules the correct answers follow</h3><ol class="small"><li>A code counts if it was on screen at most 4 s before, or 2 s after, the scan. The scan time is the phone time corrected by that phone&#39;s clock offset, measured from its online scans.</li><li>An offline scan is checked at the time it was made, not the time it synced.</li><li>One ticket scanned again on the same phone, or on another phone more than 30 s later, is the same person: accept it and count them once.</li><li>One ticket on two phones within 30 s is a forwarded code: keep the first scan, reject the second.</li><li>Attendance earns the event&#39;s points; a valid check-out adds the check-out points; no check-out means attendance points only.</li><li>At a joint event a member earns the points in every hosting group they belong to and counts once in the headcount.</li></ol><h3 style="margin-top:20px">One event, scan by scan</h3><div class="tabs" id="flr-etabs"></div><div id="flr-event"></div><h3 style="margin-top:24px">Points ledgers after all four events</h3><div id="flr-ledger"></div><div class="label" style="margin-top:20px">Version output being scored (edit it, or paste your own JSON with decisions, attendance and points)</div><textarea id="flr-ta" spellcheck="false"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="flr-go">Score this output</button><span class="note" id="flr-msg"></span></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: three invented groups, 25 members, four events and 45 scans, with codes from a simple hash that changes every 2 s rather than a signed ticket. The house rules (a 30 s reuse limit, attendance points only without a check-out, points in every hosting group at a joint event) are choices made for this test set, not your policy. A paid-trial version would replay anonymised scan logs with real sync delays and many more phones, use your own points rules, and score every validator and export release before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Flare%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/flare">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Flare. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Flare.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

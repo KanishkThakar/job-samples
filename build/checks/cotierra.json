@@ -1,0 +1,30 @@
+{
+ "domain": "cotierra.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.cotierra.com/, title “Cotierra”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "16 of 16 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "29 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
