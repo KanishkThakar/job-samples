@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A test set for cross-framework control mappings and assistant answers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Tidal Control: 16 synthetic controls, policies and compliance questions with planted traps, hand-marked references, a clause checker, and a scorer for mapping and assistant versions.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Tidal Control</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Tidal Control</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Cross-framework control mapping test set · sample for Tidal Control</div>
+  <h1>A mapping that points to the wrong clause <em>closes a gap on paper only</em>.</h1>
+  <p class="lede">Sixteen synthetic controls, policies and assistant questions, each marked by hand with the clauses it should cite, whether it covers the requirement fully or partly, and whether a person should decide. Pick a version of the mapping engine and assistant, or paste your own output, and see which references are right, wrong, outdated or invented.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a mapping version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tidalcontrol.com.</h2>
+  <p>Before building the tool, I looked at tidalcontrol.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://tidalcontrol.com/, title “Compliance software for ISO 27001, NIS2 and 40+ frameworks”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>212 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which mappings would send a team into an audit with an open gap?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “One set of controls for ISO 27001, SOC 2, the GDPR and NIS2.” This test set checks the mappings and TidalBot answers that such a control set rests on. The controls belong to an invented cloud company with a payments entity, and NIS2 applies through two fictional member states, Veldmark and Kestovia, whose acts are made up for this demo. There are ten mapping cases and six assistant questions, with traps planted on purpose: 2013 Annex A numbers cited against the 2022 edition, a Veldmark reporting rule that Kestovia does not have, DORA requirements wider than an ISO-style control, policies whose scope leaves something out, and questions where the auditor decides. Version 1 gets 6 of 16 cases fully right, cites 17 of 25 hand-marked clauses and marks 4 partial mappings as full. Version 2 gets 13 right but newly breaks C6 by applying the Veldmark rule to Kestovia. Type any reference into the checker to see whether it exists and what it points to.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Reference checker</div><div class="row"><input id="tdc-ref" type="text" value="ISO27001:2022 A.12.3.1" style="flex:1;min-width:240px" spellcheck="false"><span id="tdc-ref-out" class="small" style="flex:2;min-width:240px"></span></div><div class="note small" style="margin-top:6px">Formats: ISO27001:2022 A.8.13 · SOC2 CC8.1 · NIS2 Art.21(2)(j) · DORA Art.28 · GDPR Art.33 · VM-CSA §14 or KS-NCA §8 (fictional national acts)</div></div><details style="margin-bottom:14px"><summary>The 16 cases and their hand-marked answers</summary><div id="tdc-set" style="margin-top:10px"></div></details><div class="tabs" id="tdc-tabs"></div><div class="label">Version output being scored (edit it, or paste your own JSON keyed by case id)</div><textarea id="tdc-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="tdc-go">Score this version</button><span class="note" id="tdc-msg"></span></div><div id="tdc-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every control, policy, question and version output is synthetic, and Veldmark, Kestovia and their acts are fictional. The clause checker knows the real numbering structure of ISO 27001:2022 Annex A, the SOC 2 criteria, NIS2, DORA and the GDPR but titles only the clauses used here, and the coverage labels are one person's reading. A paid trial would build the set from your control library and framework references, add real member-state transpositions checked by a specialist, and score each mapping and TidalBot release automatically.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Tidal Control%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tidal-control">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Tidal Control. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Tidal Control.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

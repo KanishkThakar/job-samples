@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A reconciliation test set for roaming charge records · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Virta: 12 synthetic roaming sessions between invented CPOs and eMSPs with planted traps, the amount each should settle computed from meter values, and a scorer for reconciliation versions.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Virta</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Virta</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Roaming charge record reconciliation test set · sample for Virta</div>
+  <h1>A CPO and an eMSP should <em>settle every roaming session the same way</em>.</h1>
+  <p class="lede">Twelve synthetic roaming sessions, each with meter values, a tariff, the CPO's charge detail record and the eMSP's invoice line. A reference pricing engine works out what both parties should settle and on which day, and two reconciliation versions are scored on correct settlements, missed discrepancies and false disputes.</p>
+  <div class="btns"><a class="btn" href="#tool">Reconcile the sessions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.virta.global.</h2>
+  <p>Before building the tool, I looked at www.virta.global the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.virta.global/, title “EV charging software | Virta”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>163 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which sessions would end up as a dispute between CPO and eMSP?</h2>
+  <div style="margin-bottom:16px"><p>Your site calls the platform “The cornerstone of any scalable EV charging business for both CPOs and EMSPs alike.” This miniature checks the step where both sides have to agree. Two invented CPOs, Zentavolt and Brakkel Charge, run one charger each with synthetic tariffs, and two invented eMSPs, Ruvanna Mobility and Plimo Drive, bill their drivers. The traps are planted on purpose: a session across 22:00 and midnight, a 07:00 tariff change, a meter register that resets mid-session, a CDR sent twice, idle fees with and without the grace period, two sessions that start just after local midnight, when the UTC date is still the day before, and three sessions that look wrong but are right. Pick a session to see its meter curve and price breakdown. Reconciler v1 settles 4 of 12 sessions right, misses 2 of the 5 real discrepancies, raises 2 false disputes and gets €54.61 wrong. Reconciler v2 gets 9 right but newly treats S11, a real second session on the same charger, as a duplicate of S10, and still books S8 and S12 on the UTC date.</p></div>
+  <div class="tool"><div class="row" style="margin-bottom:8px"><label class="small" style="flex:1;min-width:260px">Session <select id="vrt-sel"></select></label></div><div class="note small mono" id="vrt-tariff" style="margin-bottom:8px"></div><div class="grid2"><div class="card"><div class="label">Meter values over the session</div><div id="vrt-chart"></div></div><div class="card"><div class="label">What both parties should settle</div><div id="vrt-break"></div></div></div><div class="label" style="margin-top:16px">All sessions (click a row to inspect it)</div><div id="vrt-table"></div><div class="tabs" id="vrt-tabs" style="margin-top:18px"></div><div class="label">Reconciler output being scored (edit it, or paste your own JSON keyed by session id)</div><textarea id="vrt-ta" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="vrt-go">Score this version</button><span class="note" id="vrt-msg"></span></div><div id="vrt-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All operators, chargers, tokens, tariffs and meter values are synthetic, and the rule that a session is booked on the local date it started is an assumption made for this demo. The engine prices energy, a session fee and idle minutes only, from 15-minute meter samples, with one CDR per session and no VAT, currency or step-size rules. A paid trial would build the set from real tariff structures and CDR formats on both sides, add sessions that span invoice periods and partial CDR corrections, and run every reconciliation release against it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Virta%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/virta">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Virta. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Virta.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
