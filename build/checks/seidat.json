@@ -1,0 +1,30 @@
+{
+ "domain": "www.seidat.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.seidat.com/, title “Seidat - The all-in-one sales platform for hotels.” (some automated clients get 403 from bot protection)"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Links on the home page",
+   "51 checked; none returned 404 (a few answered 403 to automated requests)"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ],
+  [
+   "Sitemap",
+   "163 URLs listed; none of the 15 I requested returned 404"
+  ]
+ ],
+ "suggestions": []
+}

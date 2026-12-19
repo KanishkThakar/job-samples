@@ -4018,5 +4018,13 @@
    "M895"
   ],
   "checked": "20 Dec 2026"
+ },
+ "seidat": {
+  "company": "Seidat",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M897"
+  ],
+  "checked": "20 Dec 2026"
  }
 }
