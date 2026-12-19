@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Adjoint sensitivity accuracy test set with planted pricing traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for MatLogica: ten invented C++ and Python pricing cases with planted traps, references from bumped high-precision runs, hand-written kernel reuse notes, and a scorer for integration builds on accuracy, reuse and CPU against GPU agreement.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#mlg-chart svg{width:100%;height:auto;display:block}#mlg-table tbody tr:hover{background:#f3f2ee}#mlg-info pre{white-space:pre;overflow-x:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for MatLogica</b> · by Kanishk Thakar</span><span>Not made by or affiliated with MatLogica</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Adjoint sensitivity test set · sample for MatLogica</div>
+  <h1>A fast Greek is only useful if it is <em>the right Greek</em>.</h1>
+  <p class="lede">Ten invented pricing cases, each recorded on a small reverse-mode tape, replayed as a saved kernel after a market move and run again in 32-bit. Every price and sensitivity is checked against bumped high-precision runs, and every replay against a note on when the kernel may be reused.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on matlogica.com.</h2>
+  <p>Before building the tool, I looked at matlogica.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://matlogica.com/, title “MatLogica AADC | Glass-box numerical software”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>106 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>33 of 33 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>17 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> redirects to the home page instead of returning 404, so mistyped or removed links quietly land on the home page and search engines cannot tell a missing page from a real one.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build would put a wrong number into the hedge?</h2>
+  <div style="margin-bottom:16px"><p>Your site says you “calculate sensitivities, choose CPU or GPU execution, trace results to source code, and save kernels for reuse”. Each of those has a case here where the fast answer can be quietly wrong. Ten invented cases, shown as short C++ or Python snippets, are recorded on a small reverse-mode tape written for this page: a digital, an up-and-out barrier, a smile wing picked by a plain if, a 200-step American put, a best-of whose two legs tie on every path, a call whose vol is calibrated inside the valuation, a 2,097,152-path Monte Carlo summed in 32-bit, and three smooth controls. Every output is scored against bumped high-precision runs (closed forms, a 1,000-step tree, a fine-grid barrier integration), every saved kernel is replayed after a market move and checked against a hand-written reuse note, and the two CPU against GPU cases are rerun in 32-bit. Build A gets 8 of 35 outputs wrong (the digital delta reads 0, the barrier delta 0.303 against 0.030, the tied legs 0.597 and 0 against 0.298 each, the quote sensitivity 0 against 1.019), replays all three kernels that needed re-recording (prices off by 4.1%, 3.3% and 7.5% after the move), and its 32-bit running total drifts from the 64-bit sum by 1.0e-4 in price and 2.0e-4 in delta. Build B fixes those, but its sigmoid smoothing leaves the digital vega 2.8% off and newly biases two prices: the barrier by 1.9% and a three-month put by 2.0%. Click a case to see its source with the recorded decisions marked, the replay against a fresh recording, or the 32-bit drift as paths are added.</p></div>
+  <div class="tool"><div class="tabs" id="mlg-tabs"></div><p class="small note" id="mlg-bnote" style="margin:0 0 10px"></p><div class="grid3" id="mlg-stats"></div><div class="small" id="mlg-reg" style="margin:12px 0"></div><div class="tablewrap"><table id="mlg-table"></table></div><label class="small" style="display:block;margin-top:16px">Case <select id="mlg-case"></select></label><div class="grid2" style="margin-top:12px"><div class="card" id="mlg-chart"></div><div class="card" id="mlg-info"></div></div><details style="margin-top:14px"><summary>Score your own build's output</summary><p class="small note">One object per case id (M1 to M10) with <code>price</code>, each sensitivity under the label shown for that case, <code>rerecorded</code> (true if the kernel was recorded again after the move), <code>moved_price</code>, and for M9 and M10 a <code>gpu</code> object with the 32-bit values. Prefilled with build B's output once it has finished running.</p><textarea id="mlg-json" style="min-height:200px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="mlg-score">Score it</button><span id="mlg-err" class="err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic and small: the tape, the two builds and every figure were written for this page, nothing is output of AADC, and the trades, curve and smile are invented with simplified conventions (annual coupons with no day counts, a single curve, flat vol outside the smile case). 32-bit is emulated by rounding every operation with Math.fround rather than run on a GPU, the tolerances (1% or three Monte Carlo standard errors, and 1e-5 for CPU against GPU) are placeholders, and the noise allowance is wide for the barrier, where Build B's delta is 19% low and still passes. A paid-trial version would run your real AADC builds on your C++ and Python pricers, use enough paths to make the noise allowance small, and agree the reuse notes and tolerances with the people who sign off the risk numbers.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=MatLogica%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/matlogica">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for MatLogica. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MatLogica.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

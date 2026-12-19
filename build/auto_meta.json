@@ -3898,5 +3898,21 @@
    "M879"
   ],
   "checked": "19 Dec 2026"
+ },
+ "compute-maritime": {
+  "company": "Compute Maritime",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones, which is why I test on data a model has not seen, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M880"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "matlogica": {
+  "company": "MatLogica",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, compared quantization settings for quality against inference cost in an on-device voice system, and hold the CFA Institute Investment Foundations Certificate and Bloomberg Market Concepts.",
+  "entries": [
+   "M881"
+  ],
+  "checked": "20 Dec 2026"
  }
 }

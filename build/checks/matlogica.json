@@ -1,0 +1,32 @@
+{
+ "domain": "matlogica.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://matlogica.com/, title “MatLogica AADC | Glass-box numerical software”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Sitemap",
+   "106 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "33 of 33 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "17 checked; none returned 404"
+  ]
+ ],
+ "suggestions": [
+  "a made-up URL such as <code>/this-page-does-not-exist-check</code> redirects to the home page instead of returning 404, so mistyped or removed links quietly land on the home page and search engines cannot tell a missing page from a real one."
+ ]
+}
