@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Waste recognition test set: traps, three sites, two model versions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Ninety-six synthetic scans from three invented recycling sites with planted traps, scored for two small models trained in the browser on accuracy per class, high-confidence wrong sorts, calibration and the drop at an unseen site.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ARIS Robotics</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ARIS Robotics</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Waste recognition test set · sample for ARIS Robotics</div>
+  <h1>The easy scans are easy. The test set is for the <em>hard ones</em>.</h1>
+  <p class="lede">Ninety-six synthetic scans from three invented sites, with crushed and unlabelled items, black plastic on a dark table, items inside bags, wet mineral wool and mixed materials planted on purpose. Two small model versions are trained in your browser and scored on what decides whether sorting pays.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the model versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.aris-robotics.com.</h2>
+  <p>Before building the tool, I looked at www.aris-robotics.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.aris-robotics.com/, title “ARIS Robotics - Rethinking recycling”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2 URLs listed; the 2 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>2 of 2 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>18 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.aris-robotics.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where is the model confidently wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “ARIS Cortex is trained on thousands of examples to detect patterns, interpret context, and identify the image.” This miniature tests the scans where that is hardest. Every scan is drawn in code from a set of appearance features, at site A (grey table, daylight), site B (dark green table, evening light) or site C (blue belt, dim hall), and its right class, or ‘no confident class’ for bagged and mixed items, comes from how it was generated. Model v1 is a small Gaussian classifier trained on clean scans from site A. Model v2 also learns from 370 site B scans, each labelled with v1’s own answer when v1 was at least 80 percent sure, 43 of them wrongly. At the default 0.80 threshold, v2 has fewer wrong sorts at 0.90 confidence or more (9 against 15), better calibration and a smaller drop at site C. It also gets 0 of 6 wet mineral wool scans right where v1 got 2, and it now calls a dry mineral wool scan at site C textile. Move the threshold, filter the scan log by site or scan type, and look at each scan with its label and confidence.</p></div>
+  <div class="tool"><div class="tabs" id="ari-tabs"></div><div class="row" style="margin:4px 0 12px"><label class="small" style="min-width:280px;flex:1">Sort only when confidence is at least <b id="ari-thr-v"></b>, otherwise ask staff<input id="ari-thr" type="range" min="50" max="99" step="1" value="80" style="width:100%"></label></div><div class="grid3" id="ari-stats"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Accuracy per class</div><div id="ari-class"></div></div><div class="card"><div class="label">Accuracy per scan type</div><div id="ari-trap"></div></div></div><div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div class="label" style="margin:0">Scan log: image and decision data for each scan</div><span class="note small" id="ari-log-n"></span></div><div class="row" style="margin:8px 0 12px"><select id="ari-f-site" style="flex:1;min-width:200px"></select><select id="ari-f-trap" style="flex:1;min-width:160px"></select><label class="small" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ari-f-wrong"> only scans handled wrong</label></div><div id="ari-log" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:620px;overflow:auto"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The scans are synthetic drawings generated from eight invented appearance features, not camera images, and the classifier is a small Gaussian naive Bayes model, not a neural network. The classes, sites and the waste fraction for each class are simplified placeholders for an imaginary recycling centre, not real sorting rules. A paid trial would use real scan logs from several sites, hand-labelled hard cases and your own model versions, and would check calibration per site before any model update ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ARIS Robotics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/aris-robotics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ARIS Robotics. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ARIS Robotics.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

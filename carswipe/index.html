@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Stock Connect sync test set: dealer feeds with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Sixteen synthetic cars from three invented stock systems, each marked with the listing it should produce and when it should go live or come down, replayed through sync versions and scored.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Carswipe</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Carswipe</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Stock Connect sync test set · sample for Carswipe</div>
+  <h1>A listing that updates itself has to update <em>correctly</em>.</h1>
+  <p class="lede">Sixteen invented cars arrive from three invented dealer systems over one weekend, with sold flags, duplicate VINs, VAT and margin prices, miles, Swedish mil, odd trim codes and a new plate planted on purpose. Each sync version is replayed over the same feeds and scored on the listings it produces and how fast they change.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the weekend</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.carswipe.se.</h2>
+  <p>Before building the tool, I looked at www.carswipe.se the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.carswipe.se/, title “Carswipe – A simpler way to better car deals across Europe”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>13 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which sync version would you let run over a weekend?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Your cars stay automatically up to date and reach professional buyers across Europe”. This test set checks the “up to date” part. Five invented branches send 21 feed events from three invented stock systems (Lagrix DMS, Bilqo XML, Stokvarn API), each in its own field names, between Friday 12:00 and Monday 12:00. Every car is marked by hand with the listing it should produce (plate, trim, km, price and VAT basis) and when it should go live or come down. Pick a sync version: v1 reads the feeds hourly in office hours, so a car sold on Friday at 19:34 stays live for 59 h 26 min; v2 reads every 10 minutes and fixes most traps, but it now turns a UK import already stored in km into 83 686 km. Use <b>Build a version</b> to change one rule at a time, move the lateness limit, and open any car to see its raw feed records next to the listing it should produce.</p></div>
+  <div class="tool"><div class="tabs" id="csw-tabs"></div><div id="csw-build" class="card" style="display:none;margin-bottom:12px"><div class="label">Rule choices for your own sync version</div><div class="grid3"><label class="small">Read the dealer feeds every<select id="csw-b-every"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="30">30 min</option><option value="60">60 min</option><option value="240">4 h</option></select></label><label class="small">Match a car by<select id="csw-b-key"><option value="branch_plate">branch + plate</option><option value="branch_vin">branch + VIN</option><option value="group_vin" selected>VIN across the dealer group</option></select></label><label class="small">Mileage<select id="csw-b-units"><option value="ignore">take the number as km</option><option value="field" selected>convert by the unit field (mi, mil)</option><option value="field_uk">unit field, and treat UK-registered cars as miles</option></select></label><label class="small">Price<select id="csw-b-vat"><option value="assume_se">divide every price by 1.25</option><option value="per_car" selected>per car: VAT rate or margin scheme</option></select></label><label class="small">Trim names<select id="csw-b-trim"><option value="none">as the dealer typed them</option><option value="partial">short alias table</option><option value="full" selected>full alias table</option></select></label><label class="small" style="display:flex;gap:8px;align-items:center;margin-top:18px"><input type="checkbox" id="csw-b-wknd" checked> also sync at night and at weekends</label></div></div><div class="row" style="margin:4px 0 12px"><label class="small" style="min-width:280px;flex:1">A change counts as late after <b id="csw-sla-v"></b> min<input id="csw-sla" type="range" min="5" max="240" step="5" value="15" style="width:100%"></label></div><div class="grid3" id="csw-stats"></div><div class="card" style="margin-top:14px"><div class="label">Live on the marketplace, Friday 12:00 to Monday 12:00</div><div id="csw-gantt"></div></div><div class="tablewrap" id="csw-table" style="margin-top:14px"></div><div class="grid2" style="margin-top:14px"><div><label class="small">Car<select id="csw-car"></select></label><div class="label" style="margin-top:10px">Raw feed records for this car</div><pre id="csw-feed" style="max-height:420px"></pre></div><div id="csw-cmp"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All dealers, stock systems, cars, plates, VINs and prices are invented, and each feed is a short list of change events rather than a real export or API. The VAT handling is a simplified placeholder (VAT-qualifying cars shown ex VAT at the seller country's rate, margin-scheme cars at the full price) and not tax advice. A paid trial would use real feed formats, cover deletions, photos, documents and currency, and replay your own sync logs to measure time to update.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Carswipe%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/carswipe">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Carswipe. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Carswipe.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

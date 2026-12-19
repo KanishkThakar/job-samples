@@ -4026,5 +4026,101 @@
    "M897"
   ],
   "checked": "20 Dec 2026"
+ },
+ "optivian": {
+  "company": "Optivian",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts, and Soul Yatri Voice, a streaming speech-to-speech prototype with interruption handling, turn detection and memory.",
+  "entries": [
+   "M898"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "metizoft": {
+  "company": "Metizoft",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that run deterministic declaration checks and keep image-region evidence for human review, and spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M899"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "infraspace": {
+  "company": "Infraspace",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with cohort conflicts and exam-window constraints, paired with an independent validator that re-checks every generated schedule, and I ran an 11-model forecasting benchmark with chronological evaluation.",
+  "entries": [
+   "M900"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "softpay": {
+  "company": "Softpay",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on Expo / React Native, Next.js and FastAPI with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M901"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "defentry": {
+  "company": "Defentry",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I wrote a research draft with 1,100 source-linked evidence entries across five issuers, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones, which is why I test matching on data it has not seen.",
+  "entries": [
+   "M902"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "zebrain": {
+  "company": "Zebrain",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones with a study of calibration, and I ran an 11-model benchmark with chronological evaluation, so I check whether a signal holds up on later periods and on groups it was not tuned on.",
+  "entries": [
+   "M903"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "climaid": {
+  "company": "CLIMAID",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M904"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "lingio": {
+  "company": "Lingio",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US, and I built Soul Yatri Voice, an on-device speech-to-speech prototype in English, Hindi and Gujarati.",
+  "entries": [
+   "M905"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "crowdsorsa": {
+  "company": "Crowdsorsa",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR and OpenCV pipelines that keep confidence and image-region evidence for human review, and I co-authored LeafScope, where plant-image models scored 99.41% on internal images and 17.51% on external ones, which is why I test on photos from new sources.",
+  "entries": [
+   "M908"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "carswipe": {
+  "company": "Carswipe",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent source layouts into structured inputs, and client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation.",
+  "entries": [
+   "M906"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "hyyr": {
+  "company": "Hyyr",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with exam-window constraints and an independent validator that re-checks every generated output, and I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US.",
+  "entries": [
+   "M910"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "aris-robotics": {
+  "company": "ARIS Robotics",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where ResNet and EfficientNet models scored 99.41% on internal images and only 17.51% on external ones, with a study of domain shift and calibration, and I built NyayaLens OpenCV pipelines that keep confidence and image-region evidence for human review.",
+  "entries": [
+   "M911"
+  ],
+  "checked": "20 Dec 2026"
  }
 }
