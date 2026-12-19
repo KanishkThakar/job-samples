@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OceanPass&#x27;s share image points to a host that does not exist, so shared links show no preview · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for OceanPass: 111 synthetic noon reports from three invented vessels with errors planted on purpose, each day marked valid, suspect or invalid with the CO2 that should count, and a scorer for any validation and CII calculation version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for OceanPass</b> · by Kanishk Thakar</span><span>Not made by or affiliated with OceanPass</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Vessel daily report validation test set · sample for OceanPass</div>
+  <h1>Links to oceanpass.com shared on LinkedIn show <em>no preview image</em>.</h1>
+  <p class="lede">The home page and the blog index set their share image (<code>og:image</code> and <code>twitter:image</code>) to <code>op.hatkom.dk/image/thumbnail_preview.png</code>. That host has no DNS record, so LinkedIn, Slack and X find no image to show. Your two articles set no share image at all. Below it is the vessel daily report validation test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a validation version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>The preview image lives on a host that is gone.</h2>
+  <div><p>On 19 Dec 2026 I read the meta tags on oceanpass.com, /blog and the two articles linked from it. The home page and /blog name an image on op.hatkom.dk; a DNS lookup for that host returns NXDOMAIN on 1.1.1.1 and 8.8.8.8, so the image cannot load anywhere. The articles “Financing the Transition” and “The CII Illusion” have no <code>og:image</code> tag, so a shared article falls back to whatever the platform guesses. For articles written to be shared, the preview is the first thing a reader sees in the feed.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Share image</th><th>Result</th></tr><tr><td>oceanpass.com</td><td>op.hatkom.dk/image/thumbnail_preview.png</td><td><span class="pill bad">host does not resolve</span></td></tr><tr><td>/blog</td><td>same</td><td><span class="pill bad">host does not resolve</span></td></tr><tr><td>/blog/financing-the-transition-…</td><td>none set</td><td><span class="pill bad">no image</span></td></tr><tr><td>/blog/the-cii-illusion-…</td><td>none set</td><td><span class="pill bad">no image</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://oceanpass.com/ | grep -o 'og:image" content="[^"]*'
+dig +short op.hatkom.dk</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Host the image on oceanpass.com and set it per article.</h2>
+  <div><p>Put a 1200×630 image under oceanpass.com (for example /og/default.png), point the site-wide <code>og:image</code> and <code>twitter:image</code> at it, and give each article its own image, such as its header graphic. LinkedIn's Post Inspector will then show the new preview and refresh its cache.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which days would move a vessel to another grade?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “With simple data inputs of fuel use and distance sailed, OceanPass automates your emissions report and collects all your data in one place.” This test set checks the step between those inputs and the rating. It holds 111 synthetic daily reports from three invented vessels; 97 are marked valid (including 25-hour and 23-hour days after a time-zone change, a heavy weather day, a coastal route longer than the line between noon positions, slow steaming and an anchorage drift), 5 suspect (fuel entered in m3, port days logged as sailing with the form’s default 288 nm) and 9 invalid (six drydock days and three duplicate reports). Version 1 reads every report as entered: it handles 94 days right, rejects the three time-zone days, misses all 14 planted errors, and the phantom 864 nm moves Saltmarsh Wren from C to B while drydock fuel, duplicate reports and an unconverted m3 day move Corvane Tide from B to C. Version 2 handles 109 right and matches every marked grade, but its 1.25× fuel check flags the heavy weather day, its 5% distance check flags the coastal route, and it converts VLSFO at an MGO density. Change any rule to build your own version, then pick a vessel to see every day against its mark.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Validation and CII calculation version</div><div class="tabs" id="ocp-pre"></div><div class="grid3" id="ocp-cfg"></div><div class="note small" style="margin-top:8px">Change any rule to build your own version; all 111 reports are re-validated and the period CII is recalculated for each vessel.</div></div><div id="ocp-out"></div><div class="card" style="margin-top:14px"><div class="label">Every day for one vessel</div><select id="ocp-ves" style="margin-bottom:10px"></select><div class="tablewrap" id="ocp-days" style="max-height:520px;overflow-y:auto"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every vessel, report and figure is invented, and the 36-day period is rated as if it were a full year. The CII reference-line parameters, the 11% reduction factor and the A to E boundary factors follow the shape of the IMO guidelines but were written from memory, so treat them as simplified placeholders; the densities (0.96 t/m3 VLSFO, 0.85 t/m3 MGO), counting VLSFO at the HFO factor and excluding drydock days from the voyage are placeholder rules too. A paid trial would use your onboard report format and validation rules, build the test days from real report histories, use the current regulatory values with correction factors, and score every validation release automatically.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=OceanPass%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/oceanpass">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for OceanPass. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with OceanPass.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

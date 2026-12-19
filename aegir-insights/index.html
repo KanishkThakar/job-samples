@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An Ask Aegir answer test set with traps planted on purpose · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Aegir Insights: fourteen questions over a small synthetic project database across onshore wind, offshore wind, solar and storage, each marked with the right answer and its record, and a scorer for any answer version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.aeg-row:hover td{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Aegir Insights</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Aegir Insights</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Ask Aegir answer test set · sample for Aegir Insights</div>
+  <h1>A confident figure is only useful if it <em>matches the record behind it</em>.</h1>
+  <p class="lede">Fourteen questions over 24 invented project records, with a repowered wind farm, a phased solar park, a project renamed after a sale, a COD that slipped twice, real versus nominal LCOE, an auction where the award differs from the bid, MW versus MWh and two questions the data cannot answer. Each answer version is scored on correct answers, wrong figures, missing sources and the questions where it should have said the data is not there.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an answer version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.aegirinsights.com.</h2>
+  <p>Before building the tool, I looked at www.aegirinsights.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.aegirinsights.com/, title “Renewable Energy Intelligence Platform | Aegir Insights”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>560 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>29 of 29 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers would end up in a memo wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Project data, expert research and investment modeling for 100,000+ projects across onshore wind, offshore wind, solar, storage and data centers.” When a developer or investor asks Ask Aegir about a project, the figure has to come from the right record, because it can end up in an investment memo. This test set holds 14 questions over 24 synthetic records in three invented markets. Gold answers are marked by hand with the record they come from, and the ones that can be computed are computed: Grey Skerry’s LCOE is 77.8 €/MWh in real 2026 terms and 98.4 €/MWh nominal from the same inputs, and Veloria has 720 MW of operational onshore wind across 12 records, not 872 MW with the projects still under construction. Answer version 1 gets 4 of 14 right: it gives Kestrel Bank’s capacity before repowering, adds both Dunlow Flats phases, quotes the bid instead of the award and invents a COD for a project that is not in the data. Version 2 gets 11 right but now reads the repowering year as Kestrel Bank’s first COD. Click any row to see the record behind it, or paste your own answers as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="aeg-tabs"></div><details style="margin-bottom:10px"><summary>Answers being scored (edit them, or paste your own JSON keyed by question id)</summary><div class="note small" style="margin:6px 0">Each answer is {"answer", "unit", "source"} with record ids in source, or {"declined": true} when the data does not hold the answer.</div><textarea id="aeg-ta" spellcheck="false"></textarea></details><div class="row" style="margin-bottom:12px"><button class="btn small" id="aeg-go">Score these answers</button><span class="note" id="aeg-msg"></span></div><div id="aeg-out"></div><div class="card" id="aeg-ev" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every project, market, owner, auction and figure here is invented, and the database is 24 records rather than a global one. The LCOE is a simplified model (all CAPEX in year 0, flat OPEX and output, one real WACC and one inflation rate) used only to make the real versus nominal trap computable, and answers are scored as structured fields rather than parsed from free text. A paid trial would draw questions from real Ask Aegir logs, mark them against your own records, parse answers in prose, and score every version automatically before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Aegir Insights%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/aegir-insights">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Aegir Insights. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Aegir Insights.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

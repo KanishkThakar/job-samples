@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A Placepoint Agent answer test set for property questions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Placepoint: fourteen questions in Norwegian, Swedish and English over a small synthetic property register, each marked with the right answer, property and register record, and a scorer for any Agent or MCP version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.plp-row:hover td{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Placepoint</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Placepoint</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Placepoint Agent answer test set · sample for Placepoint</div>
+  <h1>A confident answer about <em>the wrong property</em> is worse than no answer.</h1>
+  <p class="lede">Fourteen questions over an invented Norwegian municipality and an invented Swedish one, with sectioned properties, a corner building with two addresses, a title change last month, a holding-company chain, a replaced zoning plan, a building on the neighbouring parcel, a Swedish property asked about in Norwegian terms and questions the registers cannot answer. Each Agent or MCP version is scored on correct answers, wrong properties, missing sources and the questions it should have declined.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an Agent version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on placepoint.no.</h2>
+  <p>Before building the tool, I looked at placepoint.no the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://placepoint.no/, title “Dataplattform for eiendom | Placepoint”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2273 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers are about the wrong property, owner or plan?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Connect Placepoint to ChatGPT, Copilot, Claude and other AI tools through MCP, and get answers straight from our data”. An answer like that is only useful if it is about the right property and comes from the right record. This test set holds 14 questions (8 Norwegian, 2 Swedish, 4 English) over a synthetic register with cadastre units, sections, title records, shareholder records, two zoning plans, buildings and two Swedish properties. Answers that can be computed are computed from the records: the company that controls the owner of Storgata 20 is found by walking the shareholder records (Fjordkant Eiendom AS, owned 100% by Fjordkant Holding AS, owned 60% by Brattli Invest AS), and the plan in force at Storgata 22 is the 2024 plan that replaced the 2011 one. Agent version 1 gets 2 of 14 right: 4 answers are about the wrong property (the neighbouring parcel for a corner address, the larger building next door, Fjellvik gnr. 4 bnr. 13 instead of Sjövik Ekbacka 4:13) and 6 are wrong on the right property (the owner before last month’s transfer, the replaced plan). MCP version 2 gets 11 right, but stops one level short in the holding chain and now declines a Swedish question about a Norwegian property. Click any row to see the map and the records behind it, or paste your own answers as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="plp-tabs"></div><details style="margin-bottom:10px"><summary>Answers being scored (edit them, or paste your own JSON keyed by question id)</summary><div class="note small" style="margin:6px 0">Each answer is {"answer", "property", "source"} with register record ids in source, or {"declined": true} when the data cannot answer.</div><textarea id="plp-ta" spellcheck="false"></textarea></details><div class="row" style="margin-bottom:12px"><button class="btn small" id="plp-go">Score these answers</button><span class="note" id="plp-msg"></span></div><div id="plp-out"></div><div class="card" id="plp-map" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every municipality, property, company, plan and figure is invented, the record ids are synthetic stand-ins rather than real register numbers, and the register holds 12 properties and 4 sections instead of millions. The Norwegian and Swedish questions were written by a non-native speaker and have not been checked by one, and answers are scored as structured fields rather than parsed from free text. A paid trial would draw questions from real Agent and MCP logs, mark them against your registers, parse answers in all three languages, and score every version automatically before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Placepoint%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/placepoint">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Placepoint. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Placepoint.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

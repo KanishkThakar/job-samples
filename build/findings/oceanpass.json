@@ -1,0 +1,41 @@
+{
+ "title": "OceanPass's share image points to a host that does not exist, so shared links show no preview",
+ "h1": "Links to oceanpass.com shared on LinkedIn show <em>no preview image</em>.",
+ "lede": "The home page and the blog index set their share image (<code>og:image</code> and <code>twitter:image</code>) to <code>op.hatkom.dk/image/thumbnail_preview.png</code>. That host has no DNS record, so LinkedIn, Slack and X find no image to show. Your two articles set no share image at all. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The preview image lives on a host that is gone.",
+  "body": "<p>On 19 Dec 2026 I read the meta tags on oceanpass.com, /blog and the two articles linked from it. The home page and /blog name an image on op.hatkom.dk; a DNS lookup for that host returns NXDOMAIN on 1.1.1.1 and 8.8.8.8, so the image cannot load anywhere. The articles “Financing the Transition” and “The CII Illusion” have no <code>og:image</code> tag, so a shared article falls back to whatever the platform guesses. For articles written to be shared, the preview is the first thing a reader sees in the feed.</p>",
+  "heads": [
+   "Page",
+   "Share image",
+   "Result"
+  ],
+  "rows": [
+   [
+    "oceanpass.com",
+    "op.hatkom.dk/image/thumbnail_preview.png",
+    "<span class=\"pill bad\">host does not resolve</span>"
+   ],
+   [
+    "/blog",
+    "same",
+    "<span class=\"pill bad\">host does not resolve</span>"
+   ],
+   [
+    "/blog/financing-the-transition-…",
+    "none set",
+    "<span class=\"pill bad\">no image</span>"
+   ],
+   [
+    "/blog/the-cii-illusion-…",
+    "none set",
+    "<span class=\"pill bad\">no image</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://oceanpass.com/ | grep -o 'og:image\" content=\"[^\"]*'\ndig +short op.hatkom.dk</pre>"
+ },
+ "fix": {
+  "h2": "Host the image on oceanpass.com and set it per article.",
+  "body": "<p>Put a 1200×630 image under oceanpass.com (for example /og/default.png), point the site-wide <code>og:image</code> and <code>twitter:image</code> at it, and give each article its own image, such as its header graphic. LinkedIn's Post Inspector will then show the new preview and refresh its cache.</p>"
+ }
+}
