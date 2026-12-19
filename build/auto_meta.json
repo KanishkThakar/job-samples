@@ -3914,5 +3914,13 @@
    "M881"
   ],
   "checked": "20 Dec 2026"
+ },
+ "icon-photonics": {
+  "company": "ICON Photonics",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones, which is why I test on data a model has not seen.",
+  "entries": [
+   "M882"
+  ],
+  "checked": "20 Dec 2026"
  }
 }

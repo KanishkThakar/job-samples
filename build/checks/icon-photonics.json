@@ -1,0 +1,34 @@
+{
+ "domain": "icon-photonics.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://icon-photonics.com/, title “ICON Photonics - Revolutionizing fiber-to-chip interconnects”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "12 URLs listed; the 12 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "17 of 17 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

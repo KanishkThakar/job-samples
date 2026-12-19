@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wafer-level coupling test set with planted measurement artefacts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ICON Photonics: three synthetic wafers of fiber-to-chip coupling readings with planted measurement problems, a gold figure and call for every die, and a script that scores each analysis and sorting version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ICON Photonics</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ICON Photonics</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Wafer-level coupling test set · sample for ICON Photonics</div>
+  <h1>Sort each die on its coupling figure, <em>not on the measurement artefact</em>.</h1>
+  <p class="lede">Three invented wafers of fiber-to-chip coupling structures, each die read at two input polarization states with return loss, probe offset, a reference log and 4 K spot checks. Problems are planted on purpose, and every analysis version is scored on dies graded correctly, artefacts caught and good dies sent to scrap.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the wafer maps</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on icon-photonics.com.</h2>
+  <p>Before building the tool, I looked at icon-photonics.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://icon-photonics.com/, title “ICON Photonics - Revolutionizing fiber-to-chip interconnects”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>12 URLs listed; the 12 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>17 of 17 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which dies would each version pass, scrap or re-measure?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes solutions “produced at a wafer-level scale”, and at that scale the sorting script decides which structures ship. This miniature has one synthetic lot of three wafers with 52 dies each. W2 and W3 were measured after the reference fiber was re-cleaved. W3 is meant for use at 4 K and has ten cryostat spot checks. The planted problems are single-polarization faults, back-reflections that inflate the power reading, probes that sat 1.3 to 2.8 µm off the alignment peak, a run of eight dies measured with a dirty connector, dies that pass at room temperature but not at 4 K, and unusual dies that are in fact good. Each die has a gold figure and a pass, fail or re-measure call. Switch between the three versions to see what each one gets wrong: v1 scraps 12 good dies and passes 7 of the 14 weak ones, v2 scraps 20 good dies through its outlier and neighbourhood screens, and v3 catches all 27 artefacts but scraps 2 good W3 dies because it takes the mean of the spot-check shifts. Open Your settings to change each check, click any die to see its readings and the reasons behind its call, or paste your own calls to score them.</p></div>
+  <div class="tool"><div class="tabs" id="icp-tabs"></div><p class="small note" id="icp-note" style="margin:0 0 10px"></p><div id="icp-knobs" class="card" style="margin-bottom:12px"></div><div class="grid3" id="icp-stats"></div><div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div class="label" style="margin:0">Lot 9Q-0417 (invented), 52 dies per wafer · fill is this version's call · dark outline: differs from gold · click a die</div><label class="small"><input type="checkbox" id="icp-marks" checked> letters for planted problems</label></div><div class="grid3" id="icp-maps" style="margin-top:8px"></div><div class="small note"><span class="pill good">pass</span> <span class="pill bad">fail</span> <span class="pill warn">re-measure</span> · P single-polarization fault, B back-reflection, A probe off the peak, C dirty connector, K cryogenic shift, U unusual but good, D real defect</div></div><div class="tablewrap" id="icp-cats" style="margin-top:14px"></div><div class="grid2" style="margin-top:14px"><div class="card" id="icp-die"></div><div class="card"><div class="label">Extra loss against probe offset (Gaussian modes)</div><div id="icp-model"></div></div></div><div class="card" style="margin-top:14px"><div class="label">Reference log, checked every 8 dies</div><div id="icp-ref" style="overflow-x:auto"></div></div><details style="margin-top:14px"><summary>Score your own analysis</summary><p class="small note">Give a reference offset per wafer and, per die, the coupling figure in dB, a call (pass, fail or re-measure) and the flags you raised (pdl, br, align, conn, cryo). The box starts with v1's output; edit it or paste your own and press the button.</p><textarea id="icp-ta" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="icp-score">Score these calls</button><span class="err" id="icp-err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All wafers, dies, readings, limits and the lot number are synthetic, and the pass limits (1.0 dB coupling loss, 0.4 dB PDL, 35 dB return loss, 2 µm correctable offset) are simplified placeholders, not taken from any standard or datasheet. PDL is taken from two orthogonal input states instead of a full polarization scan, the coupling model covers lateral offset and mode-size mismatch between Gaussian modes only (no gap, tilt or reflection), and the gold labels come from the generator instead of an engineer marking dies by hand. A paid-trial version would read your test station's exports, use dies your team has marked, and add full polarization scans, angle and gap terms, per-structure limits and repeat-measurement statistics.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ICON Photonics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/icon-photonics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ICON Photonics. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ICON Photonics.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
