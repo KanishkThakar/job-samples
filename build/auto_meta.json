@@ -3570,5 +3570,21 @@
    "M838"
   ],
   "checked": "19 Dec 2026"
+ },
+ "greenfish": {
+  "company": "GreenFish",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals and artifact receipts, and ran an 11-model forecasting benchmark on NASA POWER and IMD weather data with chronological evaluation against naive controls.",
+  "entries": [
+   "M839"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "candeno": {
+  "company": "Candeno",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M840"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

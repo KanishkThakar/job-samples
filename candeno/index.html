@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A candidate and job matching test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Candeno: 78 synthetic candidate and job pairs with planted traps, each labelled suitable, not suitable or needs an advisor with the reason, and a scorer for matching versions.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Candeno</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Candeno</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Candidate and job matching test set · sample for Candeno</div>
+  <h1>Every job a self-driven candidate sees should be <em>one they can actually take</em>.</h1>
+  <p class="lede">Six synthetic candidates, thirteen Danish and English job ads and a small bus and train timetable, with every candidate and job pair labelled suitable, not suitable or needs an advisor, and the reason. Two synthetic matching versions are scored on good matches found, unsuitable jobs shown and cases they should have passed to an advisor.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the matching versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.candeno.com.</h2>
+  <p>Before building the tool, I looked at www.candeno.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.candeno.com/, title “Candeno | Employment platform for advisors and job centres”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>118 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>9 of 10 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.candeno.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which jobs would send a candidate to the wrong opening?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Candeno brings it all into one platform, so their time goes where it matters most, to the people in front of them.” This miniature tests the step where candidates are shown jobs without an advisor checking each one. Six synthetic candidates (ids only, no personal traits) each have a plan with job types, weekly hours and availability, plus CV titles, skills, certificates and how they travel. Thirteen Danish and English ads come from invented employers in invented towns served by a small bus and train timetable. Reference rules label all 78 pairs: 7 suitable, 2 needs an advisor, the rest not suitable, each with its reason. The traps include a 06:00 shift where the earliest bus connection reaches the door at 06:40, a forklift certificate that some ads require and one lists only as an advantage, hours by agreement around a 20-hour plan, a driving test booked before the start date, a closed ad and the same skills under Danish and English titles. Pick a candidate and an ad, or click a cell, to see the ad, the label and the journey. Matcher v1 matches on titles and uses car times for everyone: it finds 1 of 7 good matches, shows 2 unsuitable jobs and misses both advisor cases. Matcher v2 finds all 7 and passes both to an advisor, but still times journeys at midday and newly shows a Thursday to Sunday job to a weekday-only candidate.</p></div>
+  <div class="tool"><div class="row" style="gap:12px;margin-bottom:8px"><label class="small" style="flex:1;min-width:240px">Candidate <select id="cdm-c"></select></label><label class="small" style="flex:1;min-width:240px">Job ad <select id="cdm-j"></select></label></div><div class="grid2"><div><div class="card" id="cdm-cand" style="margin-bottom:12px"></div><div class="card" id="cdm-ad"></div></div><div class="card"><div class="label">Getting to work</div><div id="cdm-map"></div></div></div><div class="label" style="margin-top:16px">Every candidate and job pair, labelled by hand</div><div id="cdm-mx"></div><div class="tabs" id="cdm-tabs" style="margin-top:18px"></div><div class="label">Matcher output being scored (edit it, or paste your own JSON: per candidate id, the job ids shown and the job ids passed to an advisor)</div><textarea id="cdm-ta" spellcheck="false" style="min-height:160px"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="cdm-go">Score this version</button><span class="note" id="cdm-msg"></span></div><div id="cdm-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Candidates, employers, ads, towns and timetables are synthetic, the Danish ads were written by a non-native speaker and have not been checked by a native speaker, and no protected traits are modelled. Each ad comes with its requirements already extracted, skills come from a small invented title-to-skills table, and journeys are checked one way to the shift start with fixed walking and transfer times. A paid trial would build the set with your advisors from real plan rules and ad formats, add the journey home after late shifts, and score each matching version's real output.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Candeno%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/candeno">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Candeno. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Candeno.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
