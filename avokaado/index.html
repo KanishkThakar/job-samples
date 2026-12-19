@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Avokaado&#x27;s sitemap sends search engines to avokaado.webflow.io instead of avokaado.io · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Eleven synthetic English and Estonian contracts with planted traps, every registry field labelled with its value and source line, and a scorer that grades an extractor release on right fields, wrong fields and fields a person should confirm.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.avk-doc{background:#fbfaf6;border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-height:480px;overflow:auto;font-size:14px;line-height:1.45}.avk-ln{display:flex;gap:10px;padding:5px 6px;border-radius:6px;margin:2px 0}.avk-ln.avk-hit{background:var(--good-soft)}.avk-ln.avk-scan{font-family:var(--mono);font-size:13px;background:repeating-linear-gradient(45deg,#f1efe8,#f1efe8 6px,#e8e5dc 6px,#e8e5dc 12px)}.avk-n{font:12px var(--mono);color:var(--muted);min-width:22px;text-align:right;padding-top:2px;flex:none}.avk-h{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:650;margin:12px 0 4px}.avk-gl{font-size:12.5px;color:var(--muted);font-style:italic;margin-top:2px}.avk-ln .pill{font-size:11.5px;margin-top:3px}.avk-sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.avk-row{cursor:pointer}.avk-row:hover td{background:#faf9f5}.avk-row.avk-on td{background:var(--accent-soft)}#avk-cases .pill{margin:1px 0}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Avokaado</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Avokaado</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Contract data extraction test set · sample for Avokaado</div>
+  <h1>Your robots.txt and sitemap point search engines at <em>avokaado.webflow.io</em>.</h1>
+  <p class="lede">avokaado.io/robots.txt names <code>https://avokaado.webflow.io/sitemap.xml</code> as the sitemap, and avokaado.io/sitemap.xml lists all 181 URLs on the webflow.io staging host. That copy loads publicly with no noindex and neither site sets a canonical, so search engines are told to index a duplicate of the site under another domain. Below it is the contract data extraction test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>Every sitemap URL is on the staging domain.</h2>
+  <div><p>On 19 Dec 2026 I read avokaado.io's robots.txt and sitemap. The robots file declares the webflow.io sitemap, and the sitemap at avokaado.io lists 181 pages, every one starting with <code>https://avokaado.webflow.io/</code> (for example /adoc, /integrations, /stories). The webflow.io home page returns 200 with no robots meta tag, and neither it nor avokaado.io has a <code>rel=canonical</code>, so the two copies compete in search.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Check</th><th>Result</th><th></th></tr><tr><td>robots.txt Sitemap line</td><td><span class="pill bad">avokaado.webflow.io/sitemap.xml</span></td><td></td></tr><tr><td>avokaado.io/sitemap.xml</td><td><span class="pill bad">181 of 181 URLs on webflow.io</span></td><td></td></tr><tr><td>avokaado.webflow.io home</td><td><span class="pill bad">200, no noindex</span></td><td></td></tr><tr><td>rel=canonical on either host</td><td><span class="pill bad">missing</span></td><td></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://avokaado.io/robots.txt | grep -i sitemap
+curl -s https://avokaado.io/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | head -3</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Set avokaado.io as the default domain in Webflow and republish.</h2>
+  <div><p>In Webflow's hosting settings, make avokaado.io the default domain (that rewrites the sitemap URLs), fix the Sitemap line in the custom robots.txt, and turn on “Disable Webflow subdomain indexing” so the webflow.io copy carries noindex.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which fields would put a wrong date in the registry?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Every contract becomes structured, searchable data from day one.” This miniature tests the step that makes that true: reading the registry fields out of each file. It holds 11 invented contracts between an invented customer, Saldoria OÜ, and invented counterparties. Three of them are in Estonian, two with English schedules. The traps are planted on purpose: an amendment that replaces the notice period, a 24-month term that ends on a leap day, a parent company in the signature block, a stamp over the fee on a scanned annex, day-first dates, a clause that only looks like a renewal, an unsigned draft amendment, a notice period that the Estonian text and an English schedule state differently, and handwritten signature dates. Each of the 66 fields is labelled with its value and source line, or marked as one of the 4 that a person must confirm. The scorer also recomputes the renewal notice deadline or expiry date those fields produce. Switch between two synthetic releases, click a contract to read it line by line, or paste your own JSON output to score it.</p></div>
+  <div class="tool"><div class="tabs" id="avk-tabs"></div><p class="note small" id="avk-note" style="margin:-4px 0 12px"></p><div class="grid3" id="avk-stats"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Field outcomes</div><div id="avk-fields"></div></div><div class="card"><div class="label">Contracts fully right, by trap</div><div id="avk-traps"></div></div></div><div class="card" style="margin-top:14px"><div class="label">The date obligation tracking would set from these fields</div><div id="avk-time"></div></div><div class="label" style="margin-top:18px">Contracts (click a row to open it below)</div><div class="tablewrap" id="avk-cases"></div><div class="row" style="margin:16px 0 8px"><label class="small" style="flex:1;min-width:260px">Open contract <select id="avk-case"></select></label></div><div class="grid2"><div><div class="label">Document, line by line</div><div id="avk-doc"></div></div><div><div class="label">Labelled fields against this release</div><div id="avk-gold"></div></div></div><details id="avk-raw" style="margin-top:16px"><summary>Release output being scored (edit it, or paste your own JSON keyed by contract id)</summary><p class="note small" id="avk-fmt"></p><textarea id="avk-ta" spellcheck="false" style="min-height:260px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="avk-go">Score this output</button><span class="note" id="avk-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All contracts, parties, registry codes and figures are invented, and the two releases are synthetic outputs with planted mistakes, not results from any real extractor. The Estonian lines and their English glosses were written for this sample and are not native-checked, and the date rules (a 24-month term ends the day before the same date, a notice deadline is the end date minus the period, a signed amendment overrides the original) are simplified placeholders, not legal advice. A paid-trial version would run on real scanned PDFs through OCR, cover more contract types and languages, score confidence values instead of a yes or no review flag, and track results across extractor versions over time.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Avokaado%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/avokaado">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Avokaado. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Avokaado.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

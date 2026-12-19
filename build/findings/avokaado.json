@@ -1,0 +1,41 @@
+{
+ "title": "Avokaado's sitemap sends search engines to avokaado.webflow.io instead of avokaado.io",
+ "h1": "Your robots.txt and sitemap point search engines at <em>avokaado.webflow.io</em>.",
+ "lede": "avokaado.io/robots.txt names <code>https://avokaado.webflow.io/sitemap.xml</code> as the sitemap, and avokaado.io/sitemap.xml lists all 181 URLs on the webflow.io staging host. That copy loads publicly with no noindex and neither site sets a canonical, so search engines are told to index a duplicate of the site under another domain. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Every sitemap URL is on the staging domain.",
+  "body": "<p>On 19 Dec 2026 I read avokaado.io's robots.txt and sitemap. The robots file declares the webflow.io sitemap, and the sitemap at avokaado.io lists 181 pages, every one starting with <code>https://avokaado.webflow.io/</code> (for example /adoc, /integrations, /stories). The webflow.io home page returns 200 with no robots meta tag, and neither it nor avokaado.io has a <code>rel=canonical</code>, so the two copies compete in search.</p>",
+  "heads": [
+   "Check",
+   "Result",
+   ""
+  ],
+  "rows": [
+   [
+    "robots.txt Sitemap line",
+    "<span class=\"pill bad\">avokaado.webflow.io/sitemap.xml</span>",
+    ""
+   ],
+   [
+    "avokaado.io/sitemap.xml",
+    "<span class=\"pill bad\">181 of 181 URLs on webflow.io</span>",
+    ""
+   ],
+   [
+    "avokaado.webflow.io home",
+    "<span class=\"pill bad\">200, no noindex</span>",
+    ""
+   ],
+   [
+    "rel=canonical on either host",
+    "<span class=\"pill bad\">missing</span>",
+    ""
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -s https://avokaado.io/robots.txt | grep -i sitemap\ncurl -s https://avokaado.io/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | head -3</pre>"
+ },
+ "fix": {
+  "h2": "Set avokaado.io as the default domain in Webflow and republish.",
+  "body": "<p>In Webflow's hosting settings, make avokaado.io the default domain (that rewrites the sitemap URLs), fix the Sitemap line in the custom robots.txt, and turn on “Disable Webflow subdomain indexing” so the webflow.io copy carries noindex.</p>"
+ }
+}
