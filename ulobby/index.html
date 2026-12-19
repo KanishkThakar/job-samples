@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A political issue monitoring test set in four languages · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ulobby: 19 synthetic parliamentary, consultation, agenda and press items in Danish, Norwegian, Swedish and English with planted traps, hand-marked issues and urgency, and a scorer for monitoring versions.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ulobby</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ulobby</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Political issue monitoring test set · sample for Ulobby</div>
+  <h1>Monitoring is judged on the item it <em>left out of the morning digest</em>.</h1>
+  <p class="lede">Nineteen invented items from fictional assemblies, ministries, a municipality and parties, each marked by hand with the tracked issues it affects and how urgent it is. Pick a monitoring version or build your own, and see the digest it would show, the noise in it, what it missed and whether the urgent items come first.</p>
+  <div class="btns"><a class="btn" href="#tool">Build a digest</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.ulobby.eu.</h2>
+  <p>Before building the tool, I looked at www.ulobby.eu the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.ulobby.eu/, title “Software for Public Affairs | Ulobby”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>323 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.ulobby.eu shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which items would a public affairs team never see in time?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “It brings political monitoring, stakeholder management, and reporting together in one system.” This test set checks the monitoring part against three tracked issues of an invented organisation: offshore wind permitting, road charging for heavy goods vehicles, and deposit return and packaging. The 19 items come from fictional Danish-, Norwegian- and Swedish-language assemblies, a municipality and an English-language Union Assembly, with traps planted on purpose: a bill that changes grid connection for ‘installations above 100 MW at sea’ without naming offshore wind, a Norwegian question on an issue tracked under its Danish name, a tracked bill reintroduced under a new title after an election, press releases that repeat a keyword and change nothing, a one-line amendment that removes the state's share of a cost, and an annex table that closes for feedback in eight days. Version 1 finds 7 of the 15 relevant items, shows all 4 noise items and marks none of the 8 urgent items as high. Version 2 finds 13 with no noise and puts 6 urgent items first, but loses two that version 1 found: a local plan where the keyword only appears in plural, and a ministry press release dropping a state guarantee. With every option on, one noise item remains, a parking bill that uses the right word for the wrong issue.</p></div>
+  <div class="tool"><details style="margin-bottom:14px"><summary>The tracked issues and the 19 hand-labelled items</summary><div id="ulb-set" style="margin-top:10px"></div></details><div class="card" style="margin-bottom:14px"><div class="label">Monitoring version</div><div class="tabs" id="ulb-pre"></div><div class="grid3" id="ulb-cfg"></div><div class="note small" style="margin-top:8px">Change any step to build your own version; the digest and scores below are recomputed from the items.</div></div><div id="ulb-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every assembly, ministry, municipality, party, politician, bill and figure is invented, and the urgency labels are one person's reading against an invented monitoring date of 14 December 2026. The Danish, Norwegian and Swedish texts were written by a non-native speaker and have not been checked by one, and the keyword, sector and press rules are deliberately simple so that each trap is visible. A paid trial would build the set from your own monitored sources and the issues your clients track, label it with your analysts, and score each matching or AI release on recall, noise and ranking before it reaches a client.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ulobby%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ulobby">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ulobby. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ulobby.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
