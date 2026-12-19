@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A TIM measurement analysis test set with planted problems · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Nanotest: synthetic D5470-style meter-bar runs with planted problems, analysed in the browser into bulk conductivity and contact resistance, with every analysis version scored.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Nanotest</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Nanotest</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">TIM measurement analysis test set · sample for Nanotest</div>
+  <h1>Check the analysis on <em>runs that are known to be wrong</em> before a k value goes out.</h1>
+  <p class="lede">43 synthetic steady-state runs: three invented TIMs, three pressure and temperature conditions, a four-step thickness series for each, and a 2000-cycle reliability series. Ten runs carry planted problems, and each analysis version is scored on fitted k and contact resistance, material ranking, the runs it flags and how R moves over cycling.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the analysis versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on nanotest.eu.</h2>
+  <p>Before building the tool, I looked at nanotest.eu the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://nanotest.eu/en, title “Nanotest Homepage”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>17 of 17 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>23 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to nanotest.eu shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which analysis version would you trust with a customer report?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Advanced ASTM D5470-17 system for extended TIM reliability testing”, and the figure a customer takes away comes out of the analysis step. This miniature holds raw readings from four sensors in each meter bar, every 30 s for 20 minutes, for 43 synthetic runs. An analysis version averages the final readings, fits both bars, extrapolates to the sample faces, computes R = ΔT/q, then fits R against bond line thickness to get bulk k (1/slope) and contact resistance Rc (intercept). Ten runs carry planted problems: one stopped before steady state, two sensor offsets, two BLTs measured at the wrong load, two samples with trapped voids and a cold-bar sensor that drifts during cycling. Pick a version or switch checks on and off. Analysis 1.0 gets 4 of 9 series within tolerance, ranks the gel above the paste at 1.0 MPa · 60 °C and reports +20.9 % growth over 2000 cycles where the gold value is +9.0 %. Analysis 1.1 catches 5 of the 10 problem runs but its strict steady-state rule also rejects a slow run that had settled. Analysis 1.2 gets 9 of 9 series and all 10 flags with no false alarm.</p></div>
+  <div class="tool"><div class="tabs" id="ntq-ver"></div><div class="row" id="ntq-checks" style="gap:16px;margin-bottom:14px"></div><div class="grid3" id="ntq-stats"></div><div class="grid2" style="margin-top:14px"><div class="card"><label class="small">Thickness series <select id="ntq-series"></select></label><div id="ntq-chart" style="margin-top:10px"></div></div><div class="card" id="ntq-rel"></div></div><div class="label" style="margin-top:18px">Fitted values per series, gold → this version</div><div class="tablewrap" id="ntq-table"></div><div class="label" style="margin-top:18px">Planted problems and flags</div><div class="tablewrap" id="ntq-flags"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All materials, runs and readings are synthetic, generated from a simple model: linear temperatures along each bar, one exponential settling time, 0.4 mm²K/W sample scatter and 0.0015 K sensor noise; bar conductivity, sensor positions and heat flux are assumptions for this miniature, not any instrument's specification. Gold values are the generating k and Rc, and the checks use fixed thresholds tuned on this data. A paid-trial version would read your exported run files, set thresholds from repeat measurements, and report an uncertainty band on every fitted k and Rc.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nanotest%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nanotest">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nanotest. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nanotest.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -3234,5 +3234,29 @@
    "M790"
   ],
   "checked": "19 Dec 2026"
+ },
+ "nanotest": {
+  "company": "Nanotest",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I studied Electrical, Electronics and Communications Engineering at diploma level, and ran an 11-model forecasting benchmark with chronological evaluation against naive controls.",
+  "entries": [
+   "M791"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "reliefed": {
+  "company": "Reliefed",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that screen package labels and keep image-region evidence for human review, and studied Electrical, Electronics and Communications Engineering at diploma level.",
+  "entries": [
+   "M792"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "casecraft-ai": {
+  "company": "CaseCraft AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US, and wrote a research draft with 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M793"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

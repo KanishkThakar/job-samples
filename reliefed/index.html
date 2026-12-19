@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A flow plate inspection test set with planted forming defects · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Reliefed: synthetic surface scans of three flow plate designs in two materials, aligned to the design in the browser, checked against tolerances and scored on defects found and false alarms.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Reliefed</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Reliefed</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Flow plate inspection test set · sample for Reliefed</div>
+  <h1>A plate that passes a visual check can still be <em>out of tolerance</em> where it matters.</h1>
+  <p class="lede">Eight synthetic height scans of three plate designs, in a polymer and a graphite composite, with forming defects, warpage, tilted and offset placement and scanner dropouts planted on purpose. Each inspection version aligns the scan to the design, marks every region outside tolerance and is scored on defects found and false alarms, by design and by material.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the inspection versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on reliefed.com.</h2>
+  <p>Before building the tool, I looked at reliefed.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://reliefed.com/, title “Non-metallic flow plates | Reliefed”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Images and scripts on the home page</td><td>33 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to reliefed.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which inspection version finds every planted defect without crying wolf?</h2>
+  <div style="margin-bottom:16px"><p>Your site says you have “invented a new way to manufacture non-metallic flow plates of any kind”. Scaling a forming process means inspecting every plate against its design. This miniature has three invented designs (a parallel flow field, a serpentine cold plate and a chevron exchanger plate), each an 80 × 40 mm plate with 0.5 mm deep channels, scanned on a 0.5 mm grid. Planted in the scans: three shallow channel sections, one channel narrowed by 0.5 mm along one wall, a rib that sprang back 0.07 mm, two spots of local thinning, two warped plates, two scanner dropouts, and every scan is tilted, six of them also placed up to 1 mm off. Tolerances: channel floor and land within ±0.04 mm, flatness 0.08 mm. Pick a version and a scan; the map shows deviation from the design after that version's alignment, with planted regions dashed and marked regions solid. Inspect 1.0 skips alignment and reads dropouts as height 0: it finds 6 of 11 planted items and raises 37 false alarms. Inspect 1.1 aligns and removes warpage, but its new 3×3 median filter erases the one-row narrowing that 1.0 caught. Inspect 1.2 finds all 11 with no false alarm.</p></div>
+  <div class="tool"><div class="tabs" id="rfp-ver"></div><div class="row" id="rfp-opts" style="gap:16px;margin-bottom:14px"></div><div class="grid3" id="rfp-stats"></div><div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><div class="tabs" id="rfp-scans"></div><div class="tabs" id="rfp-view"></div></div><div class="grid2"><div id="rfp-map"></div><div id="rfp-list"></div></div></div><div class="label" style="margin-top:18px">Split by design and material</div><div class="tablewrap" id="rfp-split"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Designs, scans, defects and tolerances are synthetic and invented for this miniature, and the scans are single top-surface height maps, so local thinning shows up as a sink in the land rather than as measured thickness. Alignment searches whole grid steps only (no rotation or sub-point shift), and region typing uses simple rules on fixed thresholds. A paid-trial version would run on your scan exports and design files, add rotational and sub-point alignment, two-sided thickness, per-feature tolerances from your drawings, and a ranking of defects by their likely effect on pressure drop and sealing.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Reliefed%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/reliefed">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Reliefed. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Reliefed.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

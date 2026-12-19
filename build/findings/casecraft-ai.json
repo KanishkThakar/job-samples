@@ -1,0 +1,31 @@
+{
+ "title": "CaseCraft AI's guide pages link “Terms and Conditions” to a 404",
+ "h1": "On your guide pages, the footer's <em>Terms and Conditions</em> link opens “Page not found”.",
+ "lede": "The footer on casecraft.ai's home page links “Terms and Conditions” to the terms inside the app, which load. Most guide and blog pages use a different footer whose link goes to <code>casecraft.ai/terms-and-conditions/</code>, which shows “Page not found”. On a legal-help site, readers of a small-claims guide who check the terms hit a dead end. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Two footers, one pointing at a page that doesn't exist.",
+  "body": "<p>On 19 Dec 2026 I sampled 14 of the 206 URLs in casecraft.ai's sitemap. 8 of them, including “Witness Statement Template for Small Claims Court (UK)” and “Start a Small Claim Against a Business”, have a visible footer link “Terms and Conditions” to <code>https://casecraft.ai/terms-and-conditions/</code>. In a browser that page is titled “Page not found - CaseCraft AI” and returns 404, as do /terms and /terms-of-service/. The home page's footer links to <code>app.casecraft.ai/terms-and-conditions</code>, which shows the full terms.</p>",
+  "heads": [
+   "Footer link",
+   "Used on",
+   "Result"
+  ],
+  "rows": [
+   [
+    "casecraft.ai/terms-and-conditions/",
+    "8 of 14 sampled pages (guides, blog posts)",
+    "<span class=\"pill bad\">Page not found</span>"
+   ],
+   [
+    "app.casecraft.ai/terms-and-conditions",
+    "home page and 4 others",
+    "<span class=\"pill ok\">terms load</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://casecraft.ai/terms-and-conditions/ | head -1</pre>"
+ },
+ "fix": {
+  "h2": "Point the guide footer at the app's terms, or redirect the old path.",
+  "body": "<p>Update the footer template the guide pages use so “Terms and Conditions” goes to app.casecraft.ai/terms-and-conditions, or add a 301 from /terms-and-conditions/ to it so every page is covered at once.</p>"
+ }
+}

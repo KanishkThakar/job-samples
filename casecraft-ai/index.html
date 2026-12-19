@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CaseCraft AI&#x27;s guide pages link “Terms and Conditions” to a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CaseCraft AI: sixteen synthetic small claims with planted traps, worked out under a placeholder rulebook, and two versions of a claim builder scored on eligibility, value, time limits, respondent and referrals.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CaseCraft AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with CaseCraft AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Claim deadline and eligibility test set · sample for CaseCraft AI</div>
+  <h1>On your guide pages, the footer's <em>Terms and Conditions</em> link opens “Page not found”.</h1>
+  <p class="lede">The footer on casecraft.ai's home page links “Terms and Conditions” to the terms inside the app, which load. Most guide and blog pages use a different footer whose link goes to <code>casecraft.ai/terms-and-conditions/</code>, which shows “Page not found”. On a legal-help site, readers of a small-claims guide who check the terms hit a dead end. Below it is the claim deadline and eligibility test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the claim builders</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>Two footers, one pointing at a page that doesn't exist.</h2>
+  <div><p>On 19 Dec 2026 I sampled 14 of the 206 URLs in casecraft.ai's sitemap. 8 of them, including “Witness Statement Template for Small Claims Court (UK)” and “Start a Small Claim Against a Business”, have a visible footer link “Terms and Conditions” to <code>https://casecraft.ai/terms-and-conditions/</code>. In a browser that page is titled “Page not found - CaseCraft AI” and returns 404, as do /terms and /terms-of-service/. The home page's footer links to <code>app.casecraft.ai/terms-and-conditions</code>, which shows the full terms.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Footer link</th><th>Used on</th><th>Result</th></tr><tr><td>casecraft.ai/terms-and-conditions/</td><td>8 of 14 sampled pages (guides, blog posts)</td><td><span class="pill bad">Page not found</span></td></tr><tr><td>app.casecraft.ai/terms-and-conditions</td><td>home page and 4 others</td><td><span class="pill ok">terms load</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sI https://casecraft.ai/terms-and-conditions/ | head -1</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Point the guide footer at the app's terms, or redirect the old path.</h2>
+  <div><p>Update the footer template the guide pages use so “Terms and Conditions” goes to app.casecraft.ai/terms-and-conditions, or add a 301 from /terms-and-conditions/ to it so every page is covered at once.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which claims should the builder have handed to a person?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The platform helps you prepare evidence, track deadlines, and help you settle before court.” This miniature tests the deadline and eligibility step. Each synthetic claim comes with two to five evidence documents, and the traps sit in them: a flight that landed 177 minutes late but opened its doors 184 minutes late, a route of 1,512 km that the airline's letter calls under 1,500, a deposit receipt date that differs between the agreement and the bank record, a tenancy ended early by surrender, a time limit that runs from the repayment date rather than the loan date, a statement balance that already includes interest and a fee, a price just under the value limit that interest pushes over, and brands, agents and company accounts that are not the right respondent. The reference answer for each claim lists eligibility, value, the date the time limit ends, the respondent, whether to refer it to a person, and the documents it rests on. Builder v1 gets 1 of 16 claims fully right and refers none of the 6 that need a person. Builder v2 gets 12 of 16 and refers 5 of 6; it misses CL-9401 because its urgency window is 14 days, and it newly gets CL-9103 wrong by counting a 185-minute late departure as a delay. Open the placeholder rulebook to see the rules the reference uses.</p></div>
+  <div class="tool"><div class="callout warn small" style="margin-bottom:12px">Every party, document, date and amount below is synthetic, and the rulebook is a simplified placeholder invented for this test set. It is not the law of any jurisdiction and nothing here is legal advice.</div><div id="ccai-rules" style="margin-bottom:14px"></div><div class="tabs" id="ccai-ver"></div><p class="note" id="ccai-note"></p><div class="grid3" id="ccai-stats"></div><div class="label" style="margin-top:18px">Claims this version should have referred to a person</div><div id="ccai-refer"></div><div class="label" style="margin-top:18px">Every claim: reference answer, with this version's answer struck through where it differs</div><div class="tablewrap" id="ccai-table"></div><div class="label" style="margin-top:18px">Evidence and working for each claim</div><div id="ccai-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The rulebook is a simplified placeholder written for this test set: its thresholds, compensation amounts, interest rate, value limit and time limits are invented and are not the law of any jurisdiction, and nothing here is legal advice. All parties, documents and amounts are synthetic, and evidence arrives as structured fields rather than uploaded files. A paid-trial version would encode your own rule set as checked by your legal reviewers, score the evidence-reading step separately on real upload formats, and grow the set from claims your team has already referred.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CaseCraft AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/casecraft-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CaseCraft AI. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CaseCraft AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
