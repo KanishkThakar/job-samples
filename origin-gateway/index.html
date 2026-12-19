@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A business evidence check test set for trust profile reviews · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Origin Gateway: six synthetic small-business trust profiles with planted evidence problems, a hand review that cites the documents behind each finding, and a scorer for review assistant versions.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ogtp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media (max-width:760px){.ogtp-stats{grid-template-columns:1fr 1fr}}.ogtp-q{font-weight:650;font-size:14px;margin:14px 0 4px;color:var(--accent)}.ogtp-doc table{font-size:12.5px;margin-top:4px}.ogtp-doc td{padding:3px 6px}.ogtp-doc td:first-child{width:42%}#ogtp-ta{min-height:150px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Origin Gateway</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Origin Gateway</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Business evidence check test set · sample for Origin Gateway</div>
+  <h1>A trust profile holds up only if <em>every claim survives a cross-check</em>.</h1>
+  <p class="lede">Six invented small businesses, each with claims and the documents behind them, and twelve problems planted between those documents on purpose. A scorer reads any review assistant's flags and counts problems found, claims wrongly accepted and false alarms.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the test set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on origin-gateway.com.</h2>
+  <p>Before building the tool, I looked at origin-gateway.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.origin-gateway.com/, title “Origin Gateway: the intelligent business capability launchpad for growing businesses”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.origin-gateway.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which claims would a bank catch that the assistant accepted?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Who a business is, how it works, whether it delivers, and the evidence to check it.” This miniature holds six synthetic trust profiles for small businesses in India, Switzerland, Norway, Portugal and Germany: 32 claims grouped by the question a partner asks, and 33 documents behind them (registry extracts, certificates, invoices, delivery references, capacity statements and policies). Twelve problems are planted, two of each kind: name and address mismatches, expired certificates, impossible dates, claims without evidence, and documents that contradict each other. Eight traps look wrong and are fine, such as ‘Pvt. Ltd.’ for Private Limited or a yearly capacity that matches a monthly claim. The hand review names the documents each finding rests on, and a reference rule check recomputes all 12 findings from the documents. Assistant v1 reads each file on its own: it finds 5 of 12, wrongly accepts 7 claims and raises 2 false alarms. Assistant v2 cross-checks every file against the registry extract: it finds 10, but raises 3 false alarms on traps, flags one contradiction for the wrong reason and stops catching one expired certificate. Pick a profile to see its evidence, hide the hand review to try it yourself, or paste your own assistant's flags.</p></div>
+  <div class="tool"><div class="note" id="ogtp-check" style="margin-bottom:12px"></div><div class="row" style="justify-content:space-between;align-items:flex-start"><div class="tabs" id="ogtp-prof" style="margin:0;flex:1"></div><button class="btn small ghost" id="ogtp-toggle"></button></div><div class="grid2" style="margin-top:14px"><div id="ogtp-claims"></div><div id="ogtp-docs"></div></div><h3 style="margin-top:28px">Score a review assistant</h3><p class="note">A review is a JSON array of flags, each <code>{"claim", "type", "evidence"}</code>. Any claim without a flag counts as accepted. Types: <span id="ogtp-types"></span>.</p><div class="tabs" id="ogtp-rel"></div><textarea id="ogtp-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ogtp-go">Score this review</button></div><div id="ogtp-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All businesses, documents, IDs, certifiers and buyers are invented, the review date is fixed at 1 December 2026, and the German, Norwegian and Portuguese names are made up and not native-checked. The checks are simplified placeholders (exact name match after normalising legal-form spellings, a 2% tolerance on figures, certificate validity by date only), not legal or compliance advice. A paid-trial version would run on real document layouts and OCR output, add problem types such as certificate scope and signatory checks, and grow the hand-reviewed set to the hundreds of profiles needed to compare assistant versions with confidence.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Origin Gateway%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/origin-gateway">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Origin Gateway. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Origin Gateway.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

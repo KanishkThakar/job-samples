@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tutor feedback test set for maths and text interpretation · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Brian: sample teaching material, 12 synthetic student answers with planted errors judged by hand, a step checker and a scorer for tutor versions on judgements, giveaway hints and grade stability, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Brian</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Brian</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Tutor feedback test set · sample for Brian</div>
+  <h1>Good feedback judges the reasoning, <em>not the template</em>.</h1>
+  <p class="lede">Sample teaching material in maths and text interpretation, twelve synthetic student answers with errors planted on purpose, and the feedback a teacher would expect for each. Every tutor version is scored on correct judgements, hints that give the answer away and grades that change on resubmission.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a tutor</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on brian.study.</h2>
+  <p>Before building the tool, I looked at brian.study the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://brian.study/de/, title “Brian – Der KI-Tutor für die adaptive Lehre”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>48 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>38 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to brian.study shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would a teacher sign off on this feedback?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “With Brian, teachers create adaptive learning worlds based on their own teaching goals and materials.” This test set checks the feedback step against a small piece of such material: three linear equations with worked examples, and a short invented text with one question, the readings the teacher accepts and a three-point rubric for each subject. Twelve synthetic student answers carry planted problems: sign errors, two sign errors that cancel into the right answer, correct methods in another order, an answer written as ‘3 = x’, a skipped line, a partly right first step, an off-topic interpretation about the author, a valid reading a tutor might not expect, and typos. Each answer is judged by hand with the feedback a teacher would expect, and a step checker in the page tests every line of working for equivalence and reproduces the hand rubric for all eight maths answers. Tutor v1 matches lines against the worked example: it judges 8 of 12 right, never gives the answer away and never changes a grade, but marks down four correct answers, three that differ from the worked example and one with typos. Tutor v2 judges 10 right, yet praises the answer whose sign errors cancel, marks down the duty reading because it expects hope, gives the answer away in 5 hints and changes 3 grades when the same answer is submitted again. Switch versions, show only problems, or paste a tutor’s output as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="brn-tabs"></div><div id="brn-sum"></div><h3 style="margin-top:22px">The teaching material</h3><div id="brn-mat"></div><div class="row" style="justify-content:space-between;margin-top:18px"><h3 style="margin:0">Student answers and the tutor's feedback</h3><div class="tabs" id="brn-filter" style="margin:0"></div></div><div id="brn-ans" style="margin-top:8px"></div><div style="margin-top:16px"><div class="label">Tutor output being scored (edit it, or paste your own JSON keyed by answer id: verdict, points, error_step, hint, points_resubmit)</div><textarea id="brn-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="brn-go">Score this output</button><span class="note" id="brn-msg"></span></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The teaching material, text, rubrics and student answers are invented and short, the text answers are judged by hand only, and the step checker handles linear equations in one variable. The two tutors are small rule-based stand-ins, and the second one's changing grades come from a seeded random draw, not from a real model. A paid-trial version would build the set with teachers from real course material in the languages your classes use, cover more subjects and question types, and score every tutor release on judgements, giveaway hints and grade stability before students see it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Students</h3><div class="small">I led counselling drives for about 500 NMIMS students.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Brian%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/brian">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Brian. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Brian.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

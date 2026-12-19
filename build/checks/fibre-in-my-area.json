@@ -1,0 +1,32 @@
+{
+ "domain": "fibreinmyarea.co.uk",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://fibreinmyarea.co.uk/, title “Full Fibre Broadband Checker | Fibre In My Area”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "17 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "15 of 15 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "26 checked; none returned 404"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to fibreinmyarea.co.uk shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that."
+ ]
+}
