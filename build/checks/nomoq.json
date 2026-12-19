@@ -1,0 +1,34 @@
+{
+ "domain": "nomoq.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.nomoq.com/, title “Aluminium Cans Printing | NOMOQ”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "33 of 35 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

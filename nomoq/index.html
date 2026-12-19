@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Can artwork preflight test set: print, fix or reject · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for NOMOQ: synthetic 250, 330 and 440 ml can artworks with planted print problems, hand labels, and a scorer for preflight versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.nmq-row{cursor:pointer}.nmq-row:hover td{background:#faf9f5}.nmq-sel td{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for NOMOQ</b> · by Kanishk Thakar</span><span>Not made by or affiliated with NOMOQ</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Can artwork preflight test set · sample for NOMOQ</div>
+  <h1>Catch the can artwork that would only <em>look wrong once printed</em>.</h1>
+  <p class="lede">Seventeen synthetic flat can artworks, each with a planted problem or a convincing false alarm, each marked print, fix or reject by hand. Score a preflight version on what it passed, what it stopped and whether it pointed to the right spot on the flat.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a preflight</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on nomoq.com.</h2>
+  <p>Before building the tool, I looked at nomoq.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.nomoq.com/, title “Aluminium Cans Printing | NOMOQ”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>33 of 35 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which artworks would a preflight let through?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We make ‘1’ the new minimum order to help you, whether you are a big or small brand, to pack your drink in state-of-the-art cans.” With every brand sending its own file, the pre-print check decides what reaches the can. This miniature has 17 synthetic flat artworks for 250, 330 and 440 ml cans with problems planted on purpose: low-resolution images, text under the minimum size, text in the seam, neck and base zones, missing, undersized or wrong volume and alcohol lines, a colour that only works on screen, a file built on the wrong flat, plus four files that only look risky and one clean file. Each is labelled by hand as print, fix or reject, with the element at fault. Two synthetic preflight versions run as code on the same files. v1 gets 10 of 17 verdicts right and lets 6 of 12 bad files through. v2 gets 14 right and lets 2 through, but newly stops a fine file because its header says 72 dpi, and outlines whole zone bands instead of the element, so it points to the right region on 7 of 11 problems, the same as v1. Click a row to see the flat, the hand-marked region and what the version flagged, or paste your own preflight's output.</p></div>
+  <div class="tool"><div class="note" style="margin-bottom:10px">Artwork upload → <b>preflight (this page)</b> → sample → approve → order</div><div class="tabs" id="nmq-tabs"></div><div id="nmq-stats"></div><div class="grid2" style="margin-top:14px"><div class="card" id="nmq-matrix"></div><div class="card" id="nmq-tags"></div></div><div class="label" style="margin-top:18px">The 17 synthetic artworks (click one to open its flat)</div><div class="tablewrap" id="nmq-list"></div><div class="card" id="nmq-detail" style="margin-top:14px"></div><details style="margin-top:14px"><summary>Sample rule set behind the hand labels</summary><div id="nmq-rules"></div></details><details style="margin-top:10px"><summary>Edit this version's output, or paste your own preflight's JSON</summary><div class="note" style="margin:8px 0">Keyed by artwork id: <span class="mono">verdict</span> (print, fix or reject) and <span class="mono">issues</span>, each with a <span class="mono">code</span> (TEMPLATE, LOWRES, SMALLTEXT, ZONE, REQ_MISSING, REQ_SMALL, VOL_MISMATCH, GAMUT) and either <span class="mono">el</span> (element id) or <span class="mono">box</span> [x, y, w, h] in mm. A region counts as right when it overlaps the hand-marked element by at least 50% (intersection over union).</div><textarea id="nmq-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="nmq-go">Score this output</button><span class="note" id="nmq-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The artworks are synthetic element lists, not real PDF or AI files, and the flat sizes, zone depths, text minimums and gamut boundary are invented sample rules, not NOMOQ's templates, colour profile or any legal requirement. Text widths are estimated, colours inside images are not checked, and the finish is only a label. A paid-trial version would parse real artwork files against the real can templates and print profile, and build the test set from past artwork corrections.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=NOMOQ%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nomoq">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for NOMOQ. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with NOMOQ.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

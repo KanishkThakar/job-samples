@@ -3410,5 +3410,13 @@
    "M812"
   ],
   "checked": "19 Dec 2026"
+ },
+ "nomoq": {
+  "company": "NOMOQ",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that screen package labels and keep image-region evidence for human review, and I have shipped web and mobile products for US clients on FastAPI and Next.js.",
+  "entries": [
+   "M813"
+  ],
+  "checked": "19 Dec 2026"
  }
 }
