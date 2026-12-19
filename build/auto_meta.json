@@ -3186,5 +3186,21 @@
    "M784"
   ],
   "checked": "19 Dec 2026"
+ },
+ "alive-labs": {
+  "company": "Alive Labs",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and studied Electrical, Electronics and Communications Engineering at diploma level.",
+  "entries": [
+   "M785"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "seppo": {
+  "company": "Seppo",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built a multilingual speech-to-speech prototype in English, Hindi and Gujarati, and ran held-out evaluation on loss, WER, CER and synthesis timing for a Hindi speech-adaptation lab.",
+  "entries": [
+   "M786"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

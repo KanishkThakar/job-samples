@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pilot wall data checks: moss walls against bare control walls · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Alive Labs: checks that find drift, logger gaps, swapped channels, out-of-range readings and season mismatches in synthetic pilot wall data before comparing each wall with its control.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Alive Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Alive Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Pilot wall data checks · sample for Alive Labs</div>
+  <h1>A wall that dries out in an afternoon is <em>not a failed wall</em>.</h1>
+  <p class="lede">Three invented moss walls, each logged next to a bare control wall for a synthetic year, with faults planted on purpose. The checks find them, list the hours that cannot be trusted and why, and only then compare wall against control season by season.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on alivelabs.co.uk.</h2>
+  <p>Before building the tool, I looked at alivelabs.co.uk the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.alivelabs.co.uk/, title “AliveLabs”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.alivelabs.co.uk shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which pilot hours can you trust?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Alive Labs is reimagining the very skin of our cities.” Making that case to a developer rests on pilot data, so this miniature tests the data before it compares anything. It holds one synthetic year of hourly logger readings for three made-up walls facing south, north and west: surface moisture, Alive and control surface temperature, PM2.5 next to each wall, rain and the irrigation log. Planted in it: a surface probe that drifts, a nine-day logger gap, surface channels swapped after a maintenance visit, out-of-range readings, a real ten-day irrigation outage that should be kept, and a wall installed in September that a whole-record average would set against other walls' summers. The south-facing wall also dips under 20 % moisture on sunny afternoons, which the checks should call normal. Pick a wall, click a flagged row to zoom the chart to it, and move the sliders to see which flags depend on the thresholds. The last table scores the checks against what was planted.</p></div>
+  <div class="tool"><div id="alw-tool"><div class="tabs" id="alw-walls"></div><div class="row" style="gap:14px;margin-bottom:10px;align-items:flex-end"><label class="small" style="flex:2;min-width:240px">Chart <select id="alw-view"></select></label><label class="small" style="flex:1;min-width:150px">Drift tolerance ± <b id="alw-drift-v"></b> °C<input id="alw-drift" type="range" min="0.3" max="1.5" step="0.1" value="0.6" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">List gaps from <b id="alw-gap-v"></b> h<input id="alw-gap" type="range" min="2" max="24" step="1" value="6" style="width:100%"></label><label class="small" style="flex:1;min-width:150px">Dry-out after <b id="alw-dry-v"></b> h under 20 %<input id="alw-dry" type="range" min="12" max="72" step="6" value="24" style="width:100%"></label></div><div class="card" id="alw-chart"></div><div id="alw-issues"></div><div id="alw-season"></div><div id="alw-truth"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All readings are synthetic: invented sites, a toy model of moisture and surface heat, and made-up cooling and PM2.5 effects, so none of the numbers describe real Alive walls. The checks use fixed rules (physical ranges, pre-dawn probe minus air for drift, day swing for swapped channels, a 20 % moisture line) and assume the air temperature probe is right. A paid-trial version would read your logger exports, use site visit and maintenance logs to confirm swaps and drift, and match wall and control periods by weather as well as by season.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Alive Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/alive-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Alive Labs. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Alive Labs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
