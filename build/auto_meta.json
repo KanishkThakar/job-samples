@@ -3690,5 +3690,61 @@
    "M853"
   ],
   "checked": "19 Dec 2026"
+ },
+ "aegir-insights": {
+  "company": "Aegir Insights",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US, and wrote a research draft with 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M854"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "oceanpass": {
+  "company": "OceanPass",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and I hold the CFA Institute Investment Foundations Certificate and Bloomberg Market Concepts.",
+  "entries": [
+   "M855"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "placepoint": {
+  "company": "Placepoint",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals and artifact receipts, and I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US.",
+  "entries": [
+   "M856"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "sustainlab": {
+  "company": "SustainLab",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and I hold the CFA Institute Investment Foundations Certificate and Bloomberg Market Concepts.",
+  "entries": [
+   "M857"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "sharefox": {
+  "company": "Sharefox",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT whose output is checked by an independent validator, and I have shipped web and mobile products for US clients on FastAPI, Next.js and Expo / React Native.",
+  "entries": [
+   "M858"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "apx10": {
+  "company": "APX10",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and ran an 11-model forecasting benchmark on NASA POWER and IMD weather data with chronological evaluation against naive controls.",
+  "entries": [
+   "M859"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "waybiller": {
+  "company": "Waybiller",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that screen package labels and keep image-region evidence for human review, and built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs.",
+  "entries": [
+   "M860"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ESG data import test set with Scope 1, 2 and 3 scoring · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic test set of site and subsidiary data with planted import errors, hand-marked answers and a scorer for every import and calculation version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sul-rows td{font-size:13.5px} #sul-rows details summary{font-weight:500;color:var(--muted)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SustainLab</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SustainLab</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">ESG data import test set · sample for SustainLab</div>
+  <h1>Every site's number should land in the <em>right scope and year</em>.</h1>
+  <p class="lede">Sixteen synthetic rows, as they come back from data requests, file uploads and ledger exports, each marked by hand with the right value, scope and period. Pick an import version or switch its rules, and see which rows it maps correctly, which planted errors it catches and how far each Scope 1, 2 and 3 total moves.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an import</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sustainlab.co.</h2>
+  <p>Before building the tool, I looked at sustainlab.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://sustainlab.co/, title “ESG Data Platform for CSRD, VS (VSME) &amp; GHG | SustainLab”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>632 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 29 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr><tr><td>www.sustainlab.co</td><td>no DNS record (NXDOMAIN on 1.1.1.1 and 8.8.8.8); sustainlab.co itself resolves</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> anyone who types <code>www.sustainlab.co</code> gets no site, because that host has no DNS record. A CNAME for www that redirects to sustainlab.co would catch them.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would this version's totals hold up in front of the board?</h2>
+  <div style="margin-bottom:16px"><p>Your site speaks to people who must answer “customers, investors and the board with numbers that hold up”. This miniature tests the import step that decides whether they do. An invented group, Corvala, collects 2025 data from three subsidiaries: two sites that report electricity in MWh while the rest use kWh, gas invoices that cross both year ends, fuel cards that also appear as purchased goods, warehouse heating shared with a tenant, spend in SEK and NOK, and a Norwegian company bought on 1 June. Two rows look wrong but are correct: a new kiln that took Plant B's electricity from 1.1 to 2.95 GWh and a credit note. Import v1 catches 3 of 11 planted errors and puts the group total 281.2% too high, while its Scope 1 lands only 0.2% low because two invoice errors cancel. Import v2 maps 14 of 16 rows correctly, but its outlier rule overwrites the kiln year and it keeps the tenant's heat, so Scope 2 ends 20.7% low. Tick the rules to build your own version, open a row's trace to see each step from its source, or paste your own output as JSON.</p></div>
+  <div class="tool"><div class="label">Import and calculation version</div><div class="tabs" id="sul-rel"></div><div class="card" style="margin-bottom:14px"><div class="label">Rules this version applies</div><div class="grid2" id="sul-rules" style="gap:2px 16px"></div></div><div class="grid3" id="sul-stats"></div><div class="grid2" style="margin:14px 0"><div class="card" id="sul-chart"></div><div class="card" id="sul-traps"></div></div><div id="sul-rows"></div><details style="margin-top:14px"><summary>Score your own import output (JSON keyed by row id: value in kWh, litres or EUR, scope, flags)</summary><textarea id="sul-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sul-score">Score this output</button><span class="note" id="sul-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The group, sites, suppliers, rows and figures are invented, and the emission factors (for example 0.03 kg CO2e per kWh of Swedish electricity) and exchange rates (11.4 SEK and 11.7 NOK per EUR) are simplified placeholders, not GHG Protocol, ESRS or VSME values. The rules are simplified too: one reporting year, location-based Scope 2 only, spend-based Scope 3 with no well-to-tank fuel emissions, and a tenant share taken straight from a sub-meter. A paid-trial version would run against your real import formats and calculation versions, with many rows per trap type, supplier and reporter-network answers, and a score kept for every version across reporting cycles.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SustainLab%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sustainlab">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SustainLab. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SustainLab.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

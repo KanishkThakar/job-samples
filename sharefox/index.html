@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Booking and billing scenario test set for rental and self-storage · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Synthetic trailer-hire and self-storage scenarios with planted traps, hand-marked outcomes and a scorer for every booking engine release, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#shf-cases .case table td,#shf-cases .case table th{padding:6px 8px} #shf-cases .mono{word-break:break-word}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Sharefox</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Sharefox</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Booking and billing scenario test set · sample for Sharefox</div>
+  <h1>When nobody checks a booking, <em>the test set has to</em>.</h1>
+  <p class="lede">Thirteen synthetic scenarios from an invented trailer hire and an invented self-storage business, each marked by hand with the right availability, charge, deposit and PIN window. Pick a release or switch its rules, and see which outcomes it gets right, what it charges wrongly and which PINs stay open too long.</p>
+  <div class="btns"><a class="btn" href="#tool">Run a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sharefox.co.</h2>
+  <p>Before building the tool, I looked at sharefox.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://sharefox.co/ in a browser, title “Rental software for rental businesses | Sharefox” (automated clients without a browser user agent get 403)</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Links on the home page</td><td>48 checked; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>75 checked; none returned 404</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>414 URLs listed; none of the 15 I requested returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you let take bookings overnight?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Customers book directly through your website with real-time availability and instant activation.” With no person in the loop, every rule has to be right in code, so this miniature tests the rules. The scenarios cover a trailer booked into the night the clocks go back, an overnight hire across that change, a storage subscription starting on the 31st, an early return at a self-service kiosk, a cancellation inside the grace period, a subscription that ends, a trailer moved to another yard while it is booked and a storage customer changing units, plus four cases that look odd but are fine. Release 4.1 gets 4 of 13 right: it lets the clock-change double booking through, charges €1,432.67 too much across the set, most of it a full month for one day of storage, and leaves 6 PINs open too long. Release 4.2 gets 11 of 13: it fixes those, but now refuses a back-to-back booking that 4.1 handled, and it still moves a trailer away from a yard where it is booked. Switch the rules to build your own release, or paste a release's output as JSON to score it.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Invented house rules the marks follow</div><ul id="shf-policy" class="small" style="margin:0;padding-left:18px"></ul></div><div class="label">Booking engine release</div><div class="tabs" id="shf-rel"></div><div class="grid2" style="margin-bottom:14px"><div class="card"><div class="label">Rules this release gets right</div><div id="shf-rules"></div></div><div class="card" id="shf-tags"></div></div><div class="grid3" id="shf-stats"></div><div id="shf-cases" style="margin-top:14px"></div><details style="margin-top:14px"><summary>Score your own release output (JSON keyed by scenario id: avail, charge, deposit, access)</summary><textarea id="shf-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="shf-score">Score this output</button><span class="note" id="shf-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The two businesses, units, bookings, prices and house rules are invented, and each release is the same small engine with rules switched on or off, not real booking software. Only the 2026 clock-change date follows the real EU rule; the rest is simplified to one time zone, one currency, no VAT, no payment provider and access as a plain PIN window. A paid-trial version would run your actual releases through their booking API against hundreds of scenarios per trap, including subscription swaps, multi-location stock and smart lock callbacks, and track wrong charges and access errors release by release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Sharefox%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sharefox">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Sharefox. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Sharefox.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+{
+ "domain": "sustainlab.co",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://sustainlab.co/, title “ESG Data Platform for CSRD, VS (VSME) &amp; GHG | SustainLab”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "632 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "26 of 29 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "29 checked; none returned 404"
+  ],
+  [
+   "www.sustainlab.co",
+   "no DNS record (NXDOMAIN on 1.1.1.1 and 8.8.8.8); sustainlab.co itself resolves"
+  ]
+ ],
+ "suggestions": [
+  "anyone who types <code>www.sustainlab.co</code> gets no site, because that host has no DNS record. A CNAME for www that redirects to sustainlab.co would catch them."
+ ]
+}

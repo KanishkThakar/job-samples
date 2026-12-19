@@ -1,0 +1,34 @@
+{
+ "domain": "sharefox.co",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://sharefox.co/ in a browser, title “Rental software for rental businesses | Sharefox” (automated clients without a browser user agent get 403)"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Links on the home page",
+   "48 checked; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "75 checked; none returned 404"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "414 URLs listed; none of the 15 I requested returned 404"
+  ]
+ ],
+ "suggestions": []
+}
