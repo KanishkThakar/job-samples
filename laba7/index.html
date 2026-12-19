@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Damper dyno run test set with planted faults and scored builds · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for LABA7: twelve synthetic shock dyno runs with planted faults and marked answers, and a scorer that runs analysis builds on the raw traces.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#lba-chart svg{width:100%;height:auto;display:block}#lba-step:disabled{opacity:.5}#lba-table tbody tr:hover{background:#f3f2ee}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for LABA7</b> · by Kanishk Thakar</span><span>Not made by or affiliated with LABA7</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Damper dyno run test set · sample for LABA7</div>
+  <h1>A good damper should not fail on the dyno <em>because the software misread the run</em>.</h1>
+  <p class="lede">Twelve synthetic PVP runs carry force, displacement and temperature channels, with heat fade, trapped air, cavitation, a load cell offset, a wrong stroke, a sign flip and encoder noise planted on purpose. Analysis builds read the raw traces and are scored against the marked curve, fault and repeat call for every run.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on laba7.com.</h2>
+  <p>Before building the tool, I looked at laba7.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://laba7.com/, title “Precision Vehicle Testing Equipment | LABA7”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>311 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build reads a bad run the way an engineer would?</h2>
+  <div style="margin-bottom:16px"><p>Your site lists “Shock dynos, damper and spring testers” for “OEMs, R&amp;D labs, motorsport, and suspension workshops”. The software on such a bench has to read each run the way an engineer would, so this is a small test set for it. Twelve synthetic Scotch-Yoke runs follow a PVP plan from 50 to 800 mm/s at a 50 mm entered stroke and repeat 200 mm/s at the end as a check step, after a tare reading and a static gas reading. Seven runs carry a planted problem, three are unusual but correct (a hydraulic bump stop, a compression-heavy heave damper, a damper tested hot on purpose) and two are clean. Each run carries a marked answer, set from the settings that generated it: the curve, the fault and whether to repeat the run. Two invented analysis builds read the raw traces. Build A finds 3 of 7 faults with 2 false alarms; Build B finds 6 with 1 false alarm, but its new rule reads the heave damper as a sign flip. Switch builds with the tabs, click a run to see Force vs peak velocity, Force vs velocity, Force vs displacement and Temperature vs time, or paste your own output to score it.</p></div>
+  <div class="tool"><div class="tabs" id="lba-tabs"></div><div class="grid3" id="lba-stats" style="margin-bottom:12px"></div><div class="small" id="lba-reg" style="margin-bottom:16px"></div><div class="row" style="margin-bottom:10px"><label class="small" style="flex:3;min-width:260px">Run <select id="lba-run"></select></label><label class="small" style="flex:1;min-width:170px">Speed step for the loops <select id="lba-step"></select></label></div><div class="tabs" id="lba-ctabs"></div><div class="grid2"><div class="card" id="lba-chart"></div><div class="card" id="lba-info"></div></div><div class="tablewrap" style="margin-top:14px"><table id="lba-table"></table></div><details style="margin-top:14px"><summary>Score your own analysis output</summary><p class="small note">One object per run id (9001 to 9012) with <code>fault</code> (none, heat_fade, air_cavitation, loadcell_offset, stroke_setting, sign_flip, encoder_noise), <code>repeat</code> (true or false), <code>gas_N</code>, and <code>curve</code> as a list of <code>{v, comp, reb}</code> in mm/s and N with both forces positive. Prefilled with Build A's output.</p><textarea id="lba-json" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="lba-score">Score it</button><span id="lba-err" class="err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every trace is generated in the browser from a simple damper model: piecewise-linear digressive curves, an invented oil temperature factor of 0.5% per °C, an air-lag ramp after each reversal and random single-sample encoder glitches, so real dampers, rigs and sensors will behave in richer ways. All tolerances (5% or 20 N per curve point, 10 N gas force, 25 N tare, 2 mm stroke, a 5% drop on the check step, 60 °C for Build A, and the air and glitch thresholds) are simplified placeholders, not a standard. A paid-trial version would use recorded runs from real benches marked by an engineer, runs with more than one fault at once, and EMA waveforms beyond sinusoidal Scotch-Yoke motion.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=LABA7%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/laba7">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for LABA7. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with LABA7.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -3818,5 +3818,13 @@
    "M869"
   ],
   "checked": "19 Dec 2026"
+ },
+ "laba7": {
+  "company": "LABA7",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark on NASA POWER and IMD weather data with chronological evaluation against naive controls, and studied Electrical, Electronics and Communications Engineering at diploma level.",
+  "entries": [
+   "M870"
+  ],
+  "checked": "19 Dec 2026"
  }
 }
