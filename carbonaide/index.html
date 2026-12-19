@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CO2 storage verification test set for curing-plant runs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Carbonaide: twelve synthetic CO2 curing runs with planted data problems, hand-marked decisions and figures, and a scorer for any verifier version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Carbonaide</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Carbonaide</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">CO2 storage verification test set · sample for Carbonaide</div>
+  <h1>Would every stored-CO2 figure <em>survive an audit</em>?</h1>
+  <p class="lede">Twelve synthetic CO2 curing runs from two invented precast plants, with flow meter, chamber, tank scale, batch and mix data and problems planted on purpose. Each run is marked by hand with accept, flag or reject, and its stored-CO2 and cement-saving figures come from a reference method you can read step by step.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a verifier version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on carbonaide.com.</h2>
+  <p>Before building the tool, I looked at carbonaide.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://carbonaide.com/, title “Home - Carbonaide Oy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>273 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>32 of 32 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>31 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which runs put a figure on the certificate that the plant cannot defend?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Lower CO2 emissions verified and certified with one service platform.” This test set checks the verifying part. Two invented plants run CO2 curing in three chambers for a week: every run has a 10-minute chamber log (flow, pressure, temperature, CO2 level), the CO2 tank scale, a batch record with its mix recipe, and a mass-gain sample. Planted in it: a flow meter that reads zero for an hour while pressure is held, a run record re-created after a restart with the same batches, a mass gain weighed before drying, a recipe changed mid-week to a lower strength class, a cycle stopped early and vented from set point, and a sensor clock an hour behind after a gateway change. Next to them are unusual runs that are valid: a valve shut for 30 minutes, a long-cycle trial with high uptake and a one-batch rework run. Pick a run to see its log, the hand marking and the reference working (injected gas minus the CO2 left in the chamber at the vent, checked against the tank scale and the dried mass gain). Version 1 judges 7 of 12 runs correctly and names 1 of the 7 planted problems. Version 2 judges 10 of 12 and names 6, but it accepts the duplicate run record, so its certificate holds 310.3 kg of CO2 that was already counted, and it newly flags the long-cycle trial.</p></div>
+  <div class="tool"><div class="label">Plants, chambers and mixes (synthetic)</div><div id="cbn-ref"></div><div class="row" style="margin:16px 0 10px"><label class="small" style="flex:1;min-width:280px">Curing run <select id="cbn-run"></select></label></div><div class="grid2"><div id="cbn-rec"></div><div id="cbn-chart"></div></div><div id="cbn-work"></div><div class="label" style="margin-top:22px">Score a verifier version</div><div class="tabs" id="cbn-tabs"></div><details style="margin-bottom:10px"><summary class="small">Paste my own verifier output (JSON keyed by run id: decision, stored_kg, cement_saving_kg, problems)</summary><p class="note small">Decisions: accept, flag or reject. Problem names: sensor dropout, duplicate batch, wet weight, baseline change, vented CO2, clock offset.</p><textarea id="cbn-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="cbn-go">Score this version</button></div></details><div id="cbn-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All plants, runs, recipes, thresholds and figures are invented, and the method is a simplified placeholder: stored CO2 is injected gas minus the CO2 left in the chamber at the vent (ideal gas law, 0.2 bar of air left after the vacuum step), the dried mass gain is treated as CO2 bound with no correction for water released or taken up, and the tolerances and the ±15% cross-check come from no standard or carbon-credit methodology. A paid-trial version would follow your real data model and certification rules, add leak and line losses, meter calibration records and per-product uptake checks, and grow the set from audited runs.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Carbonaide%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/carbonaide">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Carbonaide. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Carbonaide.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

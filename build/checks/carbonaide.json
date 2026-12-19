@@ -1,0 +1,34 @@
+{
+ "domain": "carbonaide.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://carbonaide.com/, title “Home - Carbonaide Oy”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "273 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "32 of 32 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "31 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

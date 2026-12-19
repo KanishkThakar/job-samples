@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verdict agent test set for purchase orders, bids and contracts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Spendkey: fourteen synthetic deals with planted traps, hand-marked verdicts, margins and deciding records, and a scorer for any Verdict agent version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Spendkey</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Spendkey</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Verdict agent test set · sample for Spendkey</div>
+  <h1>A verdict before signature has to read the deal <em>the way finance would</em>.</h1>
+  <p class="lede">Fourteen synthetic purchase orders, bids and contracts for an invented group that buys from suppliers and sells to customers, with traps planted on purpose. Each deal is marked by hand with its verdict and the clause or record that decides it, and the margin comes from a reference engine that shows every sum.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an agent version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.spendkey.io.</h2>
+  <p>Before building the tool, I looked at www.spendkey.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.spendkey.io/, title “Spendkey | Find Where Your Margin Is Won and Lost”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>186 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which deals get a confident call that is the wrong way round?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “every purchase order, bid and contract can get a verdict before signature”. This test set checks those verdicts. The dataset is one invented group with a UK and an Irish entity: supplier contracts with index, rebate and currency clauses, customer contracts, supplier master data, two invented price indices, spot rates, year-to-date spend and a three-rule policy (8% margin floor, a £500,000 limit that needs the CFO, an 8% stress test for any currency the contract does not fix). The traps: bolts priced per pack of 25 against a customer price per unit, hose bought per kg and bid per metre, a steel index clause that fired on 1 November next to a polymer clause that did not, a rebate tier met only when both entities' spend is counted, a first call-off that loses money on tooling until the take-or-pay commitment is counted, the same supplier under two names, and a USD cost with no fixed rate. Plain deals sit next to them. Pick a deal to see its records, the hand marking and the reference working. Agent v1 gets 7 of 14 verdicts right and makes 6 wrong-way calls on £468,460 of revenue. Agent v2 gets 12 of 14 and misses no hold, but it still prices the duplicate supplier record at the old list price, and it newly applies the polymer index clause that never fired, turning a deal that makes money into a stop.</p></div>
+  <div class="tool"><div class="label">The dataset the agent reads (synthetic)</div><div class="tabs" id="spk-rtabs"></div><div id="spk-rec" style="max-height:420px;overflow-y:auto"></div><div class="row" style="margin:18px 0 0"><label class="small" style="flex:1;min-width:280px">Deal awaiting a verdict <select id="spk-deal"></select></label></div><div id="spk-dealbox"></div><div class="label" style="margin-top:22px">Score a Verdict agent version</div><div class="tabs" id="spk-tabs"></div><details style="margin-bottom:10px"><summary class="small">Paste my own agent output (JSON keyed by deal id: verdict, margin_pct, margin_gbp, evidence)</summary><p class="note small">Verdicts: go, stop or hold. Evidence: record or clause ids as the dataset shows them, for example SC-9102 §6.1 or MD-9017.</p><textarea id="spk-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="spk-go">Score this version</button></div></details><div id="spk-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All firms, records, indices, exchange rates and figures are invented, and the policy (8% floor, £500,000 approval limit, 8% currency stress) is a placeholder. Margins are contribution margins on one deal with no overheads, payment terms, freight or tax, and each trap sits in one clean record. A paid-trial version would follow your real contract and master-data structures, add multi-line deals, ambiguous clause wording and conflicting records, and grow the set from deals your finance team has already judged.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Spendkey%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/spendkey">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Spendkey. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Spendkey.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

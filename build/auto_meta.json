@@ -3954,5 +3954,37 @@
    "M887"
   ],
   "checked": "20 Dec 2026"
+ },
+ "carbonaide": {
+  "company": "Carbonaide",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, built spreadsheet ingestion with an LLM-assisted reading plan that turns inconsistent layouts into structured inputs, and wrote a research draft with 1,100 source-linked evidence entries across five issuers.",
+  "entries": [
+   "M888"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "spendkey": {
+  "company": "Spendkey",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I wrote a research draft with 1,100 source-linked evidence entries across five issuers, built Human Graph, which turns requests into structured agent actions with action-bound approvals and receipts, and hold the CFA Institute Investment Foundations Certificate.",
+  "entries": [
+   "M889"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "swiss-ocean-tech": {
+  "company": "Swiss Ocean Tech",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model time-series forecasting benchmark with chronological evaluation against naive controls, studied Electrical, Electronics and Communications Engineering at diploma level, and co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones, which is why I test on data a model has not seen.",
+  "entries": [
+   "M890"
+  ],
+  "checked": "20 Dec 2026"
+ },
+ "arkyn": {
+  "company": "Arkyn",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built an exam timetable generator on OR-Tools CP-SAT that models cohort conflicts and exam windows and is checked by an independent validator, and I have shipped web and mobile products for US clients on FastAPI, Next.js and React Native.",
+  "entries": [
+   "M891"
+  ],
+  "checked": "20 Dec 2026"
  }
 }
