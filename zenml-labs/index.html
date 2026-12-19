@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Planted agent failure trace set for scoring agent watchers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ZenML Labs: 120 synthetic agent sessions with planted failures and harmless look-alikes, gold labels with the starting step and the right fix, and a scorer that checks three watcher versions and tests each proposed fix on 90 held-out sessions.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ZenML Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ZenML Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Planted agent failure trace set · sample for ZenML Labs</div>
+  <h1>A watcher is only trusted once you know <em>which failures it misses</em>.</h1>
+  <p class="lede">Three agent workflows record sessions with failures planted on purpose: empty tool results the agent ignores, retry loops, right answers from the wrong document, a check that a prompt change quietly drops, and cost spikes, mixed with harmless sessions that look like them. Pick a watcher version to see what it found, which step it blamed, what it flagged by mistake and whether its fix survives sessions it never saw.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a watcher</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.zenml.io.</h2>
+  <p>Before building the tool, I looked at www.zenml.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.zenml.io/, title “ZenML Labs: AI that keeps getting better”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>3420 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>38 of 38 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does each watcher version catch, and do its fixes hold?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “An always-on AI engineering team that watches your agents, finds what's broken, and proves the fix works.” This miniature tests the watcher itself. It holds 120 recorded sessions from three made-up workflows (claims review, support triage, document extraction) over 28 days, with 33 planted failures and 28 harmless look-alikes: an empty lookup the agent correctly hands to a person, a timeout followed by one good retry, a cited document that is the case's own amended revision, a long attachment that makes a session expensive, and low-value cases that rightly skip a check. Every session carries a gold label: the failure, the step where it starts and the right fix. Each watcher version proposes a fix per failure type; the scorer replays the flagged recorded sessions with that fix, then runs 90 held-out sessions with and without it, including three kinds of case never recorded. watcher-v1 finds 20 of 33 and none of its fixes hold. watcher-v2's fix of ranking documents newest first passes all 6 recorded replays and still breaks 5 held-out sessions. watcher-v3 finds 31 of 33 with fixes that hold, but its new cost rule brings 5 false alarms back. Switch versions with the tabs and open any session to read its trace step by step.</p></div>
+  <div class="tool"><div class="tabs" id="zml-tabs"></div><p class="small note" id="zml-note" style="margin:0 0 12px"></p><div class="grid2" id="zml-stats"></div><div class="tablewrap" id="zml-types" style="margin-top:14px"></div><div class="grid2" style="margin-top:14px"><div class="card" id="zml-drift"></div><div class="card" id="zml-cmp"></div></div><div class="card" style="margin-top:14px"><div class="label">Read a session</div><div class="row"><label class="small" style="flex:1;min-width:200px">Show <select id="zml-filter"><option value="planted">sessions with a planted failure</option><option value="decoy">harmless look-alikes</option><option value="missed">failures this watcher missed</option><option value="fa">this watcher's false alarms</option><option value="flagged">everything this watcher flagged</option><option value="all">all 120 recorded sessions</option></select></label><label class="small" style="flex:2;min-width:260px">Session <select id="zml-sess"></select></label></div><div id="zml-trace"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All 210 sessions are generated in the browser by a scripted agent, and the gold labels come from the generator that planted each failure, standing in for labels a person would write by reading traces. The watchers are hand-written rules and each fix is simulated as a change to the scripted agent, so a fix that holds here holds only against this simulator, one failure per session, with no run-to-run noise. A paid trial would label real-shaped traces by hand with a second reviewer, add sessions with overlapping failures and model-based watchers, and replay each fix several times against a real agent to measure noise.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ZenML Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zenml-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ZenML Labs. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ZenML Labs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

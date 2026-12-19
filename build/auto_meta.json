@@ -3450,5 +3450,21 @@
    "M818"
   ],
   "checked": "19 Dec 2026"
+ },
+ "zenml-labs": {
+  "company": "ZenML Labs",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, which connects local speech recognition, LLM planning and speech synthesis to browser and file workflows with action-bound approvals and artifact receipts, and I ran held-out evaluation on loss, WER, CER and synthesis timing for a Hindi speech-adaptation lab.",
+  "entries": [
+   "M819"
+  ],
+  "checked": "19 Dec 2026"
+ },
+ "pythia-energy": {
+  "company": "Pythia Energy",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark on NASA POWER and IMD weather data with chronological evaluation against naive controls, and co-authored LeafScope, a study of how models hold up on data from a different source.",
+  "entries": [
+   "M820"
+  ],
+  "checked": "19 Dec 2026"
  }
 }

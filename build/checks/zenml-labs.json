@@ -1,0 +1,34 @@
+{
+ "domain": "www.zenml.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.zenml.io/, title “ZenML Labs: AI that keeps getting better”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "3420 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "38 of 38 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
