@@ -1,0 +1,56 @@
+{
+ "title": "Wult's “Platforms” and “Data Buyers” cards and its “Contact Sales” buttons end on a 404",
+ "h1": "On wult.io, two audience cards and two pages' <em>Contact Sales</em> buttons lead to “Page Not Found”.",
+ "lede": "The home page's audience grid has six cards. Advertisers, Agencies, SSPs and Publishers open their pages; “Platforms” and “Data Buyers” go to /for/platforms and /for/data-buyers, which show “Page Not Found | Wult”. On /for/agencies and /for/ssps the sales buttons point to /site, also a 404, and www.wult.io does not resolve at all. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Buyers who click their own segment or ask for sales hit a dead end.",
+  "body": "<p>On 19 Dec 2026 I opened wult.io in a browser and followed each visible card and button. The six cards under the home page's audience section link to /for/ pages; four load, and the two above return 404 with your “Lost in the data” page. There are real pages for DSPs, DMPs, CMPs and the other segments, so the cards may simply predate a rename. On /for/agencies the “Contact Sales” button, and on /for/ssps both “Become a Partner” and “Contact Sales”, link to /site, which returns 404, while /contact and /demo work. A DNS lookup for www.wult.io returns NXDOMAIN on 1.1.1.1 and 8.8.8.8, so anyone who types the www version gets no site.</p>",
+  "heads": [
+   "Where",
+   "Link",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Home, audience card “Platforms”",
+    "/for/platforms",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Home, audience card “Data Buyers”",
+    "/for/data-buyers",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/for/agencies, “Contact Sales”",
+    "/site",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/for/ssps, “Become a Partner” and “Contact Sales”",
+    "/site",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Typing www.wult.io",
+    "DNS lookup",
+    "<span class=\"pill bad\">no record</span>"
+   ],
+   [
+    "Home cards “Advertisers”, “Agencies”, “SSPs”, “Publishers”",
+    "/for/…",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "/contact and /demo",
+    "",
+    "<span class=\"pill ok\">works</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\nfor p in /for/platforms /for/data-buyers /site; do curl -s -o /dev/null -w \"$p %{http_code}\\n\" https://wult.io$p; done\ndig +short www.wult.io</pre>"
+ },
+ "fix": {
+  "h2": "Repoint three links and add one DNS record.",
+  "body": "<p>Point “Platforms” at /for/dsps or /for/ssps and “Data Buyers” at /for/data-aggregators (or add redirects from the old paths), change the /site buttons to /contact, and add a www CNAME that redirects to wult.io. Each is a one-line change.</p>"
+ }
+}

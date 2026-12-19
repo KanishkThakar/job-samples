@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A live stream product tagging test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Sprii: a synthetic live shopping show with 22 hand-marked moments, a switchable product tagger and a scorer for correct, late and wrong product cards and cards shown when none should be.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#spr-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#spr-stats{grid-template-columns:1fr 1fr}}#spr-feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 16px}#spr-traps td{min-width:100px}#spr-moments td{vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Sprii</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Sprii</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Live stream product tagging test set · sample for Sprii</div>
+  <h1>The right product card at the moment <em>a viewer is ready to buy</em>.</h1>
+  <p class="lede">A 16-minute invented show in Danish and English, with each moment marked by hand with the card that should be on screen. Switch tagger features on and off and see which moments get the wrong product, the wrong price or no card at all.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the taggers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sprii.io.</h2>
+  <p>Before building the tool, I looked at sprii.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://sprii.io/, title “Live Shopping Platform | Sprii | Turn Views into Revenue”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>305 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which moments does each tagger version get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about letting brands “plan, produce and stream with ease”. This miniature is a test set for the part where the card on screen follows the host. The show plan has four invented products with comment keywords (VALMA, SIRKA, BODRA, EBSA), a code LIVE15 for 15 percent off, and green Valma dresses in M selling out at 10:00. Each of the 22 host lines comes with a camera cue for what the host holds or reaches for, and is marked by hand with the right product, colour, price and stock note, or with no card. Traps are planted on purpose: blue mentioned while the green dress is worn, ‘this one’ said while reaching for the next item, the code read out as ‘LIVE50’, viewers asking for the sold-out size, Danish lines like ‘de sorte bukser’, products named in passing, and greetings, breaks and a giveaway where no card should show. Tagger v1 (English keywords, 15 s pipeline) gets 6 moments right. v2 adds Danish, breaks and a 4 s pipeline: 13 right, but it believes ‘LIVE50’ and prices the next five cards at half off. v3 adds the camera cue, code checking and stock, but its second-mention rule makes cards late or skips the short scarf segment: 15 right. v4 drops that rule and resolves ‘this one’ to the item reached for: 21 of 22, and the one it misses is a ‘this one’ that meant the trousers already being worn. Paste your own card timeline to score it the same way.</p></div>
+  <div class="tool"><p class="callout warn small" style="margin:0 0 14px">Everything here is invented: the show, host lines, products, prices, code and stock. The tagger is a small rule-based script written for this page. The Danish lines were written by a non-native speaker.</p><div class="tabs" id="spr-tabs"></div><p class="note small" id="spr-note" style="margin:-4px 0 12px"></p><div class="card" style="margin-bottom:14px"><div class="label">Tagger features (change any to make your own version)</div><div id="spr-feats"></div></div><div class="grid3" id="spr-stats"></div><div class="label" style="margin-top:18px">The show: cards marked by hand against the cards this tagger put on screen</div><div class="card" id="spr-tl"></div><div class="label" style="margin-top:18px">Moments passed by planted trap, every version side by side</div><div class="tablewrap" id="spr-traps"></div><div class="label" style="margin-top:18px">Every moment: what the host says, what the camera shows, what should be on screen</div><div class="tablewrap" id="spr-moments"></div><details style="margin-top:16px"><summary>Show plan: products, comment keywords, code and stock events</summary><div id="spr-plan" style="margin-top:10px"></div></details><details style="margin-top:10px"><summary>Card timeline being scored (edit it, or paste your own tagger's output)</summary><p class="note small">One row per card change: ["time", keyword, colour, price, note]. Use null as the keyword to clear the card. A card counts as on time if it is on screen 10 s after the line, late if it arrives within 40 s.</p><textarea id="spr-ta" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="spr-go">Score this timeline</button><span class="note" id="spr-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The show, products, prices and hand-marked cards are synthetic, the camera cue is given as clean text rather than detected from video, and the tagger is a toy rule set, not a speech or vision model. The Danish lines were written by a non-native speaker and have not been checked. A paid-trial version would build the test set from recorded shows and their real show plans, mark moments with your producers, take speech and video timing from the actual stream, and score every tagging version on the same moments before it goes live.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>AI UGC and video</h3><div class="small">I work at Yatri Media, a UGC, AI UGC and video editing agency.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Sprii%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sprii">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Sprii. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Sprii.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

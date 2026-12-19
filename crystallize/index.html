@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crystallize&#x27;s “Livestreams” link in the Developers menu ends on a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Crystallize: 20 hand-marked shopper questions over a synthetic catalogue with planted traps, answered by a literal agent from the data alone and scored for every catalogue version and feed setting.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cry-sw{gap:4px 24px}#cry-traps td{min-width:110px}#cry-fails td{vertical-align:top}#cry-cat td{min-width:120px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Crystallize</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Crystallize</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent-readable product data test set · sample for Crystallize</div>
+  <h1>In your footer's <em>Developers</em> menu, “Livestreams” lands on “Page not found”.</h1>
+  <p class="lede">On crystallize.com/about, and on the comics and release-note pages I sampled, the “Developers” menu lists Getting started, Dev guides, Open source, Livestreams and API status. Three of the learn links now redirect to the new /docs pages. “Livestreams” redirects to <code>/learn-old/livestreams</code>, which shows “Page not found”. Below it is the agent-readable product data test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the feeds</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>One /learn link was left out of the move to /docs.</h2>
+  <div><p>On 19 Dec 2026 I opened crystallize.com/about in a browser, opened the footer's “Developers” menu and clicked “Livestreams”. It went to crystallize.com/learn/livestreams, which answers with a 307 redirect to /learn-old/livestreams, and that page returns 404 with “Page not found | Crystallize”. The same link sits in the header's Developers menu. In a random sample of 80 pages from your sitemap (1,164 URLs), 26 carry it: 18 comics pages, 7 release notes and 1 blog post, plus /about. The docs, answers and compare pages I sampled use a newer menu without it.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Developers menu link</th><th>Goes to</th><th>Result</th></tr><tr><td>Getting started</td><td>/learn/user-guides/getting-started → /docs/getting-started</td><td><span class="pill ok">works</span></td></tr><tr><td>Dev guides</td><td>/learn/developer-guides → /docs/developer</td><td><span class="pill ok">works</span></td></tr><tr><td>Open source</td><td>/learn/open-source → /docs/developer</td><td><span class="pill ok">works</span></td></tr><tr><td>Livestreams</td><td>/learn/livestreams → /learn-old/livestreams</td><td><span class="pill bad">404</span></td></tr><tr><td>API status</td><td>status.crystallize.com</td><td><span class="pill ok">works</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -sIL https://crystallize.com/learn/livestreams | grep -iE '^(HTTP|location)'</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Give Livestreams a destination, or drop it from the older menu.</h2>
+  <div><p>Either add a redirect from /learn/livestreams to wherever the livestream recordings live now (a YouTube playlist or a docs page), like the other /learn links already have, or remove the item from the Developers menu used by the about, comics and release-note templates. One change in that shared menu fixes every page that carries it.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which questions does each catalogue version get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says a product story has to be “structured enough that AI can read it”. This miniature tests that on a synthetic catalogue for an invented shop: products with variants and attributes, price variants on a retail and a trade price list, spec tables, English and Norwegian descriptions, and a coffee subscription plan. Traps are planted on purpose: a throw whose size and a mug whose colour live only in the description, a chair weighed as ‘4200 g’ next to an armchair at ‘4.6 kg’ and a seat height of ‘460 mm’, a Norwegian description that lost its ‘ikke’ and now says the mug is dishwasher safe, a stool whose trade price is lower than its retail price and a 10-pack with a trade price only, subscription terms in a rich-text block, and a stool and a gift card that look incomplete but are not. Feed v1 (variants and prices only) gets 6 of 20 right and quotes the trade price to a consumer. Feed v2 adds text and specs: 12 right, 6 wrong. Feed v3 normalises units, scopes price lists and ranks specs above text: only 1 wrong, but its completeness filter hides the stool and the gift card, so 4 of its 6 skips are products it hid from the agent. The cleanup version fixes the catalogue and gets 19 of 20, yet its script that copies sizes out of descriptions gives the rug the doormat's 60 x 90 cm. Flip any switch, open a question to see the exact feed the agent read, or paste your own agent's answers.</p></div>
+  <div class="tool"><p class="callout warn small" style="margin:0 0 14px">Everything here is invented: the shop, products, prices, questions and answers. The agent is a small rule-based reader written for this page, not a language model. The Norwegian text was written by a non-native speaker.</p><div class="tabs" id="cry-tabs"></div><p class="note small" id="cry-note" style="margin:-4px 0 12px"></p><div class="card grid2" id="cry-sw" style="margin-bottom:14px"></div><div class="grid3" id="cry-stats"></div><div class="label" style="margin-top:18px">Questions answered right by planted trap, every version side by side</div><div class="tablewrap" id="cry-traps"></div><div class="label" style="margin-top:18px">Open a question: the hand-marked answer, the agent's answer and the feed it read</div><select id="cry-q" style="margin-bottom:10px"></select><div class="grid2"><div class="card" id="cry-qinfo"></div><pre id="cry-feed" style="margin:0;max-height:440px"></pre></div><div class="label" style="margin-top:18px">Every question this version gets wrong or skips</div><div class="tablewrap" id="cry-fails"></div><details style="margin-top:16px"><summary>The source catalogue (10 products, before any feed setting)</summary><div id="cry-cat" style="margin-top:10px"></div></details><details style="margin-top:10px"><summary>Answers being scored (edit them, or paste your own agent's answers)</summary><p class="note small">Format: {"Q01": "130 x 170 cm", "Q02": "Moss, Sand", ...}. Use null or "unknown" for a skipped question. Numbers may use a decimal comma; NOK and kr are ignored.</p><textarea id="cry-ta" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="cry-go">Score these answers</button><span class="note" id="cry-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The catalogue, prices, questions and hand-marked answers are synthetic, and the agent is a literal rule-based reader that stands in for an AI shopping agent, so it fails in predictable ways a language model may not. The Norwegian descriptions and question were written by a non-native speaker and have not been checked. A paid-trial version would build the traps from your real shapes and components, ask the questions through real agents over your catalogue API or MCP server, repeat each question several times to measure how stable the answers are, and track the score for every catalogue change and feed change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Crystallize%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/crystallize">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Crystallize. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Crystallize.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

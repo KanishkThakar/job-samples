@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>An AI CFO answer test set over synthetic Finnish books · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for NoCFO: 19 English and Finnish finance questions over synthetic books for a sole trader, a small Oy and an association, each answered by hand with the figure and its entries, scoring answer engine versions on correct answers, wrong figures and hand-offs.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#noc-feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 16px}#noc-traps td{min-width:110px}#noc-fails td{vertical-align:top}#noc-books td{padding:6px 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for NoCFO</b> · by Kanishk Thakar</span><span>Not made by or affiliated with NoCFO</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI CFO answer test set · sample for NoCFO</div>
+  <h1>A straight answer is only useful if it is <em>right for these books</em>.</h1>
+  <p class="lede">Three invented small Finnish entities, their books, and 19 questions in English and Finnish with the right figure and the entries it comes from marked by hand. Switch answer engine features on and off and see which answers turn into wrong figures or missed hand-offs.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the answers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on nocfo.io.</h2>
+  <p>Before building the tool, I looked at nocfo.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://nocfo.io/, title “NoCFO | AI-Native Finance Platform for Founders | Open API &amp; MCP”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>168 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>31 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which questions does each answer engine get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site promises: “Ask anything about your finances and get a straight answer in plain language, without the jargon or the wait.” This miniature is a test set for that promise. The books belong to three invented entities: Kelvaro Design, a VAT-registered sole trader; Rauvik Oy, a small limited company with a card account in SEK; and Lumenpolku ry, an association with a grant earmarked for a summer camp. Each of the 19 questions is answered by hand with the figure in euros and the entries it comes from, or with ‘ask your accountant’. Traps are planted on purpose: VAT for July to September 2024, which spans the change from 24 to 25.5 percent; a trade fair paid in euros that shows up as 11 620 on a SEK card statement; ‘how much can I spend’ when VAT and a prepayment are still owed; association money that is earmarked or outside VAT; questions that need an accountant; and questions that only look complicated. The answer engines are small rule-based stand-ins for AI versions, not your product. Engine v1 gets 5 right. v2 adds Finnish, VAT by date of supply and a keyword hand-off list: 10 right, but it sends the plain prepayment and credit note questions to an accountant. v3 narrows hand-offs and subtracts tax owed: 15 right. v4 adds association rules: 18 of 19, and the one it misses is a tax planning question phrased without ‘should I’. Open any question to see its books with the hand-marked entries highlighted, or paste your own answers.</p></div>
+  <div class="tool"><p class="callout warn small" style="margin:0 0 14px">Everything here is invented: the businesses, books, invoices and figures. Tax and VAT rules are simplified placeholders (the general VAT rate by date of supply, a flat prepayment, association rules as stated in the questions), not advice. The Finnish questions were written by a non-native speaker.</p><div class="tabs" id="noc-tabs"></div><p class="note small" id="noc-note" style="margin:-4px 0 12px"></p><div class="card" style="margin-bottom:14px"><div class="label">Answer engine features (change any to make your own version)</div><div id="noc-feats"></div></div><div class="grid3" id="noc-stats"></div><div class="label" style="margin-top:18px">Questions answered correctly by planted trap, every version side by side</div><div class="tablewrap" id="noc-traps"></div><div class="label" style="margin-top:18px">Open a question: the hand-marked answer, the engine's answer and the books it read</div><select id="noc-q" style="margin-bottom:10px"></select><div class="grid2"><div class="card" id="noc-qinfo"></div><div id="noc-books"></div></div><div class="label" style="margin-top:18px">Every question this version gets wrong</div><div class="tablewrap" id="noc-fails"></div><details style="margin-top:16px"><summary>Answers being scored (edit them, or paste your own engine's answers)</summary><p class="note small">Format: {"N01": {"a": 724.5, "e": ["K1", "K2"]}, "N06": {"a": "HANDOFF"}, ...}. A bare number also works. Figures are in euros and must match to the cent; entries are optional and only feed the ‘entries cited’ count.</p><textarea id="noc-ta" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="noc-go">Score these answers</button><span class="note" id="noc-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The books, questions and hand-marked answers are synthetic, every tax and VAT rule is a simplified placeholder rather than Finnish tax guidance, and the answer engines are keyword rules standing in for model versions. The Finnish questions were written by a non-native speaker and have not been checked. A paid-trial version would build the books and questions with a Finnish accountant, cover each company form and VAT period type, ask every question in several phrasings in both languages, and score your real AI CFO versions on the same set before each release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=NoCFO%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nocfo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for NoCFO. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with NoCFO.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

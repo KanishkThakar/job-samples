@@ -1,0 +1,34 @@
+{
+ "domain": "www.exaum.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.exaum.com/, title “GridBrake® for AI Data Center Power Recovery &amp; Grid Balancing | Exaum”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "14 URLs listed; the 14 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "12 of 15 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "15 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

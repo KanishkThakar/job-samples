@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wult&#x27;s “Platforms” and “Data Buyers” cards and its “Contact Sales” buttons end on a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Wult: fifteen synthetic publisher sites crawled from three visitor locations with consent violations planted on purpose, each graded A to F by hand, and a scorer for any scanner version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.wlt-row:hover td{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Wult</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Wult</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Publisher consent compliance test set · sample for Wult</div>
+  <h1>On wult.io, two audience cards and two pages' <em>Contact Sales</em> buttons lead to “Page Not Found”.</h1>
+  <p class="lede">The home page's audience grid has six cards. Advertisers, Agencies, SSPs and Publishers open their pages; “Platforms” and “Data Buyers” go to /for/platforms and /for/data-buyers, which show “Page Not Found | Wult”. On /for/agencies and /for/ssps the sales buttons point to /site, also a 404, and www.wult.io does not resolve at all. Below it is the publisher consent compliance test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a scanner</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>Buyers who click their own segment or ask for sales hit a dead end.</h2>
+  <div><p>On 19 Dec 2026 I opened wult.io in a browser and followed each visible card and button. The six cards under the home page's audience section link to /for/ pages; four load, and the two above return 404 with your “Lost in the data” page. There are real pages for DSPs, DMPs, CMPs and the other segments, so the cards may simply predate a rename. On /for/agencies the “Contact Sales” button, and on /for/ssps both “Become a Partner” and “Contact Sales”, link to /site, which returns 404, while /contact and /demo work. A DNS lookup for www.wult.io returns NXDOMAIN on 1.1.1.1 and 8.8.8.8, so anyone who types the www version gets no site.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Where</th><th>Link</th><th>Result</th></tr><tr><td>Home, audience card “Platforms”</td><td>/for/platforms</td><td><span class="pill bad">404</span></td></tr><tr><td>Home, audience card “Data Buyers”</td><td>/for/data-buyers</td><td><span class="pill bad">404</span></td></tr><tr><td>/for/agencies, “Contact Sales”</td><td>/site</td><td><span class="pill bad">404</span></td></tr><tr><td>/for/ssps, “Become a Partner” and “Contact Sales”</td><td>/site</td><td><span class="pill bad">404</span></td></tr><tr><td>Typing www.wult.io</td><td>DNS lookup</td><td><span class="pill bad">no record</span></td></tr><tr><td>Home cards “Advertisers”, “Agencies”, “SSPs”, “Publishers”</td><td>/for/…</td><td><span class="pill ok">works</span></td></tr><tr><td>/contact and /demo</td><td></td><td><span class="pill ok">works</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+for p in /for/platforms /for/data-buyers /site; do curl -s -o /dev/null -w "$p %{http_code}\n" https://wult.io$p; done
+dig +short www.wult.io</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Repoint three links and add one DNS record.</h2>
+  <div><p>Point “Platforms” at /for/dsps or /for/ssps and “Data Buyers” at /for/data-aggregators (or add redirects from the old paths), change the /site buttons to /contact, and add a www CNAME that redirects to wult.io. Each is a one-line change.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which publishers would a scanner grade wrongly, and in which direction?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “By the time you discover a problem, you've already served thousands of impressions on non-compliant sites.” A fast alert only helps if the grade behind it is right. This test set holds 15 synthetic publishers and 17 planted violations: an analytics pixel that fires before any click, a Reject option that sits behind Settings, an ad platform that still loads after Reject all, TCF strings that cover fewer vendors than the page loads, a site that is clean for German visitors but shows Polish visitors no banner, and a lazy ad slot that sets an identifier 4.5 s after load. Five sites are fine but look suspicious: privacy policies only in German or Polish, a font CDN and a consent script that set no identifiers, a TCF string that lists more vendors than it loads, a cookieless site with no banner, and a site that only skips the banner outside the EU. Scanner v1 gives the hand grade to 3 of 15 sites, misses 9 of the 17 violations and reports 5 that are not there, so a buyer with a B-or-better list drops 2 clean sites and keeps 3 risky ones. Scanner v2 gets 14 of 15, but it waits only 2 s before clicking, misses the late ad slot and keeps lumbrook-daily.example (hand grade D) as a B. Change any scanner option, then click a site to see its crawl record from all three locations.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:14px"><div class="label">Scanner version</div><div class="tabs" id="wlt-pre"></div><div class="grid3" id="wlt-cfg"></div><div class="row" style="margin-top:10px"><label class="small" style="min-width:220px">Buyer include list<select id="wlt-thr"></select></label><span class="note small" style="flex:1;min-width:220px">Change any option to build your own scanner; every score below is recomputed from the 15 crawl records.</span></div></div><div id="wlt-out"></div><div class="card" style="margin-top:14px"><div class="label">One publisher, three visitor locations</div><select id="wlt-site-sel" style="max-width:360px;margin-bottom:10px"></select><div id="wlt-site"></div></div><details style="margin-top:14px"><summary>The test set: publishers, planted violations and the grading rule</summary><div id="wlt-set" style="margin-top:10px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every site, host, vendor ID and crawl record is invented, TCF strings are shown already decoded as vendor lists, and the points-to-grade rule is a simplified placeholder, not a legal standard or anyone's real scoring; the German and Polish policy link texts were not checked by a native speaker. The crawl records are fixed lists of requests rather than live pages, so rendering, timing jitter and dark-pattern styling are not modelled. A paid trial would build the sites as real test pages served from several locations, add the cases your scans actually get wrong, and score each scanner release automatically against the hand grades.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Wult%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/wult">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Wult. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wult.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

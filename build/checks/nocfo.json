@@ -1,0 +1,30 @@
+{
+ "domain": "nocfo.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://nocfo.io/, title “NoCFO | AI-Native Finance Platform for Founders | Open API &amp; MCP”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "168 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "31 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A payslip check regression test set with planted errors · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for PayTjek: 23 hand-marked payslip lines under invented placeholder agreements, scoring every checker version on deviations found, false alarms, wrong amounts and wrong clauses.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ptj-feats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:2px 16px}#ptj-traps td{min-width:110px}#ptj-lines td{vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for PayTjek</b> · by Kanishk Thakar</span><span>Not made by or affiliated with PayTjek</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Payslip check regression test set · sample for PayTjek</div>
+  <h1>Every flagged line needs the right amount <em>and the right clause</em>.</h1>
+  <p class="lede">Seven invented payslips under two placeholder agreements and a local agreement, every line marked by hand with its status, the deviation in kroner and the clause. Switch checker features on and off and see which lines turn into missed deviations, false alarms or wrong citations.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the checkers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on paytjek.io.</h2>
+  <p>Before building the tool, I looked at paytjek.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://paytjek.io/, title “PayTjek – tjekker lønsedler mod overenskomsten og finder lønfejl”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>43 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>16 of 16 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>5 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which lines does each checker version get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says PayTjek “checks every line of the payslip against the Danish collective agreement and the law, and shows the clause, the quote and the amount in kroner”. This miniature is a regression test set for the clause and the amount. Everything in it is a placeholder: two invented agreements, one of which gets a new edition with a higher rate and new clause numbers on 1 March 2026, an invented local agreement, and one placeholder holiday pay rule. Seven payslips with 23 lines carry errors planted on purpose: a 14-day period split by the 1 March rise, overtime paid at the wrong step for its agreement, an evening supplement counted from 18:00 where it starts at 17:00, holiday pay on a base that was itself too low, part-time supplements pro-rated right and wrong, and lines that look wrong but are right, such as a 0,00 evening supplement under the local agreement. Checker v1 gets 10 lines right and raises 6 false alarms. v2 splits periods, uses each agreement's rules and cites the edition in force: 16 right. v3 adds holiday pay on the correct base and pro-rating, finds all 7 deviations, but because it now recomputes holiday pay from its own expectations, two of its 4 false alarms are holiday lines that inherit an earlier mistake. v4 reads the local agreement: 21 of 23, and both of its false alarms come from applying the overtime step per pay period instead of per week. Pick any payslip to see each line next to its hand-marked result, or paste your own checker's results.</p></div>
+  <div class="tool"><p class="callout warn small" style="margin:0 0 14px">Everything here is invented: employees, payslips, both agreements, the local agreement, every rate, clause number and the holiday pay rule. They are placeholders, not real Danish collective agreement terms. The Danish text was written by a non-native speaker.</p><div class="tabs" id="ptj-tabs"></div><p class="note small" id="ptj-note" style="margin:-4px 0 12px"></p><div class="card" style="margin-bottom:14px"><div class="label">Checker features (change any to make your own version)</div><div id="ptj-feats"></div></div><div class="grid3" id="ptj-stats"></div><div class="label" style="margin-top:18px">Lines right by planted case, every version side by side</div><div class="tablewrap" id="ptj-traps"></div><div class="label" style="margin-top:18px">Open a payslip: each line, the hand-marked result and this checker's result</div><select id="ptj-slip" style="margin-bottom:10px"></select><div id="ptj-lines"></div><details style="margin-top:16px"><summary>The placeholder rules (invented agreements)</summary><div id="ptj-rules" style="margin-top:10px"></div></details><details style="margin-top:10px"><summary>Line results being scored (edit them, or paste your own checker's results)</summary><p class="note small">Format: {"P1.1": {"status": "Afvigelse", "dev": 203.5, "clause": "Nordlager-overenskomsten 2026–2029 § 3, stk. 1"}, ...}. dev is in kroner, positive when too little was paid; status is OK, Afvigelse or Ikke omfattet.</p><textarea id="ptj-ta" spellcheck="false" style="min-height:220px"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="ptj-go">Score these results</button><span class="note" id="ptj-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The payslips, agreements, rates, clause numbers and holiday pay rule are invented placeholders, not real Danish agreement terms, and the checker is a small rule engine written for this page. The Danish labels and payslip text were written by a non-native speaker and have not been checked. A paid-trial version would build the test set from anonymised real cases under the agreements you already cover, mark each line with your consultants including the quote, add every new agreement edition as it arrives, and run each PayTjek version against the full set before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PayTjek%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/paytjek">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for PayTjek. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PayTjek.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

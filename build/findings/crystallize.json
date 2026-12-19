@@ -1,0 +1,46 @@
+{
+ "title": "Crystallize's “Livestreams” link in the Developers menu ends on a 404",
+ "h1": "In your footer's <em>Developers</em> menu, “Livestreams” lands on “Page not found”.",
+ "lede": "On crystallize.com/about, and on the comics and release-note pages I sampled, the “Developers” menu lists Getting started, Dev guides, Open source, Livestreams and API status. Three of the learn links now redirect to the new /docs pages. “Livestreams” redirects to <code>/learn-old/livestreams</code>, which shows “Page not found”. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One /learn link was left out of the move to /docs.",
+  "body": "<p>On 19 Dec 2026 I opened crystallize.com/about in a browser, opened the footer's “Developers” menu and clicked “Livestreams”. It went to crystallize.com/learn/livestreams, which answers with a 307 redirect to /learn-old/livestreams, and that page returns 404 with “Page not found | Crystallize”. The same link sits in the header's Developers menu. In a random sample of 80 pages from your sitemap (1,164 URLs), 26 carry it: 18 comics pages, 7 release notes and 1 blog post, plus /about. The docs, answers and compare pages I sampled use a newer menu without it.</p>",
+  "heads": [
+   "Developers menu link",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Getting started",
+    "/learn/user-guides/getting-started → /docs/getting-started",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "Dev guides",
+    "/learn/developer-guides → /docs/developer",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "Open source",
+    "/learn/open-source → /docs/developer",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "Livestreams",
+    "/learn/livestreams → /learn-old/livestreams",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "API status",
+    "status.crystallize.com",
+    "<span class=\"pill ok\">works</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sIL https://crystallize.com/learn/livestreams | grep -iE '^(HTTP|location)'</pre>"
+ },
+ "fix": {
+  "h2": "Give Livestreams a destination, or drop it from the older menu.",
+  "body": "<p>Either add a redirect from /learn/livestreams to wherever the livestream recordings live now (a YouTube playlist or a docs page), like the other /learn links already have, or remove the item from the Developers menu used by the about, comics and release-note templates. One change in that shared menu fixes every page that carries it.</p>"
+ }
+}
