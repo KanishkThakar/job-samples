@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Regulatory obligation extraction test set for data centre sites · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A small hand-worked test set of directive, amendment, national and planning-condition excerpts, with a scorer that rebuilds each extraction release&#x27;s site obligation register and shows what it gets wrong.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cdx-out .cdx-mx th,#cdx-out .cdx-mx td{padding:6px 7px}#cdx-out .cdx-mx th{text-align:center}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Clear Decisions</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Clear Decisions</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Obligation extraction test set · sample for Clear Decisions</div>
+  <h1>Every obligation should land on the <em>right sites</em>, with the passage it rests on.</h1>
+  <p class="lede">Eleven synthetic excerpts, eight invented data centre sites and eight obligations worked out by hand. Score an extraction release and see which obligations it found, which thresholds and deadlines it misread, which passages it failed to cite, and where its register would attach a duty to the wrong site.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on clear-decisions.com.</h2>
+  <p>Before building the tool, I looked at clear-decisions.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.clear-decisions.com/, title “Clear Decisions | The regulatory platform for the data centre industry”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>44 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>16 of 16 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>28 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would this extraction version put the right duties on each site?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “That compliance evidence should be modelled, not filed.” A model is only as good as the reading of each rule, so this miniature checks the reading. It holds a directive with an amendment that moves the reporting date from 15 May to 30 June, a waste-heat duty that applies above 1 MW of total rated input with a 10 km heat-network exemption, a national transposition that lowers a threshold, a late transposition, a national addition the directive does not have, a consultation draft that is not law, and two council planning conditions: one that overrides the exemption and one stricter than the national generator-testing limit. All of it is invented. Each release is a JSON list of extracted rules; the page rebuilds the site register from that reading, so a misread threshold shows up as a missing or wrongly attached duty. Extractor v1 gets 1 of 8 obligations fully right and adds a duty from the consultation draft. Extractor v2 gets 5 of 8, but newly breaks the national generator limit by reading 50 hours from a Saltmere condition. Paste your own output to score it, or pick a site to see its obligations with the passages behind them.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="tabs" id="cdx-tabs" style="margin-bottom:0"></div><button class="btn small ghost" id="cdx-dl">Download test set (JSON)</button></div><details style="margin-bottom:12px"><summary>Read the 11 source excerpts and the 8 sites</summary><div id="cdx-src" style="margin-top:10px"></div></details><div class="label">Release output being scored (edit it, or paste your own JSON array)</div><textarea id="cdx-json" spellcheck="false"></textarea><div class="row" style="margin:10px 0 4px"><button class="btn" id="cdx-go">Score this release</button><span class="note" id="cdx-msg"></span></div><div id="cdx-out" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The excerpts are short invented passages for three made-up markets and eight sites, not real law, and both releases are hand-made outputs rather than a running extractor. Matching uses a fixed duty label plus market, and a site's duties are rebuilt from a few rule fields (threshold, exemption, scope by market, city or permission), where real texts need effective-from dates, amendment chains and richer conditions. A paid trial would build the set from real instruments in the markets you cover, have each hand-worked obligation checked by a legal reviewer, and run it against every version of your extraction pipeline.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Clear Decisions%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/clear-decisions">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Clear Decisions. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Clear Decisions.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

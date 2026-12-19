@@ -1,0 +1,34 @@
+{
+ "domain": "ayni-solutions.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://ayni-solutions.com/, title “Ayni — Powering Finance for the Sustainable Mobility Industry and Building the Operating System for Intelligent Mobility of Tomorrow”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "11 of 11 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "16 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

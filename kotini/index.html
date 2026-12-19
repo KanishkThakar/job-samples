@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kotini&#x27;s terms and policies give the company website as kotini.co.uk.uk, a domain that doesn&#x27;t exist · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Kotini: sixteen synthetic onboarding packs with problems planted on purpose, each worked out by hand into pass, refer or fail, and a scorer for any rule or model version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ktn-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.ktn-doc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fcfcfa}.ktn-doc .label{margin-bottom:3px}#ktn-scorer .case table{font-size:13px}#ktn-scorer .case td,#ktn-scorer .case th{padding:5px 7px}@media (max-width:760px){.ktn-docs{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Kotini</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Kotini</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Onboarding check test set · sample for Kotini</div>
+  <h1>Your terms and cookie policy name your website as <em>kotini.co.uk.uk</em>.</h1>
+  <p class="lede">The terms and conditions and the cookie policy on kotini.co.uk say the agreement covers “our websites at https://kotini.co.uk.uk”, with a doubled “.uk”, and link to it. That name has no DNS record, so the link fails, and the legal text names a site that doesn't exist. Below it is the onboarding check test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the rule versions</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>A doubled domain ending in the legal pages, including the Cookie Notice links.</h2>
+  <div><p>On 19 Dec 2026 I read the terms and conditions, privacy policy and cookie policy on kotini.co.uk. The terms show <code>https://kotini.co.uk.uk</code> as a visible link in the opening paragraph, and after “Our Privacy Policy explains how we use your information:” the link given is <code>kotini.co.uk.uk/privacy-policy/.</code>; the cookie policy says it covers “our websites at https://kotini.co.uk.uk or https://kotini.co.uk”. The privacy policy's links to the Cookie Notice point at <code>kotini.co.uk.uk/cookies-policy/</code>. Public DNS returns NXDOMAIN for kotini.co.uk.uk, so every one of these links fails.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Points at</th><th>Result</th></tr><tr><td>/terms-and-conditions/ (2 links)</td><td>kotini.co.uk.uk</td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td>/privacy-policy/ (4 links)</td><td>kotini.co.uk.uk/cookies-policy/</td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td>/cookies-policy/ (1 link)</td><td>kotini.co.uk.uk</td><td><span class="pill bad">NXDOMAIN</span></td></tr><tr><td>kotini.co.uk</td><td>the real site</td><td><span class="pill ok">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig @1.1.1.1 kotini.co.uk.uk | grep status   <span class="c"># NXDOMAIN</span></pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Replace “kotini.co.uk.uk” with “kotini.co.uk” in the three pages.</h2>
+  <div><p>It looks like a find-and-replace or template slip when the policies were generated. A search in WordPress for “co.uk.uk” should find all seven links and the cookie policy sentence.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which packs would each rule version wave through?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We're automating estate agents onboarding and compliance”. This test set is for the edge cases of that automation. It holds 13 seller packs and 3 buyer packs with 13 problems planted on purpose: a middle name on the ID that is not on the register, a married name against a maiden name, a second registered owner who was never onboarded, two homes listed as freehold that the register shows as leasehold, an expired passport, old proofs of address, funds that cover the deposit but not the purchase, a PEP match, a failed biometric check and a person selling who is not on the register. It also holds traps that should pass: names in capitals, an accent, a passport that expires twelve days after the check and funds that match the need to the pound. Rules v1 lets 4 packs through that should have stopped; rules v2 fixes most of that, still misses both tenure conflicts and newly fails a valid passport. Open the packs, switch versions, or paste your own version's output as JSON.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>The checking policy this test set uses (synthetic)</summary><div id="ktn-policy" style="margin-top:10px"></div></details><div class="label">Planted problems each version catches</div><div id="ktn-miss" style="margin-bottom:18px"></div><div id="ktn-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All people, addresses, title numbers, dates and amounts are invented, and the pass, refer and fail policy (including the three-month proof of address limit) is this page's own simplification, not legal or regulatory guidance. The two rule versions are small rule sets written for this page, and each pack holds check results rather than the documents themselves. A paid trial would build packs from anonymised real onboarding cases with a compliance lead signing off each label, add documents to read (scanned IDs, register PDFs, bank statements), and score every rule or model release before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Kotini%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kotini">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Kotini. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kotini.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

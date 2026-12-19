@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Channel measurement backtest with known true effects · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Paapi: synthetic spend and conversion histories for three brands where every channel&#x27;s true effect, carryover and saturation is set on purpose, and a month-by-month backtest that scores attribution, MMM and lift-test-calibrated versions on channel effects and budget moves.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ppi-board table td,#ppi-board table th{font-size:13.5px}#ppi-board a{color:var(--ink)}#ppi-budget td,#ppi-truth td{font-size:13.5px}#ppi-traps input{vertical-align:middle;margin-right:4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Paapi</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Paapi</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Channel measurement backtest · sample for Paapi</div>
+  <h1>A model can fit past sales and <em>still move the budget the wrong way</em>.</h1>
+  <p class="lede">Three invented brands, three years of weekly spend and conversions, and the true incremental effect of every channel known because it was set on purpose. Five measurement versions are refitted month by month over the last year and scored on how close they get to the true effects and to the best budget split.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on paapi.ai.</h2>
+  <p>Before building the tool, I looked at paapi.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.paapi.ai/, title “Paapi | Unified Marketing Measurement”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>26 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>3 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version would you let move the next month's budget?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Every platform claims the same sale, and tracking overvalues the bottom of the funnel.” Real data cannot settle which measurement is right, so this backtest uses data where the answer is known. Each brand has six channels (TV, brand search, generic search, paid social, affiliates, display) with a set effect, carryover and saturation point, and four traps you can switch off: budgets that rise in the seasonal peak, brand search that harvests demand TV created, affiliates that claim sales paid search won, and tracking loss on paid social. Platform reports always overlap. Five versions run on it: platform-reported conversions, last click, a linear MMM, an MMM with carryover, saturation and seasonality, and the same MMM calibrated by three lift tests. For the first brand with every trap on, platform claims add up to 2.3× the conversions paid media caused, last click credits brand search with 14.1× its true effect, and only the calibrated MMM's budget move adds conversions (88% of the possible gain). Change the brand or the traps to see the ranking shift, open the true parameters, or score your own estimates for the last month.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:8px"><label class="small" style="flex:1;min-width:240px">Brand <select id="ppi-brand"></select></label><label class="small" style="flex:1;min-width:240px">Version shown in the chart and budget table <select id="ppi-m"></select></label></div><div id="ppi-traps" style="margin-bottom:12px"></div><div class="label">Backtest: refitted every month on all earlier weeks, last 12 months</div><div id="ppi-board"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Incremental conversions over the backtest</div><div id="ppi-bars"></div></div><div class="card"><div class="label">Channel effect error, month by month</div><div id="ppi-roll"></div></div></div><div class="label" style="margin-top:18px">Where would the budget move?</div><div id="ppi-budget"></div><details style="margin-top:14px"><summary>The true effects, carryover, saturation and lift tests (hidden from every version)</summary><div id="ppi-truth" style="margin-top:10px"></div></details><details style="margin-top:10px"><summary>Score your own version on the last month</summary><p class="note small">effects: your estimate of true incremental conversions a week for each channel in the month shown. split: the weekly spend (£k) you would set for each channel; it is rescaled to the current total budget.</p><textarea id="ppi-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ppi-go">Score my version</button></div><p class="small" id="ppi-msg"></p></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Brands, spend and conversions are generated in the browser from a seeded random number generator, with simple aggregate rules for how platforms over-claim and how last click assigns credit, and months are four-week blocks. The MMMs are small least-squares fits with fixed carryover guesses, not Bayesian models, and the budget search keeps each channel between half and one and a half times its current spend. A paid trial would rebuild the simulator around your own conversion journey and data shapes, add user-level paths, geo lift tests and uncertainty intervals, and run every attribution, MMM or incrementality release through the same month-by-month backtest.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Operations</h3><div class="small">As Head of Operations at Go Shoonya I ran commercial execution, operations control and marketing strategy.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Paapi%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/paapi">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Paapi. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Paapi.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

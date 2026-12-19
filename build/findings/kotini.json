@@ -1,0 +1,41 @@
+{
+ "title": "Kotini's terms and policies give the company website as kotini.co.uk.uk, a domain that doesn't exist",
+ "h1": "Your terms and cookie policy name your website as <em>kotini.co.uk.uk</em>.",
+ "lede": "The terms and conditions and the cookie policy on kotini.co.uk say the agreement covers “our websites at https://kotini.co.uk.uk”, with a doubled “.uk”, and link to it. That name has no DNS record, so the link fails, and the legal text names a site that doesn't exist. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "A doubled domain ending in the legal pages, including the Cookie Notice links.",
+  "body": "<p>On 19 Dec 2026 I read the terms and conditions, privacy policy and cookie policy on kotini.co.uk. The terms show <code>https://kotini.co.uk.uk</code> as a visible link in the opening paragraph, and after “Our Privacy Policy explains how we use your information:” the link given is <code>kotini.co.uk.uk/privacy-policy/.</code>; the cookie policy says it covers “our websites at https://kotini.co.uk.uk or https://kotini.co.uk”. The privacy policy's links to the Cookie Notice point at <code>kotini.co.uk.uk/cookies-policy/</code>. Public DNS returns NXDOMAIN for kotini.co.uk.uk, so every one of these links fails.</p>",
+  "heads": [
+   "Page",
+   "Points at",
+   "Result"
+  ],
+  "rows": [
+   [
+    "/terms-and-conditions/ (2 links)",
+    "kotini.co.uk.uk",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ],
+   [
+    "/privacy-policy/ (4 links)",
+    "kotini.co.uk.uk/cookies-policy/",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ],
+   [
+    "/cookies-policy/ (1 link)",
+    "kotini.co.uk.uk",
+    "<span class=\"pill bad\">NXDOMAIN</span>"
+   ],
+   [
+    "kotini.co.uk",
+    "the real site",
+    "<span class=\"pill ok\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig @1.1.1.1 kotini.co.uk.uk | grep status   <span class=\"c\"># NXDOMAIN</span></pre>"
+ },
+ "fix": {
+  "h2": "Replace “kotini.co.uk.uk” with “kotini.co.uk” in the three pages.",
+  "body": "<p>It looks like a find-and-replace or template slip when the policies were generated. A search in WordPress for “co.uk.uk” should find all seven links and the cookie policy sentence.</p>"
+ }
+}

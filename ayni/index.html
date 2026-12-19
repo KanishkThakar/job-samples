@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fleet telemetry data checks for an e-mobility lender report · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A synthetic e-moped fleet with six planted telemetry problems, checks that flag each one, and the month&#x27;s utilisation, revenue and battery health recomputed with and without the bad data.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ayf-list .case{margin-top:0;margin-bottom:8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ayni</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ayni</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Fleet telemetry data checks · sample for Ayni</div>
+  <h1>A lender's monthly figures are only as good as the <em>telemetry underneath</em>.</h1>
+  <p class="lede">Twenty-eight days of trips, heartbeats, odometer, battery readings and a payments ledger for an invented e-moped fleet, with six problems planted on purpose. The checks flag each one, rebuild the month's figures without the bad data, and list the vehicles a lender should not rely on and why.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ayni-solutions.com.</h2>
+  <p>Before building the tool, I looked at ayni-solutions.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://ayni-solutions.com/, title “Ayni — Powering Finance for the Sustainable Mobility Industry and Building the Operating System for Intelligent Mobility of Tomorrow”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which vehicles' figures should a lender hold back?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Lenders can't fund what they can't see.” This miniature looks underneath what they see. It generates a made-up operator's fleet: 30 registered IDs that are really 29 e-mopeds, 5,526 logged trips, daily heartbeats with odometer and battery state, and a payments ledger. Planted in it: an odometer that restarts after a firmware update, a GPS jump that logs a 41.7 km trip in 3 minutes, a battery that reads 100% for a week while the unit is offline, a seven-day telemetry gap while the ledger keeps taking money, one vehicle registered under two IDs, and unpaid staff rides logged with fares. The table compares each monthly figure from the raw export, after the checks, and the true value the generator knows: fleet odometer distance goes from 15,943 km raw to 20,482 km checked, trips per vehicle-day from 6.58 to 6.87 (true 6.84), and ZV-9019's battery health from 92% to 73% (true 74%). At the default settings all six problems are caught with no false alarms and six vehicles are held back. Lower the speed cap to 20 km/h or the revenue tolerance to 2% to see false alarms appear.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:10px"><label class="small" style="flex:1;min-width:220px">Flag trips faster than <b id="ayf-speed-v"></b> km/h<input id="ayf-speed" type="range" min="15" max="80" step="1" value="45" style="width:100%"></label><label class="small" style="flex:1;min-width:220px">Flag fares that differ from the ledger by more than <b id="ayf-tol-v"></b>%<input id="ayf-tol" type="range" min="1" max="50" step="1" value="15" style="width:100%"></label><button class="btn small ghost" id="ayf-dl">Download the fleet data (JSON)</button></div><details style="margin-bottom:12px"><summary>What the synthetic data looks like</summary><div id="ayf-src" style="margin-top:10px"></div></details><div id="ayf-sum"></div><div class="tablewrap" id="ayf-metrics" style="margin-top:14px"></div><div class="grid2" style="margin-top:14px"><div><div class="label">Vehicles a lender should not rely on, and why</div><div id="ayf-list"></div></div><div><div class="label">Checks against the planted problems</div><div class="tablewrap" id="ayf-checks"></div></div></div><div class="card" style="margin-top:14px"><div class="label">Logged kilometres per registered ID per day</div><div id="ayf-heat"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The fleet, operator, frame numbers and money are invented, there is one vehicle type, and telemetry arrives as daily heartbeats rather than a continuous stream. Battery health is estimated from charge used per kilometre against a fixed consumption figure, and every check threshold is hand-set for this data. A paid trial would run the checks on real operator feeds, calibrate thresholds per operator and vehicle model, use charge-session and BMS data for battery health, and produce the flagged-vehicle list as part of each monthly lender report.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ayni%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ayni">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ayni. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ayni.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

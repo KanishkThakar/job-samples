@@ -1,0 +1,16 @@
+{
+ "title": "Seller and buyer onboarding check test set with planted problems",
+ "description": "A job sample for Kotini: sixteen synthetic onboarding packs with problems planted on purpose, each worked out by hand into pass, refer or fail, and a scorer for any rule or model version.",
+ "kicker": "Onboarding check test set · sample for Kotini",
+ "h1": "An onboarding check that passes too easily <em>never asks an agent to look</em>.",
+ "lede": "Sixteen invented onboarding packs: ID and AML check results, a title register extract, proof of address, proof of funds for buyers and the listing details. Each pack is worked out by hand into pass, refer to a person or fail, and two rule versions run on the packs and are scored against those labels.",
+ "button": "Score the rule versions",
+ "h2": "Which packs would each rule version wave through?",
+ "intro": "<p>Your site says “We're automating estate agents onboarding and compliance”. This test set is for the edge cases of that automation. It holds 13 seller packs and 3 buyer packs with 13 problems planted on purpose: a middle name on the ID that is not on the register, a married name against a maiden name, a second registered owner who was never onboarded, two homes listed as freehold that the register shows as leasehold, an expired passport, old proofs of address, funds that cover the deposit but not the purchase, a PEP match, a failed biometric check and a person selling who is not on the register. It also holds traps that should pass: names in capitals, an accent, a passport that expires twelve days after the check and funds that match the need to the pound. Rules v1 lets 4 packs through that should have stopped; rules v2 fixes most of that, still misses both tenure conflicts and newly fails a valid passport. Open the packs, switch versions, or paste your own version's output as JSON.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>The checking policy this test set uses (synthetic)</summary><div id=\"ktn-policy\" style=\"margin-top:10px\"></div></details><div class=\"label\">Planted problems each version catches</div><div id=\"ktn-miss\" style=\"margin-bottom:18px\"></div><div id=\"ktn-scorer\"></div>",
+ "limits": "All people, addresses, title numbers, dates and amounts are invented, and the pass, refer and fail policy (including the three-month proof of address limit) is this page's own simplification, not legal or regulatory guidance. The two rule versions are small rule sets written for this page, and each pack holds check results rather than the documents themselves. A paid trial would build packs from anonymised real onboarding cases with a compliance lead signing off each label, add documents to read (scanned IDs, register PDFs, bank statements), and score every rule or model release before it ships.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ".ktn-docs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.ktn-doc{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fcfcfa}.ktn-doc .label{margin-bottom:3px}#ktn-scorer .case table{font-size:13px}#ktn-scorer .case td,#ktn-scorer .case th{padding:5px 7px}@media (max-width:760px){.ktn-docs{grid-template-columns:1fr}}"
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inspection plan extraction test set with planted drawing traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Qualiwise: six synthetic drawing, order and certificate packs with traps planted on purpose, the inspection plan for each worked out by hand, and a scorer for any extraction or planning version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.qlw-sheet{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fcfcfa;overflow-x:auto}.qlw-sheet table{font-size:13px}.qlw-sheet td{padding:4px 6px}.qlw-gen{border:1px dashed #c9c6bb;border-radius:6px;padding:4px 8px;margin:6px 0}.qlw-b{display:inline-block;min-width:22px;height:22px;border:1.5px solid var(--accent);border-radius:50%;text-align:center;font:600 12px/19px var(--sans);color:var(--accent)}#qlw-plan td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Qualiwise</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Qualiwise</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Inspection plan extraction test set · sample for Qualiwise</div>
+  <h1>An inspection plan can look complete and <em>still skip a characteristic</em>.</h1>
+  <p class="lede">Six invented parts, each with a drawing, a purchase order and a 3.1 material certificate. The plan for every pack is worked out by hand, and the scorer checks any planner's output for characteristics found, tolerance limits read correctly and the items it should have handed to a person.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a planner build</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on qualiwise.io.</h2>
+  <p>Before building the tool, I looked at qualiwise.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://qualiwise.io/en/, title “Qualiwise | Automate quality work. Keep control.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6 URLs listed; the 6 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>5 of 5 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build would you let propose a first article plan?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Drawings, certificates, orders and inspection results are spread across documents and systems.” Turning one of those packs into a plan is where this test set looks. It holds six synthetic packs with 28 inspectable characteristics, 2 reference dimensions that must not be planned and 5 items that should be flagged for a person. The traps: notes that override a callout, general tolerance blocks by size range and by decimal places, a superseded revision sheet left in the pack, an order for a different revision than the drawing supplied, an inch callout on a metric drawing, a certificate with transposed heat digits, a grade written as its EN number, a wrong grade, a missing certificate and a tolerance lost in a scan. Pick a build to see its scores, open a pack to compare its plan with the hand-worked one line by line, or paste your own output as JSON.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="tabs" id="qlw-tabs" style="margin:0"></div><button class="btn small ghost" id="qlw-dl">Download test set (JSON)</button></div><div class="grid3" id="qlw-stats"></div><div class="grid2" style="margin-top:14px"><div class="card" id="qlw-tags"></div><div class="card"><details id="qlw-own"><summary>Output being scored (edit it, or paste your own JSON keyed by pack id)</summary><p class="note small">Per pack: <span class="mono">chars</span> as <span class="mono">{id, lo, hi}</span> in mm (add <span class="mono">"unit": "in"</span> for inches; leave lo and hi null when the drawing cannot be read) and <span class="mono">flags</span> from heat_mismatch, grade_mismatch, rev_mismatch, cert_missing, tol_illegible.</p><textarea id="qlw-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="qlw-go">Score this output</button><span class="note" id="qlw-msg"></span></div></details></div></div><div class="label" style="margin-top:22px">Document packs (✓ complete and correct for the selected build)</div><div class="tabs" id="qlw-packs"></div><div id="qlw-doc"></div><div id="qlw-plan" style="margin-top:12px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every part, order, heat number and certificate is invented, the drawings are reduced to their callouts, notes and title block, and the two planner builds are hand-written outputs with typical mistakes, not real systems. A paid trial would build the packs from real anonymised drawings and certificates with a quality engineer signing off each plan, add GD&T, threads, surface finish and multi-sheet drawings, and run the scorer on every extraction or planning build.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Qualiwise%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/qualiwise">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Qualiwise. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Qualiwise.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
