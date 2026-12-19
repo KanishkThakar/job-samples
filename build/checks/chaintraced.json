@@ -1,0 +1,30 @@
+{
+ "domain": "www.chaintraced.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.chaintraced.com/, title “ChainTraced | Supply Chain Traceability Platform”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "15 of 15 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "30 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

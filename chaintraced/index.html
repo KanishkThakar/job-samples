@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mill test certificate extraction test set for AI-scanning · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ChainTraced: twelve synthetic EN 10204 3.1 style certificates with planted traps, and a scorer for AI-scanning releases on fields and on the accept or reject call.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.cht-split{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}@media (max-width:760px){.cht-split{grid-template-columns:1fr}}.cht-list{max-height:560px;overflow-y:auto;padding-right:4px}.cht-item{cursor:pointer}.cht-sel{border-color:var(--accent)!important;background:var(--accent-soft)!important}.cht-fr{cursor:pointer}.cht-cert{background:#fffdf6;border:1px solid #d9d4c4;border-radius:4px;padding:14px;font:12px/1.45 var(--mono);color:#2a2a2a;overflow-x:auto;transform:rotate(-.3deg);box-shadow:0 2px 10px -6px rgba(0,0,0,.35)}.cht-serif{font-family:Georgia,'Times New Roman',serif}.cht-poor{filter:blur(.45px) contrast(.85)}.cht-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:6px}.cht-title{text-align:right;font-weight:700}.cht-meta{font-size:11.5px;margin-bottom:8px}.cht-t{font-size:11.5px;margin:6px 0;width:auto;min-width:100%}.cht-t th,.cht-t td{padding:3px 6px;border:1px solid #ddd6c4;font-family:inherit;text-transform:none;letter-spacing:0;color:#2a2a2a}.cht-stamped{position:relative}.cht-stamp{position:absolute;left:-8px;top:-14px;width:58px;height:58px;border:2px solid rgba(40,70,170,.6);border-radius:50%;color:rgba(40,70,170,.7);background:rgba(60,90,200,.10);font-size:9px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-18deg);pointer-events:none}.cht-hit-good{outline:3px solid var(--good);outline-offset:-2px}.cht-hit-bad{outline:3px solid var(--bad);outline-offset:-2px}.cht-foot{font-size:10.5px;color:var(--muted);margin-top:6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ChainTraced</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ChainTraced</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Mill test certificate extraction test set · sample for ChainTraced</div>
+  <h1>A scanned certificate can be read almost right and still <em>release the wrong lot</em>.</h1>
+  <p class="lede">Twelve synthetic 3.1 certificates from four invented mills, each built from data so the right value and the cell it sits in are known. Two simulated AI-scanning releases read them, and every value is checked against a product requirement to see which lots each release would accept, reject or hold.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.chaintraced.com.</h2>
+  <p>Before building the tool, I looked at www.chaintraced.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.chaintraced.com/, title “ChainTraced | Supply Chain Traceability Platform”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>15 of 15 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which certificates would each release get wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about “digital transfer of Part Approval documents, 3.1 certificates and lot documentation”. Before a scanned certificate can travel that way, every value has to land on the right heat and the right requirement. This miniature has 12 synthetic certificates in four invented mill layouts (English, a ppm layout, German headers and Swedish headers) with traps planted on purpose: three heats in one table, C and S in ppm, Rm in N/mm² next to Rp0.2 in MPa, a heat number with an O and an S, an inspector stamp over Rp0.2, values on a limit and just outside one, and a mill address that is not the country of melt. Each certificate is validated against an invented product requirement, RQ-9017 rev C. Pick a release, click a certificate, then click a field to see the cell the gold value sits in and the cell the release read. AI-scan v1 gets 5 of 12 calls right and releases 3 bad lots. v2 gets 10 right, holds the stamped certificate for review, and newly releases CT05 because it takes Rp1,0 as the proof strength on the German layout.</p></div>
+  <div class="tool"><div class="card" id="cht-req" style="margin-bottom:12px"></div><div class="tabs" id="cht-tabs"></div><div class="grid3" id="cht-stats"></div><div class="grid2 cht-split" style="margin-top:14px"><div><div class="label">12 certificates (click one)</div><div id="cht-list" class="cht-list"></div><div class="card" id="cht-traps" style="margin-top:12px"></div></div><div><div id="cht-cert"></div><div id="cht-fields"></div></div></div><details style="margin-top:14px"><summary>Release output being scored (edit it, or paste your own JSON keyed by certificate id)</summary><textarea id="cht-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="cht-go">Score this output</button><span class="note" id="cht-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All certificates, mills, heats, the customer and requirement RQ-9017 are invented, and its limits are simplified placeholders, not values from any material standard; the German and Swedish headers were written by a non-native speaker and have not been native-checked. The two releases are simulated readers with deliberate behaviours, not OCR on real images, and the certificates are drawn as HTML rather than scanned PDFs. A paid-trial version would render certificates as noisy scanned images, add more mills, layouts and requirement revisions, and score your own AI-scanning export directly.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ChainTraced%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/chaintraced">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ChainTraced. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ChainTraced.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
