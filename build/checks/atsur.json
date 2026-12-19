@@ -1,0 +1,26 @@
+{
+ "domain": "www.atsur.art",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.atsur.art/, title “ATSÚR | Trust infrastructure for African art”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "28 of 28 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "27 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

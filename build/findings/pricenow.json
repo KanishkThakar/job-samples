@@ -1,0 +1,46 @@
+{
+ "title": "Pricenow's English blog links its category pills and author names to 404 pages",
+ "h1": "On your English blog, the <em>News, Knowledge Blog and Use Cases</em> pills open 404s.",
+ "lede": "pricenow.ch/en/blog shows 23 visible links to category and author pages: the “NEWS”, “KNOWLEDGE BLOG” and “USE CASES” pills on each post card, and two author names, including Reto Noerpel-Schneider. All of them go to <code>/en/blog-categories/…</code> or <code>/en/team-members/…</code> pages that return 404, so a reader filtering the blog by topic hits an error. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "Five link targets on the blog page, none of them published.",
+  "body": "<p>On 19 Dec 2026 I opened pricenow.ch/en/blog in a browser and checked every visible link to a category or author page. There are 23 such links pointing to 5 distinct URLs, and all 5 return 404. The posts themselves load. This looks like Webflow collection template pages (categories, team members) that were never published or were turned off.</p>",
+  "heads": [
+   "Link",
+   "Visible links",
+   "Status"
+  ],
+  "rows": [
+   [
+    "/en/blog-categories/case-studies (“USE CASES”)",
+    "8",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/en/blog-categories/news (“NEWS”)",
+    "7",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/en/blog-categories/wissens-blog (“KNOWLEDGE BLOG”)",
+    "6",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/en/team-members/reto-noerpel-schneider",
+    "1",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "/en/team-members/jonas-meuli",
+    "1",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ncurl -sI https://www.pricenow.ch/en/blog-categories/news | head -1</pre>"
+ },
+ "fix": {
+  "h2": "Publish the category and team-member template pages, or unlink them.",
+  "body": "<p>In Webflow, enable the Blog Categories and Team Members collection pages (with their localised slugs), or remove the links from the blog card and author components. Either way the 23 dead links disappear at once.</p>"
+ }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Artwork record matching test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ATSÚR: a synthetic registry of documented artworks and a batch of new photos and provenance documents, with three matcher versions scored on correct matches, wrong matches, duplicates created and researcher referrals.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ats-doc{width:230px;background:#fbf8f1;border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:12px/1.5 var(--mono);color:#33302a}.ats-doc-h{font-weight:700;text-transform:uppercase;font-size:11px;letter-spacing:.05em;margin-bottom:4px}.ats-mini{width:40px;height:40px;vertical-align:middle;border-radius:4px;margin:0 2px}#ats-reg{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px;max-height:460px;overflow-y:auto}.ats-rec{display:flex;gap:10px;align-items:flex-start}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ATSÚR</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ATSÚR</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Artwork record matching test set · sample for ATSÚR</div>
+  <h1>Every new photo or document should land on <em>the right record</em>.</h1>
+  <p class="lede">Twenty new items arrive for a registry of twelve documented works: phone photos, reframed and cropped works, a series of near-identical paintings, receipts that spell names differently and certificates that write the day first. Each one is matched by hand, and every matcher version is scored on what it attached, what it duplicated and what it should have sent to a researcher.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the matchers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.atsur.art.</h2>
+  <p>Before building the tool, I looked at www.atsur.art the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.atsur.art/, title “ATSÚR | Trust infrastructure for African art”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>28 of 28 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>27 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which new items would attach the wrong history?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Where African art is documented, protected and traded with trust.” A record is only trusted if every new photo and document lands on the right one. This miniature has a registry of 12 records for six invented artists, with the artworks drawn in code, and a batch of 20 new items (11 photos, 9 documents), each labelled by hand with its record or as a new work; 4 are flagged as items a researcher should confirm. Three matcher versions run in your browser. v1 uses exact keys: 6 of 20 handled right and 9 duplicate records started. v2 adds fuzzy names and frame trimming: 11 handled right, but 3 items attached to the wrong work, one of them a certificate dated 03/06/2016 that it reads as 6 March and so ties to Dry Season Ledger I instead of II. v3 handles 18, starts no duplicates and refers 3 of the 4 risky items, but its new initial-plus-surname rule attaches a family's study by ‘K. Oyelodun’ to the finished Indigo Courtyard. Move the v3 thresholds to trade researcher time against wrong matches, filter to the items a version gets wrong, or paste your own matcher's decisions.</p></div>
+  <div class="tool"><div class="tabs" id="ats-tabs"></div><p class="note" id="ats-note" style="margin:0 0 12px"></p><div class="row" id="ats-knobs" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:170px">Attach automatically at <b id="ats-th-v"></b> or above<input id="ats-th" type="range" min="0.6" max="1" step="0.01" value="0.8" style="width:100%"></label><label class="small" style="flex:1;min-width:170px">with a lead over the runner-up of at least <b id="ats-mg-v"></b><input id="ats-mg" type="range" min="0" max="0.2" step="0.01" value="0.03" style="width:100%"></label><label class="small" style="flex:1;min-width:170px">otherwise send to a researcher from <b id="ats-rv-v"></b><input id="ats-rv" type="range" min="0.4" max="0.95" step="0.01" value="0.6" style="width:100%"></label></div><div id="ats-own" style="display:none;margin-bottom:12px"><div class="label">Your matcher's decisions: a record id, NEW or REVIEW for each item</div><textarea id="ats-own-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="ats-own-go">Score</button><span class="note" id="ats-own-msg"></span></div></div><div id="ats-sum"></div><div class="label" style="margin-top:16px">All versions on the same 20 items</div><div class="tablewrap" id="ats-cmp"></div><div class="grid2" style="margin-top:14px"><div><div class="label">Items handled right, by trap</div><div class="tablewrap" id="ats-traps"></div></div><div><div class="label">The registry</div><details class="card" style="padding:12px 14px"><summary>12 synthetic records</summary><div id="ats-reg"></div></details></div></div><div class="label" style="margin-top:18px">The incoming items</div><div class="tabs" id="ats-filter"></div><div id="ats-items"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Artists, owners, titles, records and documents are invented (the tone marks on one invented Yoruba-style name are not native-checked), and the artworks are simple shapes drawn in code, so the photo traps are simulated (colour cast, vignette and noise for a phone, a drawn frame, a crop, a rotation) rather than real photographs. The matchers are small stand-ins built on a 100-bit image fingerprint and weighted text evidence, not trained models. A paid-trial version would use photo and document pairs your researchers have already resolved, many more items per trap, their decisions as the labels, and a run on every matcher change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ATSÚR%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/atsur">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ATSÚR. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ATSÚR.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

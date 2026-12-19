@@ -1,0 +1,30 @@
+{
+ "domain": "flowt.africa",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://flowt.africa/, title “Flowt | Working Capital for Climate-Smart Businesses in Africa”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "9 of 9 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "34 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

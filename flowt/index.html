@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Management accounts extraction test set for a P&amp;L generator · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Flowt: ten synthetic management-accounts files for invented Kenyan small businesses, each mapped by hand to a standard P&amp;L, with two P&amp;L Generator stand-ins scored on line mapping, period coverage, ratio accuracy and credit-officer referrals.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.flt-sheet td,.flt-sheet th{padding:4px 7px;font-size:12px;white-space:nowrap;font-family:var(--mono)}.flt-sheet td:first-child{font-family:var(--sans);white-space:normal;min-width:170px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Flowt</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Flowt</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Management accounts extraction test set · sample for Flowt</div>
+  <h1>A health score is only as sound as <em>the numbers read from the upload</em>.</h1>
+  <p class="lede">Ten made-up management-accounts files, each with traps that real uploads have: home-made line names, split cost lines, mixed units, a duplicated quarter, a missing month, M-Pesa receipts mixed with bank revenue and one-off items. Two P&amp;L Generator versions read every file, and each is scored line by line and ratio by ratio against the hand-mapped P&amp;L.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the extractors</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on flowt.africa.</h2>
+  <p>Before building the tool, I looked at flowt.africa the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://flowt.africa/, title “Flowt | Working Capital for Climate-Smart Businesses in Africa”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>9 of 9 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>34 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which files would move a business's numbers the wrong way?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Flowt's platform serves as the financial source of truth for small &amp; mid-size businesses and investors to unlock working capital.” A source of truth is only as good as the numbers read from each upload, so this is a test set for that reading step. It has ten invented Kenyan businesses in green manufacturing, agri-business, solar and e-mobility, each with a year of management accounts in its own layout: home-made line names, cost of sales split over several lines, January to June in thousands and July to December in shillings, a duplicated quarter, a missing month, M-Pesa till takings next to bank deposits that already include them, grants and an insurance claim, and a sheet with no unit at all. Every line is mapped by hand to a standard P&amp;L, and two stand-in P&amp;L Generator versions run on the files in your browser. v1 maps 45 of 78 lines and gets 14 of 40 ratios within tolerance. v2 maps 76 lines, gets 34 ratios and refers both files that need a credit officer, but its new transfer rule treats ‘Sales received by bank transfer’ as money moved between accounts, so Nyota Fresh Packers loses KES 21.3M of its KES 38.6M revenue and its placeholder band (a made-up rule, not a credit rule) drops from A to B. Click any file to see its sheets, correct a line's mapping yourself and watch the ratios move.</p></div>
+  <div class="tool"><div class="tabs" id="flt-tabs"></div><p class="note small" id="flt-note" style="margin:0 0 12px"></p><div id="flt-sum"></div><div class="label" style="margin-top:16px">Every file against the hand-mapped P&amp;L (click a row to open it below)</div><div class="tablewrap" id="flt-files"></div><div class="label" style="margin-top:16px">Files that come out fully right, by trap</div><div class="tablewrap" id="flt-traps"></div><div class="label" style="margin-top:18px">Open a file</div><select id="flt-file" style="max-width:560px"></select><div id="flt-detail" style="margin-top:10px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every business, figure and layout is invented and generated in the browser, and the two P&amp;L Generator versions are small rule-based stand-ins, not trained models. The A/B/C band is a simplified placeholder rule (gross margin, EBITDA margin, trend and coverage thresholds picked for the demo), not a credit, lending or eligibility rule, and the business names are invented coinages, some Swahili-sounding, not checked by a native speaker. A paid-trial version would use anonymised real uploads with mappings checked by your team as labels, add balance sheets and bank and M-Pesa statement reconciliation, and run on every P&amp;L Generator change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Flowt%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/flowt">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Flowt. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Flowt.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
