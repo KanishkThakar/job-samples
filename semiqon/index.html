@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quantum dot characterization test set with planted measurement faults · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SemiQon: twelve synthetic double quantum dot devices with charge stability diagrams, gate leakage sweeps, planted faults and marked answers, and a scorer for analysis builds.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sqn-chart svg{width:100%;height:auto;display:block}#sqn-table tbody tr:hover{background:#f3f2ee}#sqn-map:disabled{opacity:.5}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SemiQon</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SemiQon</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Quantum dot characterization test set · sample for SemiQon</div>
+  <h1>Every chip should be <em>read the same way</em>, whatever went wrong in the fridge.</h1>
+  <p class="lede">Twelve synthetic double dot devices each carry charge stability diagrams on two sweeps and two cooldowns and a leakage sweep per gate, with a charge jump, telegraph noise, sensor sensitivity loss, drift, gate leakage after a thermal cycle and a cooldown change planted on purpose. Analysis builds read the raw maps and are scored against the marked transition lines and a marked pass, fail or re-measure call.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the analysis builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.semiqon.com.</h2>
+  <p>Before building the tool, I looked at www.semiqon.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.semiqon.com/, title “SemiQon | Powering quantum. At scale.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>89 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 26 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>22 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which analysis grades a device the way a careful experimenter would?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Fast-track your quantum research with reliable silicon quantum dot devices”. Reliable devices need an analysis that reads every chip the same way, so this is a small test set for it. Each of twelve synthetic double dots has plungers P1 and P2 swept from 400 to 695 mV and read by a sensor dot, on two sweeps of cooldown 1 and one sweep after a thermal cycle, plus a leakage sweep of every plunger and barrier on each cooldown. Six devices carry a planted problem, four are unusual but good (strong interdot coupling with a sensor close to dot 2, a honeycomb that moves between cooldowns, the few-electron regime, a steep background slope) and two are clean. Each device has its transition lines marked from the model that generated it, and a pass, fail or re-measure call. Two invented analysis builds read the raw data. Build A grades 6 of 12 right, names none of the 4 artefacts, fails a good device for moving between cooldowns, calls the sloped map unreadable and passes the device whose barrier leaks after the thermal cycle. Build B grades all 12 right, but its new telegraph filter deletes 63 transitions on the strongly coupled device, loses one of its lines and names telegraph noise on a good map. Switch builds with the tabs, click a device to see its transitions, sensor maps and leakage curves, or paste your own output to score it.</p></div>
+  <div class="tool"><div class="tabs" id="sqn-tabs"></div><div class="grid3" id="sqn-stats" style="margin-bottom:12px"></div><div class="small" id="sqn-reg" style="margin-bottom:16px"></div><div class="row" style="margin-bottom:10px"><label class="small" style="flex:2;min-width:240px">Device <select id="sqn-dev"></select></label><label class="small" style="flex:1;min-width:180px">Map for the sensor signal view <select id="sqn-map"></select></label></div><div class="tabs" id="sqn-vtabs"></div><div class="grid2"><div class="card" id="sqn-chart"></div><div class="card" id="sqn-info"></div></div><div class="tablewrap" style="margin-top:14px"><table id="sqn-table"></table></div><details style="margin-top:14px"><summary>Score your own analysis output</summary><p class="small note">One object per device id (9201 to 9212) with <code>call</code> (pass, fail, remeasure), <code>reason</code> (none, leakage, cooldown_change, charge_jump, sensor_loss, drift, unreadable, telegraph) and <code>transitions</code> found on the first map (cooldown 1, sweep 1) as a list of <code>[row, column]</code> pixels, where row counts along P2 and a transition at column j sits between columns j and j+1 along P1. Prefilled with build B's output.</p><textarea id="sqn-json" style="min-height:200px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sqn-score">Score it</button><span id="sqn-err" class="err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every map is generated in the browser from a simplified constant-interaction model of a double dot on a 60 by 60 grid, read by a sensor whose signal falls linearly with each added electron, so real devices, sensors and fridges will behave in richer ways (curved lines, Coulomb peak sensors, latching, excited states). All limits (a 4.5 sigma step threshold, 4 pixels for a charge jump, 2 pixels of drift, 15% change in line spacing, 50 pA of leakage, a top third with less than half the transitions of the bottom third, 60% of a line to count it found) are simplified placeholders, not a device specification or datasheet value. A paid-trial version would use real measurements marked by an experimenter, maps with more than one problem at once, and limits agreed with the people who sign off each device.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SemiQon%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/semiqon">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SemiQon. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SemiQon.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
