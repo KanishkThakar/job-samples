@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Withholding tax refund test set for claim detection · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Divizend: 15 synthetic dividends from invented securities and countries with planted traps, each worked out by hand into amount, deadline and documents, and a scorer for detection versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Divizend</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Divizend</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Withholding tax refund test set · sample for Divizend</div>
+  <h1>A refund claim is only worth filing if <em>the amount and the deadline</em> hold up.</h1>
+  <p class="lede">Fifteen synthetic dividends from invented securities in four invented source countries, with the details that are easy to get wrong planted on purpose. Each one is worked out by hand into claimable amount, deadline and documents, and every detection version is scored on amounts, deadlines and the claims it should flag for review.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a detection version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on divizend.com.</h2>
+  <p>Before building the tool, I looked at divizend.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://divizend.com/en-US, title “Home | Divizend”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Sitemap</td><td>13 URLs listed; the 13 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>29 of 29 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to divizend.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which claims would a tax office reject?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Divizend detects refund claims, prepares the claim forms and makes reclaiming seamless.” This test set checks the detecting step. One synthetic investor, resident in the invented country Westrand, holds invented securities from four invented source countries, with 15 dividends imported from three invented brokers. The traps: a treaty rate that drops from 15% to 10% on 1 July 2025, a dividend recorded in 2024 and paid in 2025, a scrip dividend, depositary receipts with a per-receipt fee, a broker that reports only in EUR, a dividend already taxed at the treaty rate, two expired deadlines and a missing 2023 residence certificate. Each dividend is worked out by hand into claimable amount, deadline, status and documents needed, and a reference calculator in the page reproduces all 15. Detection v1 gets 6 right. Seven of its claims would be rejected, among them a claim on the scrip dividend, one filed after its deadline and two converted at today’s exchange rate, and it flags neither claim that needs review. Detection v2 gets 12 right, but it applies the new 2025 treaty rate to the whole year, which breaks a dividend v1 had right, and it files the depositary receipt claim without the depositary’s statement. Pick a version, or paste any version’s output as JSON. Every rate and deadline here is a placeholder, and nothing on this page is tax advice.</p></div>
+  <div class="tool"><div class="tabs" id="dvz-tabs"></div><div id="dvz-sum"></div><h3 style="margin-top:22px">Possible claims by source country</h3><div id="dvz-claims"></div><h3 style="margin-top:22px">Every dividend, worked out</h3><div id="dvz-list"></div><details style="margin-top:14px"><summary>The placeholder rules for the invented countries</summary><div id="dvz-rules" style="margin-top:8px"></div></details><div style="margin-top:16px"><div class="label">Detection output being scored (edit it, or paste your own JSON keyed by dividend id: refund in source currency, deadline, status)</div><textarea id="dvz-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="dvz-go">Score this output</button><span class="note" id="dvz-msg"></span></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: the investor, brokers, securities, the countries Aurelia, Borvia, Calderra, Dunmark and Westrand, their currencies and exchange rates are invented, and every withholding rate, treaty rate, deadline and document rule is a simplified placeholder, not a real tax rule and not tax or investment advice. The two detection versions are the reference calculator with settings changed, and amounts are checked to within 1%. A paid-trial version would build the cases with your tax team from each real country's rules, add several persons, portfolios and partial-year residence, and score every detection release on amounts, deadlines and review flags before it reaches investors.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Divizend%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/divizend">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Divizend. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Divizend.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

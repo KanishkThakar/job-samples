@@ -1,0 +1,18 @@
+{
+ "domain": "groundley.com",
+ "rows": [
+  [
+   "Home page",
+   "loads in a browser after a short automatic “Checking your browser” step; title “Groundley · Savings as a Service for Nordic businesses”"
+  ],
+  [
+   "About page",
+   "loads; lists the team, with email and LinkedIn links for the founders"
+  ],
+  [
+   "Automated requests",
+   "plain HTTP clients get the bot check (status 454), so I checked only these pages, by hand in a browser"
+  ]
+ ],
+ "suggestions": []
+}

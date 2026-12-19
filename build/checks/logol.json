@@ -1,0 +1,30 @@
+{
+ "domain": "www.logol.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.logol.com/, title “Logol — Swiss company for applied AI”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "109 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "2 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

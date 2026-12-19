@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Invoice line categorisation test set for Nordic supplier invoices · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Groundley: 26 synthetic invoice lines from Nordic suppliers in four languages with planted traps, hand labels, two engine versions and a scorer for categories, supplier merging and spend per category, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Groundley</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Groundley</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Invoice line categorisation test set · sample for Groundley</div>
+  <h1>A saving is only real if every line <em>lands in the right category</em>.</h1>
+  <p class="lede">Eleven synthetic invoices from Nordic suppliers in Danish, Norwegian, Swedish and English, with the lines that trip up categorisation: shared abbreviations, credit notes, one supplier under three entities, rebates, bundled lines and VAT printed three ways. Every line is categorised by hand, and any engine version is scored on categories, supplier merging and the spend per category a savings estimate rests on.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an engine</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on groundley.com.</h2>
+  <p>Before building the tool, I looked at groundley.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>loads in a browser after a short automatic “Checking your browser” step; title “Groundley · Savings as a Service for Nordic businesses”</td></tr><tr><td>About page</td><td>loads; lists the team, with email and LinkedIn links for the founders</td></tr><tr><td>Automated requests</td><td>plain HTTP clients get the bot check (status 454), so I checked only these pages, by hand in a browser</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Where does each engine version put the money?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes “an engine that read a business's invoices line by line”. This is a small test set for that reading. It holds 26 lines on 11 synthetic invoices from 9 supplier entities that form 7 supplier groups. RK means office cleaning on the cleaning firm’s invoice and cable in conduit on the electrician’s, the Swedish word lager is a warehouse on one invoice and a bearing on another, and there are credit notes, a framework bonus, a fuel surcharge, a service line with parts inside it, and VAT shown as excluded, included and as its own line. Each line has a hand label, and its spend in DKK ex VAT is worked out from it. Engine v1 gets 11 lines fully right: it keeps the three Lysvik Service entities apart, files the warehouse cleaning under spare parts, counts both credit notes and the VAT line as spend and leaves 9,524 DKK uncategorised, which sizes 1,243 DKK of saving that is not there and misses 1,760 DKK. Engine v2 gets 15 right and fixes credit notes, VAT, rebates and the bundled line, but merges the electrician into the cleaning firm by name, so the cable line becomes cleaning, and it reads ‘inkl. reservdelar’ as VAT included. Its total saving lands within 1 DKK of the hand figure while 3,127 DKK of spend sits in the wrong category. Switch versions, tick the box to see only failing lines, or paste an engine’s output as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="gry-tabs"></div><div id="gry-sum"></div><div class="row" style="justify-content:space-between;margin-top:20px"><h3 style="margin:0">The invoices, line by line</h3><label class="small"><input type="checkbox" id="gry-only"> Only lines this version gets wrong</label></div><div id="gry-lines" style="margin-top:8px"></div><div style="margin-top:16px"><div class="label">Engine output being scored (edit it, or paste your own JSON keyed by line id: category, supplier, net_dkk)</div><textarea id="gry-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="gry-go">Score this output</button><span class="note" id="gry-msg"></span></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: the suppliers, registration numbers, prices, exchange rates and the savings percentage per category are invented, and the Danish, Norwegian and Swedish line texts were written for this demo and are not native-checked. The two engines are short keyword rules, not models, and the supplier groups are set by hand rather than taken from registry data. A paid-trial version would build the set from real anonymised invoice lines labelled with your procurement team, cover more languages, suppliers and categories, and score every engine release on categories, supplier merging and spend per category before a savings estimate uses it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Finance</h3><div class="small">As co-founder/CFO of Soul Yatri I handle finance, operations, partnerships and business planning.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Groundley%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/groundley">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Groundley. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Groundley.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
