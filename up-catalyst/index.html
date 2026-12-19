@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Batch release data test set for graphite and MWCNT QC · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for UP Catalyst: synthetic electrolysis run logs and QC results for graphite and MWCNT batches with planted problems, a reference method for the right figures and release calls per grade, and a scorer for automated QC versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#upc-grid td{font-size:13.5px}#upc-detail table td{padding:5px 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for UP Catalyst</b> · by Kanishk Thakar</span><span>Not made by or affiliated with UP Catalyst</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Batch release data test set · sample for UP Catalyst</div>
+  <h1>Release, hold or re-test: <em>per batch, per grade</em>, from the raw data.</h1>
+  <p class="lede">Thirteen synthetic graphite and MWCNT batches, each with a cell log, a Raman spectrum, ash-test purity samples, a nitrogen isotherm and, for graphite, a size distribution, with problems planted on purpose. Two automated QC versions run on the same raw data and are scored on calls per grade, problems caught and good batches held back.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a QC version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on upcatalyst.com.</h2>
+  <p>Before building the tool, I looked at upcatalyst.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://upcatalyst.com/, title “Home - UP Catalyst”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>82 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>34 of 34 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr><tr><td>Old product URLs</td><td>/graphite/ redirects to /products-and-applications/graphite/; /mwcnt/, /graphene/ and /cnf return 404 and are still linked from 3 blog posts</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> your old <code>/graphite/</code> address redirects to the new product page, but <code>/mwcnt/</code> does not: three blog posts link “carbon nanotubes” to it and land on a 404 (one also links /graphene and /cnf). A redirect from /mwcnt/ to /products-and-applications/carbon-nano-tubes/ would fix all three.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which batches would a customer reject, and which were fine all along?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Cost-effective solution to produce critical raw materials locally”, and local supply only works if every batch release holds up. This test set has 13 invented batches (6 graphite, 7 MWCNT) from invented electrolysis runs, each called release, hold or re-test for two of four invented grades. The planted problems are fluorescence backgrounds under the Raman spectrum, purity that drifts within a run, a BET instrument past its calibration date, two batches labelled from one run that together weigh more than the run collected, an agglomerate tail that pushes D90 out of spec, and a logger dropout that shows up as 103 % efficiency on the logged charge. Two decoys look odd but are fine: a planned pause in a run log and a batch with an unusually high surface area that is still in spec. A reference method computes the figures from the raw data (D/G peak height ratio after a fitted background, lowest purity of the run's samples, BET surface area from a linear fit, D50 and D90, charge from the log with Faraday's law) and agrees with the hand marks on all 26 calls. Auto-QC v1 reads raw peak heights, takes the first purity sample and holds any run with a gap: 14 of 26 calls right, 7 wrong releases, 4 good batches held back. Auto-QC v2 fixes those and gets 23 of 26, but it averages the purity samples, so B-9213 is released for battery use at 98.67 % when its last sample is 98.20 %, and its new surface-area check holds the in-spec B-9210 for both grades. Pick a batch to see its spectrum, size distribution and run log.</p></div>
+  <div class="tool"><details><summary class="small">Grades and spec limits (simplified placeholders)</summary><div id="upc-specs" style="margin-top:10px"></div></details><div class="tabs" id="upc-tabs" style="margin-top:14px"></div><details style="margin-bottom:12px"><summary class="small">Paste my own QC output (JSON keyed by batch id: figs {idig, purity, bet, d50, d90} and calls per grade)</summary><textarea id="upc-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="upc-go">Score this output</button><span class="note" id="upc-msg"></span></div></details><div class="grid3" id="upc-stats"></div><div class="label" style="margin-top:18px">Every batch, every grade</div><div class="tablewrap" id="upc-grid"></div><div class="label" style="margin-top:18px">One batch in detail</div><select id="upc-b"></select><div id="upc-detail" style="margin-top:10px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All batches, runs, instruments, grades and spec limits are invented; the limits are simplified placeholders, not real product specifications or standard values. The physics is real but simplified: Raman uses peak heights after a quadratic background rather than a multi-band fit, BET uses a fixed 0.05 to 0.30 relative pressure range, and run efficiency assumes 4 electrons per carbon atom. A paid-trial version would read your own instrument exports and run records, use your real grade specs and sampling plan, and run every QC change against this set before it goes live.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=UP Catalyst%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/up-catalyst">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for UP Catalyst. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with UP Catalyst.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

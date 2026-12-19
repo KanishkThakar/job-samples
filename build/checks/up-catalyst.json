@@ -1,0 +1,44 @@
+{
+ "domain": "upcatalyst.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://upcatalyst.com/, title “Home - UP Catalyst”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "82 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "34 of 34 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ],
+  [
+   "Old product URLs",
+   "/graphite/ redirects to /products-and-applications/graphite/; /mwcnt/, /graphene/ and /cnf return 404 and are still linked from 3 blog posts"
+  ]
+ ],
+ "suggestions": [
+  "your old <code>/graphite/</code> address redirects to the new product page, but <code>/mwcnt/</code> does not: three blog posts link “carbon nanotubes” to it and land on a 404 (one also links /graphene and /cnf). A redirect from /mwcnt/ to /products-and-applications/carbon-nano-tubes/ would fix all three."
+ ]
+}

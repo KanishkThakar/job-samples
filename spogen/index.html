@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Smart Assistant answer test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Spogen: operator and service questions in English and Finnish about an invented machine, each marked with the right answer and the approved component it must cite, and a scorer for any assistant version, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#spg-grid td{font-size:13.5px}#spg-lib table td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Spogen</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Spogen</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Smart Assistant answer test set · sample for Spogen</div>
+  <h1>The right answer for <em>that machine</em>, from the approved component.</h1>
+  <p class="lede">Fourteen questions from the field about one invented drum chipper, with traps planted on purpose: serial-range changes, CE and US variants, lockout steps in a warning callout, superseded components, Finnish questions on an English source and questions the documentation does not cover. Load an assistant version's answers and see which are right, which cite the wrong or an outdated component, which drop safety steps and which should have raised a content gap.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an assistant version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on spogen.ai.</h2>
+  <p>Before building the tool, I looked at spogen.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://spogen.ai/, title “Spogen: Machinery knowledge that works”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>148 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>30 of 30 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>17 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers sound confident and are wrong for this machine?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Write it once: the same approved components produce your manuals and answer in your AI assistants, and every question from the field comes back to improve them.” This test set checks the answer side of that loop. The library holds 16 invented components for a KD-26 drum chipper: torque values that change at serial KD26-0500, a stop bar check and a towing speed that differ between the CE and US variants, a lockout callout reused in two procedures, and two components superseded in December that are still in the index. Each of the 14 questions (11 in English, 3 in Finnish) is marked by hand with the value, the components it must cite and the steps it must keep, and a resolver re-derives every mark from the approved components that apply to that serial and market. Values are compared after unit conversion, so 81 lbf·ft passes where 110 N·m is right, and a bare ‘0,8’ fails. Assistant v1 gets 3 of 14 right, cites 6 wrong or outdated components and drops 5 safety steps. Assistant v2 gets 12 of 14, but it still cites the superseded knife part next to the new one, and it now explains fault E-47, which no component covers, instead of raising a gap. Pick a question to see the marked answer beside the version's, or paste your own output.</p></div>
+  <div class="tool"><details><summary class="small">The component library: 16 components for an invented KD-26 drum chipper (14 approved, 2 superseded)</summary><div id="spg-lib"></div></details><div class="tabs" id="spg-tabs" style="margin-top:14px"></div><details style="margin-bottom:12px"><summary class="small">Paste my own assistant output (JSON keyed by question id: lang, value, cites, steps, gap, text)</summary><textarea id="spg-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="spg-go">Score this output</button><span class="note" id="spg-msg"></span></div></details><div class="grid3" id="spg-stats"></div><div class="label" style="margin-top:18px">Every question, scored</div><div class="tablewrap" id="spg-grid"></div><div class="label" style="margin-top:18px">One question in detail</div><select id="spg-q"></select><div class="grid2" style="margin-top:10px"><div id="spg-gold"></div><div id="spg-ans"></div></div><div id="spg-gaps" style="margin-top:18px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The machine, components, part numbers, torques and dates are invented, and the assistant answers are typed by hand as structured output rather than produced by a model. The Finnish questions and answers were written by a non-native speaker and have not been checked by a native speaker. A paid-trial version would draw questions from real field logs and your own component library, score free-text answers as well as structured ones, and run against every assistant release in CI.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Spogen%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/spogen">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Spogen. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Spogen.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
