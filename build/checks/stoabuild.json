@@ -1,0 +1,34 @@
+{
+ "domain": "stoabuild.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://stoabuild.com/, title “Stoa | AI for construction projects, answered from your own documents”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "19 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "12 of 12 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "18 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

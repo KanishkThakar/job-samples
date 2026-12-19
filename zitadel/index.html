@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ZITADEL&#x27;s docs pages point their share image at localhost:3000, and the main site&#x27;s share image returns 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ZITADEL: three synthetic identity exports with planted migration traps, run through three invented import tools and scored for users migrated correctly, lockouts and cross-tenant leaks.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ZITADEL</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ZITADEL</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">User migration test set · sample for ZITADEL</div>
+  <h1>Links to zitadel.com shared on LinkedIn or Slack show <em>no preview image</em>.</h1>
+  <p class="lede">Every docs page I checked sets <code>og:image</code> and <code>twitter:image</code> to <code>http://localhost:3000/docs/og/…/image.png</code>, an address that only exists on a developer's machine. The home page, /pricing and /blog point to <code>zitadel.com/og-image.png</code>, which returns 404. The docs images themselves are live on zitadel.com; only the base URL is wrong. Below it is the user migration test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the migration checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 19 Dec 2026</div>
+  <h2>A build-time base URL leaked into the docs, and the site image is missing.</h2>
+  <div><p>On 19 Dec 2026 I read the meta tags on zitadel.com, /pricing, /blog, /docs, /docs/guides/start/quickstart and /docs/apis/introduction. Each docs page names its own image under <code>http://localhost:3000/docs/og/</code>; the same path on zitadel.com (for example /docs/og/docs/image.png) answers 200, so the images were generated but the tag was built with a local base URL. The marketing pages name /og-image.png, which answers 404 although the tags declare it as 1200×630. Separately, your sitemap lists 6 /admin/ pages (invoices, domains, settings/delete and others) that redirect to /login; search engines do not need those.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Share image in the tag</th><th>Result</th></tr><tr><td>/docs</td><td>http://localhost:3000/docs/og/docs/image.png</td><td><span class="pill bad">localhost</span></td></tr><tr><td>/docs/guides/start/quickstart</td><td>http://localhost:3000/docs/og/…/quickstart/image.png</td><td><span class="pill bad">localhost</span></td></tr><tr><td>/docs/apis/introduction</td><td>http://localhost:3000/docs/og/…/introduction/image.png</td><td><span class="pill bad">localhost</span></td></tr><tr><td>zitadel.com, /pricing, /blog</td><td>https://zitadel.com/og-image.png</td><td><span class="pill bad">404</span></td></tr><tr><td>Same docs image on zitadel.com</td><td>https://zitadel.com/docs/og/docs/image.png</td><td><span class="pill ok">200</span></td></tr><tr><td>sitemap-0.xml</td><td>6 of 39 URLs under /admin/</td><td><span class="pill bad">redirect to login</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+curl -s https://zitadel.com/docs | grep -o 'og:image" content="[^"]*'
+curl -s -o /dev/null -w '%{http_code}\n' https://zitadel.com/og-image.png</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Set the site URL in the docs build and restore one image.</h2>
+  <div><p>The docs build is resolving image URLs against a local base: setting the production site URL (for example <code>metadataBase</code> or the docs framework's site URL setting) in that build makes every docs tag point at zitadel.com, where the images already exist. Put a 1200×630 image back at /og-image.png for the marketing pages, and drop the /admin/ routes from the sitemap generator.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which import version locks users out, and which one lets tenants see each other?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Get started with a multi-tenant, API-first identity platform". Getting started often means moving users in from somewhere else, and this miniature tests that step. Three synthetic exports (a JSON export, a CSV directory export and a SQL dump from an in-house app) feed three invented organizations. Traps are planted on purpose: bcrypt $2b$ and $2y$, scrypt and a custom salted SHA-256 scheme, one person's email in three tenants with different capitalisation, unverified emails, TOTP without recovery codes, an IdP link to a deleted connection, clashing metadata keys, and odd records that are valid (plus addresses, an apostrophe, a non-ASCII name, a service user). Each user is marked by hand with its organization and the logins that must work. Import tool 1.4 migrates 2 of 18 users correctly, locks out 13 and merges the three tenants' copies of one person into a single account. Tool 1.5 gets 17 right, but its new IdP check compares connection ids case-sensitively and locks out a user whose link 1.4 handled. SDK script 0.3 gets 10 right, locks out the four salted-SHA users (it drops the salt) and the service user, and loses metadata. Switch tools with the tabs and read each user's verdict.</p></div>
+  <div class="tool"><div class="label">Source exports (synthetic, as the import tools receive them)</div><div class="tabs" id="ztd-srctabs"></div><pre id="ztd-raw" style="max-height:260px;overflow:auto;font-size:12.5px"></pre><div class="label" style="margin-top:18px">Import tool or SDK version</div><div class="tabs" id="ztd-tabs"></div><p class="small mono note" id="ztd-note"></p><div id="ztd-stats"></div><div class="label" style="margin-top:16px">Target organizations after the import</div><div id="ztd-orgs"></div><div class="label" style="margin-top:16px">Every user: outcome marked by hand and the logins tried</div><div id="ztd-rows"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every tenant, user, export, hash and secret is a placeholder, and the three export formats and import tools are invented shapes, not any vendor's schema or tool. Only the salted SHA-256 scheme is computed for real; bcrypt and scrypt logins are simulated by checking that the user's own hash arrived unchanged, and IdP links are modelled as a connection id and a subject (simplified, no OIDC or SAML protocol detail). A paid-trial version would generate a few thousand users in the real export formats of common providers, run each import tool and SDK version against a test instance, sign in through the actual flows and query every organization to prove tenant isolation.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ZITADEL%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zitadel">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ZITADEL. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ZITADEL.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

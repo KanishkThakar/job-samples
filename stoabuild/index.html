@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Construction document answer test set with planted revision traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Stoa: a synthetic project document bank with superseded revisions, change orders, conflicting dates, detail-only dimensions, a handwritten scan and unanswerable questions, and a scorer for cited answers.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sbd-doc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;cursor:pointer;font-size:14px}.sbd-doc:hover,.sbd-doc.on{background:var(--accent-soft)}.sbd-sheet{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;background:#fcfcfa;font-size:14.5px}.sbd-hand{font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;color:#1d3fa0;font-size:17px;transform:rotate(-2deg);margin:6px 0 2px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Stoa</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Stoa</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Construction document answer test set · sample for Stoa</div>
+  <h1>A cited answer is only safe if it cites <em>the document in force</em>.</h1>
+  <p class="lede">Fourteen questions over a small synthetic project, each marked by hand with the right answer and the exact document and revision it comes from. The scorer grades every build on correct answers, wrong or outdated citations and the questions it should have flagged.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the two builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on stoabuild.com.</h2>
+  <p>Before building the tool, I looked at stoabuild.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://stoabuild.com/, title “Stoa | AI for construction projects, answered from your own documents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>19 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>18 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the answer cite the revision that governs, or one that was replaced?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Ask it anything and get a cited answer in seconds" and "catch mistakes before they reach the site". This miniature tests the cited-answer half of that. The document bank is an invented data hall project: 18 pages across 14 document revisions (floor plan, detail sheet, door schedule, single line diagram, main contract, specification, two change orders, two programme revisions, a scanned site diary and an inspection record). Traps are planted on purpose: superseded revisions still in the portal, an approved change order that replaces a clause, a pending one that does not, a contract and programme that disagree on handover, a clearance that only appears on a detail sheet, handwriting over a scanned figure and two questions the documents do not answer. Two invented answer-engine builds run keyword retrieval over the pages. Build 41 gets 4 of 14 right and 7 of its answers cite a superseded revision, a pending change order or a replaced clause. Build 42 gets 11 right and flags all three questions that need a flag, but it declines the detail-sheet question and calls ‘two years’ and ‘24 months’ a conflict, a question Build 41 had right. Neither reads the handwriting. Open any document on the left, switch builds with the tabs, or paste your own answers to score them.</p></div>
+  <div class="tool"><div class="grid2"><div class="card"><div class="label">Document bank: Vellmark DH2 (synthetic project)</div><div id="sbd-bank"></div></div><div class="card"><div class="label">Open page</div><div id="sbd-page"></div></div></div><div style="margin-top:18px"><div class="tabs" id="sbd-tabs"></div><div id="sbd-own" style="display:none;margin-bottom:12px"><div class="note small">One entry per question id: <span class="mono">answer</span>, <span class="mono">cites</span> (labels as shown in the page headers, e.g. A-102 rev C, CO-03, Specification rev 2 §6.2) and <span class="mono">flag</span> (empty, <span class="mono">conflict</span> or <span class="mono">not in documents</span>).</div><textarea id="sbd-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sbd-score">Score these answers</button><span class="note" id="sbd-msg"></span></div></div><div id="sbd-stats"></div><div class="card" style="margin:14px 0"><div class="label">Correct by trap type</div><div id="sbd-traps"></div></div><div id="sbd-rows"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The project, documents, figures and both builds are synthetic. The builds are simple keyword retrieval over a hand-made fact table per page, not language models, and the fire, concrete and door values are simplified placeholders, not checked against any standard. A paid-trial version would hold a few hundred questions over a realistically sized document bank with real scans and drawing sheets, grade citations down to page and region, and run every build of the answering system against the same marks.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Stoa%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/stoabuild">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Stoa. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Stoa.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

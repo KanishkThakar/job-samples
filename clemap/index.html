@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Charging load management scenario test set with planted site faults · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CLEMAP: eight synthetic depot, garage and fast-charging site days with planted faults, simulated minute by minute and scored for limit violations, vehicles left short and energy cost.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CLEMAP</b> · by Kanishk Thakar</span><span>Not made by or affiliated with CLEMAP</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Charging load management scenario test set · sample for CLEMAP</div>
+  <h1>A charging controller is only as good as its <em>worst minute</em> on the site.</h1>
+  <p class="lede">Eight synthetic site days at a logistics depot, an underground garage and a fast-charging station, each with one problem planted on purpose. Every control version runs through the same days, and the scorer counts minutes over the per-phase limit, vehicles that leave short and what the energy cost.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the scenario set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 19 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on en.clemap.com.</h2>
+  <p>Before building the tool, I looked at en.clemap.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 19 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://en.clemap.com/, title “Smart charging and energy management for businesses | CLEMAP”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>62 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which control version holds the limit and still gets every truck out on time?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "electric trucks are given priority when needed so that supply chains do not come to a standstill". This miniature tests that kind of promise against the site faults that break it. It holds 8 synthetic site days with 82 charging sessions: late meter values during a compressor run, a slow-ramping truck, a truck reporting the wrong state of charge, single-phase cars on L1, a wallbox that stops reporting, PV dropping behind clouds and an intraday tariff change, plus one control night. Each scenario is marked by hand with the per-phase limit and the energy every vehicle needs by its departure. A minute-by-minute simulator runs three invented control versions and a perfect-information reference through every day. At the default 10 A margin, v1.1 gets the trucks out but is over the limit for 451 minutes, 370 of them on the single-phase garage day; v1.2 holds the limit except for two minutes at cloud edges and leaves three vehicles short. Open a scenario to see the phase currents and each vehicle, switch versions with the tabs, and move the margin to watch violations turn into shortfalls.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px;align-items:flex-end"><label class="small" style="flex:2;min-width:260px">Scenario<select id="clm-sc"></select></label><label class="small" style="flex:1;min-width:200px">Safety margin per phase: <b id="clm-margin-v"></b> A<input id="clm-margin" type="range" min="0" max="40" step="1" value="10" style="width:100%"></label><button class="btn small" id="clm-run">Re-run all versions</button></div><div class="label">Scoreboard: every version on every scenario (click a scenario to open it)</div><div id="clm-board"></div><div id="clm-detail" style="margin-top:22px"><div class="tabs" id="clm-vtabs"></div><div id="clm-info"></div><div id="clm-stats" style="margin:12px 0"></div><div class="card" style="padding:12px 14px"><div class="label">Grid current per phase, minute by minute</div><div id="clm-chart"></div></div><div class="label" style="margin-top:14px">Vehicles: hand-marked need and kWh delivered by departure, per version</div><div id="clm-veh"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every site, vehicle, load, tariff and figure here is synthetic, and the three control versions are small invented controllers, not anyone's product. The electrical and tariff rules are simplified placeholders: 230 V per phase, a 6 A minimum, no power factor, a hard per-phase limit with no fuse-curve tolerance, one-minute steps and made-up CHF prices. A paid-trial version would replay recorded site days with real meter latencies at second resolution, take departure needs from real schedules and run actual control builds through the same scorer.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CLEMAP%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/clemap">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CLEMAP. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CLEMAP.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
