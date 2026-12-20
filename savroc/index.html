@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hard chrome line monitoring test set: catches, delay, false alarms · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Savroc: synthetic Cr(III) hard chrome plating runs with planted traps, hand-marked problem starts and a scorer for monitoring versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sav-row{cursor:pointer}.sav-row:hover td{background:#faf9f5}.sav-sel td{background:var(--accent-soft)}#sav-sig button{font-size:12.5px;padding:4px 10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Savroc</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Savroc</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Plating line monitoring test set · sample for Savroc</div>
+  <h1>A line monitor is only useful if its alarms are <em>right</em>.</h1>
+  <p class="lede">Twelve synthetic two-week runs from a reference line and a converted line, one row per load, with chromium thickness worked out from Faraday's law. Two monitoring versions run on the same readings and are scored on problems caught, loads to detection, false alarms and below-spec loads that went out first.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a monitoring version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on savroc.com.</h2>
+  <p>Before building the tool, I looked at savroc.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://savroc.com/, title “TripleHard® trivalent hard chrome to replace Cr(VI) | Savroc”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>19 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which problems would a monitor miss, catch late, or invent?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “TripleHard® is Savroc's patented Cr(III) hard chrome, designed to replace hexavalent chromium cost-effectively.” Monitoring a licensed line is part of keeping that promise, so this miniature tests the monitor. It holds 12 synthetic runs of 60 loads each from two invented lines: Line A, a continuous reference line the monitors were tuned on, and Line B, a converted open-tank line they were not. Each load has a nickel anchor layer and a Cr(III) layer, and the chromium thickness comes from Faraday's law (Cr(III) to Cr, n = 3), so a drop in current density, bath concentration or temperature shows up in the coating. Traps are planted on purpose: Cr(III) dosing that slowly under-feeds, a switch to larger rods that doubles the current at the same current density, two restarts after a weekend shutdown (one warm in time, one plated cold), a pH probe drifting out of calibration, a new part type (valve stems), a wearing rack contact, a temperature probe drift that lets the bath cool, and normal runs. Six runs hold a real problem, each marked by hand at the load where it starts. Monitor v1 uses fixed bands from Line A: it catches 5 of 6 after 18.8 loads on average, raises 16 false alarms, and lets 5 below-spec loads go out; it misses the cold restart because its warm-up alarm was already ringing. Monitor v2 normalises current by load area and uses CUSUM charts: it catches 6 of 6 after 3.3 loads with no false alarms on Line A, but raises 13 on Line B, where its efficiency chart still compares against Line A's baseline. Click a run to see each signal, the alarms and the Faraday working for any load, or paste your own monitor's alarms as JSON.</p></div>
+  <div class="tool"><div class="note" style="margin-bottom:10px">Readings per load (current, temperature, Cr(III), pH, chromium thickness) → <b>monitoring version (scored here)</b> → alarm to the line operator</div><div class="tabs" id="sav-tabs"></div><div id="sav-paste" style="display:none;margin-bottom:12px"><div class="label">Your monitor: run id → alarms as [row, signal]; signals: chem, ph, temp, current, thick, eff</div><textarea id="sav-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sav-go">Score this</button><span id="sav-msg"></span></div></div><div id="sav-stats"></div><div class="card" style="margin-top:14px"><div class="small" id="sav-title" style="margin-bottom:8px"></div><div class="tabs" id="sav-sig"></div><div id="sav-chart"></div><div class="small note">Blue: reading (gauge thickness only on every 3rd load). Grey dotted: true value. Red dashed: part limit or set point. Brown dashed: Monitor v1 bands. Triangles: alarms per version. Orange dots: warm-up readings with no load.</div><div class="row" style="margin-top:8px"><span class="small">Inspect a row</span><input id="sav-cur" type="range" min="0" max="59" step="1" value="20" style="flex:1"></div><div id="sav-load" style="margin-top:8px"></div><div class="small note" id="sav-check" style="margin-top:6px"></div></div><div class="label" style="margin-top:18px">The 12 synthetic runs (click one to open it)</div><div class="tablewrap"><table><thead id="sav-head"></thead><tbody id="sav-rows"></tbody></table></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All lines, parts, runs and readings are invented, and none of it is Savroc process data. Faraday's law and the chromium and nickel constants are real, but the current efficiencies (14.0 % and 13.3 %), the 40 °C, pH 2.5 and 20 g/L Cr(III) set points, how efficiency falls with concentration and temperature, and the 24, 5 and 10 µm thickness limits are simplified placeholders, and REACH or Cr(VI) authorisation rules are not modelled. A paid-trial version would build the set from logged runs on licensed lines with problem starts marked by process engineers, mix several problems in one run, monitor the nickel layer as well, and score every monitoring release per line and per trap.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Savroc%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/savroc">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Savroc. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Savroc.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

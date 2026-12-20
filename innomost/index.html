@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Betulin and suberin batch purity test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Innomost: sixteen synthetic birch bark batches from intake to purified betulin and suberin lots, with planted traps, hand-marked pass or fail and a closed mass balance, scoring quality check and prediction versions on failed batches caught, good batches rejected and results at production scale, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.inm-key{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:middle;margin:0 3px 0 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Innomost</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Innomost</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Batch purity test set · sample for Innomost</div>
+  <h1>A purity check is only as good as <em>the batches it was tuned on</em>.</h1>
+  <p class="lede">Sixteen invented birch bark batches, each followed from bark intake through ethanol extraction, crystallisation and drying to a betulin lot and a suberin lot, and marked by hand with the right pass or fail and the reason. Pick a quality check or prediction version, or build your own, and see which failed batches it lets through, which good ones it holds, and what happens at a scale it was never tuned on.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a quality check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on innomost.com.</h2>
+  <p>Before building the tool, I looked at innomost.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://innomost.com/, title “Innomost - FOR INDUSTRIES OF THE FUTURE”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>67 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>19 of 19 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>18 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these batches would ship below spec, and which good ones would be held?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our patented processing technology enables the extraction and purification of Betulin and Suberin from birch bark.” Purity at scale depends on the release check catching the batch that is off. This miniature holds 11 synthetic pilot batches and 5 production batches with traps planted on purpose: bark from a new mill with 16 % wood, thaw-wet and frozen bark, a dosing pump that drifts to 5.2 L of ethanol per kg, a hold timer that ran 120 min while the probe was at temperature for 35, residual ethanol typed in ppm, a deeper production cake dried too briefly, a production hold cut to 90 min in a reactor that heats slowly, and normal batches. Every batch comes from one mass balance that closes, so the true lots behind each hand mark can be checked. Check v1 reads the lab panel against spec with a pilot yield window per wet tonne: it catches 6 of 7 failed batches but holds 4 of 9 good ones (two because moisture moves yield per wet tonne, one over the ppm entry, one production batch from the new mill), and it passes the production batch whose top-port lab scoop reads 0.27 % ethanol while the cake averages 0.79 %. Check v2 adds unit sanity, a guard band, a drying model and measured process windows: it catches all 7 and is right on 10 of 11 pilot batches, but holds all 3 good production batches because its yield window came from the pilot. Prediction v3 runs before the lab and holds nothing good, but catches only 3 of 7. Click a batch to see the record, what the version saw and the mass balance.</p></div>
+  <div class="tool"><div class="tabs" id="inm-tabs"></div><div class="card" id="inm-opts" style="margin-bottom:14px"></div><div class="grid2" id="inm-stats"></div><div class="label" style="margin-top:18px">The 16 batches (click a row)</div><div class="tablewrap" style="max-height:460px;overflow-y:auto"><table id="inm-table"></table></div><div class="card" id="inm-find" style="margin-top:14px"></div><div class="card" id="inm-rec" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All batches, mills, figures and process constants are invented: the solubility curve, extraction time constants, crystallisation recovery, impurity carry-over, drying diffusivity and the lab uncertainty are simplified placeholders, and the purity and residual ethanol specs are placeholders, not a REACH, cosmetic-ingredient or customer specification. The tool makes no claim about how any ingredient performs in cosmetics or anywhere else; the mass balance and diffusion maths are real but sit on a toy process with one planted problem per batch. A paid-trial version would run on your real batch records and lab history, mix several problems in one batch, fit the process model to pilot and production data separately, and score each check or prediction version over many batches per trap and per scale.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Innomost%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/innomost">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Innomost. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Innomost.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
