@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buying signal test set for sales meeting transcripts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Revial: ten synthetic sales meeting transcripts in English and Finnish with planted traps, each marked by hand with the real needs, barriers, next steps, budget and competitor and the customer lines that prove them, scoring three extraction versions on correct signals, invented signals and whether each CRM field traces back to the customer, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Revial</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Revial</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Buying signal test set · sample for Revial</div>
+  <h1>A CRM field is only true if <em>the customer said it</em>.</h1>
+  <p class="lede">Ten invented sales meetings in English, Finnish and both, each marked by hand with the needs, barriers, agreed next steps, budget and competitor that are really there, and the customer lines that prove them. Three rule-based extraction versions run on the transcripts in your browser; see which CRM fields each one fills correctly, which ones it invents, and which ones trace back to something the customer actually said.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an extraction version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on revial.ai.</h2>
+  <p>Before building the tool, I looked at revial.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://revial.ai/, title “Revial - Luottamukseen perustuvaa kasvua asiakasymmärryksellä”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>148 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>33 of 33 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>22 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these CRM fields did the customer never say?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Revial identifies the commercially relevant information in customer interactions and helps turn it into concrete actions.” Here the actions are only as good as the fields under them. This miniature plants the traps on purpose: a polite maybe, a budget for 2027 said in a 2026 meeting, a competitor the customer has already left, a pilot the salesperson booked that the customer only agreed to discuss, a pitch line transcribed as the customer, a meeting that switches from English to Finnish halfway, an internal pipeline review, and a Finnish billing call with no signal. The 10 meetings hold 24 hand-marked signals. Extractor v1 (English keywords on every line) gets 16 of 24 and invents 7, and only 15 of the 23 fields it writes cite a line the customer said. Extractor v2 reads customer lines only and checks that the customer agreed: 21 of 24, 2 invented (the hedged pilot and the mislabelled pitch), and it misses all 3 Finnish signals in the mixed meeting because it picks one language per meeting. Extractor v3 gets all 24, then reads the billing schedule in the Finnish call as a scheduling need. Click a meeting to see the transcript, the hand marks and the cited lines, or paste your own output.</p></div>
+  <div class="tool"><div class="tabs" id="rvl-tabs"></div><div class="note" id="rvl-vnote" style="margin-bottom:12px"></div><div class="grid3" id="rvl-stats"></div><div class="grid2" style="margin-top:14px"><div class="card" id="rvl-fields"></div><div class="card" id="rvl-traps"></div></div><div class="label" style="margin-top:18px">The 10 meetings (click a row)</div><div class="tablewrap"><table id="rvl-table"></table></div><div class="card" id="rvl-item" style="margin-top:14px"></div><details style="margin-top:14px"><summary>Score your own extraction output (JSON keyed by meeting id: a list of type, label, line)</summary><textarea id="rvl-ta" spellcheck="false" style="margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="rvl-go">Score this output</button><span class="note" id="rvl-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The seller, customers, competitors, people, amounts and every transcript line are invented, the meetings are far shorter than real ones, and the Finnish lines were written by a non-native speaker and have not been checked by a native speaker. The extractors are small keyword rules written to show how each trap fails, not models, and the field values come from a fixed short list, so free-text summaries are not scored. A paid-trial version would use a few hundred real-length transcripts per language, with hand marks for every field and proof line agreed by two people, and would score each release on your own extraction fields and CRM mapping before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Revial%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/revial">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Revial. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Revial.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

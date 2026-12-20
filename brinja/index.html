@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Construction site sensor test set: real events caught, false alarms · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Brinja: eighteen synthetic sensor-days of humidity, temperature, dust, noise and carbon monoxide from three invented building sites, with planted traps and hand-marked true events and causes, scoring alert versions on real events caught, false alarms and results on a winter site they were not tuned on, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Brinja</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Brinja</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Construction site sensor test set · sample for Brinja</div>
+  <h1>An alarm people learn to ignore is worse than <em>no alarm at all</em>.</h1>
+  <p class="lede">Eighteen invented sensor-days from three building sites, each a full working day of 5-minute readings marked by hand with the true events and their cause. Pick an alert version, or write your own rules, and see which real events it catches, which alarms it raises for nothing, and how it does on a winter site it was never tuned on.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an alert version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on brinja.se.</h2>
+  <p>Before building the tool, I looked at brinja.se the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://brinja.se/, title “Teknikbolag som digitaliserar och gör byggen säkrare| Brinja”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>64 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 21 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to brinja.se shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which alerts would a site manager learn to ignore, and which event would they miss?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Brinja helps companies “improve safety, efficiency and sustainability on construction sites.” Sensor alerts only help with that if people trust them. This miniature holds 18 synthetic sensor-days from two summer sites and one winter site, with traps planted on purpose: a humidity unit half a metre from a fresh slab, one disc-cutter cut, a delivery truck idling by the door, a unit carried to floor 5 while the app still lists it on floor 2, batteries that run down until the readings freeze, freezing fog at a loading bay, propane heaters, a cold stairwell, and normal days. True events come from the true environment where each unit really is, using time-weighted dust and CO averages, the 8-hour noise level LEX,8h and room humidity over 4 hours, plus the sensor faults themselves: 11 events in all. Version v1 alerts on any single reading over a threshold: it catches 6 of 11 and raises 8 false alarms, misses the heaters that hold CO near 30 ppm all day without one reading over 35, and sends the moved unit's dust alert to the wrong floor. Version v2 uses time-weighted rules, the floor median, a frozen-readings check and barometric pressure to find the unit's real floor: it catches 10 of 11 with 1 false alarm, from fog on the winter site, where its optical dust readings were never tested. The one event no version catches is the noise the frozen unit never reported; the right outcome there is the sensor check. Click a sensor-day to see the readings, the truth and every alert.</p></div>
+  <div class="tool"><div class="tabs" id="brj-tabs"></div><div class="card" id="brj-opts" style="margin-bottom:14px"></div><div class="grid2" id="brj-stats"></div><div class="label" style="margin-top:18px">The 18 sensor-days (click a row)</div><div class="tablewrap" style="max-height:460px;overflow-y:auto"><table id="brj-table"></table></div><div class="card" id="brj-find" style="margin-top:14px"></div><div class="card" id="brj-rec" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All sites, units and readings are invented, and units carry ids only, with no people in the data. The TWA, LEX,8h and hydrostatic pressure formulas are real, but every limit (dust 5 and 2 mg/m³, CO 100 and 20 ppm, 85 dB(A), 80 % RH for 4 h), the fog over-read of the optical dust counter and the frozen-readings firmware behaviour are simplified placeholders, not values from Arbetsmiljöverket's regulations (AFS) or from any real sensor. A paid-trial version would replay your real sensor history and site logs, label events with site staff, check each rule per season, site and sensor type, and score every alert version on events caught, false alarms per site-week and time to alert.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Brinja%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/brinja">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Brinja. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Brinja.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
