@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A geothermal well performance test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for QHeat: two years of simulated data from five invented deep coaxial wells with planted traps and hand-marked causes, and a baseline and two monitoring versions scored on error and false alarms, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#qht-c-out table td{padding:6px 8px} #qht-events .case{padding:10px 12px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for QHeat</b> · by Kanishk Thakar</span><span>Not made by or affiliated with QHeat</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Geothermal well performance test set · sample for QHeat</div>
+  <h1>Tell a well that underperforms from <em>data that only looks like it</em>.</h1>
+  <p class="lede">Five synthetic deep coaxial wells, two years each, with cold spells, setpoint changes, seasonal storage, meter gaps, sensor drift and one real fault planted on purpose. Every monitoring version is scored against a simple baseline, at the site it was tuned on and at one it never saw.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the monitors</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.qheat.com.</h2>
+  <p>Before building the tool, I looked at www.qheat.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.qheat.com/, title “QHeat | Clean Geothermal Energy for Built Environments”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>44 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>14 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which alarms would an energy company believe?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “QHeat develops and delivers patented coaxial deep geothermal technology for large-scale heating, cooling and seasonal heat storage.” This test set asks whether a monitoring model can tell a well that is really underperforming from everything that only looks like it. It holds two years of daily data from five invented deep coaxial wells at two sites, simulated with a line-source rock model and a heat pump at half the Carnot COP. Traps are planted on purpose: cold spells, setpoint changes, seasonal storage, a flow-meter gap filled with zeros, a drifting outlet sensor, different rock and flow control at the second site, one real well fault and one well with no events at all. Each event is marked with its true cause and whether an alarm should follow. A same-week-last-year baseline and two monitoring versions run on the measured data and are scored on the second year. v1, a physics model with Site North rock values, is 7.60 K off at Site East and is in alarm every day there. v2 refits each well and checks the meters, and stays within 0.19 K. Lower v2’s threshold to 0.6 K and North stays quiet while East gets 2 false alarms. Pick a well to see the series, the alarms and the verdict on each event, and open the calculator to check the physics.</p></div>
+  <div class="tool"><div class="label">Monitoring version</div><div class="tabs" id="qht-vers"></div><div class="row" style="gap:14px;margin:4px 0 12px"><label class="small" style="flex:1;min-width:220px">Selected version alarms when measured and predicted outlet differ by more than <b id="qht-th-v"></b> K<input id="qht-th" type="range" min="0.2" max="5" step="0.1" value="1.2" style="width:100%"></label><label class="small" style="flex:1;min-width:220px">for at least <b id="qht-p-v"></b> days in a row<input id="qht-p" type="range" min="1" max="10" step="1" value="3" style="width:100%"></label></div><div class="tablewrap" id="qht-score"></div><p class="small note" id="qht-note"></p><div class="label" style="margin-top:16px">Well</div><div class="tabs" id="qht-wells"></div><div class="card" id="qht-well-info"></div><div id="qht-chart" style="margin-top:10px"></div><div class="label" style="margin-top:14px">Hand-marked events and what this version did</div><div id="qht-events"></div><details style="margin-top:16px"><summary>Check the physics: single-well calculator</summary><div class="grid2" style="margin-top:10px"><div class="grid2" style="gap:10px"><label class="small">Well depth (m)<input id="qht-c-depth" type="number" value="2000" step="100"></label><label class="small">Mean surface temperature (°C)<input id="qht-c-ts" type="number" value="6" step="0.5"></label><label class="small">Geothermal gradient (K/km)<input id="qht-c-grad" type="number" value="21" step="1"></label><label class="small">Rock thermal conductivity (W/(m·K))<input id="qht-c-lam" type="number" value="3.1" step="0.1"></label><label class="small">Constant heat extraction from the well (kW)<input id="qht-c-q" type="number" value="90" step="5"></label><label class="small">Flow (kg/s)<input id="qht-c-m" type="number" value="6" step="0.5"></label><label class="small">Years of operation<input id="qht-c-yrs" type="number" value="10" step="1"></label><label class="small">Network supply setpoint (°C)<input id="qht-c-sup" type="number" value="60" step="1"></label></div><div id="qht-c-out"></div></div><p class="small note">Mean rock temperature = surface + gradient × depth / 2. Rock cooling at the wall = (load per metre) × E1(r²/4αt) / (4πλ), the infinite line source, with r = 0.108 m and ρc = 2.3 MJ/(m³·K). Fluid mean = wall temperature − load per metre × borehole resistance; in and out differ by Q / (flow × 4186). COP = 0.5 × Carnot, evaporating 3 K below the outlet and condensing 2 K above the supply setpoint.</p></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Wells, sites, loads, weather and faults are synthetic, and the physics is simplified: an infinite line source with daily load superposition, one depth-averaged ground temperature, an invented flow dependence of borehole resistance, and a heat pump at a fixed 0.5 of Carnot COP, with no model of the heat exchange between the coaxial pipes or of groundwater flow. The well fault is a stand-in (a rise in borehole resistance) and the event list is short. A paid-trial version would replace the simulator with your own simulation outputs or anonymised operating data, use hourly series, add more fault types, and score your real forecast and monitoring versions against the same baseline at every site.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=QHeat%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/qheat">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for QHeat. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with QHeat.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

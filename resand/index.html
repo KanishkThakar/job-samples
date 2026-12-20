@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Reclaimed sand quality test set: bad sand caught, good sand held · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Resand: fifty synthetic days of on-site sand reclamation at three invented foundries, with planted traps and hand-marked quality calls, scoring quality check versions on bad sand caught, good sand held and results at a foundry they were not tuned on, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Resand</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Resand</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Reclaimed sand quality test set · sample for Resand</div>
+  <h1>A sand check tuned at one foundry can <em>hold every good day</em> at the next.</h1>
+  <p class="lede">Fifty invented working days of reclaimer and lab records from three foundries, each day marked by hand with the right quality call, release or hold, and the reason. Pick a quality check version, or build your own, and see which bad sand it lets back into the moulds, which good sand it holds, and what happens at a foundry it was never tuned on.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a quality check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on resand.eu.</h2>
+  <p>Before building the tool, I looked at resand.eu the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://resand.eu/, title “homepage”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>71 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr><tr><td>Footer logo link</td><td>the large Resand logo in the footer links to /fi, which returns 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to resand.eu shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the large Resand logo in the footer (on the home page and /contacts, at least) links to <code>/fi</code>, which returns 404; pointing it at <code>/</code> would fix it.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which days would let weak sand into the moulds, and which good days would be held?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our patented modular sand reclaimer cleans used sand on-site, enabling nearly 100% sand recycling”. That holds only if the daily quality call is right. This miniature holds 50 synthetic days: 20 at a silica furan foundry with an electric reclaimer, 20 at a second silica foundry with a gas reclaimer, and 10 at a new foundry that runs chromite sand. Traps are planted on purpose: chromite facing sand carried into silica on two days between weekly magnetic tests, a heavy-castings day that sends sand out of the cooler at 36.0 °C, a new core line whose binder pushes loss on ignition to 0.38 to 0.45 % until the drum is run 60 °C hotter, fines that creep past 1.0 % on a Wednesday between sieve analyses, late LOI entries, the new chromite foundry, and normal days. LOI, AFS grain fineness from the sieves and a sand mass balance are computed for every day. Check v1 reads the lab against fixed limits: it catches 9 of 14 bad days and holds 10 of 36 good ones, 9 of them at the new foundry, where an AFS window of 48 to 60 and a 2 % chromite limit turn normal chromite sand into a reject. Check v2 adds outlet temperature, a pressure-drop proxy for fines, a bulk-density estimate of chromite and an LOI prediction from the drum and the binder log: 38 of 40 days right at the two tuned foundries, still 1 of 10 at the new one. Version v3 learns each foundry's windows from its first five days and gets 48 of 50 right. Click a day for the record, what the check saw and the day's mass balance.</p></div>
+  <div class="tool"><div class="tabs" id="rsd-tabs"></div><div class="card" id="rsd-opts" style="margin-bottom:14px"></div><div class="grid2" id="rsd-stats"></div><div class="card" id="rsd-chart" style="margin-top:14px"></div><div class="label" style="margin-top:18px">The 50 days (click a row)</div><div class="tablewrap" style="max-height:460px;overflow-y:auto"><table id="rsd-table"></table></div><div class="card" id="rsd-find" style="margin-top:14px"></div><div class="card" id="rsd-rec" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All foundries, days and figures are invented; the AFS multipliers, LOI definition, mix density and tonne-km arithmetic are real, but the grain size distributions, drum burn-off rate, dust removal decline, packing fraction, every quality limit (LOI 0.3 %, fines 1.0 %, AFS target ± 4, chromite 2 %, silica 6 %, 35 °C), haul distances and the 0.08 kg CO₂ per tonne-km factor are simplified placeholders, not foundry sand specifications. Each day has at most one planted problem and the versions are hand-written rules. A paid-trial version would run on your real reclaimer and lab logs, mix problems on the same day, learn each foundry's normal from its own history with a guard against learning from a bad first week, and score every check or prediction version per trap and per foundry.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Resand%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/resand">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Resand. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Resand.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

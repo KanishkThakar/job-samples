@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A metadata tagging test set with traps for Nordic news archives · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for iMatrics: synthetic Nordic news and archive items with planted traps, editor tags, and two tagging versions scored on correct tags, wrong tags and missed main topics, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#imt-items .case .grid2{gap:10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for iMatrics</b> · by Kanishk Thakar</span><span>Not made by or affiliated with iMatrics</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Metadata tagging test set · sample for iMatrics</div>
+  <h1>Score every tagging version on <em>an archive it was not tuned on</em>.</h1>
+  <p class="lede">Twenty-two synthetic articles and archive scans in Swedish, Norwegian and Finnish, each tagged by hand, most with a trap planted on purpose. Two tagging versions propose concepts with confidence scores, resolve them against a small concept database, and are scored on what they would write back.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the taggers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on imatrics.com.</h2>
+  <p>Before building the tool, I looked at imatrics.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://imatrics.com/, title “Home page - iMatrics.com”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to imatrics.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which tags would reach the CMS, and which would be wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We help media and content owners automate, structure, and secure the strategic value of their content.” This test set checks the structure part: whether the tags are right. It holds 22 synthetic news and archive items (13 in a tuning archive, 9 in an archive neither version saw), a 25-concept database with aliases, former names and one deprecated concept, and the editor’s tags for every item with the reason. Two tagging versions run live on this page: v1 matches Swedish aliases; v2 adds context words for same-name people and places, Norwegian and Finnish aliases, former company names and OCR repair. Move the threshold to trade wrong tags for missed ones. At 0.50, v2 scores F1 1.00 on the tuning archive and 0.85 on the unseen one. The second number is the one that matters, because v2’s rules were written while looking at the first archive. You can also type your own headline and text to see what each version would write back.</p></div>
+  <div class="tool"><div class="row" style="gap:6px;margin-bottom:12px" aria-label="Pipeline"><span class="pill info">Ingest</span> → <span class="pill info">Analyse: concepts with confidence</span> → <span class="pill info">Resolve against the concept database</span> → <span class="pill info">Write back above the threshold</span></div><label class="small" style="display:block;max-width:420px">Confidence threshold for write-back: <b id="imt-th-v"></b><input id="imt-th" type="range" min="0.1" max="0.95" step="0.05" value="0.5" style="width:100%"></label><div class="tablewrap" id="imt-sum" style="margin-top:12px"></div><p class="small" id="imt-drop"></p><div class="grid2"><div class="card"><div class="label">F1 as the threshold moves</div><div id="imt-chart"></div></div><div class="card"><div class="label">Items fully right by trap</div><div id="imt-traps"></div></div></div><div class="row" style="justify-content:space-between;margin-top:18px"><div class="tabs" id="imt-tabs" style="margin:0"><button class="on" data-ar="A">Tuning archive (13)</button><button data-ar="B">Unseen archive (9)</button></div><label class="small"><input type="checkbox" id="imt-bad"> only items a version gets wrong</label></div><div id="imt-items"></div><div class="grid2" style="margin-top:18px"><div><div class="label">Try your own item (first line is the headline)</div><textarea id="imt-own" spellcheck="false"></textarea></div><div><div class="label">What each version would write back</div><pre id="imt-own-out" style="max-height:300px;margin:0"></pre></div></div><details style="margin-top:14px"><summary>The concept database (25 concepts)</summary><div class="tablewrap" id="imt-db" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All articles, people, places, firms and the concept database are invented (any match with a real name is accidental), and the Swedish, Norwegian and Finnish texts were written by a non-native speaker and have not been checked by a native one. The two taggers are small rule-based stand-ins (prefix alias matching, context-word counts, a fixed OCR repair list), not language models, and 22 items are far too few to rank versions with confidence. A paid-trial version would use a few hundred items sampled like your real intake and archives, tags from two editors with an agreement check, and your own tagging versions called through the API, scored per customer vocabulary.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=iMatrics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/imatrics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for iMatrics. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with iMatrics.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
