@@ -4122,5 +4122,61 @@
    "M911"
   ],
   "checked": "20 Dec 2026"
+ },
+ "exeri": {
+  "company": "Exeri",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M912"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "qtagg": {
+  "company": "Qtagg",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator that re-checks every generated schedule.",
+  "entries": [
+   "M913"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "splitgrid": {
+  "company": "Splitgrid",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI and Next.js with structured response validation, and I hold the CFA Institute Investment Foundations Certificate and Bloomberg Market Concepts.",
+  "entries": [
+   "M914"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "lunalec": {
+  "company": "LunaLEC",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where ResNet and EfficientNet models scored 99.41% on internal images and only 17.51% on external ones, which is why I test vision models on conditions they were not trained on, and I built NyayaLens OCR and OpenCV pipelines that keep image-region evidence for human review.",
+  "entries": [
+   "M915"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "panelplanner": {
+  "company": "PanelPlanner",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with hard constraints and an independent validator that re-checks every generated schedule, and I ran Thermal Comfort Forecasting, an 11-model benchmark with chronological evaluation on NASA POWER and IMD data.",
+  "entries": [
+   "M916"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "brighter-signals": {
+  "company": "Brighter Signals",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I co-authored LeafScope, where ResNet and EfficientNet models scored 99.41% on internal images and only 17.51% on external ones, which is why I test models on hardware and conditions they were not trained on, and I ran Thermal Comfort Forecasting, an 11-model time-series benchmark with chronological evaluation.",
+  "entries": [
+   "M917"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "daymi": {
+  "company": "Daymi",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I wrote a research draft with 1,100 source-linked evidence entries across five issuers, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M918"
+  ],
+  "checked": "21 Dec 2026"
  }
 }

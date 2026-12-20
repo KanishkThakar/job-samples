@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propulsion plan test set: ten voyages scored against hindsight · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Qtagg: ten synthetic voyages with forecast versus actual weather, planted traps, a hindsight-optimal power plan for each, and a scorer for planner versions against a steady-speed baseline.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#qag-table tr[data-v]:hover{background:#f7f6f1}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Qtagg</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Qtagg</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Propulsion plan test set · sample for Qtagg</div>
+  <h1>A propulsion plan has to hold up when <em>the voyage does not go as forecast</em>.</h1>
+  <p class="lede">Ten synthetic voyages of one invented ship, each with the forecast the planner saw and the sea it really met. Two planner versions re-plan at every waypoint in your browser and are scored on fuel, arrival error, a CII-style intensity and how often they lose to simply holding a steady speed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the planners</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on qtagg.com.</h2>
+  <p>Before building the tool, I looked at qtagg.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://qtagg.com/, title “Your priorites. Executed. | Qtagg”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>53 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 26 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>When does the optimiser lose to a steady speed?</h2>
+  <div style="margin-bottom:16px"><p>Your site says EcoPilot uses weather data to "calculate and execute an optimal propulsion plan". This miniature asks how a plan holds up when the forecast is wrong. Each voyage is six legs of a passage plan with forecast and actual wave height and current, a ship model where fuel follows shaft power, and traps: a storm that arrives half a day early, a current that runs against the model, a fouled hull, a slot moved 4 h later and another moved 1.5 h earlier, a deeper draft after cargo operations, a speed log reading 4% high, and a calm voyage where steady speed is already best. For every voyage an optimiser computes the best power plan in hindsight (407.0 t in total). Holding a steady speed over ground costs 409.5 t. Version v1.0 burns 414.1 t, loses to steady speed on 6 of 10 voyages, and on the later slot it hurries up and waits 4 h. Version v1.1 gets to 407.8 t and loses once, but its new hull calibration trusts the speed log and arrives 13 min late on that voyage. Click a voyage to see the speeds by leg, move the arrival time to see the CII-style trade-off, or paste your own power plans at the bottom.</p></div>
+  <div class="tool"><div class="tabs" id="qag-tabs"></div><p class="note small" id="qag-about" style="margin-top:0"></p><div class="grid2" id="qag-stats"></div><div class="card" style="margin-top:16px"><div id="qag-chart"></div></div><div class="grid2" style="margin-top:16px"><div class="card"><div class="label">Arrival time versus CII-style intensity (best plan in hindsight)</div><label class="small">Target arrival <b id="qag-eta-v"></b> h after departure<input id="qag-eta" type="range" step="0.5" style="width:100%"></label><label class="small">or a target CII-style value<input id="qag-cii" type="number" step="0.1" placeholder="e.g. 11.5"></label><div id="qag-front"></div></div><div class="card"><div class="label">Shaft power per leg</div><div class="tablewrap" id="qag-legs"></div></div></div><div class="label" style="margin-top:18px">Voyages (click a row)</div><div class="tablewrap" id="qag-table"></div><details style="margin-top:16px"><summary>Score my own power plans</summary><p class="note small">An object from voyage id to six shaft powers in kW, one per leg. Each plan is executed against the real sea with no re-planning. Prefilled with the powers v1.0 ended up using.</p><textarea id="qag-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="qag-score">Score these plans</button><span class="err" id="qag-err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The ship, voyages, weather and currents are synthetic. The fuel model is simplified: power follows the cube of speed through water with a placeholder sea-state multiplier (1 + 0.04 Hs²), admiralty-style draft scaling and a constant specific fuel consumption, and the CII-style figure is CO2 per dwt-nm for one voyage (using the 3.114 HFO carbon factor) rated with placeholder bands, not the IMO annual rating with its reduction factors. A paid-trial version would use hourly segments, RPM and pitch limits, route choice, hindcast weather and logged voyages with measured fuel, and would score each planner release on that set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Qtagg%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/qtagg">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Qtagg. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Qtagg.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

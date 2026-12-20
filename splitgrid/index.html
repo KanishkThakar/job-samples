@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Settlement split test set: retailer, suppliers and property owner · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Splitgrid: ten synthetic checkout weeks with planted traps, hand-marked amounts for the retailer, each supplier and the property owner, and a scorer for any settlement version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sgd-build label{display:block}.sgd-build select{margin-top:3px}#sgd-grid td,#sgd-grid th{white-space:nowrap}#sgd-grid tr[data-c]{cursor:pointer}#sgd-grid tr.sgd-sel td{background:var(--accent-soft)}#sgd-grid td.sgd-r,#sgd-report td.sgd-r{background:var(--warn-soft);color:var(--warn)}#sgd-grid td.sgd-x,#sgd-report td.sgd-x{background:var(--bad-soft);color:var(--bad)}.sgd-rc{border:1px dashed var(--line);border-radius:8px;padding:8px 10px;margin:8px 0;background:#fcfcfa}.sgd-rc.sgd-old{opacity:.75}.sgd-ln{display:flex;justify-content:space-between;gap:10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Splitgrid</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Splitgrid</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Settlement split test set · sample for Splitgrid</div>
+  <h1>Every krona of a sale should land with <em>the right party</em>.</h1>
+  <p class="lede">Ten synthetic settlement periods from a store's checkout, each with a trap that moves money between the retailer, a supplier and the property owner. Every case has hand-marked amounts, and any settlement version is scored on exact amounts, rounding, missed returns and money paid to the wrong party.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a settlement version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on splitgrid.com.</h2>
+  <p>Before building the tool, I looked at splitgrid.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://splitgrid.com/, title “Splitgrid – payment solution between retailer and supplier”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>38 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to splitgrid.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version pays every party the right amount?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Sold goods are compared with the supplier agreements and then the amounts are automatically calculated which should remain with the trader and be paid to the supplier.” This miniature tests that step. It has ten invented settlement periods: receipts from the till, four invented suppliers on commission or invoice agreements, and a turnover-based rent of 7 %. The traps are a mug returned in a later week after the commission changed, two receipt-level discounts, a stoneware mug sold under another supplier's EAN, a monthly settlement across a mid-month commission change, socks refunded to a gift card, a gift card sold and later spent, eight single-item receipts that test rounding, and two clean weeks. Settlement v1 gets 2 of 10 cases exact and misses both returns. Settlement v2 gets 7 of 10 but newly breaks a clean week: it takes goods paid with a gift card out of the rent base. Click a row to see the receipts and the payout report, build your own version from the seven settlement choices, or paste your engine's output as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="sgd-tabs"></div><div id="sgd-build" class="grid2 sgd-build" style="margin-bottom:12px"></div><div id="sgd-paste" style="margin-bottom:12px"><div class="label">Settlement output in kr, keyed by case and party (retailer, vralla, brakvo, sylmo, tessik, owner)</div><textarea id="sgd-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="sgd-go">Score this output</button><span class="note" id="sgd-msg"></span></div></div><div class="grid3" id="sgd-stats"></div><div class="label" style="margin-top:16px">Difference from the hand-marked amount, per case and party (kr; click a row)</div><div class="tablewrap" id="sgd-grid"></div><div class="grid2" style="margin-top:14px"><div class="card" id="sgd-case"></div><div class="card" id="sgd-report"></div></div><div class="note small" id="sgd-check" style="margin-top:10px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All stores, suppliers, products, EANs (999 prefix, not real GS1 numbers), agreements and amounts are invented, and the agreement terms (rounding once per supplier and rate, the rent definition, discounts spread by line value) are simplified placeholders chosen for the test set, not Swedish accounting or VAT rules. Amounts include VAT, and VAT, the service fee and the supplier's zero invoice are not modelled. A paid-trial version would take real anonymised till exports and agreement records, add multi-store and e-commerce returns, credit notes and invoice agreements with part payments, and check every rule with your team before marking cases.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Markets</h3><div class="small">I completed Bloomberg Market Concepts (Aug 2025).</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Splitgrid%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/splitgrid">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Splitgrid. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Splitgrid.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

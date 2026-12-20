@@ -1,0 +1,51 @@
+{
+ "title": "Exeri's English footer menu sends three of four links to a 404",
+ "h1": "On your English pages, the footer's “Smart Grid Surveillance”, “News Desk” and “About Us” land on “Page not found”.",
+ "lede": "All five English pages in your sitemap carry a footer menu whose links point at <code>/smart-grid-surveillance</code>, <code>/news-desk</code> and <code>/about-us</code>, and all three return 404. The header menu on the same pages already uses the working English pages, /en/products and /en/about-us. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "The footer kept paths that the English site never had.",
+  "body": "<p>On 21 Dec 2026 I loaded exeri.se/en/home in a headless browser. The footer shows HOME, SMART GRID SURVEILLANCE, NEWS DESK, ABOUT US and CONTACT. HOME and CONTACT go to /en/home and /en/contact-us and work. The other three go to /smart-grid-surveillance, /news-desk and /about-us, which return 404, and so do the same paths under /en/. I then fetched the five English URLs in your sitemap.xml (116 URLs in all): home, products, about-us, contact-us and privacy-policy all carry the same footer. The header on those pages links PRODUCTS to /en/products and ABOUT US to /en/about-us, and both return 200. The Swedish pages use a different menu and are not affected.</p>",
+  "heads": [
+   "English footer link",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "HOME",
+    "/en/home",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "SMART GRID SURVEILLANCE",
+    "/smart-grid-surveillance",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "NEWS DESK",
+    "/news-desk",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "ABOUT US",
+    "/about-us",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "CONTACT",
+    "/en/contact-us",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "Header: PRODUCTS / ABOUT US",
+    "/en/products, /en/about-us",
+    "<span class=\"pill ok\">200</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\nfor p in smart-grid-surveillance news-desk about-us; do curl -s -o /dev/null -w \"%{http_code} /$p\\n\" https://www.exeri.se/$p; done</pre>"
+ },
+ "fix": {
+  "h2": "Three hrefs in one shared footer.",
+  "body": "<p>In the English footer, point SMART GRID SURVEILLANCE at /en/products and ABOUT US at /en/about-us, as the header already does. NEWS DESK has no English page, so either point it at the Swedish news page /nyheter-1 or drop it from the English footer. The footer is shared, so the change fixes all five English pages at once.</p>"
+ }
+}

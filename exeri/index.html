@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Exeri&#x27;s English footer menu sends three of four links to a 404 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Exeri: 17 synthetic, hand-labelled feeder events with planted traps, and a scorer that runs two fault locator versions on them in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#exr-events tr[data-e]:hover{background:#f7f6f1}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Exeri</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Exeri</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Fault location test set · sample for Exeri</div>
+  <h1>On your English pages, the footer's “Smart Grid Surveillance”, “News Desk” and “About Us” land on “Page not found”.</h1>
+  <p class="lede">All five English pages in your sitemap carry a footer menu whose links point at <code>/smart-grid-surveillance</code>, <code>/news-desk</code> and <code>/about-us</code>, and all three return 404. The header menu on the same pages already uses the working English pages, /en/products and /en/about-us. Below it is the fault location test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the locators</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 21 Dec 2026</div>
+  <h2>The footer kept paths that the English site never had.</h2>
+  <div><p>On 21 Dec 2026 I loaded exeri.se/en/home in a headless browser. The footer shows HOME, SMART GRID SURVEILLANCE, NEWS DESK, ABOUT US and CONTACT. HOME and CONTACT go to /en/home and /en/contact-us and work. The other three go to /smart-grid-surveillance, /news-desk and /about-us, which return 404, and so do the same paths under /en/. I then fetched the five English URLs in your sitemap.xml (116 URLs in all): home, products, about-us, contact-us and privacy-policy all carry the same footer. The header on those pages links PRODUCTS to /en/products and ABOUT US to /en/about-us, and both return 200. The Swedish pages use a different menu and are not affected.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>English footer link</th><th>Goes to</th><th>Result</th></tr><tr><td>HOME</td><td>/en/home</td><td><span class="pill ok">works</span></td></tr><tr><td>SMART GRID SURVEILLANCE</td><td>/smart-grid-surveillance</td><td><span class="pill bad">404</span></td></tr><tr><td>NEWS DESK</td><td>/news-desk</td><td><span class="pill bad">404</span></td></tr><tr><td>ABOUT US</td><td>/about-us</td><td><span class="pill bad">404</span></td></tr><tr><td>CONTACT</td><td>/en/contact-us</td><td><span class="pill ok">works</span></td></tr><tr><td>Header: PRODUCTS / ABOUT US</td><td>/en/products, /en/about-us</td><td><span class="pill ok">200</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+for p in smart-grid-surveillance news-desk about-us; do curl -s -o /dev/null -w "%{http_code} /$p\n" https://www.exeri.se/$p; done</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Three hrefs in one shared footer.</h2>
+  <div><p>In the English footer, point SMART GRID SURVEILLANCE at /en/products and ABOUT US at /en/about-us, as the header already does. NEWS DESK has no English page, so either point it at the Swedish news page /nyheter-1 or drop it from the English footer. The footer is shared, so the change fixes all five English pages at once.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version sends the crew to the right section?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the system makes it "quick and easy to identify, locate and prevent outages". This miniature tests the identify and locate steps. The feeder is invented: eight sections, six line agents and a normally open point NO1. Each short circuit has a feeder-head impedance, and each line agent that triggered reports current, residual current, burst length and a time stamp. The traps are the ones that send crews wrong: a branch in wind that clears itself, distant lightning, NO1 closed for a day, two faults 42 minutes apart, a line agent clock 34 ms off, two branches of the same conductor that only a silent line agent tells apart, and load changes that should raise no alarm. Version v1.1 fixes most of what v1.0 gets wrong (correct sections 10 to 12 of 14, false alarms 3 to 0, mean distance error 1.90 to 0.04 km on the short circuits it located), but its new transient rule drops both self-clearing faults, and with LA2 offline it finds only 7 of 14 sections. Click a row to see the raw record on the map, or paste your own locator output at the bottom to score it.</p></div>
+  <div class="tool"><div class="tabs" id="exr-tabs"></div><p class="note small" id="exr-about" style="margin-top:0"></p><div class="grid3" id="exr-stats"></div><div class="grid2" style="margin-top:16px"><div class="card"><div class="label">Feeder map (synthetic)</div><div id="exr-map"></div></div><div class="card" id="exr-detail"></div></div><div class="label" style="margin-top:18px">Events (click a row)</div><div class="tablewrap" id="exr-events"></div><div class="grid2" style="margin-top:16px"><div id="exr-tags"></div><div id="exr-drop"></div></div><details style="margin-top:16px"><summary>Score my own locator output</summary><p class="note small">One entry per event id: alarm (true or false), type (SC permanent, SC self-clearing, earth fault or no fault), section and km from the station. Prefilled with the v1.1 output.</p><textarea id="exr-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="exr-score">Score this JSON</button><span class="err" id="exr-err"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All network data, events, weather and impedances are synthetic, and the conductor values are placeholders of a plausible order. Every short circuit is modelled as a three-phase fault on a purely radial feeder without load current, protection behaviour is simplified, and earth faults are located to a section only. A paid-trial version would replay recorded disturbance data with crew-confirmed fault positions, add intermittent and recurring faults, and score every locator release on that set before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Exeri%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/exeri">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Exeri. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Exeri.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

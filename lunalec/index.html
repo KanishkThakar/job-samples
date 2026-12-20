@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Printed light inspection test set: defects, copies and locations · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for LunaLEC: thirteen synthetic printed light cards captured four ways, hand-marked pass or fail, copy or genuine and defect location, with a scorer for any inspection version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.lnl-build label{display:block}.lnl-build select{margin-top:3px}.lnl-frames{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lnl-fig{margin:0}.lnl-fig canvas{width:100%;height:auto;display:block;border-radius:6px;background:#000;image-rendering:pixelated}#lnl-table tr[data-i]{cursor:pointer}#lnl-table tr.lnl-sel td{background:var(--accent-soft)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for LunaLEC</b> · by Kanishk Thakar</span><span>Not made by or affiliated with LunaLEC</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Printed light inspection test set · sample for LunaLEC</div>
+  <h1>An inspection should pass every good card and <em>catch every faulty or copied one</em>.</h1>
+  <p class="lede">Thirteen synthetic printed light cards, each captured with the power off, with the NFC reader flat, with the reader tilted 45° and after an ageing run. Each card is hand-marked pass or fail, genuine or copy, with a box around the defect, and any inspection version is scored on defects caught, good units rejected, copies detected and location accuracy.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an inspection version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.lunalec.com.</h2>
+  <p>Before building the tool, I looked at www.lunalec.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.lunalec.com/, title “LunaLEC — Printable Light Technology”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>5 of 5 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>15 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which inspection catches the faults without rejecting good cards?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “From smart cards to anti-counterfeiting, printable light unlocks possibilities that didn't exist before.” This miniature is an inspection test set for cards like that. Each invented card has a uniform light panel, a 32-dot authentication pattern that should only show when powered, and a ruler of nine emitting ticks. The traps are a screen-printing void, brightness that falls off to one side, an edge that fades only after ageing, a weak area hidden by window light, a card bent 40° during lamination, an antenna that lights the card at 0° but not at 45°, a near-copy with two dots changed and a copy that shows its pattern with the power off. There are also five good cards. Inspection v1 catches 2 of 6 faulty genuine cards and no copies, and it reports locations with the y axis flipped, so neither of its locations lands in the marked box. Inspection v2 catches all 6 faults and the near-copy, but passes the masked copy and rejects a good card that is legitimately dimmer at 45°. Click a row to see the four captures with the marked box and the reported point, build your own inspector from six choices, or paste your own results as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="lnl-tabs"></div><div id="lnl-build" class="grid3 lnl-build" style="margin-bottom:12px"></div><div id="lnl-paste" style="margin-bottom:12px"><div class="label">Inspection output keyed by item id: verdict (pass or fail), genuine (true or false), x and y of the defect in capture pixels (128 × 80, origin top-left)</div><textarea id="lnl-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="lnl-go">Score this output</button><span class="note" id="lnl-msg"></span></div></div><div id="lnl-stats"></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="lnl-frames"><figure class="lnl-fig"><canvas id="lnl-c-on0" width="384" height="240"></canvas><figcaption class="small note">Lit, reader flat (0°)</figcaption></figure><figure class="lnl-fig"><canvas id="lnl-c-on45" width="384" height="240"></canvas><figcaption class="small note">Lit, reader at 45°</figcaption></figure><figure class="lnl-fig"><canvas id="lnl-c-aged" width="384" height="240"></canvas><figcaption class="small note">Lit, after ageing run</figcaption></figure><figure class="lnl-fig"><canvas id="lnl-c-off" width="384" height="240"></canvas><figcaption class="small note">Power off (ambient only)</figcaption></figure></div></div><div class="card" id="lnl-detail"></div></div><div class="label" style="margin-top:16px">Every item (click a row to see its captures)</div><div class="tablewrap" id="lnl-table"></div><div class="note small" id="lnl-check" style="margin-top:10px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The captures are 128 × 80 luminance maps drawn in code: matte reflection ρE/π, an ideal diffuse emitter, cos θ foreshortening for the bent card and cos θ coil coupling for the reader angle are standard optics, but the LEC voltage-to-brightness curve (2.6 V turn-on, 4.0 V full brightness), the ageing profiles and every spec limit (uniformity of at least 0.70, 30 % at 45°, 10 % ruler tolerance) are invented placeholders, not LunaLEC's figures. Real captures add lens vignetting, colour, glare, emission that is not perfectly diffuse and animated patterns. A paid-trial version would use annotated captures from your line with a calibrated camera, agree the limits with your team and add timed sequences and measured NFC field strength.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=LunaLEC%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lunalec">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for LunaLEC. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with LunaLEC.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
