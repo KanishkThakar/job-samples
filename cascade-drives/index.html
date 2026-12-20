@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Actuator fault detection test set: steering gears and loading arms · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cascade Drives: synthetic steering gear and loading arm actuator runs with planted traps, hand-marked fault starts and a scorer for detection versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.cas-row{cursor:pointer}.cas-row:hover td{background:#faf9f5}.cas-sel td{background:var(--accent-soft)}#cas-sig button{font-size:12.5px;padding:4px 10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cascade Drives</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cascade Drives</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Actuator fault detection test set · sample for Cascade Drives</div>
+  <h1>A fault detector has to tell <em>wear</em> from a heavier load.</h1>
+  <p class="lede">Fifteen synthetic runs of 80 cycles from truck steering gears and loading arm actuators, with motor current worked out from force through the ball screw and temperature from I²R heating. Two detection versions run on the same signals and are scored on faults caught, cycles to detection, false alarms and cycles run past a service limit.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a detection version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.cascadedrives.com.</h2>
+  <p>Before building the tool, I looked at www.cascadedrives.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.cascadedrives.com/, title “Cascade Drives”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>56 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>19 of 19 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which faults would a detector miss, catch late, or invent?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our linear drives are perfectly suited for harsh, tough environments where 24/7 operation is required.” Condition monitoring is what keeps 24/7 operation honest, so this miniature tests the detector. It holds 15 synthetic runs from four invented installations: truck steering gears T1 and T2 (T2 is a new installation with dual motors and a longer steering arm) and loading arm actuators M1 and M2 (M2 has a heavier arm and a gear ratio of 5). Each cycle is a steering manoeuvre or an arm move sampled 40 times, and the motor current follows the force through the ball screw: I = F·p/(2π·η·i·Kt) plus no-load current. Traps are planted on purpose: a truck that is laden halfway through, a larger vessel, a cold start at −15 °C, a driver who parks more and steers faster, a temperature probe next to a heat source, new installations, slow ball-screw wear, ball nut damage, a loose mounting and a cooling loss in 24/7 duty. Six runs hold a real fault, each marked by hand at the cycle where it starts. Detector v1 uses fixed limits from T1 and M1: it catches 3 of 6 after 32.3 cycles on average, raises 12 false alarms, and lets 134 cycles run past a service limit; on T2 and M2 it catches nothing, because the dual-motor gear draws half the current per motor and the arm with gear ratio 5 draws less. Detector v2 learns each installation in its first 15 cycles and charts the friction and temperature left over: it catches 6 of 6 after 7.8 cycles, 11.0 on the new installations, but raises 7 false alarms on the run with the badly placed probe. Click a run to see each signal, the alarms, the traces inside any cycle and the force to current working, or paste your own detector's alarms as JSON.</p></div>
+  <div class="tool"><div class="note" style="margin-bottom:10px">Per cycle: commanded and measured position, output force, motor current, winding temperature → <b>detection version (scored here)</b> → service alarm</div><div class="tabs" id="cas-tabs"></div><div id="cas-paste" style="display:none;margin-bottom:12px"><div class="label">Your detector: run id → alarms as [cycle, signal]; signals: current, temp, pos, fric, therm</div><textarea id="cas-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="cas-go">Score this</button><span id="cas-msg"></span></div></div><div id="cas-stats"></div><div class="card" style="margin-top:14px"><div class="small" id="cas-title" style="margin-bottom:8px"></div><div class="tabs" id="cas-sig"></div><div id="cas-chart"></div><div class="small note">Blue: per-cycle value. Grey dotted: true winding temperature. Brown dashed: Detector v1 limit. Shaded: the cycles Detector v2 uses to learn the installation. Triangles: alarms per version.</div><div class="row" style="margin-top:8px"><span class="small">Open cycle</span><input id="cas-cur" type="range" min="1" max="80" step="1" value="30" style="flex:1"></div><div class="grid2" style="margin-top:8px"><div><div class="label">Signals within the cycle</div><div id="cas-cyc"></div></div><div><div class="label">Force to current, worked</div><div id="cas-work"></div></div></div><div class="small note" id="cas-check" style="margin-top:6px"></div></div><div class="label" style="margin-top:18px">The 15 synthetic runs (click one to open it)</div><div class="tablewrap"><table><thead id="cas-head"></thead><tbody id="cas-rows"></tbody></table></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All installations, runs and signals are invented and are not Cascade Drives product data. The ball-screw force to current relation, I²R heating and the first-order thermal model are real, but every parameter (lead, efficiency, gear ratios, Kt, winding resistance, friction and its rise in the cold, tyre scrub and arm loads, thermal resistance and the 90 °C, 1.5 × friction and 1.2 mm service limits) is a simplified placeholder; no ISO 26262 or ASIL level and no UNECE R79 requirement is modelled, and any such reference would be a simplified placeholder. A paid-trial version would build the set from logged drives on rigs and in the field with fault starts marked by service engineers, mix several faults in one run, and score each detection release per installation and per trap.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cascade Drives%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cascade-drives">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cascade Drives. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cascade Drives.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
