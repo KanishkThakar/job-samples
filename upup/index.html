@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Gift card redemption rules test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for UpUp: 18 synthetic digital gift card sends and redemptions with planted traps, each hand marked with the correct outcome and deciding rule, and a scorer that runs each rules version on wrong approvals, wrong blocks and duplicate sends, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for UpUp</b> · by Kanishk Thakar</span><span>Not made by or affiliated with UpUp</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Gift card redemption rules test set · sample for UpUp</div>
+  <h1>Paying only for redeemed gifts needs every redemption to <em>follow the rules</em>.</h1>
+  <p class="lede">Eighteen invented gift card cases: geofenced and category limited programmes, sends from HR, CRM and Zapier style triggers, and redemptions at made-up shops. Pick a rules version, or set your own rules, and see which redemptions it lets through that it should refuse, which it refuses that it should allow, and which gifts it sends twice.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a rules version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.upup.se.</h2>
+  <p>Before building the tool, I looked at www.upup.se the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.upup.se/, title “UpUp - UpUp förvandlar digitala presentkort till relationer”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>123 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>39 of 39 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these redemptions should never have been approved?</h2>
+  <div style="margin-bottom:16px"><p>Your site says that with UpUp you pay only for the gifts the recipient redeems. That only holds if each redemption follows the customer's rules, so this miniature is a test set for the rules. It has six invented programmes and 18 cases, each marked by hand with the right outcome, the amount in kronor and the rule that decides it: shops 14.6 km and 15.4 km from the centre of a 15 km zone, wine in a grocery basket, a vase in a flowers-only basket, a second redemption bigger than the balance left, a used-up card, a card redeemed at 00:20 on New Year's Day in Swedish time (still 31 December in UTC), a CRM webhook that fires twice, HR and Zapier triggering the same gift, an anniversary gift 12 days after a Christmas gift, a template carrying another customer's logo, and normal cases that should pass. A small rules engine runs every version on the set. Rules v1 gets 7 of 18 right: 7 wrong approvals (six redemptions worth 1,185 kr and the wrong-logo send), 1 wrong block and 2 duplicate sends. Rules v2 gets 16 right, but its 30-day dedupe per employee stops the anniversary gift, and neither version flags a 650 kr staff gift that is above a placeholder tax limit. Open ‘Your rules’ to fix it, or paste your API's outputs; click a case to see the engine's trace and, for zone cases, the map.</p></div>
+  <div class="tool"><div class="tabs" id="upu-tabs"></div><div class="card" id="upu-opts" style="margin-bottom:14px"></div><div class="grid2" id="upu-stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div><div class="label" style="margin-top:18px">The 18 cases (click a row)</div><div class="tablewrap" style="max-height:520px;overflow-y:auto"><table id="upu-table"></table></div><div class="card" id="upu-detail" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All customers, shops, employees, cards, amounts and times are invented; the zone centre is an approximate point and distances use a spherical Earth. The rule for staff Christmas gifts uses a single 500 kr limit as a simplified placeholder for Swedish rules on taxable staff benefits (förmånsbeskattning and gift value limits), not the real rules and not tax advice, and the Swedish item and programme names were written by a non-native speaker and not checked by one. A paid-trial version would build the cases from your real programme settings and anonymised event logs, add polygon zones, refunds, multi-currency and timing races between triggers, and run against your REST API on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=UpUp%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/upup">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for UpUp. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with UpUp.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

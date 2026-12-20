@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Recurring payment exception test set for Nordic direct debit · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Waytobill: 16 synthetic donors and policyholders across Swedish, Norwegian and Danish payment methods with planted exceptions, each hand marked with the correct next action, and a scorer that runs each flow version on missed exceptions, wrong actions and duplicate charges, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Waytobill</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Waytobill</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Recurring payment exception test set · sample for Waytobill</div>
+  <h1>Recurring revenue is won or lost in the <em>exceptions</em>.</h1>
+  <p class="lede">Sixteen invented payers of made-up charities and an insurer, on Autogiro, AvtaleGiro, Betalingsservice, card and invoice, with sign-ups from telesales, online checkout and QR codes. Pick a flow version, or set up your own, and see which exceptions it walks past, where it takes the wrong step, and who it charges twice.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a payment flow</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.waytobill.com.</h2>
+  <p>Before building the tool, I looked at www.waytobill.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.waytobill.com/, title “Waytobill: Payment Solutions for Subscriptions and Donations”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>67 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these payers would your flow charge twice?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Orchestrate payment methods, markets, and exceptions through a single API”. This miniature is a test set for the exceptions part. Each of the 16 synthetic cases has sign-ups, mandates, payment events and a CRM status, and is marked by hand with the correct next action, its date and the number of charges it should lead to: a donor signed up through telesales and the online checkout, a monthly gift plus a yearly membership from the same payer, a mandate signed but never activated, an AvtaleGiro agreement handled with Swedish rules, a failed Betalingsservice payment, a failed Autogiro debit on 23 December, a retry after the donor already paid the slip, a reminder after a switch to Autogiro, a cancellation made in the internet bank that never reached the CRM, a third card decline, an expired stored card, and payments that should simply go through. A small flow engine runs each version and works out the charges from what the bank or card network would accept. Flow v1 gets 6 of 16 right: it misses 9 exceptions, retries the Christmas failure on Saturday 26 December, and charges 2 payers twice (350 SEK). Flow v2 gets 14 right, but its payer-only duplicate check merges the gift and the membership (300 SEK not collected) and it keeps retrying the declined card. Open ‘Your flow’ to fix both, or paste your API's next actions; click a case for its timeline and the engine's trace.</p></div>
+  <div class="tool"><div class="tabs" id="wtb-tabs"></div><div class="card" id="wtb-opts" style="margin-bottom:14px"></div><div class="grid2" id="wtb-stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div><div class="label" style="margin-top:18px">The 16 cases (click a row)</div><div class="tablewrap" style="max-height:520px;overflow-y:auto"><table id="wtb-table"></table></div><div class="card" id="wtb-detail" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All organisations, payers, contact addresses, cards (masked as 0000) and amounts are invented, and each case has one planted problem. The market rules (AvtaleGiro notice, no automatic retry for Betalingsservice, the 3rd bank day retry for Autogiro), the bank-day calendar, the card retry limit and the card update step standing in for PSD2/SCA are simplified placeholders, not the real scheme, bank or card network rules; the Swedish, Norwegian and Danish product names were written by a non-native speaker and not checked by one. A paid-trial version would build cases from anonymised mandate files, bank return codes and CRM exports, cover SEPA Direct Debit, refunds and partial payments, and run against your API on every release with the real rules for each market.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Waytobill%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/waytobill">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Waytobill. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Waytobill.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

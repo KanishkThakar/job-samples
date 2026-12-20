@@ -4306,5 +4306,61 @@
    "M938"
   ],
   "checked": "21 Dec 2026"
+ },
+ "upup": {
+  "company": "UpUp",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M939"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "waytobill": {
+  "company": "Waytobill",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M941"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "workify": {
+  "company": "Workify",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M942"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "wayby": {
+  "company": "Wayby",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M940"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "idiss": {
+  "company": "IDiSS",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M943"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "equip": {
+  "company": "Equip",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I wrote a research draft with 1,100 source-linked evidence entries across five issuers, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones, which is why I test on data a model has not seen.",
+  "entries": [
+   "M946"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "tingskald": {
+  "company": "Tingskald",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, an on-device speech-to-speech system in English, Hindi and Gujarati with interruption handling and session memory, and I ran held-out evaluation on WER, CER and synthesis timing in my Expressive Multilingual Voice Lab.",
+  "entries": [
+   "M947"
+  ],
+  "checked": "21 Dec 2026"
  }
 }
