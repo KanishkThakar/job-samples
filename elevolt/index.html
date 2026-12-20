@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Building energy data test set with planted traps and row tracing · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Elevolt: twelve synthetic buildings with meter, bill, weather and register rows, planted data traps and hand marks, scoring each energy analysis version on savings found, false savings, figures right and figures traced to the right rows, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Elevolt</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Elevolt</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Building energy data test set · sample for Elevolt</div>
+  <h1>A saving is only real if <em>the rows behind it</em> are right.</h1>
+  <p class="lede">Twelve invented buildings, a year of meter readings, hourly exports, a shared district heating bill, two area registers and daily temperatures, with data traps planted on purpose. Pick an analysis version, or set up your own, and see which savings it finds, which ones it invents, and whether each figure traces back to the rows that prove it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an analysis</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on elevolt.io.</h2>
+  <p>Before building the tool, I looked at elevolt.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://elevolt.io/, title “Energianhallinta kunnille ja kiinteistöyhtiöille | Elevolt”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>9 URLs listed; the 9 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>14 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these savings exist, and which come from the data?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Every figure is calculated from your own data and traces back to its source, so your decisions stand up to scrutiny.” This miniature tests that on a synthetic portfolio of 12 buildings, February 2025 to January 2026. The traps: an electricity meter replaced on 14 May that restarts from zero, a genuine 6-digit register rollover, a district heating bill that covers two buildings, a health centre with only three winter months on record and a January averaging −18 °C, an hourly export in local time with the daylight saving gap, a floor area from the wrong register, an office turned into student housing in August, and normal buildings. Three savings are real: heat left on through the summer in a school, ventilation running at night in a daycare since 5 January, and a heating curve set too high in a building whose heat hides behind the shared bill. Analysis v1 finds 2 of the 3, reports 9 savings that do not exist (€154,961 a year), gets 22 of 36 figures right and traces 21 to the right rows. Analysis v2 reads the meter change log, weather-normalises, splits at the change of use and reads timestamps: 31 of 36 figures right and 3 false savings, but it still charges the shared bill to one building, and by always trusting the property register it flags an office whose register area predates an extension. Pick ‘Your analysis’ to fix both; click a building to see its report row, the rows each figure cites and the raw rows.</p></div>
+  <div class="tool"><div class="tabs" id="elv-tabs"></div><div class="card" id="elv-opts" style="margin-bottom:14px"></div><div class="grid2" id="elv-stats"></div><div class="label" style="margin-top:18px">The 12 buildings (click a row)</div><div class="tablewrap" style="max-height:460px;overflow-y:auto"><table id="elv-table"></table></div><div class="card" id="elv-find" style="margin-top:14px"></div><div class="card" id="elv-rec" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All buildings, meters, bills, registers and temperatures are invented. The degree days follow the shape of the Finnish S17 rule (base 17 °C, heating limits 12 °C and 10 °C) and the normalisation is the usual hot water plus weather-dependent split, but both are simplified placeholders, as are the benchmarks, hot water shares, prices, emission factors and the 1.2 × benchmark rule; none of it is an official Finnish energy-reporting method. A paid-trial version would run on your real portfolio rows, mix several traps in one building, add more energy forms and reporting figures, and score each analysis version on every figure in the owner report, not only three per building.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Elevolt%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/elevolt">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Elevolt. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Elevolt.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

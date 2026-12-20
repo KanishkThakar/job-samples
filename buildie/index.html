@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site photo documentation test set with planted evidence traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Buildie: eighteen synthetic infrastructure site photos drawn in code, with worker, time and GPS metadata, a site diary and a compaction log, planted traps and hand marks, scoring each photo checking version on bad evidence caught, good photos rejected and results on a site type it was not tuned on, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Buildie</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Buildie</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site photo documentation test set · sample for Buildie</div>
+  <h1>A site photo is only evidence if it <em>proves what it claims</em>.</h1>
+  <p class="lede">Eighteen invented site photos from a street trench and a road reconstruction, each with worker, task, phone clock, verified timestamp and GPS fix, and traps planted on purpose. Pick a checking version, or build your own, and see which bad evidence it catches, which good photos it sends back to the crew, and what changes on a site type it was never tuned on.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a photo checker</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.buildie.fi.</h2>
+  <p>Before building the tool, I looked at www.buildie.fi the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.buildie.fi/, title “Buildie - Buildiella varmistat infrarakentamisen laadun”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>174 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these photos would not hold up in a dispute?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Buildie’s smart photo tool enables systematic construction documentation.” This miniature tests a photo checker on 12 synthetic photos from a water main in a street trench, the site type both versions were tuned on, and 6 from a 1.85 km road reconstruction. Every photo is drawn in code and checked on its pixels (brightness, measuring stick signal to noise, an average hash) and its metadata against the site diary and the compaction log, on an invented local grid in metres. The traps: a photo from the neighbouring storm drain site, a GPS fix that jumped 210 m under a bridge, the same joint photographed twice and filed as two joints, a layer photographed before compaction, dark and blurred shots where the stick cannot be read, a dark shot where it can, a phone clock a day behind, a depot photo 110 m off the road, and clean photos. Checker v1 catches 2 of 7 bad photos and rejects 5 of 11 good ones. Checker v2 uses the verified timestamp, repairs poor fixes, reads the compaction log, checks for duplicates and reads the stick: it catches all 4 bad trench photos, but its hash-only duplicate check rejects a look-alike joint 6 m further along the pipe, and on the road its 150 m circle around the site pin rejects 2 of 3 good photos and lets the depot photo through. Pick ‘Your checker’ to fix both; click a photo to see it, its map and its record.</p></div>
+  <div class="tool"><div class="tabs" id="bld-tabs"></div><div class="card" id="bld-opts" style="margin-bottom:14px"></div><div class="grid2" id="bld-stats"></div><div class="label" style="margin-top:18px">The 18 photos (click a row)</div><div class="tablewrap" style="max-height:520px;overflow-y:auto"><table id="bld-table"></table></div><div class="card" id="bld-find" style="margin-top:14px"></div><div class="card" id="bld-rec" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All sites, workers, tasks, photos, coordinates and log entries are invented; the photos are 96 × 64 grey-scale drawings, the GPS positions sit on a made-up local grid in metres, and each photo has one planted problem. The thresholds, the rule that a thickness or depth photo needs a readable stick and the compaction-order rule are simplified placeholders, not InfraRYL or any other Finnish quality requirement. A paid-trial version would run on real site photos and metadata with consent, use proper image models for stick reading and blur, mix several problems in one photo, and score each checking version per site type across many photos per trap.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Buildie%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/buildie">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Buildie. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Buildie.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

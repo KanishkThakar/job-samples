@@ -1,0 +1,38 @@
+{
+ "domain": "elevolt.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://elevolt.io/, title “Energianhallinta kunnille ja kiinteistöyhtiöille | Elevolt”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "9 URLs listed; the 9 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "6 of 6 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "14 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}
