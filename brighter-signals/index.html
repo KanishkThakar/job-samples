@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brighter Signals&#x27; header links to www.brighersignals.com, a domain that does not exist · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Brighter Signals: 24 synthetic seat pressure-map sequences with planted traps and hand marks, scoring occupancy classifier versions on correct class, false occupancy, missed occupants and the drop on unseen seat trims, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#bsg-detail td{padding:6px 6px;font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Brighter Signals</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Brighter Signals</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Seat occupancy test set · sample for Brighter Signals</div>
+  <h1>Every page's header shows “www.brighersignals.com”, missing a “t”, and the link goes nowhere.</h1>
+  <p class="lede">Next to info@brightersignals.com, the header on all 30 pages in your sitemap shows www.brighersignals.com, linked to <code>http://www.brighersignals.com</code>. That domain has no DNS record, so a click ends in a browser error. Separately, the three fact-sheet thumbnails on your About us page link to Google Drive files that return 404. Below it is the seat occupancy test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a classifier version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I found · checked 21 Dec 2026</div>
+  <h2>One missing letter in a shared header, and three expired Drive links.</h2>
+  <div><p>On 21 Dec 2026 I loaded brightersignals.com, /industries and /blog in a headless browser. Each header shows the text “www.brighersignals.com”, a visible link 189 px wide, pointing at http://www.brighersignals.com. A DNS lookup for that host returns nothing, so the browser cannot reach it. I then fetched all 30 URLs in your sitemap.xml, and every one carries the same link. The same pages also show the address spelled correctly, as www.brightersignals.com, so only the header copy is wrong.</p><p>On /about-us, the Single Sensor, OCS and Glove Sensor fact-sheet images each link to a file on drive.google.com. All three links return 404, so a visitor who clicks a fact sheet gets Google's “file does not exist” page.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Goes to</th><th>Result</th></tr><tr><td>Header website link, all 30 pages</td><td>http://www.brighersignals.com</td><td><span class="pill bad">no DNS</span></td></tr><tr><td>Correct spelling, also on all 30 pages</td><td>www.brightersignals.com</td><td><span class="pill ok">works</span></td></tr><tr><td>Single Sensor fact sheet, /about-us</td><td>drive.google.com/file/d/14bC…</td><td><span class="pill bad">404</span></td></tr><tr><td>OCS fact sheet, /about-us</td><td>drive.google.com/file/d/1CLk…</td><td><span class="pill bad">404</span></td></tr><tr><td>Glove Sensor fact sheet, /about-us</td><td>drive.google.com/file/d/1ZnwS…</td><td><span class="pill bad">404</span></td></tr></table></div>
+  <pre><span class="c"># reproduce</span>
+dig +short www.brighersignals.com      <span class="c"># empty: no such host</span>
+curl -s https://www.brightersignals.com/ | grep -o 'href="http://www.brighersignals.com"'</pre>
+</section>
+
+<section id="fix">
+  <div class="label">The fix</div>
+  <h2>Fix the spelling once in the header, and host the fact sheets on the site.</h2>
+  <div><p>Change the header link text and href to www.brightersignals.com, or drop the link, since visitors are already on the site; the header is shared, so one edit fixes all 30 pages. For the fact sheets, re-share the three Drive files with “anyone with the link”, or better, upload the PDFs to the site so they do not depend on one person's Drive.</p></div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these would switch off a safety feature for a real passenger?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our patented technology makes it easy to measure touch the way humans do – accurately, instantly, contextually.” On a passenger seat, contextually means telling a person from everything else that presses on the cushion. This miniature holds 24 synthetic sequences from one cushion (16 × 14 taxels, 10 frames a second for 8 seconds) on three trims: K1 cloth, used for tuning, and K1 leather and K2 cloth, held out. The traps: an empty seat with the heater on, a bag on a heated seat, a hard suitcase, a 33 kg backpack standing on two padded feet, three belted child seats, a small adult sitting forward on the edge, a thick winter coat, a padded seat cover, passengers shifting on rough roads, two very still passengers whose breathing barely moves the load, and empty seats that must stay empty. Model v1.0 sorts by weight and gets 13 of 24 right, with 2 false occupancies (one a belted child seat called a small adult) and 2 missed occupants. v2.0 adds baseline tracking, a hip-pair check, child seat strips and a movement check and gets 19 of 24 with no false occupancy, but it misses 3 passengers (the coat and both still sitters, one of whom v1.0 got right), and it scores 87% on the tuning trim against 67% on the unseen ones. Click a sequence to scrub through its raw frames and see each check the version computed, or tick checks under ‘Your version’.</p></div>
+  <div class="tool"><div class="tabs" id="bsg-tabs"></div><div class="card" id="bsg-opts" style="margin-bottom:14px"></div><div class="grid3" id="bsg-stats"></div><div class="grid2" style="margin-top:14px"><div class="card"><div id="bsg-map"></div><input id="bsg-frame" type="range" min="0" max="79" value="79" style="width:100%;max-width:340px"><div id="bsg-trace"></div></div><div class="card" id="bsg-detail"></div></div><div class="label" style="margin-top:18px">The 24 sequences (click a row)</div><div class="tablewrap" style="max-height:460px;overflow-y:auto"><table id="bsg-table"></table></div><div class="label" style="margin-top:18px">Results by trap</div><div class="tablewrap"><table id="bsg-traps"></table></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every sequence comes from a simple synthetic model (Gaussian hip and thigh pressure, flat objects, two rails for a child seat base) with invented sensor noise, trim gains and drift; there is no recorded data, real seat or real fabric here, and the 70% cushion share of body mass and the 40 kg boundary between small adult and adult are placeholders. The tool only sorts what is on the seat into five classes and three postures for in-cabin features; the slow load ripple is used as a presence cue and nothing else about the passenger is estimated. A paid-trial version would use recorded sequences from your own sensors across seat models, trims and cabin temperatures, labelled with the classes that airbag and belt reminder logic need, and report each model version's confusion matrix and drop per trim with confidence intervals.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Brighter Signals%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/brighter-signals">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Brighter Signals. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Brighter Signals.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

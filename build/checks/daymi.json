@@ -1,0 +1,34 @@
+{
+ "domain": "daymi.co",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://daymi.co/, title “Daymi - Track, Record and Prove your workflows”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "30 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "16 of 16 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "37 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

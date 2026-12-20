@@ -1,0 +1,46 @@
+{
+ "title": "Brighter Signals' header links to www.brighersignals.com, a domain that does not exist",
+ "h1": "Every page's header shows “www.brighersignals.com”, missing a “t”, and the link goes nowhere.",
+ "lede": "Next to info@brightersignals.com, the header on all 30 pages in your sitemap shows www.brighersignals.com, linked to <code>http://www.brighersignals.com</code>. That domain has no DNS record, so a click ends in a browser error. Separately, the three fact-sheet thumbnails on your About us page link to Google Drive files that return 404. Below it is the {TOOL} my email proposed.",
+ "finding": {
+  "h2": "One missing letter in a shared header, and three expired Drive links.",
+  "body": "<p>On 21 Dec 2026 I loaded brightersignals.com, /industries and /blog in a headless browser. Each header shows the text “www.brighersignals.com”, a visible link 189 px wide, pointing at http://www.brighersignals.com. A DNS lookup for that host returns nothing, so the browser cannot reach it. I then fetched all 30 URLs in your sitemap.xml, and every one carries the same link. The same pages also show the address spelled correctly, as www.brightersignals.com, so only the header copy is wrong.</p><p>On /about-us, the Single Sensor, OCS and Glove Sensor fact-sheet images each link to a file on drive.google.com. All three links return 404, so a visitor who clicks a fact sheet gets Google's “file does not exist” page.</p>",
+  "heads": [
+   "Link",
+   "Goes to",
+   "Result"
+  ],
+  "rows": [
+   [
+    "Header website link, all 30 pages",
+    "http://www.brighersignals.com",
+    "<span class=\"pill bad\">no DNS</span>"
+   ],
+   [
+    "Correct spelling, also on all 30 pages",
+    "www.brightersignals.com",
+    "<span class=\"pill ok\">works</span>"
+   ],
+   [
+    "Single Sensor fact sheet, /about-us",
+    "drive.google.com/file/d/14bC…",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "OCS fact sheet, /about-us",
+    "drive.google.com/file/d/1CLk…",
+    "<span class=\"pill bad\">404</span>"
+   ],
+   [
+    "Glove Sensor fact sheet, /about-us",
+    "drive.google.com/file/d/1ZnwS…",
+    "<span class=\"pill bad\">404</span>"
+   ]
+  ],
+  "after": "<pre><span class=\"c\"># reproduce</span>\ndig +short www.brighersignals.com      <span class=\"c\"># empty: no such host</span>\ncurl -s https://www.brightersignals.com/ | grep -o 'href=\"http://www.brighersignals.com\"'</pre>"
+ },
+ "fix": {
+  "h2": "Fix the spelling once in the header, and host the fact sheets on the site.",
+  "body": "<p>Change the header link text and href to www.brightersignals.com, or drop the link, since visitors are already on the site; the header is shared, so one edit fixes all 30 pages. For the fact sheets, re-share the three Drive files with “anyone with the link”, or better, upload the PDFs to the site so they do not depend on one person's Drive.</p>"
+ }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Roof and yield test set for solar design versions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for PanelPlanner: twelve synthetic roofs with planted traps, one reference engine for layout, shading, yield, strings and mounting loads, and a scorer for design versions, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#pnp-detail th,#pnp-detail td{padding:6px 6px;font-size:13px}#pnp-table td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for PanelPlanner</b> · by Kanishk Thakar</span><span>Not made by or affiliated with PanelPlanner</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Roof and yield test set · sample for PanelPlanner</div>
+  <h1>A proposal is only safe to sign when <em>the roof and the yield</em> behind it are right.</h1>
+  <p class="lede">Twelve invented roofs, each with the true roof and the older or misread view a design version starts from. One engine computes the right buildable layout, yearly yield, strings and hook spacing from the true roof and scores each version against it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a design version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on panelplanner.se.</h2>
+  <p>Before building the tool, I looked at panelplanner.se the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://panelplanner.se/, title “Solar design and proposal software | PanelPlanner”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>37 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>24 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these proposals could the installer not build?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “PanelPlanner turns an address into a 3D roof, a finished panel design and a proposal your customer can sign.” This miniature tests the step between the 3D roof and the proposal. It holds 12 synthetic roofs: a dormer built after the 2019 imagery, a flue added after the imagery, a two-level house whose pitch reads as 24° instead of 38°, a birch that has grown from 9.5 m to 15 m, a flush roof window missing from the mesh, 28 panels on a −32 °C site, a municipality on a snow zone border, an exposed coastal plot, and four simple roofs that should pass. For each, the right answer is computed from the true roof: panel groups with edge setback and obstacle clearance, per-panel shading and yield from the sun's path over a synthetic year, strings matched to the inverter's voltage window, and hook spacing from snow and wind loads. Design v1.0 gets 4 of 12 right, with 4 invalid layouts and 2 missed structural limits. v2.0 reads flush windows and flues from a newer photo and uses site temperatures and municipality snow zones, which gets it to 7 of 12, but its wider 0.5 m edge setback costs the simplest roof 3 panels and 12.5% of its yield. Click a case to see its roof, monthly yield and the rule behind the right answer, or tick fixes under ‘Your version’.</p></div>
+  <div class="tool"><div class="tabs" id="pnp-tabs"></div><div class="card" id="pnp-opts" style="margin-bottom:14px"></div><div class="grid3" id="pnp-stats"></div><div class="label" style="margin-top:18px">The 12 cases (click a row)</div><div class="tablewrap"><table id="pnp-table"></table></div><div class="grid2" style="margin-top:14px"><div class="card" id="pnp-roof"></div><div class="card" id="pnp-detail"></div></div><div class="label" style="margin-top:18px">Results by trap</div><div class="tablewrap"><table id="pnp-traps"></table></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Roofs, addresses, municipalities, the panel and inverter datasheets, the mounting ratings and the climate are invented. The sun position, incidence, air mass, voltage-temperature and Eurocode snow-shape and wind-pressure formulas are real, but the snow zones, wind exposure factors, 0.3 m setback, 0.2 m clearance and payback inputs (price, a 15% green tech deduction, electricity value) are simplified placeholders, not Swedish rules or tax values, shading uses one point per panel and opaque trees, and the Swedish street and place names were written by a non-native speaker and not checked by one. A paid-trial version would run on real 3D and drone roof models with the mounting manufacturers' own calculations and measured weather years, add many more cases per trap, and track each design version's errors release by release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PanelPlanner%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/panelplanner">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for PanelPlanner. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PanelPlanner.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Procedure audit trail test set: findings, false alarms, evidence · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Daymi: 16 synthetic audit cases from recurring procedures, task logs, approvals, procedure versions, issues and reminders, with planted traps and hand-marked findings, scoring alert rule versions on findings caught, false findings and missing evidence links, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.dym-cal{table-layout:fixed}.dym-cal th,.dym-cal td{width:14.28%;padding:4px;font-size:12px;border:1px solid var(--line);vertical-align:top}.dym-cal td{height:58px}.dym-cal .pill{display:block;margin-top:2px;font-size:10.5px;padding:1px 5px;white-space:normal}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Daymi</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Daymi</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Procedure audit trail test set · sample for Daymi</div>
+  <h1>An audit-ready record is only useful if it shows <em>what really happened</em>.</h1>
+  <p class="lede">Sixteen audit cases from the recurring controls of an invented fund manager, each marked by hand with the right finding and the records behind it. Pick an alert rule version, or set your own rules, and see which findings it raises, which it invents and which records it forgets to cite.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an alert version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on daymi.co.</h2>
+  <p>Before building the tool, I looked at daymi.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://daymi.co/, title “Daymi - Track, Record and Prove your workflows”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>30 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>16 of 16 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>37 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these would pass an internal review and fail an external audit?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Stop chasing sign-offs and recreating evidence for auditors, regulators, or your board.” That only works if the trail shows what really happened and every finding points at the records behind it. This miniature holds 16 audit cases from the procedures of an invented fund manager: a NAV sign-off completed before the final price file arrived, a cash reconciliation ticked 35 minutes before the custodian statement, a weekly payment check skipped in the week a holiday moved its deadline, an investor report done on the day that holiday moved its deadline to, a NAV approved by the preparer's second account, an approval two minutes after preparation by the same person, an access review that now links a procedure version written 19 days later, issues closed with no fix or with a link to open work, reminders still going to someone who has left, and clean periods that should pass. Alert rules v1.0 catch 3 of 9 findings, raise 1 false finding (a ‘late’ report the holiday had made on time) and leave out 1 evidence link. v2.0 catches 7 of 9, but its new procedure check flags a Q3 report whose record is correctly still on the old version, a case v1.0 got right, and it misses the skipped payment check and the fix link to open work. Click a case to read its audit trail and calendar, or change the checks under ‘Your rules’.</p></div>
+  <div class="tool"><div class="tabs" id="dym-tabs"></div><div class="card" id="dym-opts" style="margin-bottom:14px"></div><div class="grid2" id="dym-stats"></div><div class="label" style="margin-top:18px">The 16 cases (click a row)</div><div class="tablewrap" style="max-height:460px;overflow-y:auto"><table id="dym-table"></table></div><div class="card" id="dym-find" style="margin-top:14px"></div><div class="card" id="dym-trail" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The firm, funds, people, procedures, records and holiday calendar are invented, and the deadlines, four-eyes policy and the AIFMD-style quarterly report are simplified placeholders, not MiFID, AIFMD, DORA or FI requirements. Each case is a small bundle of records with one planted problem, and the alert rules are hand-written checks, not a model of your product's audit trail or exports. A paid-trial version would generate a full year of recurring controls with real holiday calendars per jurisdiction, mix several problems into one period, add evidence files and comments, and score each report or alert version over many more cases per trap.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Source-linked records</h3><div class="small">My research draft, When Earnings Adjustments Expire, holds 1,100 source-linked evidence entries across five issuers.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Daymi%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/daymi">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Daymi. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Daymi.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
