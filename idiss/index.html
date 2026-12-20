@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lockout and isolation check test set for work start decisions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for IDiSS: 23 synthetic shutdown cases with planted isolation and permit traps, hand labels, and a scorer that runs each rule version on every case and reports unsafe starts allowed, safe starts blocked and the step of each error.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for IDiSS</b> · by Kanishk Thakar</span><span>Not made by or affiliated with IDiSS</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Lockout and isolation check test set · sample for IDiSS</div>
+  <h1>May this work order start now? Every rule version should get the <em>trap cases</em> right.</h1>
+  <p class="lede">Twenty-three invented shutdown cases, each a set of plan, isolation, field scan, lock, try-start and permit records up to one start request. Fifteen hide a trap and eight are clean, and two rule versions are scored on all of them.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the rule versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on idiss.fi.</h2>
+  <p>Before building the tool, I looked at idiss.fi the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://idiss.fi/, title “Rakennamme turvallisempaa ja tehokkaampaa teollisuutta. | IDiSS Industrial Oy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>7 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to idiss.fi shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which unsafe starts does each rule version let through?</h2>
+  <div style="margin-bottom:16px"><p>Your site says IDiSS digitalises the tools for industrial safety isolation and ties them into work and shutdown management. When the plan, the isolations, the locks and the permits sit in one system, the start check can be tested like any other code. This miniature is a hand-labelled test set for that check. Each case is an invented board machine line during a shutdown: a plan revision, work orders with crews, isolation points with NFC field scans, department and personal locks, a try-start record and a work permit. The traps are a permit opened before the last lock, a shared pump released by the other team, a missing personal lock hidden on a shared point, a lock holder who signed out, a plan revised after the permit, a try-start skipped but shown as done, a wrong position in the field and a wrong valve isolated. Rules v1 lets 12 of the 15 unsafe starts through. Rules v2 cuts that to 3 but blocks one clean case that v1 allowed. Open any case to see its records, the status grid and why it is labelled the way it is, or paste your own decisions.</p></div>
+  <div class="tool"><p class="note small" style="margin-top:0">Invented records and simplified placeholder rules. This is a test of software logic, not a safety procedure for any real equipment.</p><div class="row" style="gap:8px;margin-bottom:6px"><span class="label" style="margin:0">Score a rule version on the <b id="ids-n"></b> cases</span><div id="ids-tabs" class="tabs"></div></div><div id="ids-own" style="display:none;margin-top:8px"><div class="small note">One entry per case: <span class="mono">{"C01": {"go": "go"}, "T01": {"go": "block", "reason": "permit_before_lock", "step": "permit"}}</span>. Reasons: plan_changed, not_isolated, released_early, field_mismatch, lock_incomplete, permit_before_lock, personal_lock_missing, lock_holder_left, try_start_skipped. Prefilled with the Rules v2 output.</div><textarea id="ids-ta" class="mono" rows="8" style="width:100%;margin-top:6px"></textarea><button id="ids-run" class="btn small" style="margin-top:6px">Score these decisions</button></div><div id="ids-score"></div><div class="card" style="margin-top:18px"><div class="row" style="gap:10px;margin-bottom:10px"><span class="label" style="margin:0">Open a case</span><select id="ids-case" style="flex:1;min-width:260px"></select></div><div id="ids-detail"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All plants, points, work orders, permits and worker ids are invented, and the rules are simplified placeholders written for this demo, not taken from any standard such as SFS or EN ISO 14118 and not a safety procedure for real equipment. The records are a clean event list; real ones arrive late, out of order and from both mobile scans and desk edits. A paid trial would build the case set from your own record formats, add return-to-service and lock-removal requests, and run every rule change against it before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=IDiSS%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/idiss">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for IDiSS. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with IDiSS.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
