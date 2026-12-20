@@ -1,0 +1,38 @@
+{
+ "domain": "www.tingskald.se",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.tingskald.se/, title “Tingskald”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "1 URLs listed; the 1 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "2 of 2 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "33 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}
