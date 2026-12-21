@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Email MCP agent action test set with hand-marked targets · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Sickle: three invented mailboxes with different folder layouts and eight agent requests with planted hard cases, each marked by hand with the right action and target, with every connector release&#x27;s tool calls scored for wrong mailboxes, wrong recipients and messages moved that should stay.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#skv-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#skv-stats{grid-template-columns:1fr 1fr}}.skv-trace{font-size:12.5px;white-space:pre-wrap;margin:0}.skv-msg{background:#f3f2ed;color:#15171d;border-radius:8px;padding:5px 8px;margin:4px 0;font-size:12.5px;line-height:1.4}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Sickle</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Sickle</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Email MCP agent action test set · sample for Sickle</div>
+  <h1>Check every connector release on the requests where the <em>right mailbox is unclear</em>.</h1>
+  <p class="lede">Three invented mailboxes on servers with different folder names, sixteen messages and eight things an agent might ask for. Each release turns a request into tool calls such as list_accounts, search_emails, read_email_body and move_email, and every call is checked against the action marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the connector releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sickle.app.</h2>
+  <p>Before building the tool, I looked at sickle.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://sickle.app/, title “Sickle: Mac mail client + email MCP server for AI agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>208 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>23 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which connector release would you let touch the inbox?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The connector works on its own, without the Mac app, and keeps no copies of your email.” With no app in the loop, the tool calls are the whole story, so they have to land on the right mailbox. This miniature holds 3 invented mailboxes (home on a label-style server, studio on a folder-style server, club on plain IMAP with an INBOX. prefix), 16 messages and 8 requests, each marked by hand with the right action and target or the question to ask: two ‘Kickoff Thursday?’ threads in two accounts, a lease thread that reached both accounts but was addressed to the studio one, a tidy that would archive an unanswered invoice question, a forward whose quoted text gives 14 Dec while the newer note says 21 Dec, an archived invoice in a folder not called Archive, an archive request on the label-style server, and two plain requests. Release A handles 3 of 8: it replies to the newer book club thread without asking which kickoff was meant, replies to the lease from ari.home instead of ari.studio, archives the invoice question, never searches club/INBOX.Archive so it reports no invoice, and creates a new Archive folder on the label-style server. Release B fixes four of those and handles 6 of 8, but still archives the invoice question and now drafts to Fenwold with the quoted 14 Dec. Open Custom, set tidy requests to ‘skip threads with a question to you’ and the date in a forward to ‘date in the newest text’, and all 8 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="skv-tabs"></div><div class="card" id="skv-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="skv-stats"></div><p class="note" id="skv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="skv-map"></div><div class="card" id="skv-traps"></div></div><div class="card" id="skv-boxes" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="skv-filter"><option value="all">every request</option><option value="bad">only requests that fail</option></select></label></div><div id="skv-reqs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The mailboxes, people, firms and messages are invented and every address is on example.com; the releases are sets of behaviours that turn an already-understood request into tool calls, so no language model or mail server is involved, the reply and draft tool names are illustrative, and this says nothing about how Sickle's connector behaves. Folder names are simplified examples of three server layouts; real names vary by provider, language and settings. A paid-trial version would run real connector releases against seeded test accounts on several providers, grow the set to hundreds of hand-marked requests, and diff every tool call, target and recipient on each release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Sickle%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sickle">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Sickle. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Sickle.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

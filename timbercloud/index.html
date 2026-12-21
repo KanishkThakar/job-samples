@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Configurator to build-sheet test set for doors, cabinets, millwork · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for TimberCloud: thirteen invented door, cabinet and moulding orders with planted hard cases, each with a hand-marked price, parts list, cut dimensions, board feet and sheet count, and every configurator build scored for wrong prices, invalid combinations that got through and cut list errors.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#tkv-stats{grid-template-columns:repeat(5,1fr);margin-bottom:6px}@media (max-width:760px){#tkv-stats{grid-template-columns:1fr 1fr}}#tkv-orders td{font-size:13px}#tkv-orders .tablewrap{margin-top:4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for TimberCloud</b> · by Kanishk Thakar</span><span>Not made by or affiliated with TimberCloud</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Configurator to build-sheet test set · sample for TimberCloud</div>
+  <h1>Every configurator build should turn the same order into <em>the same build sheet</em>.</h1>
+  <p class="lede">Thirteen sample orders for an invented door, cabinet and millwork shop, each marked by hand with its price, parts list, cut dimensions, board feet and sheets. Run a configurator build through them and see wrong prices, invalid combinations that got through and cut list errors, order by order.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on timbercloud.com.</h2>
+  <p>Before building the tool, I looked at timbercloud.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://timbercloud.com/, title “Woodworking Software for Custom Shops | TimberCloud”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>145 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>38 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build would you let send cut lists to the floor?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The configuration they choose becomes the order your shop builds from.” That holds only if every release of the configurator turns the same configuration into the same price and the same cut list. This miniature holds an invented shop with its product rules, two price lists and two dealer tiers, and 13 sample orders, each with a hand-marked build sheet: price, parts list, cut dimensions in inches and mm, board feet and sheets. The planted cases: a door exactly 24 in wide, where the 2 1/4 in stile formula still applies, and one at 28 1/2 in, where it switches to 3 in; a door 3/8 in over the 30 in limit; white paint on walnut; a width typed as 17.3; sizes typed as 11-7/8; moulding ordered in 2400 mm pieces; a cabinet reorder priced on a list that has since changed; two dealer orders with a door promotion on top; and three plain orders. Build 41 matches 7 of 13: it gives the 24 in door 3 in stiles, cuts 17.3 down to 17 1/4, turns 2400 mm into 94 in instead of 94 1/2, reuses the old cabinet price ($792.92 instead of $856.44) and adds the dealer and promotion percentages instead of compounding them. Build 42 fixes four of those and matches 10, but lets white paint on walnut through, applies the door promotion to moulding ($582.14 instead of $603.49) and compounds 20% and 10% to 28% past the 25% cap ($459.30 instead of $478.44). Open Custom, which starts from Build 42: turn the pair check back on, cap the discount at 25% and keep the promotion to door lines, and all 13 match; then try reading 11-7/8 as 11 minus 7/8, or rotating door panels across the grain to save a sheet, and see which order breaks.</p></div>
+  <div class="tool"><div class="tabs" id="tkv-tabs"></div><div class="card" id="tkv-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="tkv-stats"></div><p class="note" id="tkv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="tkv-traps"></div><div class="card" id="tkv-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="tkv-filter"><option value="all">every order</option><option value="bad">only orders that fail</option></select></label></div><div id="tkv-orders"></div><details style="margin-top:14px"><summary>Species and finish pairs, and both price lists</summary><div id="tkv-lists"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The shop, accounts, price lists, product rules and orders are invented, and each build is a set of behaviours run through one rules engine written for this page, so it says nothing about how TimberCloud prices or builds anything. Sheet yield is a simple grid per part size with no mixed sizes and no edge trim, board feet use finished widths at 1 in nominal thickness, and the discount cap and reorder rule are placeholder business rules, not advice. A paid-trial version would run real configurator builds against a shop's own product rules and price lists, grow the set to hundreds of marked orders per product type, and diff every build sheet, label and export on each release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TimberCloud%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/timbercloud">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for TimberCloud. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with TimberCloud.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+ "domain": "timbercloud.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://timbercloud.com/, title “Woodworking Software for Custom Shops | TimberCloud”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Sitemap",
+   "145 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "38 checked; none returned 404"
+  ]
+ ],
+ "suggestions": [
+  "a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines."
+ ]
+}
