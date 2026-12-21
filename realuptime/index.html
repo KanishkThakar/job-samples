@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Regional outage detection test set with hand-marked probe timelines · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for RealUptime: ten invented probe timelines from four regions with planted hard cases, each marked by hand with the right incident and status text, replayed through each release of the monitor rules.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ruq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#ruq-stats{grid-template-columns:1fr 1fr}}#ruq-cases svg{display:block;margin:6px 0;background:#fff}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for RealUptime</b> · by Kanishk Thakar</span><span>Not made by or affiliated with RealUptime</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Regional outage detection test set · sample for RealUptime</div>
+  <h1>Replay every monitor release on the incidents that are <em>hard to call</em>.</h1>
+  <p class="lede">Ten recorded timelines of 30 one-minute checks from US-East, US-West, Europe and Asia-Pacific, each with a planted trap. Every release replays them and is scored for missed incidents, false alarms and status pages that name the wrong regions.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on realuptime.io.</h2>
+  <p>Before building the tool, I looked at realuptime.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://realuptime.io/, title “RealUptime: uptime monitoring, status pages and error tracking”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>175 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>5 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust at night?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “When a service is healthy in one place and failing in another, the product should show that difference plainly.” This miniature holds 10 invented timelines, each 30 one-minute checks from 4 regions: a DNS record that fails only in Europe, an Asia-Pacific probe that is itself unhealthy, a 200 whose body is an error, a certificate that expires on one CDN edge first, a US-West endpoint that recovers between checks, a single blip, a full outage, an outage while one probe is down, a two-region failure and a healthy service. Each is marked by hand with the minute the status page should change, what it should say and when an incident should open. Release 1 handles 2 of 10: it raises 5 false alarms, never sees the error body or the expired edge certificate, and blames Asia-Pacific when its probe is the problem. Release 2 handles 8 of 10 but still checks certificates from one region only, and its two-in-a-row rule means the flapping US-West endpoint never shows on the status page. Open Custom, set failing to ‘two of the last three checks failed’ and certificates to ‘from every region’, and all 10 come back as marked. Each card also shows the window's uptime: the full outage is Down for 9 of 30 minutes, so 21/30 = 70.00%.</p></div>
+  <div class="tool"><div class="tabs" id="ruq-tabs"></div><div class="card" id="ruq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="ruq-stats"></div><p class="note" id="ruq-reg"></p><div class="card" id="ruq-rules" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="ruq-filter"><option value="all">every timeline</option><option value="bad">only timelines that fail</option></select></label></div><div id="ruq-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Services, probes, readings and IP addresses are invented (the IPs come from the RFC 5737 documentation ranges), and nothing here describes RealUptime's monitors, regions or alert rules. Each release is a small set of rules replayed on recorded readings, and uptime counts only Down minutes against a 30-minute window, a simplified placeholder rather than any SLA definition. A paid-trial version would replay real recorded probe data from many more regions and services, mark hundreds of timelines by hand, and run every release through them before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RealUptime%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/realuptime">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RealUptime. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RealUptime.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
