@@ -1,0 +1,30 @@
+{
+ "domain": "uptrusthq.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://uptrusthq.com/, title “UptrustHQ - The Trust Layer of the Internet”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Links on the home page",
+   "35 of 35 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "36 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Saved content search and intent test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Stacks: an invented library of 20 saves and 12 hand-marked queries with planted traps, run through every search version and scored for wrong matches, missed items and invented results.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sqy-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#sqy-stats{grid-template-columns:1fr 1fr}}#sqy-queries td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Stacks</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Stacks</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Saved content search test set · sample for Stacks</div>
+  <h1>Test every search version on the queries that are <em>vague on purpose</em>.</h1>
+  <p class="lede">An invented library of 20 saves from X, LinkedIn, YouTube and the web, each with the note on why it was saved, and 12 queries with near-duplicates, buried reply links, a deleted original, a cross-platform duplicate, shorthand and a never-saved item planted on purpose. Each query is marked by hand with the right save, the link to show and the reason it was saved, and each search version is scored against those marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the search versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on betterstacks.com.</h2>
+  <p>Before building the tool, I looked at betterstacks.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://betterstacks.com/, title “Stacks | Bring your research into ChatGPT and Claude”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>61 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which search version would you let answer from someone's saves?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Everything you've looked up on X, LinkedIn, YouTube and the web, ready the moment you ask.” This miniature holds an invented library of 20 saves from those four places, sorted as articles, places, products, posts, recipes and videos, each with a note on why it was saved, and 12 queries marked by hand with the right save, the link to show and that reason. Search v1 matches keywords: it picks the March thread for ‘the one from October’, links the standing desk thread instead of the product in the reply, shows a deleted LinkedIn post as live, lists one video twice and finds nothing for ‘that DR tool’. That is 6 wrong matches, 2 missed items and 4 of 12 right. Search v2 searches by meaning and fixes 6 of those queries, but drafts an item that was never saved for ‘that DR tool’ and for a beekeeping query, and loses the exact name in ‘Fenrik 65 keyboard review’, which v1 got right, so it gets 9 of 12. Open Custom, set scoring to ‘meaning plus keyword’, shorthand to ‘expand my shorthand from my notes’ and below the threshold to ‘say it is not in the library’, and all 12 queries are right.</p></div>
+  <div class="tool"><div class="tabs" id="sqy-tabs"></div><div class="card" id="sqy-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="sqy-stats"></div><p class="note" id="sqy-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="sqy-traps"></div><div class="card" id="sqy-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="sqy-filter"><option value="all">every query</option><option value="bad">only queries that go wrong</option></select></label></div><div id="sqy-queries"></div><details style="margin-top:14px"><summary>The library: 20 invented saves</summary><div id="sqy-lib"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every save, author, note, link and query is invented; links use .example placeholders, and nothing here is a real post, account or Stacks behaviour. Meaning is stood in for by a small hand-made concept map instead of an embedding model, the library has 20 saves instead of thousands, and drafted answers are reduced to a single invented title. A paid-trial version would build libraries of thousands of synthetic saves with exported X, LinkedIn and YouTube formats, hand-mark hundreds of queries per trap with the reason each item was saved, and run the set on every search or model version.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Stacks%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/stacks">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Stacks. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Stacks.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

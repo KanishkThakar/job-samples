@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Trust graph ranking test set for per-person rankings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for UpTrust: seven invented trust graphs with planted traps, each marked by hand with the top three a careful reader would expect for one or two people, run through every ranking version and scored for gamed results, miscounted links and rankings no trust path explains.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#uvj-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#uvj-stats{grid-template-columns:1fr 1fr}}#uvj-graphs td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for UpTrust</b> · by Kanishk Thakar</span><span>Not made by or affiliated with UpTrust</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Trust graph ranking test set · sample for UpTrust</div>
+  <h1>Check every ranking version on the graphs that are <em>easy to game or misread</em>.</h1>
+  <p class="lede">Seven small invented trust graphs from hobby communities, built from 109 logged acts: vouches, thanks, stars, quotes and removed vouches. Each graph is marked by hand with the top three a careful reader would expect for one or two people, and each ranking version is run on it, explained path by path and scored.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the ranking versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on uptrusthq.com.</h2>
+  <p>Before building the tool, I looked at uptrusthq.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://uptrusthq.com/, title “UptrustHQ - The Trust Layer of the Internet”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>35 of 35 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>36 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which ranking version would you trust for each person?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “UpTrust reads those acts and ranks things for each person.” This miniature reads 109 invented acts across 7 graphs, from sourdough recipes to keyboard firmware and woodworking guides, and ranks items for 8 viewer and graph pairs. Each graph is marked by hand with the expected top 3, the acts that count as trust, and the items that must not reach the top. Ranker A computes one global score: a ring of six new accounts puts its ‘quillkey-turbo fork’ first for Odrin, two warnings such as ‘Do not install.’ count as trust, and both keyboard camps get the same list. It shows 4 gamed results, 4 miscounted links and 6 ranked items with no trust path from the viewer, and matches 1 of 8 rankings. Ranker B starts from the viewer and reads the words of each quote, which fixes G2 to G5, but it still counts the two vouches Vell removed and splits every account's weight over all its stars, so it passes 4 of 7 graphs and breaks G7, which A passed. Open Custom, set removed vouches to ‘apply removed vouches’ and star weight to ‘full weight up to 3 stars, then shared’, and all 7 graphs pass.</p></div>
+  <div class="tool"><div class="tabs" id="uvj-tabs"></div><div class="card" id="uvj-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="uvj-stats"></div><p class="note" id="uvj-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="uvj-traps"></div><div class="card" id="uvj-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="uvj-filter"><option value="all">every graph</option><option value="bad">only graphs that fail</option></select></label></div><div id="uvj-graphs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Accounts, communities, items and acts are invented and kept to hobbies, recipes and open-source projects; there are no sampled public graphs here, and the engine (a random walk with restart and a small word list for critical quotes) is a placeholder, not UpTrust's engine. Graphs have 4 to 11 accounts, topics are left out, and the hand marks reflect one careful reader. A paid-trial version would add graphs sampled from public trust data, hundreds of hand-marked rankings per trap with a second marker, topic-by-topic trust and bridges, and run the set on every ranking version.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=UpTrust%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/uptrust">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for UpTrust. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with UpTrust.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
