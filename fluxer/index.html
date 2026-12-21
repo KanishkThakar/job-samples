@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chat message delivery and moderation regression test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Fluxer: eight scripted chat sessions across web, desktop and Android clients, each client marked by hand, replayed on every release and scored for lost, duplicated, wrongly visible and stale messages.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#flx-stats .card{padding:14px 16px}#flx-sessions .pill{margin:1px 0}#flx-sessions td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Fluxer</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Fluxer</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Message delivery and moderation regression test set · sample for Fluxer</div>
+  <h1>Replay every release on the sessions where chat apps <em>lose trust</em>.</h1>
+  <p class="lede">Eight scripted sessions from an invented community, with gateway reconnects, edit races, a permission change, a cross-instance ban and phones that sleep, plus plain chats. Every client in every session is marked by hand with the messages it should show, and each release is replayed and checked client by client.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on fluxer.com.</h2>
+  <p>Before building the tool, I looked at fluxer.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fluxer.com/, title “Fluxer is a free, open source Discord alternative”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>689 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you ship to every client?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Fluxer is a free and open source chat app for friends and communities”. A community stays only while every client agrees on what was said. This miniature scripts eight sessions in an invented community hosted on hearthmoor.example, with two members on a self-hosted instance: a desktop gateway that drops just as ‘tiles look great’ is sent, edits that reach an Android phone before the original, a member who loses access to #build-log mid-conversation, an invite spammer banned with a purge, a phone asleep overnight on UnifiedPush, a phone locked for ten minutes, and two plain chats. 94 client-message checks in all. Release r41 passes 2 of 8 sessions: 3 duplicates, 15 wrongly visible messages, 3 stale edits and 2 wrong unread badges. Release r42 clears every duplicate, wrongly visible message and stale edit and fixes the ten-minute phone, but its new wake sync fetches only the last 3 messages, so the overnight phone loses 2 messages and its badge reads 3 instead of 4. Open Custom, set phone wake sync to ‘fetch everything after last seen’, and all 8 sessions pass.</p></div>
+  <div class="tool"><div class="tabs" id="flx-tabs"></div><div class="card" id="flx-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="flx-stats"></div><p class="note" id="flx-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="flx-traps"></div><div class="card" id="flx-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="flx-filter"><option value="all">every session</option><option value="bad">only sessions with a mismatch</option></select></label></div><div id="flx-sessions"></div><details style="margin-top:14px"><summary>People and instances</summary><div id="flx-ref"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The community, people, instances, invite links and messages are invented, and the delivery, permission, ban, federation and unread rules are simplified placeholders, not a description of Fluxer's protocol or of any moderation policy. Each session is a fixed script run in one order, so timing jitter, retries with backoff, voice and video, threads and real push delivery are left out. A paid-trial version would script sessions against your real clients and gateway, grow the set to hundreds of hand-marked sessions per trap, and run it on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fluxer%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fluxer">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Fluxer. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fluxer.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

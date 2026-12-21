@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Offline sync conflict test set for a local-first list app · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Dexie: eight scripted multi-device sessions with planted sync conflicts, each marked by hand with the final state every device should reach, replayed on every sync release and scored for diverged records, lost writes and wrongly accepted changes.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dxe-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#dxe-stats{grid-template-columns:1fr 1fr}}#dxe-sessions td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Dexie</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Dexie</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Offline sync conflict test set · sample for Dexie</div>
+  <h1>Replay every sync release on the conflicts that <em>only show up in the field</em>.</h1>
+  <p class="lede">Eight scripted sessions for an invented offline-first list app: laptops, phones running the installed PWA and an old tablet, writing to one todoItems table shared through realms. Each session is marked by hand with the record every device should end with and the writes that must survive or be rejected, and each sync release is replayed and checked device by device.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the sync releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on dexie.org.</h2>
+  <p>Before building the tool, I looked at dexie.org the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://dexie.org/, title “Dexie.js - Offline-First Database with Cloud Sync, Collaboration &amp; Real-Time Updates”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>313 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>32 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which sync release would you put on real devices?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Dexie handles IndexedDB made simple.” Sync is where offline-first apps get hard, and the failures are silent. This miniature replays eight sessions of an invented list app: two devices editing different fields of ‘Oat milk’ while offline, a laptop deleting ‘Folding chairs’ while a phone renames them, a tablet clock 3 hours slow and a phone clock 2 hours fast, db.version(2) adding dueDate on the laptop while the phone still runs cached version 1, a member removed from a shared realm with an edit and an add still queued, and three simple sessions. That is 26 device-record checks and 18 writes. Build 31 passes 3 of 8 sessions: 14 diverged device records, 5 lost writes and 3 wrongly accepted changes. Build 32 fixes all five conflict sessions, but its new field diff sends only truthy values, so unticking an item never leaves the phone: 1 lost write, 2 diverged records, and the simple session D2 now fails. Open Custom, set field diff to ‘every changed value’, and all 8 sessions pass.</p></div>
+  <div class="tool"><div class="tabs" id="dxe-tabs"></div><div class="card" id="dxe-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="dxe-stats"></div><p class="note" id="dxe-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="dxe-traps"></div><div class="card" id="dxe-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="dxe-filter"><option value="all">every session</option><option value="bad">only sessions with a mismatch</option></select></label></div><div id="dxe-sessions"></div><details style="margin-top:14px"><summary>Devices, clocks, realms and schema</summary><div id="dxe-ref"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The app, people, devices, realms and items are invented, and the conflict, delete, schema and access rules are simplified placeholders chosen for this test set, not Dexie or Dexie Cloud behaviour and not access-control advice. The engine is a small in-memory model of local writes, an outbox, push and pull, so real IndexedDB transactions, liveQuery, Y.js documents and network retries are left out. A paid-trial version would drive real browsers and devices against a test database, grow the set to hundreds of hand-marked sessions per trap, and run it on every sync release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Dexie%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/dexie">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Dexie. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Dexie.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
