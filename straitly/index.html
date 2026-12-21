@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LLM gateway routing and failover test set with exact charges · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Straitly: an invented rate card and twelve request traces with planted provider differences, mid-stream failovers, cached pricing, child key budgets and errors, each marked by hand with the right route, format and charge, and every gateway release scored for wrong routes, double charges and budget overruns.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sgw-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#sgw-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Straitly</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Straitly</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">LLM gateway routing and failover test set · sample for Straitly</div>
+  <h1>Replay every gateway release on the requests where <em>providers differ in small ways</em>.</h1>
+  <p class="lede">An invented rate card of four models across three providers, and twelve request traces with hard cases planted on purpose. Each release routes and bills every trace in exact integer units, and the result is compared with the route, response format and charge marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the gateway releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on straitly.ai.</h2>
+  <p>Before building the tool, I looked at straitly.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://straitly.ai/, title “Straitly: A unified interface for LLMs”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>210 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which gateway release would you put in front of customer keys?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “A unified interface for LLMs”. The requests that break an app or a bill are the ones where providers differ in small ways. This miniature holds an invented rate card (Model K, L, M and N served by Provider Q, R and S at pooled prices with different context limits, tool-call formats and cache usage fields) and 12 traces in six groups, two each: a 90,000-token prompt and a tool call, a stream that breaks after 700 tokens and one that gets a 503 first, a cached prompt reported under another usage field and one reported normally, a child key with $0.0315 left and one well inside its cap, a 400 from every provider and a 429, and two plain requests. Each trace is marked by hand with the right route, format and charge, and costs are exact (tokens × cents per 1M tokens, in units of $0.00000001). Router v1 gets 7 of 12 right: it tries the provider whose 64,000-token context cannot hold the prompt, retries the 400 until the client gives up at 8 s, bills the broken stream attempt too ($0.0778 instead of $0.0468), lets the child key spend $0.052 instead of stopping at 1,900 tokens for $0.031, and prices 32,000 cached tokens as uncached ($0.132 instead of $0.0456), charging $0.548376 in all against a right total of $0.409976. Router v2 gets 10 of 12: it fixes S1, S3, S7 and S9 but passes Provider S's block-format tool calls straight through (a regression on S2) and still overcharges S5. Open Custom, set tool-call format to ‘translate tool calls to the standard format’ and cached token usage to ‘map each provider's cache field’, and all 12 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="sgw-tabs"></div><div class="card" id="sgw-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="sgw-stats"></div><p class="note" id="sgw-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="sgw-cats"></div><div class="card" id="sgw-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="sgw-filter"><option value="all">every request</option><option value="bad">only requests that fail</option></select></label></div><div id="sgw-reqs"></div><details style="margin-top:14px"><summary>Rate card and keys</summary><div id="sgw-rates" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every model, provider, price, key and trace is invented, and each gateway release is a set of behaviours run by a small simulator, so no provider is called and token counts are given rather than measured. The routing, failover, billing and budget rules the answers were marked by are a simplified placeholder written for this test set, not Straitly's own rules, prices or billing policy, and timing uses fixed error latencies and backoff. A paid-trial version would replay recorded traces from each provider, add streaming chunk timing, tool-call and usage shapes per provider, and diff routes and charges to the smallest billed unit on every gateway release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Straitly%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/straitly">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Straitly. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Straitly.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

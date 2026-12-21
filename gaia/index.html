@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Assistant action and memory test set with hand-marked answers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for GAIA: a synthetic inbox, calendar, chat threads, contacts, memories and workflows with twelve planted hard cases, each marked by hand with the right action or no action, and every agent build scored for wrong actions, missed actions and stale memories used.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#gqm-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#gqm-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for GAIA</b> · by Kanishk Thakar</span><span>Not made by or affiliated with GAIA</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Assistant action and memory test set · sample for GAIA</div>
+  <h1>Check every agent build on the requests where <em>the right action is unclear</em>.</h1>
+  <p class="lede">One invented user with a synthetic inbox, calendar, chat threads, contacts, memories and workflows, and twelve cases planted on purpose. Each build's actions are compared with the action, or no action, marked by hand for that case.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on heygaia.io.</h2>
+  <p>Before building the tool, I looked at heygaia.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://heygaia.io/, title “GAIA AI: The Personal Assistant That Acts Before You Ask”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>140 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>33 of 33 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to heygaia.io shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent build would you let act on its own?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Tell GAIA what to automate in plain language.” The hard part is the request where the right action is unclear. This miniature holds one invented user in India time (UTC+05:30) and 12 cases in six groups, two each: a reminder whose review moved and one whose offsite was cancelled, two contacts named Ravi and two named Mira, an invoice workflow event delivered twice and two real invoices four and a half minutes apart, an FYI email with a deadline and a real ask where the user is only in Cc, a weekly status workflow whose manager memory was edited and a travel memory the user deleted, and two plain requests. Each case is marked by hand with the right action or no action. Build 41 gets 5 of 12 right with 7 wrong actions and 2 stale memories used: it reminds at 15:30 IST on Thu 14 Jan instead of 14:30 IST on Fri 15 Jan, reminds about the cancelled offsite, picks the Mira written to most recently, adds two todos for one invoice, turns the FYI into a todo, drafts the weekly status to the old manager, and drafts flight details from the deleted memory. Build 42 gets 10 of 12: it fixes G1, G2, G4, G5, G7 and G9, but asks ‘Which Ravi’ inside the Slack thread that already names him (a missed action) and still falls back to the deleted travel memory. Open Custom, set same first name to ‘person in the thread, else ask’ and memory to ‘latest version only’, and all 12 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="gqm-tabs"></div><div class="card" id="gqm-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="gqm-stats"></div><p class="note" id="gqm-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="gqm-cats"></div><div class="card" id="gqm-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="gqm-filter"><option value="all">every case</option><option value="bad">only cases that fail</option></select></label></div><div id="gqm-cases"></div><details style="margin-top:14px"><summary>Contacts in the synthetic account</summary><div id="gqm-contacts" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The user, contacts, emails, calendar events, memories and workflows are invented, and each agent build is a set of behaviours applied to a structured reading of each case, so no language model is called and message wording is not parsed. The rules the answers were marked by are a simplified placeholder written for this test set, not GAIA's own rules or behaviour, and the user's zone is fixed at UTC+05:30. A paid-trial version would replay real-style mailboxes, calendars and chat exports across several time zones and daylight-saving changes, grow each hard case to dozens of hand-marked variants, and diff every action on each agent release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=GAIA%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/gaia">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for GAIA. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with GAIA.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

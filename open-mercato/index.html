@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI-built module and workflow test set on a seeded tenant · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Open Mercato: ten business-app requests with planted cross-module, status, permission, migration and entity traps, each change set applied to an empty and a seeded tenant and checked for broken module links, permission leaks and failed migrations.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#omx-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#omx-stats{grid-template-columns:1fr 1fr}}#omx-reqs td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Open Mercato</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Open Mercato</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI-built module and workflow test set · sample for Open Mercato</div>
+  <h1>Run every agent build on the requests that <em>cross module lines</em>.</h1>
+  <p class="lede">A seeded tenant with three organizations, stock, people, companies, orders, pick lists, purchase orders and stock adjustments, and ten business-app requests planted with hard cases. Each build's change set is applied to an empty tenant and to the seeded one, then its data, permissions and automations are checked against what the request was marked to expect.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on openmercato.com.</h2>
+  <p>Before building the tool, I looked at openmercato.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.openmercato.com/, title “Open Mercato - AI CRM/ERP Framework | Start with 80% Done”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2403 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>11 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent build would you merge into the business app?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The open-source framework for building business apps.” A request that crosses module lines can look done and still break in daily use. This miniature holds a seeded tenant (three organizations, 2,400 stock items with 3 missing and 2 repeated SKUs, 1,500 people of whom 32 have one-word and 86 have three-word names, 40 companies whose codes restart in each organization, 51 billing accounts, 120 sales orders, 56 pick lists, 14 purchase orders and 36 stock adjustments) and 10 business-app requests, each marked by hand with the expected data, permissions and automation results. Each agent build writes a change set, which is applied to an empty tenant and to the seeded one. Agent build 7 passes 3 of 10: the bin location never reaches the CRM order view (0 of 118 lines), 26 of 56 pick lists show the wrong payment terms, the purchase order automation waits for ‘approved’ and reserves 0 of 1,749 incoming units, sales reps get 4 warehouse features they did not ask for, both migrations pass on the empty tenant and fail on the seeded one, and the dashboard counts 28 billing accounts instead of 23 companies. Agent build 8 passes 7: it fixes R1, R2, R3, R7 and R9, but grants stock view and adjustment approval across the tenant, so the warehouse lead could approve 17 pending adjustments in other organizations (a regression on R6), and its name split leaves 118 of 1,500 people wrong. Open Custom, set grant scope to ‘grant inside the role's organization’ and the name split to ‘first word, then the rest’, and all 10 pass.</p></div>
+  <div class="tool"><div class="tabs" id="omx-tabs"></div><div class="card" id="omx-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="omx-stats"></div><p class="note" id="omx-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="omx-cats"></div><div class="card" id="omx-seed"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="omx-filter"><option value="all">every request</option><option value="bad">only requests that fail</option></select></label></div><div id="omx-reqs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The tenant, companies, people and every record are invented and generated from a fixed seed, and the module names, status dictionaries, permission features and change-set format are simplified stand-ins, not Open Mercato's real modules or APIs. Each agent build is a set of behaviours that writes a change set from a structured reading of each request, so no model is called and nothing runs against a real database; the shared customer definition and the expected results are placeholders marked for this test set. A paid-trial version would run real agent output against a disposable copy of the framework with production-sized seeded tenants, add checks for audit logs, tenant isolation and undo, and diff every check on each framework or agent release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Open Mercato%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/open-mercato">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Open Mercato. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Open Mercato.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

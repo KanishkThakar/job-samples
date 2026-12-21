@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Document engagement and bot filtering test set for tracked links · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for HummingDeck: twelve invented visits to one tracked proposal sent to eight invented accounts, with scanner opens, chat link previews, a reader on two devices, a forward inside one office network and an overnight tab planted on purpose, each marked by hand, and every filter version scored for bots counted as readers, merged or split readers, inflated reading times and wrong pipeline stages.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#hvz-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#hvz-stats{grid-template-columns:1fr 1fr}}#hvz-accts table td,#hvz-accts table th{font-size:12.5px;padding:4px 6px;vertical-align:top}.hvz-chip{background:#e7f3ea;color:#15171d;border:1px solid #b9dcc2;border-radius:8px;padding:6px 8px;margin:4px 0;font-size:13.5px}.hvz-chip.no{background:#fbe9e7;color:#15171d;border-color:#efb9b1}#hvz-out{width:100%;min-height:220px;font-size:12.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for HummingDeck</b> · by Kanishk Thakar</span><span>Not made by or affiliated with HummingDeck</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Document engagement and bot filtering test set · sample for HummingDeck</div>
+  <h1>Check every analytics release on the visits that <em>are not what they look like</em>.</h1>
+  <p class="lede">One invented five-page proposal, sent as a tracked link to eight invented accounts, and the twelve visits that came back: page by page, with user agent, IP address, device, captured email and every scroll, click or key. Each filter version decides bot or human, groups visits into readers and counts reading time, and the scorer compares it with hand-set marks and the Sent, Opened, Engaged pipeline that follows.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the filter versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on hummingdeck.com.</h2>
+  <p>Before building the tool, I looked at hummingdeck.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://hummingdeck.com/, title “HummingDeck | Digital Sales Rooms and Document Tracking”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>773 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which filter version would you trust to move a deal to Engaged?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Share. Track. Know.” Knowing only works when the visits behind a view count are people. This miniature holds one invented 5-page proposal sent as a tracked link to 8 invented accounts and the 12 visits that came back, each marked by hand as human or bot with its reader and its reading time: an email security scanner that opens the link 4 and 9 seconds after sending, a chat app link preview that loads only the cover, one reader on a phone and then a laptop, a forwarded link opened by a colleague behind the same office address, a pricing page left open overnight, a buyer who opens 45 seconds after sending, and plain visits. Filter v1 gets 4 of 8 accounts right: it counts the scanner's second pass, which uses an ordinary desktop user agent, so Brindlecote Freight shows Opened when nobody read; it counts the link preview as a reader; it splits Wren Hollinby into 2 readers by device; and it counts 9h 12m 44s for the overnight tab instead of 2m 35s, so Pennywick Labs jumps to Engaged. Filter v2 gets 5 of 8: it fixes those first three accounts, but its 2-minute rule drops the fast reader at Kilnworth Partners back to Sent, one reader per link merges Caspian Durle with the forwarded colleague, and its 10-minute cap still counts 10m 44s at Pennywick. Open Custom, set the bot rule to ‘headless user agents, plus no input and the whole visit under 3 seconds’, readers to ‘same captured email or same device is one reader’ and reading time to ‘only up to 60 seconds after the last input on a page’, and all 8 accounts come back right. Paste output scores any filter's verdicts, readers and seconds the same way.</p></div>
+  <div class="tool"><div class="tabs" id="hvz-tabs"></div><div class="card" id="hvz-custom" style="display:none;margin-bottom:14px"></div><div class="card" id="hvz-paste" style="display:none;margin-bottom:14px"></div><div class="grid2" id="hvz-stats"></div><p class="note" id="hvz-reg"></p><div class="card" id="hvz-board" style="margin-bottom:14px"></div><div class="card" id="hvz-doc" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="hvz-filter"><option value="all">every account</option><option value="bad">only accounts handled wrong</option></select></label></div><div id="hvz-accts"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every account, person, visit, device and address here is invented; IP addresses come only from the RFC 5737 documentation ranges with made-up network labels, user agents are generic placeholders, and nothing describes HummingDeck's analytics, filtering or customers. The filter versions are small rule sets, and their thresholds (2 minutes after sending, 3 seconds with no input, 60 seconds of idle time, 3 minutes of reading for Engaged) were picked for this demo, not taken from any product. A paid-trial version would replay anonymised real visit logs, grow each planted case to dozens of variants (scanners that wait minutes, shared computers, VPN exits, embedded video and HTML pages), have two people mark every visit, and run each analytics release through the set before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=HummingDeck%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/hummingdeck">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for HummingDeck. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with HummingDeck.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
