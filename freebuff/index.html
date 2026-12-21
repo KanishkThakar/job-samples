@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A task set that catches a coding agent&#x27;s fake fixes · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Freebuff: eight tiny invented projects with tasks and hidden tests, two synthetic agent runs, and a grader that really builds and runs the tests in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.fbf-prompt{background:#f1f0ea;border-radius:8px;padding:8px 10px;margin:8px 0;font-size:13.5px}.fbf-diff{font-size:12.5px;white-space:pre-wrap;line-height:1.5;margin:4px 0}.fbf-diff>div{margin:1px 0}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Freebuff</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Freebuff</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Coding agent task evaluation set · sample for Freebuff</div>
+  <h1>A coding agent is only as good as its <em>everyday fixes</em>.</h1>
+  <p class="lede">Eight tiny invented JavaScript projects, each with a task, the project's tests, hidden tests and a hand-marked list of what a correct change must do. Each agent run is applied, the project is rebuilt, and the original and hidden tests run right here in the page.</p>
+  <div class="btns"><a class="btn" href="#tool">Grade an agent build</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on freebuff.com.</h2>
+  <p>Before building the tool, I looked at freebuff.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://freebuff.com/, title “Freebuff: One free AI for everything”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>653 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which tasks did each agent build really solve?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “A coding agent on your desktop, phone and terminal that writes, runs and tests your code.” This miniature checks the runs and tests part. Each task has a project, a prompt, where it ran (desktop, phone or terminal), the agent's run log and its claim. The planted cases are a flaky test, a fix that breaks its neighbours, a generated file, a duplicate dependency, a rename done from a phone with no test run, a refactor with an edge case, and two simple tasks. The grader applies the edits, runs a fresh build, then runs the original tests plus hidden ones, 20 seeds each. Agent build A solves 2 of 8: its retry hides the flaky bug (the original test still fails 39 of 200 seeded runs), and it claims passing tests on the phone task without a single test step. Build B solves 7 of 8 but breaks a valid page size. Click a task to read the run and diff, or edit the run JSON and grade your own.</p></div>
+  <div class="tool"><div class="tabs" id="fbf-tabs"></div><div id="fbf-sum"></div><div style="margin-top:14px" id="fbf-table"></div><div class="label" style="margin-top:14px">Selected task</div><div id="fbf-detail"></div><div class="card" style="margin-top:14px"><div class="label">Paste my own run for the selected task</div><textarea id="fbf-ta" rows="10" class="mono" style="width:100%"></textarea><div class="row" style="margin-top:8px;gap:10px"><button class="btn small" id="fbf-go">Grade this run</button><span class="err" id="fbf-err"></span></div><div id="fbf-mine" style="margin-top:10px"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The projects, tasks, package names and both agent runs are invented, and each project is a few lines of JavaScript run with a tiny module loader instead of a real toolchain. The duplicate-dependency check uses a made-up registry of what each package does, and the flaky test is seeded so results repeat. A paid-trial version would use real repositories in sandboxes with their own build and test commands, a few hundred tasks with hidden tests written by two people, and would drive each agent build end to end instead of replaying fixed runs.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Freebuff%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/freebuff">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Freebuff. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Freebuff.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
