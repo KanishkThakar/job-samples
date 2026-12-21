@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Competitor tracking agent test set with hand-marked snapshot pairs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for TODO for AI: a weekly competitor report TODO on a shared board, eight before-and-after snapshot pairs of invented competitor pages with planted hard cases, and a script that scores each agent build for invented changes, missed changes, wrong companies and emails sent without approval.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#tdw-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#tdw-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for TODO for AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with TODO for AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Competitor tracking agent test set · sample for TODO for AI</div>
+  <h1>Check every agent build on the changes that are <em>easy to misread</em>.</h1>
+  <p class="lede">A weekly competitor report TODO for an invented tea shop, with last week's and this week's snapshots of three invented competitors' pages. Each agent build diffs the snapshots, writes the report and queues its emails, and the report is checked against the changes marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on todofor.ai.</h2>
+  <p>Before building the tool, I looked at todofor.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://todofor.ai/, title “TODOforAI | Self-Driving TODO List”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>903 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>18 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent build would you trust with Monday's report?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI agents track competitors, draft replies and prepare reports in the tools you already use.” A competitor report is only useful if it lists what really changed. This miniature holds one board TODO, ‘Weekly competitor report’, run on Mon 21 Dec 2026 against snapshots from Mon 14 Dec 2026, and 8 snapshot pairs of invented pages: a pricing page that only moves plans, a moved plan whose price went from 18 to 21, a blog post republished with a new date, a real launch post, a same-name company in Australia, a feature headline A/B tested and changed back, a press release that names a rival only to compare against it, and a real new feature. 4 changes are marked by hand. Agent build 1 gets 3 of 8 pairs exactly right: it compares plans column by column and reports 4 invented price changes, takes the re-dated post as new, files the Australian company and the comparison mention under the wrong company (2 wrong-company entries), misses the real price change, and sends 2 emails without approval. Agent build 2 gets 6 of 8: it holds both emails for approval, but skips any pricing page whose plans moved, so it misses the price change, and it still logs the press release under the rival. Open Custom, set pricing pages to ‘match plans by name, then compare price’ and press mentions to ‘log for the publisher only’, and all 8 pairs pass.</p></div>
+  <div class="tool"><div class="tabs" id="tdw-tabs"></div><div class="card" id="tdw-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="tdw-stats"></div><p class="note" id="tdw-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="tdw-todo"></div><div class="card" id="tdw-acts"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="tdw-filter"><option value="all">every snapshot pair</option><option value="bad">only pairs that fail</option></select></label></div><div id="tdw-pairs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The tea shop, competitors, pages, people and inboxes are invented, and each agent build is a set of diffing behaviours over structured snapshots, so no language model is called and no real page is fetched. The approval rule here (anything that reaches another person waits for a click) is a simplified placeholder for this demo, not a description of how TODO for AI works. A paid-trial version would capture real-style HTML snapshots over several weeks, grow the set to hundreds of hand-marked pairs per trap, and run every agent release through it with a diff against the last release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TODO for AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/todo-for-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for TODO for AI. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with TODO for AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
