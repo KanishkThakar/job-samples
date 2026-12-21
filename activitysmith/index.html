@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent approval and Live Activity test set with timed runs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ActivitySmith: nine invented agent and job runs with hard cases planted, each marked by hand with the alerts, Live Activity states and approval results a user should see, and every API build replayed through them and scored for duplicate alerts, stale states and approvals applied to the wrong task.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#lqa-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#lqa-stats{grid-template-columns:1fr 1fr}}#lqa-runs td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ActivitySmith</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ActivitySmith</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent approval and Live Activity test set · sample for ActivitySmith</div>
+  <h1>Replay every API build through the runs where <em>timing and order matter</em>.</h1>
+  <p class="lede">Nine scripted agent and job runs, from a plain cron alert to two agents asking to ship the same branch. Each API build delivers the same events, and the script compares what the phone would show with a hand mark of what the user should see.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the API builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on activitysmith.com.</h2>
+  <p>Before building the tool, I looked at activitysmith.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://activitysmith.com/, title “ActivitySmith: iPhone Alerts for Your AI Agents and Scripts”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>178 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>26 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which API build would you trust with an approval on the Lock Screen?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Get a Push Notification when something finishes, fails, makes a sale, or needs your approval.” This miniature holds 9 invented runs, each marked by hand with the alerts, final Live Activity state and approval results the user should see: three plain runs, an approval tapped at 12:30 after the agent gave up at 10:00, two agents asking to ship fix/refund-rounding, an import that crashes at 40% at 2:00, a review alert snoozed for 30:00 whose task closes at 12:00, an MCP retry that resends the same event 8 s later, and an export that sends 26 Live Activity updates 4 s apart against a placeholder budget of 4 updates per activity in any 60 s. API build 17 matches 4 of 9 runs. It shows the retried event twice, brings the snoozed alert back at 31:00 after its task closed, still shows the crashed import as running at 20:00, and applies 2 approvals wrongly: the late tap goes through, and the tap on agent-north’s request approves agent-south’s. API build 18 fixes the retry, the expiry and the request binding, so it matches 6 of 9. But its new rate limiter drops over-budget updates, including the end update sent at 1:40, so the export stays at ‘running · 72%’. Open Custom, set silent Live Activities to ‘mark stale after 5:00 with no update’, snoozed alerts to ‘drop it if its task has closed’ and update bursts to ‘over budget: hold the latest, send when a slot frees’, and all 9 runs match.</p></div>
+  <div class="tool"><div class="tabs" id="lqa-tabs"></div><div class="card" id="lqa-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="lqa-stats"></div><p class="note" id="lqa-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="lqa-traps"></div><div class="card" id="lqa-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="lqa-filter"><option value="all">every run</option><option value="bad">only runs that fail</option></select></label></div><div id="lqa-runs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The agents, services, devices, events and API builds are invented, and each build is a fixed set of delivery behaviours replayed by an in-browser simulator, so nothing is sent to a phone and no real API, SDK or MCP client is called. The update budget, stale timeout, retry window and expiry rule are simplified placeholders, not Apple's delivery rules, platform policy or any product's real limits, and delivery is modelled as instant. A paid-trial version would replay these runs against real API and SDK releases on test devices, add network delay, reordering and offline phones, and diff alerts, Live Activity states and approval results on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ActivitySmith%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/activitysmith">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ActivitySmith. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ActivitySmith.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fragrance quiz shortlist test set with exact match scoring · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Zenyra: an invented ten-question quiz over five dimensions, an invented catalogue of 18 perfumes, and 8 answer sets with planted hard cases, each marked by hand with what a good shortlist must contain and avoid, with every matching release scored for duplicate-heavy lists, ignored answers and catalogue mismatches.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#zqm-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#zqm-stats{grid-template-columns:1fr 1fr}}#zqm-rel td,#zqm-cat td,#zqm-sets td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zenyra</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zenyra</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Fragrance quiz shortlist test set · sample for Zenyra</div>
+  <h1>The shortlist should follow <em>every answer the person gave</em>.</h1>
+  <p class="lede">An invented ten-question quiz, two questions for each of warmth, projection, risk, texture and sweetness, and an invented catalogue of 18 perfumes from 6 invented houses. Eight answer sets plant the cases where a match goes wrong, and each matching release computes the Taste Map, scores every perfume and builds a shortlist of three that is checked against a hand mark.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the matching releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on zenyraapp.com.</h2>
+  <p>Before building the tool, I looked at zenyraapp.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://zenyraapp.com/, title “Zenyra: Fragrance Finder and Perfume Quiz”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>5451 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>27 of 27 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>13 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which matching release would you ship to the quiz?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the quiz “returns a focused shortlist shaped by your preferences”. This miniature checks that on answer sets where the match is easy to get wrong. It holds an invented ten-question quiz, an invented catalogue of 18 perfumes from 6 invented houses with notes, five dimension scores and an evidence level, and 8 answer sets: two clear profiles and one where the two best matches are different scents from one house, answers in the middle of every dimension, a gift quiz with four ‘not sure’ answers, two warmth answers at +2 and -2, a profile next to two near-identical scents, and a profile that a catalogue entry with vanilla, tonka bean and praline but sweetness -2 would win. Each dimension is the mean of its answers, weighted by how many were given; match is 100 × (1 − d ÷ 4), where d is the root of the weighted mean squared gap. Matcher v1 passes 3 of 8. It returns three near-identical Skin Study scents from one house for the middle answers (94.4, 94.4 and 90.3) and both Paper Orchard scents for the near-duplicate set; it counts ‘not sure’ as the middle, which moves the gift quiz's risk from -1 to 0, and it trusts the catalogue, so Velvet Almanac tops both the gift and the mismatch sets; and it keeps only the later of two answers, so the +2 and -2 warmth set becomes -2 and returns only cool scents. Matcher v2 passes 6 of 8. It fixes four of those, but averages the opposite warmth answers to 0 and still returns no warm option, and its one-per-house rule drops Copper Rose (84.2) from a clear profile that needs both Teskarion scents. Open Custom, which starts from v2, set opposite answers to cover both sides and diversity to skip near-duplicates only, and all 8 pass.</p></div>
+  <div class="tool"><div class="tabs" id="zqm-tabs"></div><div class="card" id="zqm-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="zqm-stats"></div><p class="note" id="zqm-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="zqm-tags"></div><div class="card" id="zqm-rel"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="zqm-filter"><option value="all">every answer set</option><option value="bad">only sets that fail</option></select></label></div><div id="zqm-sets"></div><details style="margin-top:14px"><summary>The invented catalogue, with the catalogue check</summary><div id="zqm-cat"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The quiz questions, perfumes, houses, notes, scores and answer sets are invented, and the two matching releases are a few settings whose mistakes are planted; the scoring formula, the near-duplicate distance of 1 and the notes-against-scores rule are simplified placeholders chosen for this page, not Zenyra's method. Hand marks were written for this page from the exact scores, so they show the kind of check rather than real taste judgements. A paid-trial version would build a few hundred answer sets with your team, including real gift and uncertain patterns, mark each by hand against your catalogue, and report duplicate-heavy lists, ignored answers and catalogue mismatches on every matching release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zenyra%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zenyra">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zenyra. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zenyra.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

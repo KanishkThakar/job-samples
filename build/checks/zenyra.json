@@ -1,0 +1,34 @@
+{
+ "domain": "zenyraapp.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://zenyraapp.com/, title “Zenyra: Fragrance Finder and Perfume Quiz”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "5451 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "27 of 27 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "13 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
