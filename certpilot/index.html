@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Domain and email authentication check test set with dated evidence · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CertPilot: eight invented test domains with planted SPF, DMARC, certificate, expiry and resolver traps, each marked by hand with the result a correct check should record, with every release&#x27;s checker scored for false passes, false fails and evidence that does not match the check date.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cpq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#cpq-stats{grid-template-columns:1fr 1fr}}.cpq-ev{background:#f3f2ed;color:#15171d;padding:6px 8px;border-radius:6px}#cpq-reg2 td,#cpq-reg2 th{padding:3px 8px;text-align:left}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CertPilot</b> · by Kanishk Thakar</span><span>Not made by or affiliated with CertPilot</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Domain and email authentication check test set · sample for CertPilot</div>
+  <h1>Make sure a pass in the dated PDF is <em>true on the day</em>.</h1>
+  <p class="lede">Eight invented test domains with the raw public records a daily check reads: SPF with nested includes, DMARC at parent and subdomain level, a certificate per host, registration data and the answers from two resolvers. Each release's checker runs on the same records, and every field is compared with the result marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checkers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on certpilot.app.</h2>
+  <p>Before building the tool, I looked at certpilot.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://certpilot.app/, title “IT Governance Evidence Platform | CertPilot”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>370 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>39 of 39 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which checker release would you let write the evidence pack?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Daily public checks cover domains, SSL, DNS and email authentication." This miniature holds 8 invented test domains checked as of 2026-12-14, each with a hand-marked expected result: an SPF record at 9 of 10 lookups with a vendor change record that adds 2 more in 4 days, a subdomain whose own DMARC record says p=none under a p=reject parent, a subdomain covered by the parent's sp=quarantine, a certificate valid for 85 days on the apex and expired 12 days ago on www, a registrar that publishes no expiry date, two resolvers that disagree mid-change, and two clean domains. Release 1 records 2 of 8 domains correctly, with 6 false passes and 2 evidence mismatches: it counts 4 SPF lookups instead of 9 because it ignores nested includes, reads every subdomain's policy from the parent's p= tag, checks only the apex certificate and asks one resolver. Release 2 fixes those and records 6 of 8, but still treats a hidden expiry date as ok and newly fails a clean domain because it compares resolver answers in order rather than as a set. Open Custom to switch each behaviour and watch the dated evidence line change; the register card shows the renewal notice dates and the SPF effect of each vendor change record.</p></div>
+  <div class="tool"><div class="tabs" id="cpq-tabs"></div><div class="card" id="cpq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="cpq-stats"></div><p class="note" id="cpq-reg"></p><div class="card" id="cpq-reg2" style="margin-bottom:14px"></div><div id="cpq-ds"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All domains, vendors, change records, dates and resolver answers are invented, and nothing here describes how CertPilot runs its checks. SPF lookup counting (limit of 10), DMARC policy selection and certificate day counts follow the public standards in a simplified placeholder form, not advice: no live DNS, no organizational-domain lookup via the public suffix list, no void-lookup limit and no chain validation. A paid-trial version would use real test domains configured on purpose, run every release against them daily, and compare each result and PDF line with the hand-marked answer for that date.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CertPilot%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/certpilot">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CertPilot. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CertPilot.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
