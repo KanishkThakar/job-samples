@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Telemetry query correctness test set for logs, traces and metrics · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Axiom: seven small synthetic log, trace and metric datasets with planted hard cases, thirteen queries with answers marked by hand, and every engine build replayed and scored for wrong counts, shifted bins and mismatched percentiles.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#axq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#axq-stats{grid-template-columns:1fr 1fr}}#axq-cases td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Axiom</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Axiom</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Telemetry query correctness test set · sample for Axiom</div>
+  <h1>Check every engine build against the events that <em>are easy to miscount</em>.</h1>
+  <p class="lede">Seven invented datasets: gateway logs, checkout events from mobile clients, OpenTelemetry spans and node metrics, each with one trap planted on purpose or none at all. Every query has an answer marked by hand, and each engine build runs the same APL-style queries so you can see exactly which result cell moved.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the engine builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on axiom.co.</h2>
+  <p>Before building the tool, I looked at axiom.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://axiom.co/, title “Axiom - The modern machine data platform”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1053 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>39 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>10 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which engine build would you trust on a dashboard?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Petabyte-scale, schema-less ingest on a fully managed event store, so you keep every byte without the operational cost of running it yourself.” Keeping every byte only pays off if the summaries over those bytes agree with the raw events. This miniature holds 7 invented datasets with 13 queries and 40 result cells marked by hand: a status field that turns into the string ‘503’ after a collector change, mobile events that arrive minutes late, three spans resent by a retrying collector, a refunds route with only 4 requests behind its p95, http.route sent flat by one SDK and nested by another, and two clean streams. Build 41 passes 2 of 7: 16 wrong counts, sums or averages, 4 shifted bins while the window total of 13 is right, and a refunds p95 of 446 ms instead of 1650 ms because it averages per-minute percentiles. Build 42 fixes four datasets but drops 3 late events once its rollups seal, and its content-hash dedup merges the two identical /healthz lines in a clean stream. Open Custom, set late events to ‘bin by _time, accept late events’ and duplicates to ‘drop repeated trace_id + span_id’, and all 7 pass. Expand any dataset to read the raw events.</p></div>
+  <div class="tool"><div class="tabs" id="axq-tabs"></div><div class="card" id="axq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="axq-stats"></div><p class="note" id="axq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="axq-traps"></div><div class="card" id="axq-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="axq-filter"><option value="all">every dataset</option><option value="bad">only datasets with a mismatch</option></select></label></div><div id="axq-cases"></div><details style="margin-top:14px"><summary>What each build does</summary><div id="axq-ref"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The services, datasets, events and builds are invented, and the hand-mark rules (nearest-rank percentiles, a 60 second rollup grace, which duplicates count once) are placeholders chosen for this test set, not Axiom or APL behaviour. The query text is APL-style for reading only; a small in-browser engine runs a structured version of each query over a few dozen events, so real ingest, compression, virtual fields and query planning are left out. A paid-trial version would run real queries against a test organisation, grow each trap to hundreds of generated datasets with checked answers, and run the set on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Axiom%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/axiom">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Axiom. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Axiom.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

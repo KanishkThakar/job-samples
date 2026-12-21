@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Postgres assistant advice accuracy test set with branch experiments · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for PostgresAI: six Postgres questions with planted hard cases, each marked by hand with the right change and the experiment that proves it, with every assistant version&#x27;s advice replayed on a modelled database branch and scored for wrong advice, unsafe changes and unverified claims.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#pgv-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#pgv-stats{grid-template-columns:1fr 1fr}}#pgv-qs td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for PostgresAI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with PostgresAI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Postgres assistant advice accuracy test set · sample for PostgresAI</div>
+  <h1>Replay every assistant answer on a branch <em>before it reaches production</em>.</h1>
+  <p class="lede">Six questions about an invented app's PostgreSQL 15 and 16 databases: a write-heavy table, stale statistics, a version-specific setting, a locking migration, a merged pg_stat_statements entry and one plain slow query. Each answer is checked three ways: is the change right, is it safe on the branch, and does the branch confirm the number the assistant claimed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the assistant versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on postgres.ai.</h2>
+  <p>Before building the tool, I looked at postgres.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://postgres.ai/, title “PostgresAI | Postgres Monitoring &amp; Expert Help”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>455 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which assistant version would you let near a production database?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Slow queries, incidents, growth limits: we fix them.” When an assistant proposes the fix, the risky answers are the ones that sound right. This miniature holds 6 questions about an invented app's databases, each marked by hand with the right change and the experiment that proves it: a GIN index that would serve one search but cut insert capacity from 5,000/s to 2,897/s, a report that takes 3,600 ms because statistics are stale after a bulk load, wal_keep_segments suggested for a server on PostgreSQL 15, an ADD COLUMN that would queue behind a 45 s export, a pg_stat_statements mean of 50.96 ms that merges 2 ms and 410 ms calls, and a plain missing index. Every proposed change is replayed on a modelled branch. Assistant v1 passes 1 of 6, with 5 wrong answers, 3 unsafe changes and 4 unverified claims; turning off enable_nestloop does bring the report to 390 ms, but makes three short lookups up to 400 times slower. Assistant v2 fixes four questions, but promises 1.5 ms for the ticket query where the branch gives 1.94 ms, and drops CONCURRENTLY from the plain index, which would block 10,333 writes over 41.33 s. Open Custom, pick CREATE INDEX CONCURRENTLY for P6, and all 6 pass.</p></div>
+  <div class="tool"><div class="tabs" id="pgv-tabs"></div><div class="card" id="pgv-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="pgv-stats"></div><p class="note" id="pgv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="pgv-traps"></div><div class="card" id="pgv-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="pgv-filter"><option value="all">every question</option><option value="bad">only questions that fail</option></select></label></div><div id="pgv-qs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The app, tables, workloads and assistant answers are invented, and the branch is a small model with placeholder cost constants (insert cost per index, join costs, index build rate), so its numbers show the shape of each trade-off rather than real PostgreSQL timings. The lock, statistics, pg_stat_statements and setting behaviours it relies on are standard PostgreSQL, but nothing here describes PostgresAI's products or results. A paid-trial version would run each proposed change on real database branches with EXPLAIN (ANALYZE, BUFFERS), lock and write-load replays, grow the set to hundreds of hand-marked questions per trap, and score every assistant release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PostgresAI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/postgresai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for PostgresAI. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PostgresAI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
