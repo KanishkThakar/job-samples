@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A SOC triage agent test set with planted lookalike alerts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cotool: thirteen synthetic multi-source log cases with hand-marked verdicts and evidence, and a scorer that runs two agent versions on them in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.cot-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.cot-g4{grid-template-columns:1fr 1fr}}.cot-log{max-height:360px;overflow-y:auto}.cot-trig td{background:#fbe7e5}#cot-paste{margin:14px 0}#cot-paste textarea{min-height:220px;margin:8px 0}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cotool</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cotool</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">SOC triage agent test set · sample for Cotool</div>
+  <h1>A triage agent earns trust on the alerts that <em>look alike</em>.</h1>
+  <p class="lede">Thirteen synthetic cases, each a short timeline from EDR, identity, VPN, proxy, DNS, mail and SaaS audit logs, with a hand-marked verdict and the events an analyst would cite. Two toy agent versions run on the raw logs and are scored on attacks caught, false escalations, duplicate pages and evidence.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agents</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.cotool.ai.</h2>
+  <p>Before building the tool, I looked at www.cotool.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.cotool.ai/, title “Cotool — AI SOC and Agent-Native SIEM for the Blue Team”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>292 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>33 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent version would you let close alerts on its own?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Security Operations optimized for Agents.” This test set covers the alerts that look alike: “an admin's scheduled script that resembles lateral movement”, a credential-stuffing burst “spread thin across many IPs”, “a log source whose timestamps arrive in local time”, a phishing click followed hours later by an OAuth grant, “the same incident raised by three tools” and a new source “whose field names differ”, plus two quiet windows that should raise nothing. All 13 cases are invented: 6 real intrusions, 3 benign alerts, 2 repeat alerts and 2 quiet windows, with users, hosts, documentation IPs and .example domains made up for the page. Agent v1 reads every clock as UTC and handles one alert at a time. It catches 3 of 6 attacks, sends 3 false pages and 2 duplicate pages, and cites the right evidence on 2 of 9 cases. Agent v2 applies field maps and clock offsets and dedupes alerts. It catches 5 of 6 with no false or duplicate pages and gets the evidence right on 7 of 9, but it regresses on C02: an open change ticket for a different host lets it close a real intrusion. Open the case viewer and switch between times as written and UTC to see why C04 and C05 flip, or paste your own agent's output as JSON to score it.</p></div>
+  <div class="tool"><div class="tabs" id="cot-tabs"></div><div class="cot-g4" id="cot-stats"></div><div id="cot-reg" style="margin:10px 0"></div><div class="tablewrap" id="cot-cases"></div><div class="tablewrap" id="cot-tags" style="margin-top:12px"></div><details id="cot-paste"><summary>Edit or paste an agent's output (JSON keyed by case id)</summary><textarea id="cot-ta" spellcheck="false"></textarea><div class="row"><button class="btn small" id="cot-go">Score this output</button><span class="err" id="cot-err"></span></div></details><div class="label" style="margin-top:18px">Case viewer</div><div class="row" style="margin-bottom:10px"><select id="cot-case" style="flex:1;min-width:260px"></select><div class="tabs" id="cot-mode" style="margin:0"></div></div><div id="cot-view"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every log line, user, host, IP and domain is synthetic, and the source schemas are simplified imitations of common log formats, not any vendor's real fields. The two agents are small rule sets standing in for real agent versions, and the hand-marked verdicts follow simple conventions (for example, the earliest alert in a duplicate group is the one to escalate). A paid-trial version would build cases from replayed log history, add many cases per trap with several analysts agreeing on each label, and run your actual agent versions with their own tool calls and cited queries.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cotool%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cotool">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cotool. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cotool.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

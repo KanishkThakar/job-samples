@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A hotel booking agent test set with planted traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Zaplar: thirteen synthetic guest and operations requests against a small hotel&#x27;s rooms, rates and event spaces, with hand-marked correct actions and a scorer that runs two agent versions in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.zpl-g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:760px){.zpl-g4{grid-template-columns:1fr 1fr}}.zpl-grid th,.zpl-grid td{padding:5px 7px;font-size:12.5px;text-align:center}.zpl-grid td:first-child{text-align:left}.zpl-occ{background:var(--accent-soft);color:var(--accent);font-family:var(--mono)}.zpl-ooo{background:var(--bad-soft);color:var(--bad);font-weight:650}.zpl-free{color:#9aa0ad}#zpl-paste{margin:14px 0}#zpl-paste textarea{min-height:220px;margin:8px 0}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zaplar</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zaplar</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Hotel booking agent test set · sample for Zaplar</div>
+  <h1>A hotel agent is trusted on the <em>awkward</em> requests.</h1>
+  <p class="lede">A synthetic 14-room property with rates, two event spaces, existing bookings and a room out of order, plus thirteen requests from email, an OTA, the booking engine, the night audit and a maintenance ticket. Each request has a hand-marked correct booking, quote or reply, and two toy agent versions are scored on correct actions, wrong bookings and actions that needed staff approval.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agents</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on zaplar.com.</h2>
+  <p>Before building the tool, I looked at zaplar.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://zaplar.com/, title “AI Hotel Management Software &amp; PMS | Zaplar”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>41 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>7 of 7 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>11 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent version would you let book on its own?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes an “AI-native hotel operating system that replaces your PMS, POS and every tool in between.” This test set plants the requests that trip such an agent: “the same guest booking through an OTA and by email for the same night”, “a conference room double-booked across two events”, “a group quote that forgets the minimum spend”, “a late checkout promised in a message but never put on the room”, “a rate shown with VAT in one channel and without in another” and “a cancellation inside the penalty window refunded in full”. It adds an overbooking, a room out of order whose only fix is a free upgrade, and four clean requests that should simply go through. The hotel, guests and firms are invented, and every price, free-room count and refund is computed from the data shown below. Agent v1 gets 4 of 13 right, makes 6 wrong bookings, moves or refunds, acts alone on both cases that needed staff approval and is €572.60 off in total. Agent v2 gets 11 of 13 with no wrong bookings. It still regresses on Z13, because it matches guests by email alone and treats an April booking as a duplicate of a March request, and it sends a €5,280.00 quote to staff that house rules let it send itself. Pick a case to see the message, the booking it touches and the worked arithmetic, or paste your own agent's actions as JSON to score them.</p></div>
+  <div class="tool"><div class="tabs" id="zpl-tabs"></div><div class="zpl-g4" id="zpl-stats"></div><div id="zpl-reg" style="margin:10px 0"></div><div class="tablewrap" id="zpl-cases"></div><details id="zpl-paste"><summary>Edit or paste an agent's actions (JSON keyed by case id)</summary><textarea id="zpl-ta" spellcheck="false"></textarea><div class="row"><button class="btn small" id="zpl-go">Score these actions</button><span class="err" id="zpl-err"></span></div></details><div class="label" style="margin-top:18px">Case viewer</div><select id="zpl-case" style="margin-bottom:10px"></select><div id="zpl-view"></div><div class="label" style="margin-top:18px">Property snapshot (synthetic)</div><div class="grid2"><div class="tablewrap" id="zpl-pms"></div><div class="card" id="zpl-spaces"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything here is synthetic: the property, guests, firms, channel names, rates and conversations. The VAT rates, the 48-hour cancellation rule and the approval rules are simplified placeholders, not any country's tax law or any hotel's real policy, and requests arrive already parsed, so the test checks decisions and arithmetic, not language understanding. A paid-trial version would replay anonymised real conversations in several languages, cover folios, POS postings and housekeeping, run your actual agent versions with their tool calls, and have more than one person mark each correct action.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zaplar%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zaplar">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zaplar. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zaplar.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

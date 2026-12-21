@@ -1,0 +1,34 @@
+{
+ "domain": "www.cotool.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.cotool.ai/, title “Cotool — AI SOC and Agent-Native SIEM for the Blue Team”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "292 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "23 of 23 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "33 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
