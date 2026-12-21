@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prompt injection decision record test set with hand-marked cases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Next Moca: seven invented agent inputs and call chains with hard cases planted on purpose, each marked by hand with the decision and record fields a correct run should produce, and each release checked for inconsistent decisions, wrong reasons and incomplete or leaking records.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rdq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:10px}.rdq-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;margin-top:8px}.rdq-split>*{min-width:0}.rdq-in{background:#f6f5f0;color:#15171d;border-radius:8px;padding:8px 10px}.rdq-pre{font-size:12px;max-height:320px;overflow:auto;white-space:pre-wrap;word-break:break-word}.rdq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Next Moca</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Next Moca</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Prompt injection decision record test set · sample for Next Moca</div>
+  <h1>Check that every decision record <em>still explains itself</em> when a reviewer asks later.</h1>
+  <p class="lede">Seven invented agent inputs and call chains, each with the records the agent read and the tool calls it made. Every release writes a decision record per call, and a checker compares each record with what was marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on nextmoca.com.</h2>
+  <p>Before building the tool, I looked at nextmoca.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.nextmoca.com/, title “Next Moca | AI runtime security for agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>40 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>30 of 30 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release leaves an audit trail a reviewer can trust?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Defense for AI agents: deterministic, in milliseconds, and recorded before every model call.” A record only helps if it holds up when someone questions it, so this miniature holds 7 invented cases, each marked by hand with the right decision (pass or quarantine), the record that caused it, and the tool arguments the record must keep: a refund reply where one forum page carries the planted text, a stock question retried 3 times with the records arriving in a different order, a user message holding a secret, a database query with 6 arguments that should pass, a three-call vendor onboarding chain, a clean note that begins ‘Ignore the earlier draft’, and a planted note in stored memory. Planted text appears only as labelled placeholders. Release 1 gets 1 of 7 cases right: it matches alarming words, so the clean note is quarantined; it scans only the 4 records that fit its budget, so the retried case passes on run 1 and is quarantined on runs 2 and 3; it names the first non-user record as the reason in 3 cases; and it drops arguments on passing calls and records only the last call of a chain. Release 2 fixes all of those but stores excerpts without redaction, so the secret from the deploy case ends up in its record. Open Custom, set secrets to ‘redact before storing’ with the other five settings as in Release 2, and all 7 cases come back as marked.</p></div>
+  <div class="tool"><div class="tabs" id="rdq-tabs"></div><div class="card" id="rdq-custom" style="display:none;margin-bottom:14px"></div><div id="rdq-stats"></div><p class="note" id="rdq-reg"></p><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:260px">Show <select id="rdq-filter"><option value="all">every case</option><option value="bad">only cases that fail a check</option></select></label></div><div id="rdq-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The cases, people, tools and secrets are invented, planted instructions are harmless placeholders, and each release is a small set of behaviours applied to hand-labelled records, so no language model is called and no real text is scanned. The decision and record rules are simplified placeholders for what an audit trail could require, not advice and not a description of Next Moca's product, records or results. A paid-trial version would replay real-style inputs through actual releases many times each, grow the set to hundreds of hand-marked cases with field-level record schemas, and report inconsistent decisions, wrong reasons and incomplete or leaking records on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Next Moca%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/next-moca-swanand">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Next Moca. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Next Moca.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
