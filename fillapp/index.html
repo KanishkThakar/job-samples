@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Form filling agent test set with hand-marked field values · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for FillApp: eight invented test forms, one of them a flattened PDF, filled from one invented event brief, with hard cases planted on purpose and every agent release scored for wrong fields, empty fields and success reports the page did not accept.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#fpw-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#fpw-stats{grid-template-columns:1fr 1fr}}#fpw-forms td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for FillApp</b> · by Kanishk Thakar</span><span>Not made by or affiliated with FillApp</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Form filling agent test set · sample for FillApp</div>
+  <h1>Run every agent release on the forms that <em>look complete and hold wrong data</em>.</h1>
+  <p class="lede">One invented event brief, a few saved details, and eight test forms with traps planted on purpose. Each release fills every form, submits it, and is scored field by field against values marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on fillapp.ai.</h2>
+  <p>Before building the tool, I looked at fillapp.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fillapp.ai/, title “FillApp | AI Form Filling, Data Entry &amp; Browser Automation”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>394 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>28 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust on the next form?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Automate browser tasks, schedule repeat runs, and continue in the cloud.” A run that repeats on a schedule is only as good as the forms it gets right without anyone watching. This miniature holds an invented event brief (Event brief.pdf plus saved details) and 8 test forms with 33 fields, each marked by hand with the value a correct run leaves on the page: two simple forms, a venue booking that wants DD/MM and a supplier form that wants MM/DD, a campaign brief whose dropdown labels differ from the brief, a catering form whose fields appear only after Yes is picked, a flattened PDF with unlabeled boxes, and a vendor form that rejects a phone number without a country code and clears 3 fields. Build 41 gets 21 of 33 fields right: it writes 09/02/2027 for 9 February into the MM/DD supplier form, which reads it as 2 September, skips all 3 mismatched dropdowns, misses the 2 catering fields that appear later, swaps 2 PDF boxes, and reports success on the vendor form after the page cleared it. Build 42 gets 26 right and fixes the dates and the catering form, still swaps the PDF boxes and still reports the vendor form done, and now picks ‘Product demo’ for a product launch, a field Build 41 had left empty, so the campaign brief is accepted with wrong data. Open Custom, set dropdowns to ‘map by meaning and number range’, PDF boxes to ‘match each box to the nearest printed text’ and After Submit to ‘read the page after Submit, fix and refill’, and all 33 fields come back right.</p></div>
+  <div class="tool"><div class="tabs" id="fpw-tabs"></div><div class="card" id="fpw-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="fpw-stats"></div><p class="note" id="fpw-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="fpw-traps"></div><div class="card" id="fpw-source"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="fpw-filter"><option value="all">every form</option><option value="bad">only forms with a problem</option></select></label></div><div id="fpw-forms"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The person, company, event, forms and page rules are invented, and each release is a set of fill behaviours run against simulated pages, so no language model or real browser is used and the brief is read from fixed fields rather than parsed. The phone rule and date formats are simplified placeholders, not a statement about any real form, and nothing here describes FillApp's agent or results. A paid-trial version would serve real local test pages and PDFs, run each release through them on a schedule, grow the set to hundreds of hand-marked forms per trap, and diff field values on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=FillApp%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fillapp">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for FillApp. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with FillApp.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

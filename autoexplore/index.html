@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seeded bug web app test set for exploring test agents · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for AutoExplore: three invented web apps with nine bugs planted on purpose and four clean screens, an answer key marked by hand, and every agent release scored for found, missed and false findings per bug type.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#xpq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#xpq-stats{grid-template-columns:1fr 1fr}}#xpq-map td{font-size:13.5px;vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for AutoExplore</b> · by Kanishk Thakar</span><span>Not made by or affiliated with AutoExplore</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Seeded bug web app test set · sample for AutoExplore</div>
+  <h1>Know whether a release <em>finds more bugs or just reports more noise</em>.</h1>
+  <p class="lede">Three small invented web apps, an invoice tool, a shop and an HR app, with bugs planted where only a real user path reaches them. Each release explores every screen, and its findings are matched against an answer key marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on autoexplore.ai.</h2>
+  <p>Before building the tool, I looked at autoexplore.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.autoexplore.ai/, title “AutoExplore | Autonomous Software Testing”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>31 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release finds the bugs and nothing else?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AutoExplore navigates like a real user to find errors, security vulnerabilities, and accessibility issues before they reach production.” Without known answers it is hard to tell a release that finds more from one that reports more. This miniature holds three invented apps with 13 screens and an answer key of 9 planted bugs: 2 errors that appear only when a form is submitted twice, 2 controls reachable by mouse but not by keyboard, 2 pages that show another user's record when the ID in the URL changes, 1 modal that traps focus, and 2 intermittent failures, one on runs 2 and 6 of 8 and one on run 5 only. Four screens are clean, and two of them print harmless console warnings. Build 41 finds 3 of 9 and adds 2 false findings from those warnings, so 60% of what it reports is real. Build 42 submits twice, tabs through every control and runs each path 8 times, so it finds 7 of 9, but it now flags any page that loads after an ID change, which turns a public product page into 1 false finding, and it still misses the focus trap and the export failure, which fails on only 1 run while it reports errors seen on 2. Open Custom, set Modals to ‘Tab around modals and press Esc’, IDs to ‘flag records owned by another user’ and the report rule to ‘errors only, on first failure’, and all 9 bugs come back with no false findings.</p></div>
+  <div class="tool"><div class="tabs" id="xpq-tabs"></div><div class="card" id="xpq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="xpq-stats"></div><p class="note" id="xpq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="xpq-types"></div><div class="card" id="xpq-key"></div></div><div id="xpq-map"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The apps, screens, users, bugs and failure runs are invented, and each release is a set of exploration behaviours run against simulated screens, so no real browser, crawler or model is used and a finding is matched by app, screen and bug type only. The keyboard and focus checks stand in for real accessibility rules as simplified placeholders, not compliance advice, and nothing here describes AutoExplore's agents or results. A paid-trial version would run each release against real local web apps with the same planted bugs, grow the answer key to hundreds of bugs per type, and track found, missed and false findings release by release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AutoExplore%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/autoexplore">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for AutoExplore. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AutoExplore.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
