@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI source discovery test set with repeated scans and hand marks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Getspotted: three invented buyer queries scanned four times on three invented answer engines in two markets, every cited source hand-marked for canonical URL, page status and placement, and each release&#x27;s outreach list scored for wrong targets, missed targets, duplicates, unflagged page changes and run-to-run stability.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.gsq-stats,.gsq-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}.gsq-split>*,#gsq-list{min-width:0}.gsq-scroll{min-width:0;overflow-x:auto}.gsq-scroll table{min-width:620px}.gsq-url{word-break:break-all}.gsq-dots{display:inline-flex;gap:2px;white-space:nowrap}.gsq-dots i{width:8px;height:8px;border-radius:50%;border:1px solid #9a968a;display:inline-block}.gsq-dots i.on{background:var(--good);border-color:var(--good)}.gsq-dots i.gap{margin-left:5px}#gsq-custom select{width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Getspotted</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Getspotted</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI source discovery test set · sample for Getspotted</div>
+  <h1>Pitch the sources the engines <em>keep</em> citing, not the ones they cited once.</h1>
+  <p class="lede">Three invented buyer queries, each scanned 4 times on Assistant 1, 2 and 3 in the US and FR markets, with every cited page logged per scan. Each release turns the scan log into an outreach list per query and market, and the list is compared with a hand-marked one.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getspotted.ai.</h2>
+  <p>Before building the tool, I looked at getspotted.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getspotted.ai/, title “Getspotted — AI citation API: get cited in AI answers (GEO)”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>117 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>24 of 24 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>34 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you hand to the outreach team?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We find the sources AI trusts.” An outreach list is only worth the time if those sources hold up across runs, markets and URLs. This miniature holds 3 invented buyer queries (CRM, email marketing, project management), each scanned 4 times on 3 invented engines in 2 markets, 18 cited URLs, and a hand-marked list of 20 targets across the 6 query and market lists, built from the planted cases: pages cited once, pages cited in one market only, a redirect, a page rewritten since the scan, a page that is gone, forum threads, the same article under two URLs, two different reviews on one path, and stable sources. Release A keeps anything cited in the first run with both markets pooled: it lists 12 wrong targets, 2 duplicate entries and 4 changed pages without a flag, matches 0 of 6 lists, and each list comes out different for every one of the 4 runs. Release B counts all runs per market, keeps sources cited in at least half the scans, follows redirects and drops forum threads, matching 4 of 6 lists with no change between runs, but it strips every query parameter, so the ‘review?id=sendwell’ page is merged into the ‘review?id=mailorca’ page and missed in both markets. Open Custom and set duplicate URLs to drop tracking parameters only, and all 6 lists match.</p></div>
+  <div class="tool"><div class="tabs" id="gsq-tabs"></div><div class="card" id="gsq-custom" style="display:none;margin-bottom:14px"></div><div class="gsq-stats" id="gsq-stats"></div><p class="note" id="gsq-reg"></p><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="gsq-filter"><option value="all">every query and market</option><option value="bad">only lists that differ</option></select></label></div><div id="gsq-list"></div><details style="margin-top:14px"><summary>Scan log and hand marks for every cited URL</summary><div class="card" id="gsq-scan" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The queries, pages, brands, engines and scan results are invented and placed by a seeded generator, so they say nothing about real answer engines or about Getspotted's scans or results; the half-the-scans rule and the canonical URL rule are simplified placeholders. Page status and placement possibility are hand marks here, not live checks, and no page is fetched. A paid-trial version would rescan a fixed query set on a schedule across more markets, check status and content changes on every cited page, and report ranking stability, duplicates and dead pages for each release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Getspotted%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/getspotted">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Getspotted. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Getspotted.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Undervalued listing scoring test set with hand-marked fair ranges · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Realer Estate: thirteen invented NYC-style sale and rental listings with planted hard cases, each hand-marked with a fair range, verdict and reason, and every model release scored for false deals, missed deals and duplicate alerts.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rqv-stats,.rqv-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.rqv-split>*,#rqv-list{min-width:0}.rqv-scroll{min-width:0;overflow-x:auto}.rqv-scroll table{min-width:860px}.rqv-trap{display:grid;grid-template-columns:minmax(0,170px) 1fr auto;gap:10px;align-items:center;margin:4px 0}#rqv-list tr.rqv-bad td{background:#fbeceb;color:#15171d}#rqv-custom select{width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Realer Estate</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Realer Estate</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Undervalued listing scoring test set · sample for Realer Estate</div>
+  <h1>Check every model release on the listings that <em>look like deals and are not</em>.</h1>
+  <p class="lede">Thirteen invented listings for sale and rent: a gut renovation, a high-maintenance co-op, wrong square footage, preferential rents, one apartment listed by two brokers, and plain fair-priced units. Each release prices every listing, decides which alerts to send, and is compared with a hand-marked fair range and verdict.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on realerestate.org.</h2>
+  <p>Before building the tool, I looked at realerestate.org the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://realerestate.org/, title “Realer Estate - Your Unfair Advantage in NYC Real Estate | Find Undervalued Properties”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>14 URLs listed; the 14 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>4 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you let send alerts?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our advanced algorithms find undervalued properties for sale and rent.” A flag is only worth an alert when the listing is not cheap for a hidden reason. This miniature holds 13 invented NYC-style listings on invented streets, each hand-marked with a fair range, a verdict and the reason: 4 real deals, 7 listings that are not deals, and 2 duplicates. Release A reads the listing at face value and sends 10 alerts: 4 false deals (the high-maintenance co-op, the gut renovation, the 1,300 sq ft listing whose floor plan says 950, and a 2,600 preferential rent that can move to 3,700 at renewal) and 2 duplicate alerts for apartments listed twice. Release B uses the floor plan, adds renovation cost and merges duplicates, cutting that to 2 false deals and no duplicate alerts, but it merges listings by building and bedroom count, so unit 3A is hidden behind unit 5A and a real deal is missed. Open Custom, add charges above the norm, average the renewal rent, and match duplicates by building and unit, and all 13 come out right with 4 alerts.</p></div>
+  <div class="tool"><div class="tabs" id="rqv-tabs"></div><div class="card" id="rqv-custom" style="display:none;margin-bottom:14px"></div><div class="rqv-stats" id="rqv-stats"></div><p class="note" id="rqv-reg"></p><div class="rqv-split" style="margin-bottom:14px"><div class="card" id="rqv-traps"></div><div class="card" id="rqv-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="rqv-filter"><option value="all">every listing</option><option value="bad">only listings handled wrong</option></select></label></div><div id="rqv-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every listing, street, area, broker, price and comparable is invented, and none of it is investment, legal or rent-regulation advice: the renovation estimate, the 120-month charge horizon, the 10% deal line and the two-year rent average are simplified placeholders, not how rent-stabilized renewals or co-op costs actually work. The releases are sets of pricing behaviours rather than trained models, and nothing here describes Realer Estate's algorithms or results. A paid-trial version would grow the set to hundreds of hand-checked listings per hard case, take fair ranges from real comparable sales and rent rolls, and report false deals, missed deals and duplicate alerts on every model change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Realer Estate%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/realer-estate">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Realer Estate. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Realer Estate.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
