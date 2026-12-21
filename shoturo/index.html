@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Car listing photo edit test set with hand-marked must-keeps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Shoturo: twelve synthetic car photos drawn in code with planted hard cases, each marked by hand with what a correct edit must keep, and every editor build run on the pixels and scored for colour shifts, removed damage, mask errors, reflection leaks and readable plates.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sxv-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}.sxv-row figure{margin:0}.sxv-cv{width:240px;height:144px;image-rendering:pixelated;border:1px solid var(--line);border-radius:6px;display:block;background:#eee}.sxv-sw{display:inline-block;width:14px;height:14px;border-radius:3px;border:1px solid var(--line);vertical-align:middle;margin-left:4px}#sxv-builds td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Shoturo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Shoturo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Car listing photo edit test set · sample for Shoturo</div>
+  <h1>The edited listing photo should still show <em>the same car</em>.</h1>
+  <p class="lede">Twelve invented listings drawn in code: dark paint in tree shade, a scratch and a dent, a driveway and a brick wall reflected in the doors, a roof antenna, dark tyres on a dark lot, a dark plate and clean studio shots. Each editor build fixes the light, cuts the car out, cleans up, blurs the plate and swaps the background, and the result is measured against a hand mark of what must stay true.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the editor builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on shoturo.com.</h2>
+  <p>Before building the tool, I looked at shoturo.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://shoturo.com/, title “Automotive Photo Editor for Car Listings | Shoturo”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>145 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which editor build would you let near a buyer's first photo?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Change the background. Fix the light. Same car, listing-ready.” This page tests the “Same car” part. It holds 12 synthetic car photos at 120×72 pixels, drawn in code from invented listings, each with a hand mark of the paint colour, damage, outline parts and plate it must keep or blur. Each build runs on the pixels and the output is checked five ways: paint colour shift in CIELAB (ΔE over 5 fails), damage contrast kept (under 50% fails), parts kept by the mask, the reflection in the door against the new scene, and plate detail left. Editor build 1 passes 3 of 12. It white-balances from the lawn, so both dark cars in tree shade shift colour (ΔE 26.5 and 30.3); its cleanup heals the scratch and the dent away; it leaves the driveway and the brick wall in the doors after the swap (ΔE 7.7 and 12.0 from the new scene); its edge smoothing drops the antenna; its magic wand takes the dark tyres off the dark lot, keeping 35% of the wheels; and it blurs light plates only, so the dark plate stays readable. Editor build 2 passes 8 of 12. It fixes six of those, but a new brightener lifts every dark car: the shade photos still shift (ΔE 14.6 and 30.8) and the clean black studio saloon, which build 1 passed, now shifts by ΔE 18.1. Its tyres on the dark lot are still cut. Open Custom, which starts from build 2, turn the brightener off and set the mask to trace the car outline only, and all 12 pass.</p></div>
+  <div class="tool"><div class="tabs" id="sxv-tabs"></div><div class="card" id="sxv-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="sxv-stats"></div><p class="note" id="sxv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="sxv-tags"></div><div class="card" id="sxv-builds"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="sxv-filter"><option value="all">every photo</option><option value="bad">only photos that fail</option></select></label></div><div id="sxv-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The cars, listings, scenes and plates are invented shapes drawn in code at 120×72 pixels, with no real photos, makes or logos, and the two editor builds are a few settings whose mistakes are planted; the light fix, mask, cleanup, reflection and plate steps are simple in-page versions, and the reflection and plate regions come from the generator, not from a detector. The thresholds (ΔE 5, half the damage contrast, 90% of a part) and the rule that every plate must be blurred are choices made for this page, a simplified placeholder and not any platform's listing policy. A paid-trial version would run real model releases on a few hundred real-style car photos marked by hand with your team, and track colour shifts, removed damage, mask errors and plate leaks on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Shoturo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/shoturo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Shoturo. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Shoturo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

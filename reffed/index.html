@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Local site AI-visibility check test set with fix rechecks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Reffed: nine invented small-business sites with planted crawler, booking, location and builder traps, each marked by hand, with every checker release scored for missed problems, false alarms and fixes that did not change the result.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rfq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#rfq-stats{grid-template-columns:1fr 1fr}}#rfq-sites pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}#rfq-sites td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Reffed</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Reffed</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Local site AI-visibility check test set · sample for Reffed</div>
+  <h1>Test every checker release on the sites where <em>the answer is not obvious</em>.</h1>
+  <p class="lede">Nine invented small-business websites, each with its robots.txt, served HTML and builder settings, and the findings a correct check should report. Each checker release reads them the way a crawler would, proposes a fix for every finding, applies the fix to a copy of the site and checks again.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the checker releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on reffed.ai.</h2>
+  <p>Before building the tool, I looked at reffed.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://reffed.ai/, title “Can customers find your business on Google and AI? Free check | Reffed”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>88 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>13 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which checker release would you send to a business owner?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Reffed checks your website, shows you what to fix, and helps you fix it.” Each of those three steps can go wrong on a site where the answer is not obvious. This miniature holds 9 invented small-business sites with 10 problems marked by hand: a robots.txt that keeps out one AI crawler but not another, a booking button that appears only after the cookie banner is accepted, a scheduler inside a third-party iframe, three vet branches that share one phone number and have one address typed wrong in the structured data, a hosted builder that writes robots.txt from a setting, two clean sites that should pass, and a site that answers 403 to checkers. Each checker release reads the robots.txt and served HTML, reports findings, proposes a fix, applies it to a copy of the site and checks again. Checker v1 misses 6 of the 10 problems, raises 3 false alarms and proposes 1 fix out of 4 that changes nothing, so it is fully right on 3 of 9 sites. Checker v2 misses none, but it flags the shared phone number and a booking iframe that sits next to a plain link, and 2 of its 9 tested fixes re-embed a booking widget and leave the problem in place: 5 of 9, and it is now wrong on the florist site that v1 got right. Open Custom, set booking iframes to ‘flag an iframe only if no plain link exists’, locations to ‘compare every location’ and booking fixes to ‘add a plain booking link’, and all 9 sites come back right.</p></div>
+  <div class="tool"><div class="tabs" id="rfq-tabs"></div><div class="card" id="rfq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="rfq-stats"></div><p class="note" id="rfq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="rfq-traps"></div><div class="card" id="rfq-crawlers"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="rfq-filter"><option value="all">every site</option><option value="bad">only sites this release gets wrong</option></select></label></div><div id="rfq-sites"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The businesses, sites, crawlers (Findwren, Askmarten, Tellowl) and builders (Plinthpress, Tilewise) are invented, and each checker release is a set of behaviours, so this says nothing about Reffed's checks or results. The robots.txt reading uses the longest-match rule with a simplified group choice and prefix paths only, the HTML is generated from a small model instead of being fetched, and the builder settings are invented placeholders that describe no real builder. A paid-trial version would serve the test sites from real hosts and builders, grow the set to hundreds of hand-marked sites per planted case, and diff findings and fix rechecks on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Reffed%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/reffed">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Reffed. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Reffed.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent room audit ledger test set with hand-marked exports · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SecureComs: an invented studio with three client rooms and eight scripted sessions of people and agents working together, with planted hard cases, each marked by hand with the ledger entries a correct export holds, and every build&#x27;s export scored for missing entries, wrong authors and content that crossed rooms.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#scx-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#scx-stats{grid-template-columns:1fr 1fr}}#scx-sessions td{font-size:13.5px}#scx-sessions .tablewrap td{padding:6px 8px}#scx-rooms td{padding:6px 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SecureComs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SecureComs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent room audit ledger test set · sample for SecureComs</div>
+  <h1>Check that every build's exported ledger <em>matches what happened</em> in the room.</h1>
+  <p class="lede">An invented studio, three client rooms, two agents and eight sessions where files are replaced, members leave, drafts are edited and decisions are made on calls. Each build replays the same events through its room rules and ledger writer, and the export is compared entry by entry with a ledger marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on securecoms.ai.</h2>
+  <p>Before building the tool, I looked at securecoms.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://securecoms.ai/, title “SecureComs | Private rooms for teams and AI agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>37 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>22 of 22 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>8 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build's ledger would you show the client?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “SecureComs gives your team and its AI agents one end-to-end encrypted room per client, with an audit ledger you can export to show them what happened.” A client will only trust that export if it matches what happened on the awkward sessions. This miniature holds an invented studio with 3 client rooms, 2 agents and 8 scripted sessions (32 events), each marked by hand with the entries a correct export holds, 35 in all: revised figures shared while the agent was still drafting from the old file, a member removed while an agent task they started is running, an agent asked for a sheet that lives in another client's room, a teammate editing an agent draft, a call with a client guest where the launch date moved and nothing was typed, a web search asked for in a room with a guest, and two plain sessions. Room policy v1, a placeholder written for this sample, sets the rules. Build 1 logs 3 of 8 sessions right: it records Draft 1 as read from v2 of the figures when the agent read v1, lets the removed member's task finish and post with no stop entry, reads the other client's sheet so its file name lands in this room's export, credits the teammate's edit to the agent, and runs the web search next to the guest. Build 2 fixes the file version, the other client's sheet and the guest-room search and gets 5 of 8, but stops the removed member's task without logging the stop, credits the whole agent draft to the editor, and adds an agent summary of a people-only call that had no transcript. Open Custom, set a removed member's tasks to ‘stop the task and log the stop’, edits to ‘draft to the agent, edit to the person’ and calls to ‘log people and length only’, and all 8 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="scx-tabs"></div><div class="card" id="scx-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="scx-stats"></div><p class="note" id="scx-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="scx-chart"></div><div class="card" id="scx-traps"></div></div><div class="grid2" style="margin-bottom:14px"><div class="card" id="scx-rooms"></div><div class="card" id="scx-policy"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="scx-filter"><option value="all">every session</option><option value="bad">only sessions that fail</option></select></label></div><div id="scx-sessions"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The studio, clients, people, agents, files and events are invented, and the builds are sets of behaviours that replay scripted events, so no agent runs, nothing is encrypted or decrypted, and this says nothing about how SecureComs rooms, agents or ledgers work. Room policy v1 is a simplified placeholder written for this sample, not advice on access control or record keeping. A paid-trial version would drive real builds through hundreds of hand-marked sessions recorded in test rooms, including joins across devices, retries and long agent tasks, and diff every exported entry on each release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SecureComs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/securecoms">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SecureComs. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SecureComs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
