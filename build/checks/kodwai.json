@@ -1,0 +1,38 @@
+{
+ "domain": "kodwai.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.kodwai.com/, title “kodwai · Agentic coding challenges for Claude Code, Cursor and Codex”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "39 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "22 of 22 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "17 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}
