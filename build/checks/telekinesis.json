@@ -1,0 +1,34 @@
+{
+ "domain": "telekinesis.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.telekinesis.ai/, title “Telekinesis | The Agentic OS for Physical AI”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "87 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "18 of 18 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "26 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

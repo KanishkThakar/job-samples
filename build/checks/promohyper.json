@@ -1,0 +1,34 @@
+{
+ "domain": "promohyper.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://promohyper.com/, title “Best AI Promo Video Maker for SaaS — PromoHyper”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "69 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "33 of 33 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "20 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
