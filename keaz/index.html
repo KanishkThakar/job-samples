@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shopify event to WhatsApp trigger test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Keaz: two days of synthetic Shopify webhooks with planted traps, replayed in time order through each WhatsApp flow version and scored for wrong sends, missed sends and duplicates.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#kez-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#kez-stats{grid-template-columns:1fr 1fr}}#kez-rows td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Keaz</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Keaz</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Shopify event to WhatsApp trigger test set · sample for Keaz</div>
+  <h1>Replay every Shopify event and count the messages that <em>should not have gone out</em>.</h1>
+  <p class="lede">Thirty-three synthetic events from an invented shop (Shopify webhooks plus WhatsApp replies), each marked by hand with the WhatsApp message it should trigger, if any. Each flow version is replayed in time order and every send is checked against those marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the events</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on keaz.app.</h2>
+  <p>Before building the tool, I looked at keaz.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://keaz.app/, title “WhatsApp Marketing for Shopify — Keaz”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>313 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which flow version would you let run unattended?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “No campaigns to run, no list to babysit.” That only holds if the flows get the hard events right on their own. This miniature replays two days of Shopify events for an invented shop: a cart abandoned on mobile and bought on desktop ten minutes later, a restock that sells out again a minute later, a phone captured with the WhatsApp box unticked, opt-outs as ‘STOPP’, ‘Arrêt’ and ‘baja’ next to a reply that only contains the word stop, repeat webhook deliveries, carts abandoned during quiet hours, a frequency cap, and clean events that should send once. 15 messages should go out. Flow v1 sends 28: 12 wrong (one at the wrong time), 2 duplicates. Flow v2 fixes all of those but its new one-per-customer-per-day dedupe swallows a second, real order confirmation. Open Custom, switch dedupe to webhook id, and all 15 go out right. The attribution card shows why this matters: Flow v1 gets €246 of credit, €197 of it from messages that should not have gone out as sent.</p></div>
+  <div class="tool"><div class="tabs" id="kez-tabs"></div><div class="card" id="kez-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="kez-stats"></div><p class="note" id="kez-reg"></p><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="kez-filter"><option value="all">every event, in time order</option><option value="bad">only events with a wrong, missed or duplicate send</option></select></label></div><div class="tablewrap"><table><thead><tr><th>Received</th><th>Shopify event</th><th>Customer</th><th>Marked by hand</th><th>This flow version sent</th><th>Result</th></tr></thead><tbody id="kez-rows"></tbody></table></div><div class="grid2" style="margin-top:14px"><div class="card" id="kez-attr"></div><div class="card" id="kez-rules"></div></div><details style="margin-top:14px"><summary>Customers, consent at the start, and flow templates</summary><div id="kez-ref"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The shop, customers, phone numbers, carts, orders and amounts are invented, and the consent, quiet-hours, frequency-cap, 24-hour attribution and opt-out rules are simplified placeholders, not WhatsApp Business policy, GDPR consent rules or legal advice; the opt-out words outside English are not native-checked. Webhooks are processed in received order with a fixed clock, so out-of-order delivery, retries with backoff, template approval and per-country time zones are left out. A paid-trial version would load your real flow definitions and anonymised webhook logs, grow the set to hundreds of marked events per trap, and run it on every flow release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Keaz%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/keaz">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Keaz. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Keaz.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

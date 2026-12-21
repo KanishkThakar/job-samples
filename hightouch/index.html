@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Campaign agent test set: audiences, policy breaks and rework · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Hightouch: ten synthetic launch briefs with planted traps, run against a synthetic customer warehouse, scoring each agent version on wrong audiences, policy breaks and assets that need rework.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#hgt-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#hgt-stats{grid-template-columns:1fr 1fr}}#hgt-rows td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Hightouch</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Hightouch</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Campaign agent brief test set · sample for Hightouch</div>
+  <h1>Score every agent version on the briefs that <em>hide a trap</em>.</h1>
+  <p class="lede">Ten synthetic launch briefs, each marked by hand with the right audience, channels and blocked actions. Every agent plan is executed against a synthetic warehouse, so a wrong audience shows up as real customers who should not have been sent to.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the test set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on hightouch.com.</h2>
+  <p>Before building the tool, I looked at hightouch.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://hightouch.com/, title “Hightouch | Customer Data &amp; AI Platform for Marketers (CDP &amp; AI Agents)”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>9445 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent version would you let launch?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “You set the direction. Agents coordinate, iterate, and optimize.” Before an agent is trusted with that, it should pass briefs like these. The miniature holds 8,000 invented customers of an invented outdoor brand (regions, purchases, email, push and SMS consent, churn flags, lifetime value), five products with stock per region, four offer codes, a send blackout calendar and a few business rules. Six briefs hide a trap (opted-out customers, a UK-only code, a blackout date, a lookalike seed with churned accounts, a tent with zero stock in two regions, a discount above the 25% cap) and four are clean. Agent v1 takes briefs literally: 4 wrong audiences, 6 policy breaks and 2 of 10 assets needing rework. Agent v2 fixes all six traps but drops the holdout on B01 (overlap 0.917) and writes a 127-character push for B10. Click a brief to see the overlap and every break, or edit the plan JSON to test your own version. Briefs with a holdout also get an uplift readout with a z-test.</p></div>
+  <div class="tool"><div class="tabs" id="hgt-tabs"></div><div class="grid3" id="hgt-stats"></div><p class="note" id="hgt-reg"></p><div class="tablewrap"><table><thead><tr><th>Brief</th><th>Title and trap</th><th>Sends: agent / marked</th><th>Overlap</th><th>Policy breaks</th><th>Rework</th><th>Flagged</th><th>Result</th></tr></thead><tbody id="hgt-rows"></tbody></table></div><p class="note small">Click a brief to see the agent plan, the audience overlap and every break.</p><div class="grid2" style="margin-top:14px"><div class="card" id="hgt-brief"></div><div class="card"><div class="label">Agent plan for this brief (edit the JSON to re-score)</div><textarea id="hgt-plan" spellcheck="false" style="min-height:300px"></textarea><div class="row" style="margin-top:8px"><button class="btn small ghost" id="hgt-reset" type="button">Reset plan</button><span id="hgt-err" class="err"></span></div></div></div><div class="card" id="hgt-result" style="margin-top:14px"></div><details style="margin-top:14px"><summary>Synthetic warehouse: customers, stock, offer codes, blackouts and rules</summary><div id="hgt-wh"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All customers, products, codes, stock, blackout dates and rules are synthetic and generated from a fixed seed; the 110-character push limit, the unsubscribe token and the active-only rule are placeholders, and the 160-character SMS limit is the real single GSM-7 segment. Consent is one flag per channel and the paid social seed ignores ad-consent law and platform terms, which a real check must not. A paid-trial version would read plans straight from your agent runs, query the warehouse in SQL, add many briefs per trap with a review queue for the hand marks, and track every score per agent release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Hightouch%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/hightouch">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Hightouch. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Hightouch.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
