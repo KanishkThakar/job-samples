@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Loyalty points and rewards rule test set with hand-marked balances · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Bubblehouse: a hand-marked set of loyalty events from store, web and app that replays rules versions and reports wrong balances, missed clawbacks and double credits, in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#bub-table td{vertical-align:top}#bub-table th{white-space:nowrap}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bubblehouse</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bubblehouse</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Loyalty rules test set · sample for Bubblehouse</div>
+  <h1>Test every loyalty rule change on <em>the orders that are not simple</em>.</h1>
+  <p class="lede">Synthetic members, orders, refunds, identity links and referral checkouts from store, web and app, each marked by hand with the right balance and tier. Replay them against a rules version to see wrong balances, missed clawbacks and double credits, each traced to the event where the fault starts.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the test set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.bubblehouse.com.</h2>
+  <p>Before building the tool, I looked at www.bubblehouse.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.bubblehouse.com/, title “Customer Loyalty &amp; Rewards Programs | Bubblehouse”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>315 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which rules version would cost a member points?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “One loyalty system for every store, your site and your app.” This miniature is a test set for such a system: eight invented members of an invented apparel brand, 28 events from store, web and app, and 32 balance and tier checks marked by hand. The hard cases are planted on purpose: two partial refunds on one order after a redemption, a store sign-up under a second email, orders either side of midnight on 31 December from a store whose POS clock runs three hours behind program time, a friend who checks out on the web and again on the app, a self-referral through an email alias, a friend order that drops under $40 after its discount, and points that expire on the evening a reward is redeemed. Pick a rules version: v1 passes 17 of 32 checks, v2 passes 24, and v3 passes 29 because it rounds each refund separately and misses a clawback by 1 point. ‘Build your own’ switches one behaviour at a time so you can see which hard case catches it.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:12px"><div class="label">Program rules the hand marks follow (invented brand: Brindlewick Rewards)</div><ul class="small" style="margin:0;padding-left:18px"><li>Earn 10 points per $1 of net merchandise (after discounts; tax and shipping excluded), times the tier multiplier at order time: Member 1x, Silver 1.25x, Gold 1.5x. Fractions round down.</li><li>Tier status counts base points (before the multiplier, referral bonuses excluded) earned in a program year: Silver from 2,000, Gold from 6,000. Status earned in one year holds through the next. Years run on program time, UTC−05:00.</li><li>A partial refund recomputes the order's points on what the member kept and claws back the difference. The balance may go below zero; later earns repay it first.</li><li>Give &amp; get: 750 points to the referrer once per friend, on the friend's first order with net merchandise of $40 or more. No credit when the friend resolves to the referrer (an alias like name+tag@ folds into one identity).</li><li>Linking a store sign-up to an online account moves its balance and its qualifying points into one ledger.</li><li>Points expire at the end of the program day 180 days after they were earned. Rewards spend the oldest points first. 1 point = $0.01.</li></ul><div id="bub-selfcheck" style="margin-top:8px"></div></div><div class="label">Replay the set against a rules version</div><div class="tabs" id="bub-tabs"></div><div id="bub-custom" class="card" style="display:none;margin-bottom:12px"><div class="label">Switch behaviours (the first option of each is the program rule)</div><div id="bub-knobs" class="row" style="gap:10px;flex-wrap:wrap"></div></div><div class="card" style="margin-bottom:12px"><div class="label">Behaviours in this version</div><div id="bub-cfg" class="grid2"></div></div><div id="bub-stats" class="grid3"></div><div class="label" style="margin-top:14px">Hard cases</div><div id="bub-cases"></div><div class="row" style="gap:14px;margin:10px 0;align-items:flex-end"><label class="small" style="min-width:220px">Member <select id="bub-fmem"></select></label><label class="small"><input type="checkbox" id="bub-only"> only rows that fail</label></div><div class="tablewrap"><table id="bub-table"></table></div><div class="grid2" style="margin-top:14px"><div class="card"><div class="label">Points history: one ledger across store, web and app</div><select id="bub-mem"></select><div id="bub-chart" style="margin-top:8px"></div><div id="bub-ledger" style="max-height:220px;overflow:auto;margin-top:6px"></div></div><div class="card"><div class="label">Points liability and breakage</div><div class="tablewrap"><table id="bub-liab"></table></div><p class="note" style="margin-top:8px">Liability is the closing balance at $0.01 a point. Breakage is points expired divided by points issued (opening balance plus earned plus bonuses, less clawbacks). A version that expires points early shows lower liability and higher breakage than the hand marks.</p></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All members, orders, the brand and its program rules are invented, and the program time zone is a fixed UTC−05:00 with no daylight saving. The engine covers points, tiers, give-and-get referrals, identity links and expiry, but not paid memberships, gamified actions, subscription milestones or reversing a referral after a full refund. A paid-trial version would load anonymised event exports, keep the hand marks as reviewed fixtures next to the rules code, and run the replay on every rules change before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bubblehouse%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bubblehouse">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bubblehouse. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bubblehouse.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
