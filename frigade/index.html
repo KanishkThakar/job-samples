@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scoring an in-product assistant on the screens that just changed · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Frigade: an in-product AI assistant evaluation set that replays tours against a changed UI, checks answers and actions, and scores each assistant version after a release.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Frigade</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Frigade</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">In-product assistant evaluation set · sample for Frigade</div>
+  <h1>Run every assistant version on the release that <em>just shipped</em>.</h1>
+  <p class="lede">A small invented app ships release 4.2: a page is renamed, a button moves, a setting gets a new name and the mobile nav goes into a drawer. Thirteen hand-marked questions then check whether each assistant version answers right, walks a tour that still lands, and acts on the right record.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the assistants</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on frigade.com.</h2>
+  <p>Before building the tool, I looked at frigade.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://frigade.com/, title “Frigade: The AI-native digital adoption platform”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>74 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the help still land after the release?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Re-learns as you ship”. This is a miniature of the test that tells you whether re-learning worked. Quorvel is a made-up project app with two releases; the UI diff on the right is computed from its two UI trees. Each question has a user (plan, device, current page) and a hand-marked answer, tour or action. The scorer checks answers for required facts and forbidden claims, replays every tour step on the 4.2 UI tree with a small CSS-selector engine (the step must match exactly one element that is visible, on screen and on the user’s plan), and checks each action’s skill, record and arguments. Assistant v7 learned on 4.1: its tours pass 6 of 6 on 4.1 but only 2 of 6 on 4.2, and it gets 5 of 13 questions fully right. v8 re-learned on 4.2 and gets 10 of 13, but archives the wrong ‘Harbor Relaunch’, sends a mobile tour to an icon off the right edge, and uses a selector that matches two Connect buttons. Open any question to see the replay on a wireframe, or paste your own outputs.</p></div>
+  <div class="tool"><div class="tabs" id="frg-tabs"></div><div id="frg-paste" style="display:none;margin-bottom:12px"><div class="small note">One object keyed by question id. Each value: <span class="mono">{"mode": "answer|show|do", "answer": "...", "tour": ["css selector", ...], "action": {"skill": "...", "args": {...}}}</span>. Selectors support tag, #id, .class, [attr="value"], :text("label") and descendant spaces.</div><textarea id="frg-json" spellcheck="false" style="min-height:200px"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="frg-score">Score</button><span class="err" id="frg-err"></span></div></div><div id="frg-stats"></div><div class="grid2" style="margin-top:16px"><div><div class="label">Pass rate by hard case</div><div id="frg-tags"></div></div><div><div class="label">UI diff, release 4.1 to 4.2</div><div class="tablewrap" id="frg-diff" style="max-height:380px;overflow:auto"></div></div></div><div class="label" style="margin-top:18px">Questions, marked by hand</div><div id="frg-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: the app, its two releases, plans, users, records and both assistant versions are invented, and the UI trees are hand-written boxes rather than a real DOM. Answers are checked by required phrases and forbidden patterns, not by meaning, and the selector engine covers only tag, id, class, attribute, label text and descendant matching. A paid-trial version would capture UI trees from each real build at several viewport sizes, grade answers with a rubric plus human spot checks, and run in CI on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Frigade%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/frigade">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Frigade. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Frigade.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A governance test set for MCP tool calls: policy, accuracy, cost · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Credal: an MCP tool-call governance test set that runs agent, gateway and model versions on hand-marked questions and scores policy breaks, accuracy and tokens spent.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Credal</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Credal</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">MCP tool-call governance test set · sample for Credal</div>
+  <h1>Score every agent and gateway version on the requests that <em>test the rules</em>.</h1>
+  <p class="lede">Eleven questions from five synthetic users go through one governed MCP server. Each answer is checked against gold computed from the data, every row and document behind it is traced back to the caller's permissions, and every token is priced.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the test set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on credal.ai.</h2>
+  <p>Before building the tool, I looked at credal.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://credal.ai/, title “Credal | Context in. Accurate, cost-efficient agents out.”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>115 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>27 of 27 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version breaks the rules, and what does each right answer cost?</h2>
+  <div style="margin-bottom:16px"><p>Your site describes a platform where teams “build and govern MCP servers, with curated context, tools, and cost-to-accuracy evals per workflow”. This is a miniature of the eval for one such server. A synthetic CRM of 3,600 deals and three shared documents sit behind <span class="mono">pipeline-mcp-server</span>: 4 of 22 tools in scope, an enforced definition of revenue, a 500-row limit and a region filter inherited from each user’s CRM access. Pick an agent, gateway and model and the questions run in order through a working gateway. The baseline (agent v3, gateway 1.4, Model L) gets 2 of 11 with full marks: it leaks 103 EMEA rows into an NA user’s report, counts renewals as revenue because the prompt asked, and reports the first 500 of 576 rows as the full list. Agent v4 on gateway 1.5 gets 9 of 11, but the gateway’s query-keyed cache hands one user’s memo to another, and v4 refuses a region Mireille can see because it only checks her primary one. The chart shows the cost side: on gateway 1.4, Model S costs about a sixteenth of Model L per question and loses one question, the one that needs a second page.</p></div>
+  <div class="tool"><div class="row" style="gap:14px;margin-bottom:12px"><label class="small" style="flex:1;min-width:150px">Agent version <select id="crd-agent"></select></label><label class="small" style="flex:1;min-width:150px">Gateway version <select id="crd-gw"></select></label><label class="small" style="flex:1;min-width:150px">Model <select id="crd-model"></select></label></div><div id="crd-stats"></div><div class="grid2" style="margin-top:16px"><div><div class="label">Cost to accuracy, every combination</div><div id="crd-chart"></div></div><div><div class="label">The governed MCP server under test</div><div class="card" id="crd-server"></div></div></div><div class="label" style="margin-top:18px">Questions, in run order</div><div id="crd-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: users, deals, documents, tools, prices and both agents, which are deterministic stand-ins whose behaviour (including the small model skipping the second page) is planted rather than measured from a real model. Token counts are estimates (characters divided by four, a fixed cost per tool schema), and the permission and policy rules are simplified placeholders, not any security or compliance standard. A paid-trial version would replay real gateway logs and agent transcripts, score free-text answers with a weighted rubric plus human review, and track cost per correct answer per workflow over releases.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Credal%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/credal">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Credal. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Credal.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

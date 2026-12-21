@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A test set for tender analysis and contractor bid comparison · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Temelion: a tender analysis and bid comparison test set with planted traps, gold answers computed from each pack, and a scorer for every model version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Temelion</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Temelion</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Tender analysis and bid comparison test set · sample for Temelion</div>
+  <h1>Check the bid comparison on the packs an engineer would <em>also stumble on</em>.</h1>
+  <p class="lede">Five synthetic tender packs carry the traps on purpose: a lot left out of the cheapest bid, a requirement buried in an annex, rates quoted per kilogram or per square metre, addenda that move a deadline and a quantity, and a drafted notice that promises methods the firm has no record of. Each model version is scored on what it misses.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the model versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.temelion.ai.</h2>
+  <p>Before building the tool, I looked at www.temelion.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.temelion.ai/, title “Temelion – AI business intelligence for building design”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>69 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>28 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.temelion.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would the analysis pick the right bidder and make the right call?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Compare contractor bids with precision: no spreadsheet gymnastics required!”. This is a miniature of the test that keeps that precision honest from one model version to the next. Each pack has a bill of quantities split into lots, tender documents with their requirements, any addenda, three contractor bids and, for three packs, a drafted technical notice. The gold answer is computed from the pack: rates converted to the tender unit, addendum quantities applied, missing scope levelled at the median of the other bids, unit rates outside 0.6 to 1.6 times the item median flagged, every requirement checked against the firm’s profile, and every notice claim checked against its records. In P2 Halvarn prices only €397,500 because it leaves out the electrical lot; levelled, it costs €497,310 and Quessy (€495,480) is lowest. Bid analyst v1 gets 2 of 5 packs right; v2 gets 4 of 5 but ignores addenda, so in P4 it calls no-go on a deadline that Addendum 1 moved and picks the wrong lowest bidder after Addendum 2 raised the screed area. Open any pack to see the levelled comparison and the checks behind the call.</p></div>
+  <div class="tool"><div class="tabs" id="tml-tabs"></div><div class="small note" id="tml-firm" style="margin-bottom:12px"></div><div id="tml-stats"></div><div class="row" style="margin:18px 0 10px"><label class="small" style="flex:1;min-width:280px">Open a pack <select id="tml-pack"></select></label></div><div id="tml-detail"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: the firm, contractors, projects, quantities, rates, certification schemes and both model versions, which are deterministic pipelines with planted gaps rather than a real model reading documents. The levelling, outlier band, five-year reference window and go/no-go checks are simplified placeholder rules, not any real procurement code. A paid-trial version would run real models on real tender files, extract requirements and quantities from PDFs with citations, and add per-requirement traceability and clarification questions to each bidder.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Temelion%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/temelion">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Temelion. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Temelion.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

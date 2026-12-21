@@ -1,0 +1,34 @@
+{
+ "domain": "credal.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://credal.ai/, title “Credal | Context in. Accurate, cost-efficient agents out.”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "115 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "27 of 27 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "30 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
