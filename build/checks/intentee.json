@@ -1,0 +1,34 @@
+{
+ "domain": "intentee.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://intentee.com/, title “Intentee — We make Mist and Paddler”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "5 URLs listed; the 5 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "13 of 13 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "5 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

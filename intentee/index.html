@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Self-hosted LLM serving correctness test set with planted traces · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Intentee: seven synthetic request traces for invented GPU servers behind a balancer, with hard cases planted on purpose and every request marked by hand with its expected output and latency budget, and a script that replays every release and reports changed outputs, dropped streams and misrouted requests.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#itn-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#itn-stats{grid-template-columns:1fr 1fr}}#itn-traces td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Intentee</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Intentee</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Self-hosted LLM serving correctness test set · sample for Intentee</div>
+  <h1>Replay every balancer release on the requests that <em>behave differently under load</em>.</h1>
+  <p class="lede">Seven synthetic traces for four invented GPU servers behind one balancer, each request marked by hand with its expected output and latency budget. Each release is replayed through a small event simulation and checked request by request.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the balancer releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on intentee.com.</h2>
+  <p>Before building the tool, I looked at intentee.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://intentee.com/, title “Intentee — We make Mist and Paddler”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>5 URLs listed; the 5 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>13 of 13 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>5 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which balancer release would you put in front of users?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We build software that lets you run language models on your own hardware.” On your own hardware, the hard requests are the ones that behave differently under load. This miniature replays 7 synthetic traces, 14 requests in all, through a balancer in front of four invented GPU servers running a made-up Model K: an 18000-token prompt whose first pick is a card with a 12000-token KV cache, a server drained 1800 ms into a streaming reply, two agents sharing one GPU with near-tie prompts, a server running build k-0419 instead of k-0412, a throttled server that still passes its health check, and two plain traces. Every request is marked by hand with its expected output and latency budget. Balancer r41 passes 2 of 7: 4 changed outputs, 1 dropped stream, 3 misrouted requests and 1 blown budget. Balancer r42 fixes four traces by checking KV-cache memory, finishing streams before a drain, pinning the exact build and measuring tokens per second, but it serves one request per GPU at a time to keep outputs stable, so ‘INV-90577’ now arrives in 2108 ms against a 2000 ms budget and the billing agent's reply takes 6250 ms against 4500. Open Custom, switch batching to batch-invariant decode, and all 7 pass inside their budgets even with decode 20% slower. The timelines show where each request went and when.</p></div>
+  <div class="tool"><div class="tabs" id="itn-tabs"></div><div class="card" id="itn-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="itn-stats"></div><p class="note" id="itn-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="itn-traps"></div><div class="card" id="itn-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="itn-filter"><option value="all">every trace</option><option value="bad">only traces with a problem</option></select></label></div><div id="itn-traces"></div><details style="margin-top:14px"><summary>Servers, builds and the latency formula</summary><div id="itn-ref"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The servers, Model K and its builds, the traces and both balancer releases are invented, and the balancer is a generic model chosen for this test set, not Mist or Paddler code or behaviour: how either one routes, drains or batches is not modelled. Speeds are fixed per server, batching costs no extra time except in the batch-invariant option, and outputs come from hand-marked labels rather than a running model. A paid-trial version would record real traces against real servers, replay them on every release with fixed seeds, and grow the set to hundreds of hand-marked traces per case.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Intentee%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/intentee">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Intentee. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Intentee.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

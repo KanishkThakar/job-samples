@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Support chatbot answer accuracy test set for a site-trained bot · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SiteGPT: twelve visitor questions for two invented websites with hard cases planted on purpose, each marked by hand with the right answer and source page or a handoff, and a script that runs every bot version and reports wrong answers, missing citations and missed handoffs.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sgt-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#sgt-stats{grid-template-columns:1fr 1fr}}#sgt-cases td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SiteGPT</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SiteGPT</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Support chatbot answer accuracy test set · sample for SiteGPT</div>
+  <h1>Run every bot version through the questions <em>at the edge of its training data</em>.</h1>
+  <p class="lede">Twelve visitor questions for two invented websites, each marked by hand with the right answer and the page it must cite, or with a handoff to a human. Each bot version answers them from the scanned pages, and every reply is checked for the right fact, the kept condition, the cited page and the handoff.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the bot versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on sitegpt.ai.</h2>
+  <p>Before building the tool, I looked at sitegpt.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://sitegpt.ai/, title “SiteGPT - Make AI your expert customer support agent”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>483 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>25 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which bot version would you put in front of visitors?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Instantly answer your visitors' questions with a personalized chatbot trained on your website content.” The hard part is the edge of that content. This miniature trains a small bot on two invented sites, a ceramics shop and a notes app with 12 pages between them, and asks it 12 questions marked by hand with the right answer and the page to cite, or a handoff to a human: a pricing page that changed after the first crawl, two care articles that disagree about the dishwasher, two questions the sites never answer, returns and invoice pages written for one region, a Spanish and a German question, and four plain questions. Prompt v7 passes 4 of 12: 4 wrong answers, 2 missed handoffs and 2 needless handoffs. Prompt v8 fixes six of those and passes 9, but its stricter 0.6 match threshold hands off ‘Which file formats can I export a notebook to?’, and its one-line translated replies drop the returns condition and the source link: 1 wrong answer, 2 missing citations and 1 needless handoff. Open Custom, set the threshold to 0.5 and translated replies to the full answer, and all 12 pass. Open any question to see which pages matched and why.</p></div>
+  <div class="tool"><div class="tabs" id="sgt-tabs"></div><div class="card" id="sgt-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="sgt-stats"></div><p class="note" id="sgt-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="sgt-traps"></div><div class="card" id="sgt-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="sgt-filter"><option value="all">every question</option><option value="bad">only questions with a problem</option></select></label></div><div id="sgt-cases"></div><details style="margin-top:14px"><summary>The two sample sites: pages, regions and crawl dates</summary><div id="sgt-ref"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Both websites, their pages, the questions and the bot versions are invented, and the marking rules (latest crawl wins, the article updated last wins, region tags decide) are placeholders chosen for this test set, not SiteGPT's behaviour. The bot is a word-overlap retriever with stored replies, so embeddings, a language model writing the reply and live translation are left out, and the Spanish and German lines are not native-checked. A paid-trial version would publish the sample sites as real crawlable pages, grow the set to hundreds of hand-marked questions per case, and run every model or prompt version through it, judging free-text replies instead of stored facts.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SiteGPT%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sitegpt">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SiteGPT. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SiteGPT.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

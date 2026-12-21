@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Architecture catalog sync and drift test set with planted drift · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for EventCatalog: eight catalog sync cases for an invented online grocer with drift planted on purpose, each marked by hand with the right catalog state, and a script that runs every release and reports missed drift, wrong versions and broken ownership.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#evc-stats{grid-template-columns:repeat(6,1fr)}@media (max-width:860px){#evc-stats{grid-template-columns:1fr 1fr 1fr}}@media (max-width:560px){#evc-stats{grid-template-columns:1fr 1fr}}#evc-cases td{font-size:13.5px}#evc-cases pre{font-size:12.5px;margin:4px 0 8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for EventCatalog</b> · by Kanishk Thakar</span><span>Not made by or affiliated with EventCatalog</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Architecture catalog sync and drift test set · sample for EventCatalog</div>
+  <h1>Run every catalog release through the changes <em>that slip through a sync</em>.</h1>
+  <p class="lede">Eight sync cases for an invented online grocer, built from AsyncAPI operations, a schema registry snapshot and the owners each repository declares, each marked by hand with the catalog state and drift findings a correct sync produces. Each release runs the same sync and is checked field by field.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the catalog releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on eventcatalog.dev.</h2>
+  <p>Before building the tool, I looked at eventcatalog.dev the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.eventcatalog.dev/, title “The architecture catalog for distributed systems  -  EventCatalog”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1112 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>36 of 36 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust to keep the map current?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “The architecture catalog for your engineering teams and AI agents.” The catalog is only as good as its last sync. This miniature syncs an invented online grocer's catalog from the AsyncAPI operations in each service repository, a schema registry snapshot and the owners declared in each repository's index.mdx, across 8 cases marked by hand with the right catalog state: a channel renamed to orders.placed.v2 while dispatch-service still listens on orders.placed, a registry at 2.0.0 while the spec documents 1.4.0, a producer that stopped publishing, an event handed to a new producer, two teams claiming the billing domain, an agent asking over MCP after a version bump, and two clean changes that should simply sync. That is 39 checked fields and MCP answers and 4 drift findings. Release 4.2 passes 2 of 8: it misses all 4 drift findings, gets 2 versions wrong (one is the stale MCP answer), links 3 producers or channels wrongly and hands billing to the wrong team. Release 4.3 fixes all six, but its new registry reader sorts versions as text, so 1.9.0 beats 1.10.0: the clean bump in C2 now shows the wrong version and raises a false skew alarm. Open Custom, set registry versions to numeric semver order, and all 8 pass.</p></div>
+  <div class="tool"><div class="tabs" id="evc-tabs"></div><div class="card" id="evc-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="evc-stats"></div><p class="note" id="evc-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="evc-traps"></div><div class="card" id="evc-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="evc-filter"><option value="all">every case</option><option value="bad">only cases with a problem</option></select></label></div><div id="evc-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The grocer, services, channels, teams and versions are invented, and the marking rules (the producer's channel wins, the registry is the source of truth for versions, the current owner stays when claims conflict) are placeholders chosen for this test set, not EventCatalog's documented behaviour. The engine reads simplified AsyncAPI operations and owner claims, so real spec parsing, OpenAPI services, generators, federation and a real MCP server are left out. A paid-trial version would build sample repositories with real OpenAPI and AsyncAPI files and registry exports, grow the set to hundreds of hand-marked cases, and run it on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=EventCatalog%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eventcatalog">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for EventCatalog. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with EventCatalog.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
