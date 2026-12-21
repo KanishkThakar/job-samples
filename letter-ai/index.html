@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI roleplay and coaching evaluation set with planted hard cases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Letter AI: ten synthetic AI roleplay transcripts, marked by hand by two reviewers, used to score three coach versions on rubric agreement, wrong claims, outdated answers, persona breaks and where feedback is pinned.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Letter AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Letter AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI roleplay coaching evaluation set · sample for Letter AI</div>
+  <h1>A roleplay coach should score the rep, <em>not the word count</em>.</h1>
+  <p class="lede">Ten invented roleplay sessions between reps and AI buyer personas, each scored by hand on a four-part scorecard. Three coach versions score the same sessions, and the page measures how far they agree with the marks and which planted mistakes they let through.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the coaches</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.letter.ai.</h2>
+  <p>Before building the tool, I looked at www.letter.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.letter.ai/, title “Letter AI - Reimagining enablement, with AI at the core”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>75 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which coach version would you let certify a rep?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Rich, interactive multi-modal training and hyper-realistic AI roleplay generated in minutes with AI.” This miniature tests the coach behind that roleplay. Ten synthetic sessions for an invented field-service product cover a discovery call, pricing negotiation, objection handling and customer escalations, with hard cases planted on purpose: an AI buyer that agrees to the price after one objection, a rep who promises offline mode on Android that the product does not have, answers taken from last year's battlecard, a 143-word monologue, an unreleased feature promised as roadmap, and four solid calls that should pass. Two reviewers scored every session (they agree at a quadratic weighted kappa of 0.94). coach-2025.3 reaches 0.26: it rewards talking (r = 0.94 between its discovery error and talk share), flags 6 current answers as wrong, and none of its 7 coaching points lands on the hand-marked turn. coach-2026.1 catches both false feature claims but flags 3 correct ones. coach-2026.2 reaches 0.81 and gets 9 of 10 certification decisions right, yet its filter for honest ‘we don't have’ answers also hides the roadmap promise. Pick a version, then click a transcript to see the scorecard and every coaching point on its turn.</p></div>
+  <div class="tool"><div class="tabs" id="lta-tabs"></div><p class="note" id="lta-note" style="margin:0 0 10px"></p><div class="grid3" id="lta-stats"></div><div class="grid2" style="margin-top:18px"><div><div class="label">Agreement with the hand marks, per scorecard dimension</div><div class="tablewrap" id="lta-agree"></div></div><div class="card"><div class="label">Does the coach reward talking more?</div><div id="lta-chart"></div></div></div><div class="label" style="margin-top:18px">Every transcript, marked by hand (click one to open it). Scores: Discovery · Product knowledge · Objection handling · Next step</div><div class="tablewrap" id="lta-table"></div><div id="lta-detail" style="margin-top:14px"></div><div class="label" style="margin-top:18px">Planted cases, every version</div><div class="tablewrap" id="lta-kinds"></div><p class="small note">All companies, personas, rep ids, prices, limits and battlecard versions are invented. Rubric scores run from 1 to 5.</p></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Transcripts, personas, the product and its battlecards, and both reviewers' marks are written by hand for this demo, and turn tags such as objections, handled replies and next steps are given rather than extracted by a model; the three coach versions are simple rule sets standing in for model releases. The maths is real: quadratic weighted kappa, Pearson correlation, persona rule checks and turn-level matching of coaching points. A paid trial would run your coach and persona models on a larger set marked by your enablement team, add scenarios per certification pathway, and track these numbers for every model release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Letter AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/letter-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Letter AI. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Letter AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
