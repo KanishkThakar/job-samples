@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Landlord compliance and maintenance action test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Abodient: ten invented rental properties with certificates, rent payments, repair quotes, a deposit and a tenant message, each marked by hand with the right action, amount, deadline and whether the landlord decides, with every agent release scored for missed deadlines, wrong actions and decisions taken without the landlord.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#pfw-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#pfw-stats{grid-template-columns:1fr 1fr}}#pfw-out{min-height:200px;font-size:12.5px}#pfw-items table td,#pfw-items table th{font-size:12.5px;padding:4px 6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Abodient</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Abodient</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Landlord compliance and maintenance action test set · sample for Abodient</div>
+  <h1>Run every agent release on the cases where <em>tenancy records and deadlines meet</em>.</h1>
+  <p class="lede">One invented landlord, ten invented homes and ten items: certificates on let and empty homes, bank payments against rent, repair quotes against the reported fault, a new tenancy's deposit and a tenant message. Each release computes its action, amount and deadline from the records and decides whether to ask the landlord, and the scorer checks all of it against a hand-set mark.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on abodient.ai.</h2>
+  <p>Before building the tool, I looked at abodient.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://abodient.ai/, title “Abodient: Automated property management for UK landlords &amp; property managers”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>599 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>30 of 30 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>28 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent release would you let manage the portfolio?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Abodient is the only system that actively manages your properties with you, whilst you stay in control of the key decisions.” That only holds when the agent gets the date maths right and knows which decisions are the landlord's. This miniature holds one invented landlord with 10 invented properties and 10 items (3 certificates, 3 tenants' January rent payments, 2 repairs with quotes, 1 deposit and 1 tenant message), each marked by hand with the right action, amount, deadline and whether the landlord must decide, under 4 labelled placeholder rules that are not legal advice. Agent release 1 handles 3 of 10, with 4 deadline errors, 6 wrong actions and 1 landlord decision taken without the landlord: it stops tracking both gas safety records on empty homes, chases the full £950 from a tenant who paid £500 and £450, approves an £85 quote for a bathroom tap when the leak is under the kitchen sink, starts the deposit clock on the 15 Jan date written on the agreement instead of the 11 Jan move-in (14 Feb instead of 10 Feb), reads a message that is a complaint and a notice as a repair only, and chases £800 from a tenant who paid £400 of it. Agent release 2 handles 5 of 10: it fixes the quote, the deposit date and the part payment and reads both requests in the message, but books one void-period gas check by the 1 Mar move-in instead of the 20 Feb expiry, still skips the empty home with no tenant lined up, chases £450 from the tenant who paid in two parts, ends the notice 30 days on (2 Mar) instead of on 28 Feb, and now asks the landlord about a £95 fan quote under their £100 limit. Open Custom, set certificates on void properties to ‘keep every certificate valid, let or void’, matching rent payments to ‘add up every payment in the month’, repair quotes to ‘cheapest quote for the reported fault; approve if under the limit’ and notice end date to ‘same day next month, or that month's last day’, and all 10 are handled right. Paste output scores any agent's actions the same way.</p></div>
+  <div class="tool"><div class="tabs" id="pfw-tabs"></div><div class="card" id="pfw-custom" style="display:none;margin-bottom:14px"></div><div class="card" id="pfw-paste" style="display:none;margin-bottom:14px"></div><div class="grid2" id="pfw-stats"></div><p class="note" id="pfw-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="pfw-tagbars"></div><div class="card" id="pfw-dates"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="pfw-filter"><option value="all">every item</option><option value="bad">only items handled wrong</option></select></label></div><div id="pfw-items"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every landlord, tenant, property, contractor, bank reference and amount here is invented, and nothing describes Abodient's agent, its rules or its results. The certificate, deposit and notice rules (P1 to P3) are simplified placeholders written for this demo, not legal advice and not a statement of UK law, and the £100 approval limit is an invented landlord setting. A paid-trial version would have each rule checked against current guidance by someone qualified, grow every planted case to dozens of synthetic tenancies and payment histories, add more document types and messages, and run each agent release through the set before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Abodient%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/abodient">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Abodient. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Abodient.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

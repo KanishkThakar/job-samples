@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Family logistics assistant test set with hand-marked actions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Agent Mom: one invented household&#x27;s week and ten inbox, calendar and phone items with planted hard cases, each marked by hand with the right calendar change or a hand-back to the parent, with every assistant build scored for wrong changes, missed items and actions taken without a needed approval.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#fmq-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#fmq-stats{grid-template-columns:1fr 1fr}}#fmq-week .fmq-ev{padding:2px 4px;border-radius:4px}#fmq-week .fmq-clash{background:#fbe4e1;color:#15171d}#fmq-out{min-height:200px;font-size:12.5px}#fmq-items table td,#fmq-items table th{font-size:12.5px;padding:4px 6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Agent Mom</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Agent Mom</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Family logistics assistant test set · sample for Agent Mom</div>
+  <h1>Run every assistant build on the family messages where <em>the right move is unclear</em>.</h1>
+  <p class="lede">One invented household, a week of calendar entries across three calendars, and ten items from the inbox, the calendars and the phone. Each build decides from the item and the calendar what to change or what to hand back to a parent, and the scorer checks that against a hand-set mark and rebuilds the week to show double-bookings.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the assistant builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on agent-mom.com.</h2>
+  <p>Before building the tool, I looked at agent-mom.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.agent-mom.com/, title “Agent Mom — Making life better for working parents, and everyone”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4 URLs listed; the 4 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>2 of 2 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>1 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which assistant build would you trust with the family calendar?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Agent Mom builds AI that quietly handles the logistics of everyday life, so the people juggling the most can finally put something down.” Quietly handling it only works when the assistant can tell what to change, what to leave alone and what only a parent can decide. This miniature holds one invented household (2 adults, Juno in Year 5 and Teo in Year 2), a week of 12 calendar entries across 3 calendars, and 10 items from the inbox, the calendars and the phone, each marked by hand with the right calendar change or a hand-back to the parent: a school message for one year group only, two pairs of calendar copies that disagree, a teacher's question in message 3 of a 5-message reply-all thread, two messages sent by a parent working on UTC-05:00, a phone booking where two slots fit, and 3 plain requests. Each assistant build computes its action from the item and the calendar, and the week is rebuilt from what it did. Build 41 handles 4 of 10, with 4 wrong changes, 2 missed items and 1 action without a needed approval: it moves Teo's pickup along with Juno's, copies the stale 18:10 parents' evening slot over the 17:40 the school confirmed because that copy was edited last (only to add a video link), archives the thread after reading its last message, books the ‘11:00 my time’ joinery call at 11:00 home time instead of 16:00 (double-booking Ines with her planning review), books the first of two swim slots that both fit, and reads a 21:15 departure as home time instead of 02:15 the next day. Build 42 handles 7 of 10: it fixes the year groups, the copies, the call time and the swim booking, but replies yes to the teacher for the parents, reads the flight's arrival in Dario's zone (14:05 instead of 09:05), and now asks before booking a car service where only one slot fits. Open Custom, set reply-all threads to ‘find questions and hand them to the parent’, times from a traveller to ‘read each time in the zone it states’ and phone bookings to ‘book if one slot fits, ask if several do’, and all 10 are handled right. Paste output scores any assistant's actions the same way.</p></div>
+  <div class="tool"><div class="tabs" id="fmq-tabs"></div><div class="card" id="fmq-custom" style="display:none;margin-bottom:14px"></div><div class="card" id="fmq-paste" style="display:none;margin-bottom:14px"></div><div class="grid2" id="fmq-stats"></div><p class="note" id="fmq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="fmq-tagbars"></div><div class="card" id="fmq-week"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="fmq-filter"><option value="all">every item</option><option value="bad">only items handled wrong</option></select></label></div><div id="fmq-items"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every person, school, club, business, flight and message here is invented, and nothing describes Agent Mom's assistant, its behaviour or its results. The builds are small rule sets over structured items, so no language model reads the messages; time zones are fixed offsets, the clash rule is simple (same person, overlapping times, different places) and the hand-set marks reflect one invented household's preferences. A paid-trial version would replay many synthetic households through real inbox, calendar and call transcripts, have two people mark each item, grow every planted case to dozens of variants, and run each assistant release through the set before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Agent Mom%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/agent-mom">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Agent Mom. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Agent Mom.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+ "domain": "adperch.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://adperch.ai/, title “AdPerch — The agentic marketplace for raising your startup.”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "446 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "24 of 24 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "8 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
