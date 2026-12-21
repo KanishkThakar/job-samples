@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estimate to invoice consistency test set for field service jobs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Deepsel: eight invented field service jobs with planted hard cases, each marked by hand with the right invoice lines, total and amount due, and a script that reports every billing release&#x27;s wrong totals, missing lines and mismatched payments.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dpq-stats{margin-bottom:4px}#dpq-list td,#dpq-book td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Deepsel</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Deepsel</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Estimate to invoice test set · sample for Deepsel</div>
+  <h1>The invoice should match <em>the job that was done</em>, to the cent.</h1>
+  <p class="lede">Eight invented field service jobs, each with an approved estimate, the visits that followed and the payments taken. Every billing release builds the invoices, and each one is checked line by line against a hand-marked invoice.</p>
+  <div class="btns"><a class="btn" href="#tool">Bill the jobs with each release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on usedeepsel.com.</h2>
+  <p>Before building the tool, I looked at usedeepsel.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://usedeepsel.com/, title “Free Estimate, Invoice &amp; Field Service Software | Deepsel”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>280 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which billing release would you let send the invoices?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Send estimates and invoices that get you paid”. A customer pays the invoice they are sent, so it has to match the job that was actually done. This miniature holds 8 invented jobs, each with an approved estimate, the visits that followed and the payment events: a capacitor the technician added on site, a plan member whose 15% discount covers labour only, a $150 card deposit with the balance paid by bank transfer, a furnace check rescheduled from November into the December price book, a repair whose two visits fall either side of a tax rate change (7.00% then 7.50%), a plan job with a part added on site, and two plain jobs. Each is marked by hand with the right invoice lines, total and amount due to the cent. Billing v1 gets 3 of 8 right: it builds invoices from the estimate alone and drops 3 added parts, reprices 7 approved lines at the invoice-date price book, taxes every part at the invoice-date rate, and asks the deposit customer for the $150 again. Billing v2 gets 5: it fixes lines, prices and tax, but takes the plan discount off the whole subtotal ($48.98 instead of $35.40 on a tune-up that v1 billed right) and counts the bank transfer's pending and succeeded events as two payments, which shows a $347.23 credit. Open Custom, apply the discount to labour lines only and count one payment per payment id, and all 8 come out right.</p></div>
+  <div class="tool"><div class="tabs" id="dpq-tabs"></div><div class="card" id="dpq-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="dpq-stats"></div><p class="note" id="dpq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="dpq-traps"></div><div class="card" id="dpq-book"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="dpq-filter"><option value="all">every job</option><option value="bad">only jobs that fail</option></select></label></div><div id="dpq-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Customers, jobs, price books, the Kestrow Care plan and the tax rules (parts taxed at 7.00% before 1 December 2026 and 7.50% from then, labour and fees untaxed, half-up rounding per rate) are invented placeholders, not tax advice and not Deepsel's billing rules. Jobs arrive as structured records and each billing release is a set of behaviours, so no card or bank payment is processed and nothing is sent. A paid-trial version would replay real-style estimate, job and payment event histories through each billing release, plant several cases per pattern, and diff every invoice line, total and payment on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Deepsel%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/deepsel">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Deepsel. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Deepsel.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

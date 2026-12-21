@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Viability score consistency test set with planted hard cases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Banast: eight invented project pages with planted hard cases, each marked by hand with an expected score range and first fix, and a script that checks every scoring release three times per URL for unstable scores, wrong comparisons and misread prices.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#bvq-stats{margin-bottom:4px}#bvq-list td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Banast</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Banast</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Viability score consistency test set · sample for Banast</div>
+  <h1>Check the same project three times and <em>get the same first fix</em>.</h1>
+  <p class="lede">Eight invented solo-founder project pages, each checked three times by every scoring release. Each page hides one hard case, and each is marked by hand with the score range and the fix that should come first.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the scoring releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on banast.com.</h2>
+  <p>Before building the tool, I looked at banast.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://banast.com/en, title “Banast · A viability check for solo founders”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>41 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>13 of 13 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which scoring release would you trust with a founder's first fix?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Banast scores your project with a method and tells you what to fix first.” That promise rests on reading the page right every time. This miniature holds 8 invented project pages, each checked 3 times per release: a homepage with two products, a competitor list priced without VAT, an own price shown without VAT, a market figure for France on a project that sells in Belgium, a page whose 9 comparable sites come back in a different order on each check, a niche with 1 comparable site, and two plain projects. Each is marked by hand with a score range, the first fix, the own price excl. VAT and how it compares with the market. Scorer v1 passes 2 of 8: it prices Hearthquill at the €6 card add-on instead of the €24 product, reads Quayside Rota's €36 incl. VAT against competitors listed excl. VAT, and scores Saltmarsh Logbook 71, 66 and 69 on three checks of the same URL. Scorer v2 passes 5: it fixes those three and Brindle Hives, still counts the French market for Bellcote Lessons (67 instead of 60 to 64), still drops Kilnmere's Market to Narrow because only one site compares (71 instead of 75 to 79), and breaks Pinewick Rentals by leaving out the cost per customer (53 instead of 48 to 52). Open Custom, use the figure for the country the project sells in, only flag thin niches and subtract the cost per customer, and all 8 pass.</p></div>
+  <div class="tool"><div class="tabs" id="bvq-tabs"></div><div class="card" id="bvq-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="bvq-stats"></div><p class="note" id="bvq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="bvq-traps"></div><div class="card" id="bvq-method"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="bvq-filter"><option value="all">every project</option><option value="bad">only projects that fail</option></select></label></div><div id="bvq-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The projects, prices, market counts and competitor sites are invented, and the scoring method (seven banded scores, a 20% VAT rate, a €2,400 monthly salary target, fixes ranked by points per day of work) is a simplified placeholder, not Banast's method and not business, tax or investment advice. Releases are sets of behaviours run on structured page facts, so no page is crawled or parsed, and the changing order of search results is simulated with a seeded shuffle. A paid-trial version would run the real scoring releases on saved snapshots of project pages, grow the set to hundreds of hand-marked projects per hard case, and track score spread across repeated checks on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Banast%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/banast">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Banast. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Banast.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
