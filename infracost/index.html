@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A cloud cost estimate and guardrail test set for pull requests · a job sample by Kanishk Thakar</title>
+<meta name="description" content="Nine small Terraform pull requests with cross-module variables, usage tiers, reserved capacity, a moved block and agent fixes, each with a hand-marked monthly delta and guardrail outcome, scored for any estimator version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ifc-stats{grid-template-columns:repeat(4,1fr)}.ifc-stats .stat{font-size:28px}@media (max-width:760px){.ifc-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Infracost</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Infracost</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Cloud cost guardrail test set · sample for Infracost</div>
+  <h1>A cost comment is trusted when it gets <em>the hard pull requests</em> right.</h1>
+  <p class="lede">Nine tiny Terraform repositories, each with one pull request and a hand-marked monthly delta and guardrail outcome. Run an estimator version over them and see the estimate error, the wrong pass, warn or block calls, and any agent fix it lets through that it should have stopped.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the test set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.infracost.io.</h2>
+  <p>Before building the tool, I looked at www.infracost.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.infracost.io/, title “Home \ Infracost”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>430 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 26 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>31 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would engineers keep reading this comment?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Fix cloud cost issues before they happen. Let agents do the rest.” This miniature tests both halves of that line on synthetic repos. A small evaluator reads a Terraform subset (modules, variables, terraform.tfvars, count, moved blocks), prices both sides of each pull request from a placeholder price book with a usage file and reserved capacity, diffs them and applies four guardrail policies. Estimator v0.9 prices 6 of 9 exactly but makes 5 wrong calls: it misses a +$876.00 change hidden in terraform.tfvars, passes a function with no declared usage, blocks a reserved-capacity change at a list price of +$584.00, reads a rename as a new $933.50/mo database, and passes an agent fix that drops a production replica. Estimator v1.0 makes every call right but moved to a 720-hour month, so 4 of 9 estimates drift (mean error $2.44). Open any pull request to see the diff and the cost comment, switch behaviours in Custom, or paste results from your own estimator or agent.</p></div>
+  <div class="tool"><div class="tabs" id="ifc-tabs"></div><div id="ifc-custom" class="card" style="display:none;margin-bottom:12px"><div class="label">Build an estimator version</div><div class="row" style="gap:12px"><label class="small" style="flex:1;min-width:170px">Variables<select id="ifc-o-vars"><option value="1">resolve tfvars and module inputs</option><option value="0">module defaults only</option></select></label><label class="small" style="flex:1;min-width:170px">Free tier and storage tiers<select id="ifc-o-tier"><option value="account">shared per account</option><option value="resource">per resource</option></select></label><label class="small" style="flex:1;min-width:170px">Reserved capacity<select id="ifc-o-reserve"><option value="1">apply commitments.yml</option><option value="0">list price only</option></select></label><label class="small" style="flex:1;min-width:170px">moved blocks<select id="ifc-o-moved"><option value="1">treat as rename</option><option value="0">ignore (delete + create)</option></select></label><label class="small" style="flex:1;min-width:170px">Undeclared usage<select id="ifc-o-usage"><option value="warn">warn (G2)</option><option value="zero">price at $0 and pass</option></select></label><label class="small" style="flex:1;min-width:170px">Redundancy policy G3<select id="ifc-o-redundancy"><option value="1">on</option><option value="0">off</option></select></label><label class="small" style="flex:1;min-width:170px">Hours per month<select id="ifc-o-hours"><option value="730">730</option><option value="720">720</option></select></label></div></div><div id="ifc-paste" style="display:none;margin-bottom:12px"><div class="label">Paste a delta and outcome per pull request from your own estimator or agent (prefilled with v0.9 output)</div><textarea id="ifc-json" class="mono"></textarea><div class="row" style="margin-top:8px"><button id="ifc-score" class="btn small">Score pasted results</button><span id="ifc-err" class="small" style="color:var(--bad)"></span></div></div><div id="ifc-stats" class="grid2 ifc-stats"></div><div class="row small" style="margin:12px 0 6px" id="ifc-ref"></div><div class="tablewrap"><table id="ifc-table" class="small"></table></div><div class="card" style="margin-top:12px"><div id="ifc-chart"></div></div><div class="row" style="margin:14px 0 8px"><label class="small" style="flex:1;min-width:280px">Open a pull request <select id="ifc-case"></select></label></div><div class="grid2"><div id="ifc-diff"></div><div id="ifc-comment"></div></div><div class="card" id="ifc-book" style="margin-top:12px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The resource types (xc_vm, xc_db, xc_function, xc_bucket), the price book and the repos are invented, and the prices are simplified placeholders, not any cloud provider's prices. The evaluator reads only a small Terraform subset (no expressions, for_each, data sources or remote state), and reserved capacity is applied as a simple count per size. A paid-trial version would run real estimator and agent builds on larger repos with real plan output, add more cases per category (autoscaling bounds, spot, cross-region data transfer, tag policy fixes) and track the scores per release in CI.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Infracost%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/infracost">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Infracost. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Infracost.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
