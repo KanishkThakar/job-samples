@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bulk alt text and meta description test set with hand-marked items · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for MetaMonster: an invented outdoor shop site with nine images and six pages, hard cases planted on purpose and marked by hand, and a script that checks every prompt version&#x27;s alt text and meta descriptions for invented details, duplicates, length and other problems.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mlt-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.mlt-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mlt-two>*,.mlt-wrap{min-width:0}.mlt-wrap{overflow-x:auto}.mlt-wrap table{min-width:720px}.mlt-wrap td{vertical-align:top;font-size:13.5px;overflow-wrap:anywhere}.mlt-wrap tr.mlt-f td{background:#fffafa;color:#17181c}.mlt-trap{display:grid;grid-template-columns:minmax(0,160px) 1fr auto;gap:10px;align-items:center;margin:5px 0}@media (max-width:760px){.mlt-two{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for MetaMonster</b> · by Kanishk Thakar</span><span>Not made by or affiliated with MetaMonster</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bulk alt text and meta description test set · sample for MetaMonster</div>
+  <h1>Check bulk output on the images and pages that are <em>hard to describe</em>.</h1>
+  <p class="lede">An invented outdoor shop with charts, screenshots, decorative images, product photos, a logo, near-duplicate product pages and German pages, each marked by hand with what it really shows. Every prompt version's alt text and meta descriptions are checked line by line, so nobody has to read every line to find the bad ones.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the prompt versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on metamonster.ai.</h2>
+  <p>Before building the tool, I looked at metamonster.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://metamonster.ai/, title “MetaMonster: AI SEO tool for Google and AI search”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>95 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which prompt version would you run across a whole site?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Alt text for every image on a site.”, and on a large site nobody reads every line. This miniature is one invented shop, brackenfold-outdoor.example, with 9 images and 6 pages: a returns chart and a settings screenshot full of text, two decorative images that should get empty alt text, product photos where the colour and model number matter, a logo, two product pages that differ only in colour, German pages, and simple items. Each item is marked by hand with what it shows, what good output must include and what it must not say. The script flags numbers, model numbers and colours that are not in the source, marked false claims, exact and near-duplicates, length outside simple placeholder limits, missing details, the wrong language, decorative images that got text, and alt text that opens with ‘Image of’. Prompt v1 passes 4 of 15: it describes the decorative images, writes ‘Kestrin K3’ for a K2 boot, answers German pages in English, gives both tent pages the same description and leaves out the chart's numbers. Prompt v2 passes 7 of 15 and fixes 6 items, but has 5 invented details (a 12% that the chart does not show, a black tent that is olive, free shipping on exchanges, a 3-day refund and a 2017 founding year), its two tent descriptions still overlap 90%, and it breaks 3 items Prompt v1 got right, among them the simple campfire photo, now opening with ‘Image of’. Pick any item under Try your own to edit an output and see the checks rerun, or load the hand-written good example, which passes for all 15.</p></div>
+  <div class="tool"><p class="note small" id="mlt-site"></p><div class="tabs" id="mlt-tabs"></div><div class="mlt-stats" id="mlt-stats"></div><p class="small" id="mlt-other" style="margin:10px 0 0"></p><p class="note" id="mlt-reg"></p><div class="mlt-two"><div class="card" id="mlt-tags"></div><div class="card"><div class="label">Try your own</div><select id="mlt-item" style="width:100%;max-width:100%"></select><textarea id="mlt-text" rows="3" style="width:100%;box-sizing:border-box;margin-top:8px;background:#fff;color:#17181c"></textarea><div class="row" style="gap:8px;margin:6px 0"><button class="btn ghost small" id="mlt-good" type="button">Load good example</button></div><div id="mlt-res"></div><div id="mlt-src" style="margin-top:8px"></div></div></div><div class="row" style="margin:14px 0 8px"><label class="small">Show <select id="mlt-filter"><option value="all">every item</option><option value="bad">only items with a problem</option></select></label></div><div class="tablewrap mlt-wrap" id="mlt-table"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The shop, images, pages and both prompt versions are invented and written by hand, so no model is called, and the images are described in text rather than shown. The checks are simple rules: invented details are caught only for numbers, model numbers, colours and hand-marked false claims, near-duplicates use word overlap of 80% or more, and the length limits (alt text up to 125 characters, meta descriptions 70 to 160) are simplified placeholders, not a standard or advice; the German lines are not native-checked. A paid-trial version would sample real-style pages and images per site type, grow the hand-marked set to hundreds of items per planted case, add screen-reader review, and run every prompt or model change through it before a bulk run.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=MetaMonster%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/metamonster">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for MetaMonster. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MetaMonster.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

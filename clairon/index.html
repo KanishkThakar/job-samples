@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI visibility measurement test set with repeat-run noise check · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Clairon: an invented brand tracked on seven prompts in three countries across three invented AI assistants and two identical weekly runs, with every answer marked by hand for mention, recommendation and citations, and each scorer version checked against those marks and for how far its score moves on noise alone.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.kqv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.kqv-stats .stat{font-size:26px}.kqv-two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}.kqv-two>*,.kqv-pair>*,.kqv-wrap{min-width:0}.kqv-wrap{overflow-x:auto}.kqv-wrap table{min-width:320px}.kqv-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}.kqv-ans{background:#f6f5f0;color:#17181c;border:1px solid #e3e1da;border-radius:8px;padding:8px 10px;overflow-wrap:anywhere}.kqv-ans.kqv-bad{background:#fff3f1;color:#17181c;border-color:#efc2bd}.kqv-cite{margin-top:4px}.kqv-trap{display:grid;grid-template-columns:minmax(0,170px) 1fr auto;gap:10px;align-items:center;margin:5px 0}.kqv-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.kqv-opts select{width:100%;max-width:100%}@media (max-width:760px){.kqv-two,.kqv-pair{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Clairon</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Clairon</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI visibility measurement test set · sample for Clairon</div>
+  <h1>Know how much of a visibility change is <em>just noise</em> before you report it.</h1>
+  <p class="lede">An invented invoicing brand, three invented competitors and seven tracked prompts, each run in its country on three invented AI assistants, twice, a week apart, with nothing changed in between. Every answer is marked by hand, so each scorer version can be checked line by line and its week-to-week move compared with the move in the hand marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the scorer versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on clairon.ai.</h2>
+  <p>Before building the tool, I looked at clairon.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://clairon.ai/, title “Clairon AI - Monitor Your AI Visibility &amp; Lead AI Search”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>69 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which scorer would you put behind the weekly report?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Track your AI visibility, generate detailed reports”, and a reported score is only useful if it holds up when nothing has changed. This miniature tracks one invented brand, Quillmark, on 7 prompts in the US, Germany and India, each run on Assistant 1, 2 and 3 in run A and again in run B, 42 prompt runs in all. Planted cases: repeat runs of the same prompt, a German prompt, an Indian prompt, answers that name Quillmark only to advise against it, a lamp maker called Quillmark Studio, a citation to a pricing page that no longer offers the ‘free plan for up to 3 clients’, and a plain ‘What is Quillmark?’ query. By the hand marks the visibility score (share of prompt runs that recommend Quillmark) goes from 38.1 to 33.3, so 4.8 points of movement is noise, with 3 prompt and assistant pairs flipping. Scorer v1 counts every mention as a recommendation and reports 85.7 then 81.0, with 20 recommendations, 4 mentions and 3 citation counts wrong, 19 of 42 runs right. Scorer v2 fixes the shared name, the stale citation and the plain query, 35 of 42 right, but its exact-case match misses an answer that writes ‘QUILLMARK’, it has no German cue words, and it reads ‘I would not recommend’ as a recommendation, so it reports 42.9 then 33.3, a 9.6 point drop on noise alone. Open Custom, pick any case, positive word with no negation, English and German cue words and checking the page, and all 42 match the hand marks.</p></div>
+  <div class="tool"><div class="tabs" id="kqv-tabs"></div><div class="card" id="kqv-custom" style="display:none;margin-bottom:14px"></div><div class="kqv-stats" id="kqv-stats"></div><p class="note" id="kqv-reg"></p><div class="kqv-two"><div class="card" id="kqv-country"></div><div class="card" id="kqv-traps"></div></div><div class="row" style="margin:14px 0 8px"><label class="small">Show <select id="kqv-filter"><option value="all">every prompt</option><option value="bad">only prompt runs scored wrongly</option></select></label></div><div id="kqv-list"></div><details style="margin-top:14px"><summary>Cited pages and what they say today</summary><div id="kqv-pages" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Brands, pages, prompts, answers and the three assistants are invented, and the answers are written from hand-set stances, so no AI assistant is called and real answers will be longer and messier. The scorers use simple cue-word rules in English and German (the German lines are not native-checked), and the visibility score here is one simplified definition, not Clairon's. A paid-trial version would replay real prompt runs many times per country and assistant, grow the hand-marked set to hundreds of answers per planted case, and report a noise band for every score in the weekly report.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Clairon%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/clairon">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Clairon. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Clairon.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
