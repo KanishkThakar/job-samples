@@ -1,0 +1,34 @@
+{
+ "domain": "shelf.nu",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.shelf.nu/, title “Open Source Asset Management Software — Free for Teams | Shelf Asset Management”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "253 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

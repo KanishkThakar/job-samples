@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Usage billing invoice accuracy test set with hand-checked invoices · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Flexprice: eight invented customers with plans, contracts and usage event streams, hard cases planted on purpose, every invoice checked by hand to the cent, and each billing release scored for wrong line items, double counting and proration errors.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#fxv-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#fxv-stats{grid-template-columns:1fr 1fr}}#fxv-cases td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Flexprice</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Flexprice</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Usage billing invoice test set · sample for Flexprice</div>
+  <h1>Rebuild every invoice on the cases that are <em>hard to check by hand</em>.</h1>
+  <p class="lede">Eight invented customers, each with a plan or a contract and a stream of usage events: late events, a mid-cycle upgrade with seats and a credit grant, a client that retries, committed spend over and under, a currency change on renewal, and two plain months. Every invoice is checked by hand line by line, and each billing release rebuilds the same invoices for comparison.</p>
+  <div class="btns"><a class="btn" href="#tool">Rebuild the invoices</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on flexprice.io.</h2>
+  <p>Before building the tool, I looked at flexprice.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://flexprice.io/, title “Flexprice | The Billing and Revenue Engine That Gets The Work Done”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>548 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which billing release would you let send invoices?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “From signed contract to collected cash, Flexprice handles billing and revenue”. A wrong number on an invoice often comes from an event stream or a contract term that is easy to miss. This miniature holds 8 invented customers with 49 usage events and an invoice for each, checked by hand to the cent. Amounts are in two invented currencies, QLM and QDR, and each line is rounded once, half up, so the late October line is 905 × 0.0125 = 11.3125, billed as 11.31. Billing v1 gets 2 of 8 invoices right, with 10 wrong line items, 4 events counted more than once and 4 proration errors. It bills Quillbarrow's resent events as new usage (378.61 QLM instead of 282.26), prorates the 18 October upgrade on a 30-day month in a 31-day October, bills by arrival date and so misses Fennick's late October line, bills all 162,500 of Kestrelmoor's calls at the committed rate (1,300.00 instead of 1,000.00 plus 450.00 overage), and converts QLM prices at the contract rate instead of using the QDR price list (9,322.10 QDR instead of 9,376.80). Billing v2 fixes four of those invoices for 5 of 8, but it dedupes on timestamp, which drops a real event that shares a second with another, so Ottermere's calls come to 104.82 instead of 116.32. It still applies the 50.00 credit grant to the whole invoice, not only to the 47.05 of usage, and sends Larkspire 778.80 with no true-up to the 1,000.00 commitment. Open Custom, set duplicates to ‘dedupe on event id’, credit grants to ‘apply grants to usage lines only’ and commitments to ‘overage, and true-up a shortfall’, and all 8 invoices match.</p></div>
+  <div class="tool"><div class="tabs" id="fxv-tabs"></div><div class="card" id="fxv-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="fxv-stats"></div><p class="note" id="fxv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="fxv-traps"></div><div class="card" id="fxv-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="fxv-filter"><option value="all">every invoice</option><option value="bad">only invoices that differ</option></select></label></div><div id="fxv-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every customer, plan, price, contract and event is invented; QLM and QDR are invented currencies and 36.5 is an invented contract rate, and nothing here is Flexprice data or behaviour. The grace window, proration, credit grant, commitment, true-up and currency rules are simplified placeholders, not accounting, tax or revenue recognition advice, and no tax or revenue recognition is modelled at all. A paid-trial version would replay recorded event streams through real billing releases over the API, grow the set to hundreds of hand-checked invoices per planted case, and add the tax, multi-currency and contract terms a finance team actually uses.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Flexprice%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/flexprice">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Flexprice. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Flexprice.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

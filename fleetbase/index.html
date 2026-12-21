@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dispatch and route assignment test set with hand-marked orders · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Fleetbase: eight invented dispatch scenarios with drivers, GPS pings and driver app events, hard cases planted on purpose, every order marked by hand with its driver, status history and invoice, and each release replayed and scored for wrong assignments, broken timelines and billing mismatches.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#fbq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#fbq-stats{grid-template-columns:1fr 1fr}#fbq-cases .grid2{grid-template-columns:1fr !important}}#fbq-cases td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Fleetbase</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Fleetbase</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Dispatch and route assignment test set · sample for Fleetbase</div>
+  <h1>Replay every release on the orders that <em>break the happy path</em>.</h1>
+  <p class="lede">Eight invented scenarios with 13 orders, 17 drivers, GPS pings and driver app events: a driver who goes quiet mid-route, two shared pickups, a proof of delivery uploaded late, a street name that exists twice, a cancelled order and two clean deliveries. Each order is marked by hand with the right driver, status history and invoice, and each release is replayed against those marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on fleetbase.io.</h2>
+  <p>Before building the tool, I looked at fleetbase.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fleetbase.io/, title “Fleetbase | Open-Source Logistics &amp; Supply Chain Platform”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>663 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust with tomorrow's dispatch?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Fleet management, e-commerce fulfillment, warehouse operations, and accounting”, and dispatch is where those meet: one wrong assignment or status turns into a wrong invoice. This miniature holds 8 invented scenarios with 13 orders, each marked by hand with its driver, status history and invoice, plus a small map of who drives where. Release 1 gets 3 of 8 scenarios right. It makes 4 wrong assignments: it leaves ORD-9133 and ORD-9134 with a driver silent for 20 minutes, puts ORD-9142 on the same van as ORD-9141 where it would arrive at 10:55 against a window that closes at 10:30, and sends ORD-9161 to East Quay because the geocoder listed that Harbour Road first. It breaks 3 status timelines, including ORD-9151, which shows arrived after completed because it applies events in the order they reached the server. It has 2 billing mismatches: 25.20 QLM instead of 18.00 for ORD-9161, and an invoice for the cancelled ORD-9171. Release 2 fixes four of those scenarios but drops the buffered arrival and proof of delivery as older than the last GPS ping, so ORD-9151 stops at enroute and is never invoiced. It also never batches a shared pickup, so ORD-9182 gets a second van it does not need: 6 of 8. Open Custom, set shared pickups to ‘batch only if every window still holds’ and event order to ‘order events by device time’, and all 8 scenarios match.</p></div>
+  <div class="tool"><div class="tabs" id="fbq-tabs"></div><div class="card" id="fbq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="fbq-stats"></div><p class="note" id="fbq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="fbq-traps"></div><div class="card" id="fbq-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="fbq-filter"><option value="all">every scenario</option><option value="bad">only scenarios that differ</option></select></label></div><div id="fbq-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every driver, place, order, GPS ping and amount is invented, QLM is an invented currency, and nothing here is Fleetbase data or behaviour. The city is a small road grid at a fixed 30 km/h, a release is a set of switchable behaviours rather than real dispatch code, and the dispatch, offline, zone, service rate and invoicing rules are simplified placeholders, not billing or operations advice. A paid-trial version would replay recorded order and telematics streams through real releases over the API and webhooks, grow the set to hundreds of hand-marked orders per planted case, and run it on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fleetbase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fleetbase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Fleetbase. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fleetbase.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
