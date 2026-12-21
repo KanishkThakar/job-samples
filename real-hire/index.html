@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Video resume quality and transcript test set for pre-publish checks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Real Hire: eleven invented video resume answers modelled as measured recording attributes and hand-checked transcripts, with each pre-publish checker release scored on the fixes it asks for, the transcripts it sends for correction, and word error rate by noise band.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.rhz-stats,.rhz-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.rhz-split>*{min-width:0}.rhz-scroll{min-width:0;overflow-x:auto}.rhz-scroll table{min-width:300px}#rhz-custom select{width:100%}#rhz-list .case .mono{word-break:break-word}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Real Hire</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Real Hire</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Video resume quality and transcript test set · sample for Real Hire</div>
+  <h1>Tell a candidate what to fix <em>before</em> the video goes live, and nothing else.</h1>
+  <p class="lede">Eleven invented answers to one screening question, each described by measured attributes and a hand-checked transcript: fan noise, clean recordings the transcriber gets wrong, a sideways phone, a backlit room, a clipped ending, very short and very long answers, and clean recordings. Only recording quality, picture clarity and transcript quality are checked; nothing about how a person looks or sounds is scored.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the checker releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on realhire.com.</h2>
+  <p>Before building the tool, I looked at realhire.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.realhire.com/, title “Real Hire | Video Hiring Platform for Job Seekers”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1948 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which checker would you run before a video goes live?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “A video screening platform to showcase elite talent and the companies ready to hire them.” That works only if a strong candidate is not let down by their recording or by the transcript. This miniature holds 11 invented answers to an invented screening question, each with measured attributes, a hand-checked reference transcript and a hand-marked fix list, and each release is a pre-publish checker plus a transcriber. Release A handles 5 of 11 right: it judges noise by loudness alone and so holds back two clean clips, never checks for a sideways phone or a clipped ending, and tells candidates whose transcripts are weak to speak more clearly instead of sending the transcript to human correction. Release B handles 9 of 11, fixing 6 clips, but its new lighting rule looks at the whole frame, so it misses the backlit clip and flags a dim but clear one. A weak transcript on a clean recording is a transcriber problem: it goes to human correction and is never turned into a fix for the candidate. The word error rate table splits transcript errors by noise band: under Release B, 5.3% of words are wrong when the voice is under 15 dB above the noise, against 2.2% at 25 dB or more. Open Custom, keep Release B and switch the lighting rule back to backlight, and all 11 come out right.</p></div>
+  <div class="tool"><div class="tabs" id="rhz-tabs"></div><div class="card" id="rhz-custom" style="display:none;margin-bottom:14px"></div><div class="rhz-stats" id="rhz-stats"></div><p class="note" id="rhz-reg"></p><div class="rhz-split" style="margin-bottom:14px"><div class="card" id="rhz-q"></div><div class="card" id="rhz-wer"></div></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="rhz-filter"><option value="all">every clip</option><option value="bad">only clips handled wrong</option></select></label></div><div id="rhz-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> There is no real video or audio: each clip is a set of invented measurements and an invented transcript, and the thresholds (15 dB, 60 brightness steps, 200 ms, 30 seconds, 3 minutes, 15% word error rate) are simplified placeholders, not a platform policy. The checker never scores appearance, accent, age or any other personal trait, and nothing here describes Real Hire's product or candidates. A paid-trial version would measure these attributes from real consented recordings, grow the set to hundreds of hand-transcribed clips per hard case, and report transcript errors by noise level on every transcriber or checker change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Real Hire%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/real-hire">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Real Hire. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Real Hire.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

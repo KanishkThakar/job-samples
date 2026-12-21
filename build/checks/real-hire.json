@@ -1,0 +1,30 @@
+{
+ "domain": "realhire.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.realhire.com/, title “Real Hire | Video Hiring Platform for Job Seekers”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "1948 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
