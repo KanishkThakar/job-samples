@@ -1,0 +1,34 @@
+{
+ "domain": "parano.ai",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://parano.ai/, title “Parano.ai · Never Miss a Competitor&#x27;s Move”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "165 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "17 of 17 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "34 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
