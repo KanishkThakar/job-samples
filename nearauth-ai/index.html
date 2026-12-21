@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proximity lock and unlock decision test set with hand-set marks · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for NearAuth.ai: ten synthetic phone and computer signal traces with hard cases planted on purpose, each marked by hand with when the computer should lock and unlock, and every agent release scored for false locks, late locks and wrong unlocks.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#nqh-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#nqh-stats{grid-template-columns:1fr 1fr}}.nqh-k{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-left:6px}#nqh-traces svg{display:block;margin-top:4px}#nqh-log{min-height:190px;font-size:12.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for NearAuth.ai</b> · by Kanishk Thakar</span><span>Not made by or affiliated with NearAuth.ai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Proximity lock and unlock decision test set · sample for NearAuth.ai</div>
+  <h1>Score every agent release on the moments when <em>distance is ambiguous</em>.</h1>
+  <p class="lede">Ten one-second signal traces from a computer and the phone paired to it: a phone in a bag, signal drops, a colleague's phone nearby, waking from sleep, a phone left on the desk, and plain walk-away and return. Each trace is marked by hand with when the computer should be unlocked and when it should be locked, and each release is run second by second against those marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on nearauth.ai.</h2>
+  <p>Before building the tool, I looked at nearauth.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://nearauth.ai/, title “NearAuth.ai: Stronger Than MFA, Without the Prompts”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>73 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>3 of 3 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>13 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent release would you ship to every desk?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Login proves who walked in. We prove they're still there.” The hard part of the second sentence is the seconds when the signal says something different from what the person did. This miniature holds 10 synthetic traces from a computer and its paired phone across 6 planted cases, each marked by hand with should-be-unlocked, should-be-locked and grace windows. Every release is a set of session-decision behaviours run second by second over each trace, and the scorer counts false locks, late locks and wrong unlocks; the red triangles under each chart show where. Agent v1 passes 4 of 10: it treats the phone in a bag as away and locks the owner out from 3 s, locks on all 4 brief signal drops, ends the session when the owner wakes the computer before the phone reconnects, never locks while a colleague's phone sits at the next desk or after the phone is left behind, and unlocks at 91 s when a colleague sits down beside the empty desk. Agent v2 passes 7 of 10 with no false locks, but still counts any phone in range, so it never locks in the colleague trace and unlocks the empty desk at 88 s, and its new unlock-at-wake rule leaves the empty-desk computer open from 50 s to 55 s. Open Custom, set phones that count to ‘only the phone paired to this computer’ and wake to ‘stay locked until the phone is back’, and all 10 pass. Paste a log scores any release's lock and unlock times the same way.</p></div>
+  <div class="tool"><div class="tabs" id="nqh-tabs"></div><div class="card" id="nqh-custom" style="display:none;margin-bottom:14px"></div><div class="card" id="nqh-paste" style="display:none;margin-bottom:14px"></div><div class="grid2" id="nqh-stats"></div><p class="note" id="nqh-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="nqh-fams"></div><div class="card" id="nqh-model"></div></div><div class="row" style="margin-bottom:4px"><label class="small" style="min-width:300px">Show <select id="nqh-filter"><option value="all">every trace</option><option value="bad">only traces with an error</option></select></label></div><div id="nqh-legend"></div><div id="nqh-traces"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The traces, people and devices are synthetic, and the signal physics is a simplified model (strength falling with log distance, a fixed loss inside a bag, Gaussian noise and a reception floor); it is not how NearAuth.ai's patent-pending technology measures proximity, and the agent releases are invented behaviour sets, not NearAuth.ai's logic. The hand-set marks and their grace windows (12 s to lock, 100 s for a phone left behind) are placeholder choices for this demo, not a security standard. A paid-trial version would replay recorded traces from real phones and computers in several offices, have two people mark each one, grow every planted case to dozens of traces, and run each agent release through the set before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=NearAuth.ai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nearauth-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for NearAuth.ai. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with NearAuth.ai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

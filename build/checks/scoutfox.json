@@ -1,0 +1,34 @@
+{
+ "domain": "scoutfox.in",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://scoutfox.in/, title “ScoutFox — The signal moves. ScoutFox follows.”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "11 URLs listed; the 11 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "11 of 11 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "15 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
