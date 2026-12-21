@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buying intent lead match test set for social listening · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ForumScout: Scouts for two invented products and seventeen invented posts with planted hard cases, each marked by hand as a real lead or not and why, with every matching version scored for false leads, missed leads and stale matches.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#fsq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#fsq-stats{grid-template-columns:1fr 1fr}}#fsq-matrix td{padding:10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ForumScout</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ForumScout</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Buying intent lead match test set · sample for ForumScout</div>
+  <h1>Run every matching version on the posts that <em>look like leads and are not</em>.</h1>
+  <p class="lede">Two invented products, each with a Scout of keywords and competitors, and seventeen invented posts from forums and social platforms. Each matching version decides which posts are leads, and every decision is compared with a hand label and its reason.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the matching versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on forumscout.app.</h2>
+  <p>Before building the tool, I looked at forumscout.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://forumscout.app/, title “ForumScout - AI Social Listening Tool”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>71 URLs listed; the 15 I requested all answered 200</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which matching version would you let fill a lead list?</h2>
+  <div style="margin-bottom:16px"><p>Your site promises people who are “actively looking for what you sell”, and the posts that only look that way are where a lead list goes wrong. This miniature holds Scouts for two invented products (Pipewren, a pipeline CRM for small agencies, and Tallyvane, invoicing for freelancers) and 17 invented posts under platform labels, 6 of them marked by hand as real leads, each with the reason: a competitor's own account asking ‘Has anyone tried Funnelmoth for pipeline tracking?’, buyers who already switched, a job ad for a CRM specialist, two sarcastic posts that ask for recommendations, two old threads brought back by new comments, a drone post that uses the word pipeline, a write-up with no request, and plain requests. Matcher v1 calls 16 posts leads: all 6 real ones plus 10 false leads, 2 of them stale matches, for a precision of 37.5%. Matcher v2 checks profile links against the competitor list, drops posts that report a choice already made, dates each match by when its text was written and drops any post with a hiring word. That fixes 7 posts and gets 13 of 17, but it misses the growing team that writes ‘We are hiring fast’ while asking for a CRM, and the two sarcastic posts and the drone post still come through (precision 62.5%, recall 83.3%). Open Custom, set job posts to ‘drop posts shaped like a job ad’, sarcasm to ‘drop posts with sarcasm cues’ and the AI filter to ‘post must also be about the category’, and all 17 match the hand labels.</p></div>
+  <div class="tool"><div class="tabs" id="fsq-tabs"></div><div class="card" id="fsq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="fsq-stats"></div><p class="note" id="fsq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="fsq-matrix"></div><div class="card" id="fsq-traps"></div></div><div class="grid2" style="margin-bottom:14px"><div class="card" id="fsq-scouts"></div><div class="card"><div class="label">Cue lists every version uses</div><div id="fsq-cues"></div></div></div><div class="row" style="margin-bottom:8px;gap:14px"><label class="small" style="min-width:240px">Show <select id="fsq-show"><option value="all">every post</option><option value="bad">only posts called wrong</option><option value="leads">only posts this version calls leads</option></select></label><label class="small" style="min-width:200px">Scout <select id="fsq-scout"><option value="all">both products</option><option value="A">Pipewren</option><option value="B">Tallyvane</option></select></label></div><div id="fsq-feed"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every post, handle, community and product is invented, platform names are only source labels, and posts are matched to a product's keywords and intent without scoring or profiling any person. The matching versions are rule sets over short cue word lists, so no language model is called, and real sarcasm, intent and job-ad detection are much harder than these cues suggest; nothing here describes ForumScout's AI filters, sources or results. A paid-trial version would run real matching and model versions on hundreds of hand-labelled posts per case, in several languages and platforms, and track false leads, missed leads and stale matches on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ForumScout%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/forumscout">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ForumScout. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ForumScout.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

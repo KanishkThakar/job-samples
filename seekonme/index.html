@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Product data accuracy test set for shopping agents · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SeekOnMe: three invented merchant catalogs and ten shopper questions with planted hard cases, each marked by hand with the right product, price and availability, with every data pipeline version scored for mismatched products, wrong prices and stale stock.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#skq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#skq-stats{grid-template-columns:1fr 1fr}}#skq-qs td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SeekOnMe</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SeekOnMe</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agentic commerce product data accuracy test set · sample for SeekOnMe</div>
+  <h1>Score every pipeline version on the listings an agent <em>gets wrong quietly</em>.</h1>
+  <p class="lede">Three invented merchant catalogs with products, prices, stock, sync times and stock events, and ten questions a shopper would really ask an agent. Each pipeline version turns the catalogs into the record the agent receives, and that record is compared with a hand-marked product, price and availability.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the pipeline versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on seekon.me.</h2>
+  <p>Before building the tool, I looked at seekon.me the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.seekon.me/, title “Product Intelligence for Agentic Commerce | seekon.me”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>9 URLs listed; the 9 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>9 of 9 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which pipeline version would you serve to shopping agents?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “SeekOnMe makes product data usable for LLMs and autonomous agents.” For a shopper, usable means the record the agent receives names the right product at the right price and says truthfully whether it can be bought. This miniature holds three invented merchant catalogs (20 listings and 5 stock events, each merchant with its own last sync time and feed locale) and 10 shopper questions, each marked by hand with the right product, price and availability: an XL jacket priced above its parent product, a kettle that sold out after the sync and a mug set restocked after it, one dry bag listed by two merchants under different names, olive oil written as ‘1,5 L’ and ‘0,75 L’ by a German-locale feed, coffee sold as ‘2 x 500 g’, rice written as ‘1,000 g’ by a US feed, a discontinued hand blender with 2 units left, and two plain questions. Pipeline v1 gets 3 of 10 right: it gives the XL the parent price of $89.00 instead of $99.00, reports the kettle in stock and the mug set out of stock, finds only the $34.00 dry bag and misses the $29.00 listing, reads ‘0,75 L’ as 75 litres and calls that bottle cheapest at $0.14 per litre, prices the coffee at $44.00 per kg instead of $22.00, and recommends the discontinued blender. Pipeline v2 fixes five of those and gets 7 of 10, but reading every comma as a decimal mark turns the rice into $6000.00 per kg, and it still misses the cheaper dry bag and recommends the discontinued blender. Open Custom, set matching to ‘match, then join on shared product id’, commas to ‘read comma by the merchant's feed locale’ and listing status to ‘discontinued is never available’, and all 10 pass.</p></div>
+  <div class="tool"><div class="tabs" id="skq-tabs"></div><div class="card" id="skq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="skq-stats"></div><p class="note" id="skq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="skq-traps"></div><div class="card" id="skq-merchants"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="skq-filter"><option value="all">every shopper question</option><option value="bad">only questions that fail</option></select></label></div><div id="skq-qs"></div><details style="margin-top:14px"><summary>Every listing in the three invented catalogs, and the stock events</summary><div id="skq-catalog"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Merchants, products, prices, stock and stock events are invented, and the pipeline versions are sets of behaviours applied to a structured reading of each question, so no language model or agent is called and the wording of a question is not parsed. Size parsing covers only the formats used here, every price is in one currency, and nothing here describes SeekOnMe's APIs, MCP servers, catalogs or results. A paid-trial version would run real pipeline and agent versions against sampled merchant feeds, grow the set to hundreds of hand-checked questions per case, and track wrong prices, stale stock and mismatched products on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SeekOnMe%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/seekonme">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SeekOnMe. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SeekOnMe.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
