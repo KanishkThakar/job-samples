@@ -5618,5 +5618,13 @@
    "M1127"
   ],
   "checked": "22 Dec 2026"
+ },
+ "shorta": {
+  "company": "Shorta",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 500 optimizer steps.",
+  "entries": [
+   "M1128"
+  ],
+  "checked": "22 Dec 2026"
  }
 }

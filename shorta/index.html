@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shorts grading consistency test set with hand-marked drops · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Shorta: ten invented Shorts described beat by beat, with planted hard cases and synthetic retention curves, where each grader release is checked for grade swings on the same content and flagged beats that miss the real drop.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sbq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:10px}#sbq-stats>*,.sbq-side>*,.sbq-case{min-width:0}.sbq-side{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start}.sbq-wrap{min-width:0;max-width:100%;overflow-x:auto}.sbq-table{min-width:640px;width:100%}.sbq-case{margin-bottom:14px}.sbq-case select,#sbq-custom select{max-width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Shorta</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Shorta</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Shorts grading consistency test set · sample for Shorta</div>
+  <h1>Same Short, same grade, and the flag on <em>the second viewers leave</em>.</h1>
+  <p class="lede">Ten invented Shorts written as beat lists with timings, on-screen lines and hook text, four of them uploaded twice in versions that should grade the same. Each grader release scores hook, structure, clarity and delivery, builds a beat map, and is checked against a hand-marked drop on a synthetic retention curve.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the grader releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on shorta.ai.</h2>
+  <p>Before building the tool, I looked at shorta.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://shorta.ai/, title “Shorta AI: Producer for YouTube Shorts”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>25 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which grader release keeps its grades steady?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Shorta watches it frame by frame and comes back with a graded read”. That read is only useful if the same video gets the same grade and the flagged beat sits where viewers really leave. This miniature holds 10 invented Shorts built from 6 pieces of content, each written as a beat list (start, length, on-screen line, speech or not) with a synthetic retention curve and a hand-marked drop at its steepest fall: a re-upload with a higher-contrast thumbnail, the same Short with burned-in captions and with none, an English and a Hindi voiceover, a clean talking head re-encoded, a fast-cut Short with nine cuts of 0.4 to 0.8 s, and a music-only Short. Grader v1 passes 2 of 10: the thumbnail, the captions and the voiceover language each move the same content by 0.4, the voiceover pair splitting into B 7.0 and C 6.6, the fast-cut flag lands at 0:02.2 against a drop at 0:02.7 because cuts under 1 s are merged, and the music-only Short drops to D 5.8 against a reference C 6.8 because delivery is read from speech alone. Grader v2 passes 8 of 10 and keeps all 4 pairs steady, but still merges fast cuts and now reads stalls from music loudness when nobody speaks, so the music-only flag moves to 0:19.0, 11.0 s after the real drop at 0:08.0. Open Custom and set every option to its first choice to see all 10 pass. Each card shows the beat map, scores and why viewers drop, for example ‘Route the charger first’.</p></div>
+  <div class="tool"><div class="tabs" id="sbq-tabs"></div><div class="card" id="sbq-custom" style="display:none;margin-bottom:14px"></div><div id="sbq-stats"></div><p class="note" id="sbq-reg"></p><div class="card" id="sbq-groups" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="sbq-filter"><option value="all">every Short</option><option value="bad">only Shorts that fail</option></select></label></div><div id="sbq-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The Shorts are invented structured descriptions (beats, timings, on-screen lines, hook text), not real videos, and the retention curves, stall levels and scores come from simple made-up formulas, so nothing here reflects any real creator, channel, platform metric or Shorta's own grading. The graders are sets of behaviours rather than models; they score content, pacing and clarity only, never anyone's looks, accent, age or other personal traits, and the Hindi voiceover is a label with no non-English text. A paid-trial version would use real Shorts with measured retention, drops marked by several people with agreement checks, many more variants per hard case, and a run of every model change against the set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Shorta%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/shorta">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Shorta. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Shorta.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
