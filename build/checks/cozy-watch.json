@@ -1,0 +1,30 @@
+{
+ "domain": "cozywatch.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.cozywatch.com/, title “Cozy Watch - GitHub Notifications for Mac and Chrome”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "58 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "27 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

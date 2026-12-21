@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GitHub notification state test set with hand-marked PR histories · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cozy Watch: seven recorded pull request histories with planted hard cases, each step marked by hand with the panel line a correct panel should show, and every release replayed and scored for wrong states, missed mentions and stale CI results.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#czw-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#czw-stats{grid-template-columns:1fr 1fr}}#czw-prs td{font-size:13.5px;vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cozy Watch</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cozy Watch</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">GitHub notification state test set · sample for Cozy Watch</div>
+  <h1>Replay every release on the pull requests that <em>look ready and are not</em>.</h1>
+  <p class="lede">Seven invented pull request histories, 30 events in all, from a stale approval to a re-run CI job. Each release replays the events and its panel line is checked against the hand-marked one after every step.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cozywatch.com.</h2>
+  <p>Before building the tool, I looked at cozywatch.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.cozywatch.com/, title “Cozy Watch - GitHub Notifications for Mac and Chrome”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>58 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>27 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you ship to the menu bar?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "See who's waiting for your review, whether your PR passed CI, and who replied while you were coding." Each of those three answers can be wrong on a pull request whose history is easy to misread. This miniature holds 7 invented pull request histories with 30 events, seen by an invented viewer on an invented team: an approval followed by a new push, a required e2e check that was skipped, a build re-run after a failure, a mention inside a resolved thread, a review requested from the viewer's team, and two plain PRs. After every event the hand-marked panel line says the state (Approved, Waiting for review, Waiting on CI, Needs fix or Merged), the CI result, whether a review waits on the viewer, and the mention count. Release 1 gets 21 of 30 steps right: it shows 7 wrong states, misses 2 mentions and shows 6 stale CI results, for example keeping the build failed after the re-run passed. Release 2 fixes 6 of those steps but still counts the skipped check as passing, and newly hides the team review request, for 26 of 30. Open Custom and switch off every planted mistake to see all 30 pass.</p></div>
+  <div class="tool"><div class="tabs" id="czw-tabs"></div><div class="card" id="czw-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="czw-stats"></div><p class="note" id="czw-reg"></p><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="czw-filter"><option value="all">every step</option><option value="bad">only steps that fail</option></select></label></div><div id="czw-prs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The repositories, people, teams and events are invented, and GitHub appears only as a label: the state rules (a push makes earlier approvals stale and resets checks, a skipped required check means the PR still waits) are simplified placeholders chosen for this test set, not a description of GitHub's real branch protection or of Cozy Watch's behaviour. Each release is a set of rules replaying events, not real app code. A paid-trial version would record real pull request histories through the API, mark several hundred steps by hand, and run every Mac and Chrome build through them on each release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cozy Watch%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cozy-watch">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cozy Watch. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cozy Watch.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
