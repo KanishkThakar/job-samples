@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Git effort estimate benchmark on changes that fool simple measures · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for DevGhost: one invented repository&#x27;s change history with hard cases planted on purpose, each change marked by hand with an effort range, and every estimator release scored against the ranges and against lines changed and commit count.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dgv-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#dgv-stats{grid-template-columns:1fr 1fr}}#dgv-cases table td,#dgv-cases table th{font-size:12.5px;padding:4px 6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for DevGhost</b> · by Kanishk Thakar</span><span>Not made by or affiliated with DevGhost</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Git effort estimate benchmark test set · sample for DevGhost</div>
+  <h1>Check every estimator release on the Git changes that <em>fool simple measures</em>.</h1>
+  <p class="lede">One invented repository's change history with generated files, a hard one-line fix, a mass rename, a vendored update, a squash merge and plain work, each change marked by hand with an effort range. Each estimator release runs next to lines changed and commit count, and the report shows where it lands in range and where a naive baseline does better.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the estimator releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on devghost.pro.</h2>
+  <p>Before building the tool, I looked at devghost.pro the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://devghost.pro/, title “DevGhost — AI Developer Productivity Analytics”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>188 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>16 of 16 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>26 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which estimator release beats the naive baselines?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “DevGhost estimates the engineering effort in every Git change”. An estimate earns that trust on the changes that fool simple measures. This miniature holds the history of one invented billing repository: 10 changes with hard cases planted on purpose (a schema change that regenerates 4,820 lines, a one-line fix after 9 commits of debugging, a rename of 312 files, a vendored library update, a squash merge of 14 commits, a formatter run, a move with edits, and three plain changes), each marked by hand with an effort range in hours. It scores changes, never people: no authors are stored. Each release runs a labelled, simplified effort model next to two naive baselines, lines changed and commit count, which on their own land 3 of 10 changes in range each. Estimator v1 lands 4 of 10: it counts the vendored library, the formatter's whitespace and every renamed file in full, misses the debugging behind the one-line fix, and caps every change at 16 h, so it loses to lines changed on the squash merge and to commit count on 5 changes. Estimator v2 reads branch history, skips vendor/ and whitespace, treats exact renames as free, drops the cap and lands 8 of 10, but it detects generated files by path only, so a generated client with a header comment becomes 89.3 h of work, and a move with edits at 82% similarity is still counted in full. Open Custom, set generated files to ‘skip gen/ paths and files with a generated header’ and renames to ‘count only the edited part of a rename’, and all 10 land in range.</p></div>
+  <div class="tool"><div class="tabs" id="dgv-tabs"></div><div class="card" id="dgv-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="dgv-stats"></div><p class="note" id="dgv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="dgv-model"></div><div class="card" id="dgv-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="dgv-filter"><option value="all">every change</option><option value="bad">only changes outside their range</option></select></label></div><div id="dgv-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The repository, paths, changes and effort ranges are invented, and the ranges are one person's hand-set marks; nothing here describes DevGhost's model, benchmark or results. The effort model is a labelled simplification (fixed weights for test and docs lines, one power curve, flat hours per debug line and per reverted attempt), the baselines of 30 lines per hour and 3 hours per commit are picked for this demo, and the set scores changes only, never the people who made them. A paid-trial version would replay real open-source histories with ranges marked by two engineers per change, grow each planted case to dozens of changes across languages, and run every estimator release through the set against these and stronger baselines.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DevGhost%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/devghost">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DevGhost. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DevGhost.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
