@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Spatial audio render regression test set with hand-marked scenes · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Audiocube: eight invented 3D scenes with planted hard cases, hand-marked levels, positions and delays, a reference render from a free-field model, and a script that renders each build and reports level jumps, position drift, clicks, timing shifts and cut tails.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sqv-scenes td{font-size:13px}#sqv-matrix td,#sqv-matrix th{padding:6px 7px}#sqv-stats{margin-bottom:6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Audiocube</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Audiocube</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Spatial audio render regression test set · sample for Audiocube</div>
+  <h1>Render every build on the scenes that <em>only go wrong after an update</em>.</h1>
+  <p class="lede">Eight small invented scenes of Samplers, Emitters, Tickers, a Soundwall room and an Ambience source placed around a listening position, each with levels, positions and delays marked by hand. Every build renders the same scenes in your browser and is compared block by block with a reference render and the hand marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Render the builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on audiocube.app.</h2>
+  <p>Before building the tool, I looked at audiocube.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.audiocube.app/, title “Audiocube”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>97 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>39 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build would you let render a mix that is already signed off?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Audiocube is an experimental audio software project”, and an experimental engine changes often. This miniature holds 8 invented scenes with hard cases planted on purpose: an Emitter flying past at 40 m/s, two Samplers on one spot, a room scaled by 2, a Soundwall room with a 2.4 s reverb tail, a Ticker with 15 gain automation points in 2 s, a slow orbit and two plain static scenes. The scenes carry 17 hand marks (level, apparent position, delay) and a reference render that meets all of them. Build 9.1.0 passes 5 of 8: positions that update only every 40 ms give the fly-by a 3.39 dB level error, 43.6° of position drift and 24 clicks; the two Samplers on one spot come out 3.01 dB too loud; and the output recorder stops at 2.00 s with the tail only 25.0 dB down instead of 60. Build 9.2.0 passes 6 of 8: it fixes the fly-by and the tail, keeps the 3.01 dB overlap error, and regresses the automation scene, which now plays back 10 ms late and misses 2 of its 3 hand marks. Pick the tabs to compare builds, or open Custom, choose the first option in every list, and all 8 scenes pass.</p></div>
+  <div class="tool"><div class="tabs" id="sqv-tabs"></div><div class="card" id="sqv-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="sqv-stats"></div><p class="note" id="sqv-reg"></p><div id="sqv-matrix" style="margin-bottom:14px"></div><div class="card" id="sqv-model" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="sqv-filter"><option value="all">every scene</option><option value="bad">only scenes that fail</option></select></label></div><div id="sqv-scenes"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Scenes, builds and hand marks are invented, and the reference is a simple model, not Audiocube's engine: point sources in the horizontal plane of a free field, inverse distance law clamped inside the reference distance, constant-power stereo panning that folds rear sources to the front, delay r / 343 m/s, and a reverb modelled only as an exponential 60 dB-per-RT60 energy decay after the last event, with no HRTF, elevation, air absorption, reflections or occlusion. Renders are per-block gain and delay tracks at 10 ms rather than audio samples, so a click is a channel gain or delay jump between blocks that the reference does not have, and pass limits (1 dB, 5°, 1 ms) are placeholders. A paid-trial version would render real Audiocube project files from each build to .wav, compare the audio with measured loudness, cross-correlation and binaural cues, and grow the set to many scenes per hard case.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Audiocube%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/audiocube">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Audiocube. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Audiocube.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

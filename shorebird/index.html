@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Over-the-air patch rollout test set with simulated device fleets · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Shorebird: ten simulated device fleets of an invented Flutter app with planted rollout traps, every device marked by hand with the patches it should download and run, and every updater release run through an event simulator and scored for wrong targeting, partial installs and failed rollbacks.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#obz-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#obz-stats{grid-template-columns:1fr 1fr}}#obz-cases td{padding:6px 8px;min-width:92px}#obz-cases th{font-size:11.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Shorebird</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Shorebird</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Over-the-air patch rollout test set · sample for Shorebird</div>
+  <h1>Run every updater release through the patches that <em>land in the wrong place</em>.</h1>
+  <p class="lede">Ten small fleets of an invented app, each with releases, tracks, rollout buckets and a timeline of console actions and launches. Every updater release runs through the same timelines in your browser, and each device is checked against hand marks for what it should download and run.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the updater releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on shorebird.dev.</h2>
+  <p>Before building the tool, I looked at shorebird.dev the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://shorebird.dev/, title “Shorebird | Code Push for Flutter: Ship Fixes Over the Air”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>116 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which updater release would you ship to a real fleet?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Shorebird delivers Dart updates over the air to your Flutter apps, so a fix reaches your users on their next launch.” A patch is only as good as the devices it lands on. This miniature holds 10 simulated fleets of an invented app, 34 devices in all, each with its release, track and rollout bucket, a timeline of console actions and launches, and hand marks for which patches every device should download and what it should run at the end. Updater 1.0 offers a patch built for 2.3.0+32 to the 2 devices still on 2.3.0+31, lets 5 devices run Patch 4 after it was rolled back (3 that already ran it and 2 that had it downloaded), and runs a half-written patch on 3 devices, 2 after a dropped download and 1 after the app was killed mid-update, so 5 of 10 cases come out right. Updater 1.1 fixes four of those five cases but remembers each device's first rollout answer, so the 3 devices left out of Patch 4's 25% never get Patch 5 at 100%, and it skips the Flutter version check, so 3 devices run a patch built with a different Flutter version than their release: 6 devices with wrong targeting and 8 of 10 cases. Open Custom, set percentage rollout to ‘check the rollout on every launch’ and Flutter version to ‘refuse a patch built with another Flutter version’, and all 34 devices match the hand marks.</p></div>
+  <div class="tool"><div class="tabs" id="obz-tabs"></div><div class="card" id="obz-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="obz-stats"></div><p class="note" id="obz-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="obz-traps"></div><div class="card" id="obz-model"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="obz-filter"><option value="all">every case</option><option value="bad">only cases that fail</option></select></label></div><div id="obz-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The app, releases, devices, buckets and the Flutter labels F1 and F2 are invented, and the updater rules (a device is in a rollout when its bucket is below the percentage, a patch downloads on one launch and runs on the next, a rollback reverts to the last good patch, a patch built with another Flutter version is refused) are a simplified model written for this test set, not a description of how Shorebird delivers or applies patches. No app-store rules are modelled; any store policy a fuller version needs would be a labelled placeholder, not advice. A paid-trial version would drive real updater builds on emulators with throttled networks and forced kills, grow the set to thousands of simulated devices per trap, and diff every updater release against the hand marks.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Shorebird%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/shorebird">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Shorebird. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Shorebird.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

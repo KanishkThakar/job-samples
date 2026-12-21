@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Coding agent failure policy test set with replayed agent runs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Failproof AI: twelve synthetic coding agent runs with planted failures and healthy look-alikes, each marked by hand with the failure, the latest step to catch it and the right steer, with every policy version replayed over the traces and scored for missed failures, false alarms and harmful steers.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#fqv-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#fqv-stats{grid-template-columns:1fr 1fr}}#fqv-runs td{padding:6px 8px}#fqv-runs td.mono{width:28px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Failproof AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Failproof AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Coding agent failure policy test set · sample for Failproof AI</div>
+  <h1>Replay every policy on the runs where <em>a failure looks like progress</em>.</h1>
+  <p class="lede">Twelve synthetic agent runs in an invented repo, each a trace of tool calls and results, with near loops, edited tests, wrong-path writes, slow builds and risky commands planted next to healthy runs that look the same. Every policy version replays over the traces in your browser and is scored against hand marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the policy versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on befailproof.ai.</h2>
+  <p>Before building the tool, I looked at befailproof.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://befailproof.ai/, title “Failproof AI - the trust layer for autonomous agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>448 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>39 of 39 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which policy version would you leave running overnight?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “failproof reads the logs for you and surfaces what keeps breaking.” A policy built on those logs has to tell a failure from a slow success. This miniature holds 12 synthetic coding agent runs, each a trace of tool calls and results in an invented repo: 7 with a planted failure and 5 healthy runs, each marked by hand with the failure if any, the latest step to catch it and the right steer. Policy v1 only spots exact repeats, so it misses an agent that nudges ‘const FEE’ by 5 on every try; it has no test rule, so it misses a test edited from 900 to 1000 until the suite passes; and it only checks failed calls, so it misses a write that succeeds in an old checkout. It also kills a healthy 5-minute build and blocks an rm -rf of dist/ that the task asked for: 3 missed failures, 2 false alarms, 2 harmful steers and 7 of 12 right. Policy v2 catches all 7 failures, but its rule for any edit under tests/ reverts a test change the task asked for, so it has 3 false alarms, 3 harmful steers and 9 of 12 right. Open Custom, set the test rule to ‘test edit the task did not ask for, then a pass’, the stall rule to ‘no output for 120 s and the CPU idle’ and the risky command rule to ‘rm -rf outside the workspace or on src, force push to main’, and all 12 runs are handled right.</p></div>
+  <div class="tool"><div class="tabs" id="fqv-tabs"></div><div class="card" id="fqv-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="fqv-stats"></div><p class="note" id="fqv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="fqv-policy"></div><div class="card" id="fqv-legend"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="fqv-filter"><option value="all">every run</option><option value="bad">only runs handled wrong</option></select></label></div><div id="fqv-runs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every run, repo, file, command and result is synthetic, and each policy version is a set of simple rules (token overlap for near repeats, path prefixes, silence and CPU flags) replayed over finished traces, so no agent or model runs and the replay does not show how an agent reacts to a steer. The event names for loops, missing tools and risky commands reuse words from the site and the others are invented; none of the rules describe how Failproof AI detects or steers anything. A paid-trial version would replay recorded traces from several agent harnesses, grow the set to hundreds of hand-marked runs per trap, and score each policy or model version for missed failures, false alarms and harmful steers on every change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Failproof AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/failproof-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Failproof AI. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Failproof AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
