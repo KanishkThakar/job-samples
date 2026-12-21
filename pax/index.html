@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manufacturing ERP costing and inventory test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for PAX: an invented small manufacturer&#x27;s BOMs, work orders, labour, scrap and shipments with planted hard cases, each with hand-checked stock levels and costs, with every release&#x27;s postings scored for wrong costs, stock drift and unbalanced journals.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#xkb-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#xkb-stats{grid-template-columns:1fr 1fr}}#xkb-cases td,#xkb-tb td,#xkb-wos td{font-size:13.5px;vertical-align:top}.xkb-bad{background:#fbe7e5;color:#15171d}.xkb-pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px;white-space:pre-wrap;margin:4px 0;font-size:12px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for PAX</b> · by Kanishk Thakar</span><span>Not made by or affiliated with PAX</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Manufacturing ERP costing and inventory test set · sample for PAX</div>
+  <h1>Run every release on the transactions that <em>ripple through costs</em>.</h1>
+  <p class="lede">An invented shop with five purchased parts, two products, four work orders and two sales orders, posted to a small ledger with moving average costs. Each release posts the same 32 transactions in your browser, and every stock level, unit cost and journal is checked against values worked out by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on paxerp.com.</h2>
+  <p>Before building the tool, I looked at paxerp.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.paxerp.com/, title “PAX ERP - ERP for Small Manufacturers”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>316 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>25 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>23 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust with the month-end numbers?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the aim is to “help manufacturers operate more efficiently.” That only holds if stock and unit costs match the shop floor. This miniature holds an invented shop with 5 purchased parts, 2 products with bills of materials and routings, 4 work orders and 32 transactions, plus 15 stock levels and costs checked by hand and one rule that every journal balances. The planted cases: a stool BOM revised while WO-101 is open, 2 stools scrapped after they were received, threaded rod bought by the 3 m length and used by the metre, an order for 30 stools shipped 24 with 6 back-ordered, 2.5 labour hours posted to Weld and then corrected to Assemble, and a clean order. Build 41 gets 4 of 16 right. It backflushes revision B on WO-101 (unit cost 42.5175 instead of 40.7575, braces at -30 instead of 10) and stores 4 lengths of rod as 4 m (WO-102 at 10.6495 instead of 9.1495). It takes 30 stools out of stock for the 24 shipped, drops the -2.5 h correction (WO-103 labour and overhead 389.88 instead of 253.01) and posts one labour journal 0.01 out of balance. Between them those costs move SO-501's cost of goods sold to 1425.53 instead of 1002.77. Build 42 fixes the BOM, unit, shipment and rounding errors and gets 10 of 16. It still drops the correction, and it records the late scrap only on the work order, leaving 30 stools on hand after the scrap instead of 28 and no scrap expense instead of 83.56. Each failing check names the behaviour that caused it. Open Custom, set late scrap to ‘late scrap comes out of finished stock’ and labour corrections to ‘post negative correction lines’, and all 16 checks come back right.</p></div>
+  <div class="tool"><div class="tabs" id="xkb-tabs"></div><div class="card" id="xkb-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="xkb-stats"></div><p class="note" id="xkb-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="xkb-traps"></div><div class="card" id="xkb-tb"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="xkb-filter"><option value="all">every case</option><option value="bad">only cases with a wrong value</option></select></label></div><div id="xkb-cases"></div><details style="margin-top:14px"><summary>Work orders and stock at the end for this release</summary><div id="xkb-wos"></div></details><details style="margin-top:8px"><summary>Journals posted by this release</summary><div id="xkb-journal"></div></details><details style="margin-top:8px"><summary>Transactions, bills of materials and costing rules</summary><div id="xkb-data"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The shop, parts, products, prices, rates and transactions are invented, and the costing rules (moving average, backflush at completion, one overhead rate, late scrap out of finished stock) are simplified choices for this demo, not accounting advice and not a description of how PAX costs work orders. Releases are sets of posting behaviours in a small in-browser engine with eight ledger accounts and no lots, taxes or periods. A paid-trial version would build the test set from real BOM, work order and shipment scenarios, hand-check hundreds of stock and cost values, and run every release through it for wrong costs, stock drift and unbalanced postings.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PAX%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pax">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for PAX. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PAX.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

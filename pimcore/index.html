@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Product data import and channel export test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Pimcore: two invented supplier files and a small product tree with planted hard cases, each exported record marked by hand with the right title, price, weight and image for three invented channels, with every import and export release scored for wrong values, broken inheritance and mismatched images.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#pqv-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#pqv-stats{grid-template-columns:1fr 1fr}}#pqv-cases td{font-size:13.5px;vertical-align:top}.pqv-bad{background:#fbe7e5;color:#15171d}.pqv-exp{font-size:12px;color:#7a1d17;margin-top:2px}.pqv-pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px;white-space:pre-wrap;margin:4px 0}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Pimcore</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Pimcore</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Product data import and channel export test set · sample for Pimcore</div>
+  <h1>Check every release on the records that <em>change shape between systems</em>.</h1>
+  <p class="lede">Two invented supplier files, one in German number format and one in US format, feed a small product tree with variants, localized names and colour images. Each release imports the files and exports every record to three invented channels, and every exported value is compared with a hand-marked right value.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on pimcore.com.</h2>
+  <p>Before building the tool, I looked at pimcore.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://pimcore.com/en/, title “The Future of Data &amp; Experience Management | Pimcore”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>325 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to pimcore.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you let publish to every channel?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Consistent product stories across all channels.” A wrong parse or a wrong inheritance rule breaks that on every channel at once. This miniature holds 2 invented supplier files, a product tree with a boot family, colour variants and a size variant, 11 images with colour metadata, and 10 exported records, each marked by hand with the right title, price, weight and image for 3 invented channels (120 values). The planted cases: a German file where 1.249,00 means 1249.00, a US file where 1,389.00 means 1389.00, a variant price that must override its parent, a size variant that must inherit from its colour variant, two missing translations, a blue boot whose image name is a prefix of the black one, a wagon whose weight in pounds depends on the conversion factor, and two clean records. Import r11 gets 5 of 10 records right with 14 wrong values: it reads the German tent as 1.25 euros and 3.85 grams, gives the Oak variant its parent's 189.95, shows the bottle in English on the Canadian French channel, links the blue boot to TR-BOOT-BLK_main.jpg and sends the wagon as 13.7 lb instead of 13.8. Import r12 fixes four of those and gets 8 of 10 right, but takes the size 42 boot's weight from the boot family (1.24 kg instead of 1.18 kg) and still uses 2.2 lb per kg. Open Custom, set variant inheritance to ‘own value, else nearest parent that has one’ and unit conversion to ‘1 lb = 453.59237 g’, and all 10 records come back right.</p></div>
+  <div class="tool"><div class="tabs" id="pqv-tabs"></div><div class="card" id="pqv-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="pqv-stats"></div><p class="note" id="pqv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="pqv-traps"></div><div class="card" id="pqv-channels"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="pqv-filter"><option value="all">every record</option><option value="bad">only records with a wrong value</option></select></label></div><div id="pqv-cases"></div><details style="margin-top:14px"><summary>Supplier files and image list</summary><div id="pqv-data"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The suppliers, products, images, channels and channel specs are invented, and each channel's language, unit and decimal rules are simplified placeholders, not any real retailer's or marketplace's requirements; the German and French product names were not checked by a native speaker. Releases are sets of behaviours in a small in-browser importer that handles two CSV layouts, one inheritance tree and one price currency, so it says nothing about how Pimcore imports, inherits or publishes data. A paid-trial version would build supplier files and product trees from real import formats, mark hundreds of records per case by hand across every channel and locale, and diff each import and export release against them.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Pimcore%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pimcore">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Pimcore. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Pimcore.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
