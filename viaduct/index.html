@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Architecture model MCP answer test set for C4 models · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Viaduct: one invented C4 model from system context down to API contracts, thirteen agent questions marked by hand with the answer and the elements it should come from, and every MCP server build scored for wrong elements, stale contracts and answers given without a source.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#vdx-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#vdx-stats{grid-template-columns:1fr 1fr}}#vdx-qs .case .grid2{gap:12px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Viaduct</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Viaduct</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Architecture model MCP answer test set · sample for Viaduct</div>
+  <h1>Check what an agent hears when it asks the model <em>a question the code would answer differently</em>.</h1>
+  <p class="lede">An invented C4 model with people, systems, containers, components, relationships, OpenAPI contracts, flows, change sets and a small code index. Each server build answers thirteen agent questions from the model graph, and every answer is compared with a hand mark that names the elements it should come from.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the server builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on c4.quietgridlabs.com.</h2>
+  <p>Before building the tool, I looked at c4.quietgridlabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://c4.quietgridlabs.com/, title “Viaduct — Free C4 Modeling Tool with an MCP Server”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>110 URLs listed; none of the 15 I requested returned 404</td></tr><tr><td>Links on the home page</td><td>18 of 19 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>3 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which server build would you let a coding agent read?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Viaduct keeps one C4 model, from the system context down to the API contract” and “your agents read it over MCP”. The answers an agent gets are only as good as the server's reading of that model. This miniature holds one invented model for a bike rental business (2 people, 3 systems, 15 containers, 4 components, 23 relationships, 4 contract revisions, 3 flows with 4 paths, 2 change sets) and 13 questions, each marked by hand with the answer and its source elements, and re-derived from the model graph to confirm the mark. The planted cases are Ledger Service in Rentals Platform next to Ledger Services in Reporting, Members API renamed from Accounts API last week while an old contract copy sits in Sync v1, a Checkout flow whose mobile path skips API Gateway, Limit Policy owned by two teams, Legacy Notifier deleted from the model but still called in two code files, and three plain lookups. Build 41 passes 6 of 13: it cites the wrong Ledger Service, reads the stale rev 2 contract, cannot find Accounts API, checks only the first Checkout path, and answers 2 Legacy Notifier questions from the code index with no source. Build 42 fixes 5 of those but now reports only the first owning team, so 2 ownership questions regress and it passes 9. Press Show on diagram under any question to see the marked and the wrongly cited elements, and open Custom to set every behaviour right and pass all 13. Below the questions, 9 exact checks run over the model graph.</p></div>
+  <div class="tool"><div class="tabs" id="vdx-tabs"></div><div class="card" id="vdx-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="vdx-stats"></div><p class="note" id="vdx-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="vdx-traps"></div><div class="card" id="vdx-levels"></div></div><div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div class="label">Container view of the model</div><label class="small" style="min-width:260px"><select id="vdx-hlsel"></select></label></div><div id="vdx-diagram" style="overflow-x:auto"></div><p class="note small" id="vdx-hlnote"></p></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="vdx-filter"><option value="all">every question</option><option value="bad">only questions that fail</option></select></label></div><div id="vdx-qs"></div><div class="card" id="vdx-checks" style="margin-top:14px"></div><details style="margin-top:14px"><summary>Every element, relationship, contract, flow, change set and code reference in the model</summary><div id="vdx-model"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The model, business, teams, code index and server builds are invented, and the MCP tool names other than get_element are made up for this sample. Each build is a set of resolver behaviours run over the model graph, so no language model is called and questions arrive as structured tool calls, not free text; nothing here describes Viaduct's server, assistant or results. A paid-trial version would run real MCP server and assistant releases against several larger hand-marked models, grow each planted case to dozens of questions, and diff answers and cited elements on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Viaduct%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/viaduct">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Viaduct. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Viaduct.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+ "domain": "c4.quietgridlabs.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://c4.quietgridlabs.com/, title “Viaduct — Free C4 Modeling Tool with an MCP Server”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "110 URLs listed; none of the 15 I requested returned 404"
+  ],
+  [
+   "Links on the home page",
+   "18 of 19 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "3 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
