@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Peer mentor matching and chat safety test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Cohorts: an invented pool of student mentors, prospective students who answer a two-question intro, and chat threads with planted traps, each marked by hand with the right mentor or flag, with every matcher release scored for wrong matches, missed flags and needless blocks.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cqm-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#cqm-stats{grid-template-columns:1fr 1fr}}#cqm-cases td{font-size:13.5px}.cqm-msg{border-radius:10px;padding:8px 12px;margin:6px 0;max-width:80%;font-size:14.5px}.cqm-p{background:#e8eefe;color:#17181c}.cqm-m{background:#f3f2ed;color:#17181c;margin-left:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Cohorts</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Cohorts</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Peer mentor matching test set · sample for Cohorts</div>
+  <h1>Check every matcher release on the matches and chats <em>where the details matter</em>.</h1>
+  <p class="lede">Nine invented mentors at four invented schools, six prospective students who answer a two-question intro, and five short chat threads. Each release matches on the stated program, school, year and topics only, checks chats for contact details and admissions answers stated as fact, and is scored against hand-marked answers.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the matchers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cohorts.me.</h2>
+  <p>Before building the tool, I looked at cohorts.me the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://cohorts.me/, title “Cohorts App | Peer Mentorship for Canadian Students”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>17 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>21 of 21 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>9 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which matcher would you put in front of students?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Talk to real students in the program you're considering." That promise depends on the right student: the same program name at two schools, a mentor who switched programs after first year or a verified email from another campus can each send someone the wrong advice. This miniature holds 9 invented mentors at 4 invented schools, 6 prospective students (all 18 or older) who answer which program they are considering and what they want to ask about, and 5 chat threads, 11 cases in all, each marked by hand. Matcher v1 gets 6 of 11 right: it matches on program name only and pairs a Quorvale Computer Science (Co-op) applicant with an Ashkettle student, reads the program Noor H. signed up with rather than the Kinesiology program Noor is in now, trusts a mentor who states Brindlemoor but verified with a Velloran email, and misses both ‘text me at 555-0142’ and ‘The cutoff is 88. With a 90 you will definitely get in.’ Matcher v2 fixes those 5 cases but blocks ‘I started in the 2025-2026 intake’ as a phone number. Open Custom, set phone numbers to the strict pattern, and all 11 come back right. Each match shows every mentor in that program, their shared topics and why the release passed them over.</p></div>
+  <div class="tool"><div class="tabs" id="cqm-tabs"></div><div class="card" id="cqm-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="cqm-stats"></div><p class="note" id="cqm-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="cqm-traps"></div><div class="card" id="cqm-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="cqm-filter"><option value="all">every case</option><option value="bad">only cases this release gets wrong</option></select></label></div><div id="cqm-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every student, mentor, school, program, email and phone number is invented, everyone in the set is 18 or older, and profiles carry no traits beyond program, school, year, topics, age and a verified email. The contact and admissions rules are simplified placeholders written for this demo, not Cohorts' policies and not advice, and the chat checks are short patterns rather than a trained classifier. A paid-trial version would run real matcher releases on a much larger hand-labelled set of profiles and threads, add cases such as co-op streams and transfer pathways, and report every changed match and flag per release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cohorts%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cohorts">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cohorts. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cohorts.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Schedule text to calendar feed parsing test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Calfeed: seven invented schedule inputs (texts, a syllabus table, a flyer, an edit and a CSV) with planted traps, each marked by hand with the right events, where every parser release builds a real iCalendar feed that is expanded in local time and scored for wrong times, missing events and series moved by mistake.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cfz-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#cfz-stats{grid-template-columns:1fr 1fr}}.cfz-cal td{font-size:12px;padding:5px 6px;min-width:84px;color:#17181c}.cfz-cal th{font-size:11px}.cfz-ok{background:#e3f4ea;color:#17181c}.cfz-wrong{background:#fbe7e5;color:#17181c}.cfz-miss{background:#fdf1d8;color:#17181c}.cfz-extra{background:#e8eefe;color:#17181c}.cfz-moved{background:#efe3fb;color:#17181c}.cfz-key{padding:1px 6px;border-radius:5px;margin-right:4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Calfeed</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Calfeed</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Schedule parsing test set · sample for Calfeed</div>
+  <h1>Run every parser release on the schedules <em>people actually send</em>.</h1>
+  <p class="lede">Seven invented inputs: a coach's T/Th text, a team text with no am or pm, a syllabus table, a flyer read from a photo, an edit to one practice, a plain text and a CSV. Each parser release turns them into a feed with weekly rules, skipped dates and one-off edits, and every event is checked against hand-marked answers.</p>
+  <div class="btns"><a class="btn" href="#tool">Parse with each release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on calfeed.ai.</h2>
+  <p>Before building the tool, I looked at calfeed.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://calfeed.ai/, title “Calfeed: Shareable Calendar from Plain Text”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>108 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>22 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which parser would you let update everyone's calendar?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Calfeed turns the text into a feed everyone subscribes to once." Because people subscribe once, one wrong parse reaches every calendar. This miniature holds 7 invented inputs, each marked by hand with the right events: T/Th yoga with a skipped holiday week, a team session at ‘Wed 6:30 to 8’, a syllabus with deadlines in the class table, a flyer whose date range is split across two lines, a one-practice edit, swim lessons that run across the 14 Mar 2027 clock change, and a CSV. Each release really parses the text, writes an iCalendar feed (RRULE, EXDATE, RECURRENCE-ID, America/Toronto time zone) and expands it the way a calendar app would. Parser v1 gets 2 of 7 right: it adds 2 classes in the skipped week, puts the 6 team sessions at 6:30 am, turns the 2 deadlines into Friday classes, keeps only the first Saturday of the flyer (7 missing), and moves all 7 other practices when one is edited. Parser v2 fixes the skipped week, the missing pm, the syllabus, the flyer range and the edit, but writes each series in UTC with the offset of its first date, so 12 events land an hour late after the clock change (6 clay classes, 3 practices and 3 swim lessons) and it gets 4 of 7 right. Open Custom, set the time zone to local time, and all 7 come back right. Every feed passes the structure check; open a case to read its feed text.</p></div>
+  <div class="tool"><div class="tabs" id="cfz-tabs"></div><div class="card" id="cfz-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="cfz-stats"></div><p class="note" id="cfz-reg"></p><p class="note small" id="cfz-rules"></p><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="cfz-filter"><option value="all">every input</option><option value="bad">only inputs this release gets wrong</option></select></label></div><div id="cfz-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The inputs, teams, course and flyer are invented, the flyer is given as already-read text rather than an image, and the parser understands only the patterns in these inputs; reading 1 to 7 with no am or pm as pm is a simplified placeholder rule, not a universal one. Feeds use one time zone and weekly rules only, and the structure check covers the parts of iCalendar used here, not the whole standard. A paid-trial version would run real Calfeed parser releases on hundreds of hand-marked texts, photos, PDFs and CSVs, add more time zones, monthly rules and edits after the clock change, and diff every feed between releases.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Calfeed%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/calfeed">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Calfeed. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Calfeed.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

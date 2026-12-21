@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demo voiceover alignment test set for screen recordings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for DemoPolish: seven invented screen recordings stored as event timelines with a rough spoken take and a hand-marked reference script, where every release&#x27;s rewritten voiceover is timed and checked for early lines, dropped steps, mismatched words and silent waits.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dpv-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#dpv-stats{grid-template-columns:1fr 1fr}}#dpv-recs td{font-size:13.5px}#dpv-recs svg{display:block;margin:8px 0 2px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for DemoPolish</b> · by Kanishk Thakar</span><span>Not made by or affiliated with DemoPolish</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Demo voiceover alignment test set · sample for DemoPolish</div>
+  <h1>Check every release on the moments where <em>the script and the screen drift apart</em>.</h1>
+  <p class="lede">Seven invented screen recordings, each stored as a timeline of cursor paths, clicks, typing, waits and things appearing on screen, with the presenter's rough take and a hand-marked reference script. Each release rewrites the take into timed voiceover lines, and a checker flags every line that needs a look.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on demopolish.com.</h2>
+  <p>Before building the tool, I looked at demopolish.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://demopolish.com/, title “AI Demo Video Maker - Polish Screen Recordings in 60s | DemoPolish”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>38 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>7 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build would you ship to the editor?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "From rough recording to polished demo in 60 seconds." A polished demo still looks wrong to a buyer when a line names a button before it appears, a product name is voiced badly, a step disappears from the script, a wait goes silent or a number is rounded. This miniature holds 7 invented recordings, each a timeline of cursor paths, clicks, typing and waits whose times are added up exactly (a 500 px cursor path at 1000 px/s takes 500 ms, each typed character 80 ms), plus the presenter's rough take and a hand-marked reference script. Each release drops the ums, times every line at 150 words per minute and places it on the timeline. Build 41 has 3 of 7 recordings ready: it names the Export button at 7.50 s, 1.60 s before it appears at 9.10 s, voices Qyrnex as ‘kwir-NEX’ in 2 lines, leaves 7.60 s of silence while the import runs, and reads 1,284 rows as ‘about 1,300’ and 12.5% as ‘13%’. Build 42 fixes all four of those recordings, but its tighter rewrite drops ‘Then hit Save.’, so no line names the Save button the user clicked. Open Custom, set the script rewrite to keep every line, and all 7 recordings come back ready. Hover a timeline bar to see its line, or open a recording's details for the event times and how each was computed.</p></div>
+  <div class="tool"><div class="tabs" id="dpv-tabs"></div><div class="card" id="dpv-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="dpv-stats"></div><p class="note" id="dpv-reg"></p><div class="card" id="dpv-rules" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="dpv-filter"><option value="all">every recording</option><option value="bad">only recordings with lines to fix</option></select></label></div><div id="dpv-recs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The recordings, apps, product names, pronunciations and numbers are invented, and each recording is a list of timed events rather than video, so nothing is transcribed or rendered and no voice model is called. Line length comes from a fixed 150 words per minute and the checks match words by text, which real voices and real rewrites would loosen. A paid-trial version would run real DemoPolish releases on real screen recordings, align the rendered audio to detected on-screen events, grow the set to hundreds of hand-marked recordings per trap and report the diff on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DemoPolish%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/demopolish">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DemoPolish. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DemoPolish.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
