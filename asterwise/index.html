@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Model routing decision test set with cheapest-right tiers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for AsterWise: twelve invented coding and workflow tasks with hard cases planted on purpose, each marked with the cheapest model tier that gets it right and a check, with every router release scored for over-spend, under-routing and quality misses per task type.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#awr-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#awr-stats{grid-template-columns:1fr 1fr}}#awr-tasks td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for AsterWise</b> · by Kanishk Thakar</span><span>Not made by or affiliated with AsterWise</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Model routing decision test set · sample for AsterWise</div>
+  <h1>Run every router release on the tasks whose difficulty is <em>easy to misjudge</em>.</h1>
+  <p class="lede">Twelve invented aster-code and aster-work tasks, three invented model tiers with prices, and a hand-marked cheapest tier that gets each task right. Each router release picks a model per task, and the page adds up what it spent, what it wasted and which answers would fail their check.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the router releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on asterwise.dev.</h2>
+  <p>Before building the tool, I looked at asterwise.dev the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://asterwise.dev/, title “Aster | aster-code &amp; aster-work — Intelligent Auto Routing”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4 URLs listed; the 4 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>23 of 23 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>37 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which router release would you ship?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “We train Aster to recognise what your task needs” and “choose which model takes it on”. This miniature holds 12 invented tasks: 2 small but risky diffs, 2 long routine refactors, 1 long task that is really hard, 2 version-sensitive questions, 1 mixed-difficulty prompt, 2 fluent-but-wrong traps and 2 plain tasks. Each is marked by hand with the cheapest of three invented tiers (Model K, Model M, Model T) that passes its check. Routing every task to the cheapest right tier costs $0.9285, and sending all 12 to Model T costs $2.6400. Router v1 routes on input length alone: 5 of 12 pass, 7 are under-routed, and both routine refactors go to Model T for $1.4430 of over-spend, a total of $2.1525. Router v2 adds security, version and mixed-prompt rules: 9 of 12 pass at $0.2770 with no over-spend, fixing 5 tasks but newly failing T05, the long shared-state bug, and still missing both fluent-but-wrong traps. Open Custom, set the length rule to ‘long input with shared state goes to Model T’ and the exact calculation rule to ‘needs exact calculation goes to Model M’, and all 12 pass at exactly the cheapest-right cost.</p></div>
+  <div class="tool"><div class="tabs" id="awr-tabs"></div><div class="card" id="awr-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="awr-stats"></div><p class="note" id="awr-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="awr-models"></div><div class="card" id="awr-rules"></div></div><div class="card tablewrap" id="awr-types" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="awr-filter"><option value="all">every task</option><option value="bad">only tasks not at the cheapest right tier</option></select></label></div><div class="tablewrap" id="awr-tasks"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Tasks, models, prices and routers are invented, and no model is called: a task passes when it is routed to its hand-marked tier or higher, and each router is a set of rules over features marked on the task rather than a trained policy reading the text. Prices are placeholders, not any provider's real rates, and nothing here describes AsterWise's router, costs or results. A paid-trial version would run real router releases on hundreds of hand-checked tasks per type, run each answer's check automatically, and track over-spend and quality misses release by release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AsterWise%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/asterwise">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for AsterWise. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AsterWise.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
