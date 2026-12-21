@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Photo-to-character evaluation set with skin tone and pose breakdowns · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Avataros: synthetic uploads drawn in code with planted hard cases, a hand-marked list of what each character must keep, and a scorer that measures likeness kept, prompt edits followed and failures by skin tone band, pose and lighting for each model version.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Avataros</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Avataros</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Photo-to-character evaluation set · sample for Avataros</div>
+  <h1>A character should still feel like <em>the person who uploaded it</em>.</h1>
+  <p class="lede">Fourteen synthetic uploads, from a clear selfie to a group shot, a knit hat, a side profile and a drawing, each with a hand-marked list of what the character must keep. Each model version's character is scored on likeness kept and prompt edits followed, with failures split by skin tone band, pose and lighting.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the model versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on avataros.com.</h2>
+  <p>Before building the tool, I looked at avataros.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://avataros.com/, title “Avataros, makers of Gameable”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>11 URLs listed; the 11 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>11 of 11 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> shows your “Page not found” screen but answers HTTP 200 instead of 404, so search engines can index mistyped or removed URLs as real pages. Returning a 404 status from that page would fix it.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which inputs make the character feel like someone else?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Gameable turns photos and prompts into playable characters and experiences in interactive 3D.” This set plants the uploads that break that promise: selfies in harsh side light, a group photo where the uploader tapped the smaller face on the left, glasses and a knit hat that should stay separate items, a side profile and a three-quarter view with features on one side only, a hand over the face, a face cut off by the frame, two prompts with three edits, and a drawing, across six synthetic skin swatches from light to deep. Every image is a cartoon drawn in code. A toy camera forms each photo with lighting and auto-exposure, and two synthetic model versions estimate the character from it. Skin and hair are scored as colour difference (CIE76 ΔE in CIELAB), alongside the face picked, accessories, face shape, one-sided features and the asked edits. Model v1 reads colour straight from the exposed photo, so light skin comes out darker and deep skin washed out, and only 2 of 14 characters keep everything. Model v2 gets 10 of 14 and follows all 3 edits, but still misses in harsh light and mirrors one-sided features (freckles, a side parting) onto both sides. Move the skin tolerance to see how the verdicts change, or paste your own outputs.</p></div>
+  <div class="tool"><div class="row" style="gap:16px;margin-bottom:10px"><label class="small" style="flex:1;min-width:240px">Skin tone tolerance: ΔE ≤ <b id="avt-tol-v"></b><input id="avt-tol" type="range" min="3" max="25" step="1" value="8" style="width:100%"></label><label class="small row"><input id="avt-fails" type="checkbox"> Show only cases that fail</label></div><div id="avt-tabs" class="tabs"></div><div id="avt-own" style="display:none;margin-bottom:12px"><div class="label">Per case: face, skin, hair (hex), eyes, ratio, glasses, hat, features, items, smile</div><textarea id="avt-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button id="avt-score" class="btn small">Score</button><span id="avt-err" class="err"></span></div></div><div id="avt-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All uploads are synthetic cartoons drawn in code, the skin swatches are invented (not a clinical or published scale), and the camera, the two model versions and the ΔE limits are simplified stand-ins chosen for the demo, not measurements of any real model. Characters are reduced to a few attributes and a flat front view, so the set checks colour, identity cues, accessories and edits rather than 3D geometry or animation. A paid-trial version would use consented or licensed photos with a documented skin tone and pose mix, compare rendered views of real characters, and add reviewer ratings alongside the computed checks.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Avataros%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/avataros">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Avataros. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Avataros.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

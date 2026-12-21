@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Receipt coding and billback test set for property accounting · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for IronLedger: synthetic receipts, card charges, vendor-feed orders and mileage claims with planted traps, coded by hand to property, entity, GL account and job, and a scorer that runs each coding version on the set.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for IronLedger</b> · by Kanishk Thakar</span><span>Not made by or affiliated with IronLedger</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Receipt coding and billback test set · sample for IronLedger</div>
+  <h1>A coding model is trusted on the <em>messy</em> receipts, not the clean ones.</h1>
+  <p class="lede">Seventeen synthetic items for a made-up property manager arrive by text, email, vendor feed, card feed and mileage log. Each has a correct coding to property, entity, GL account and job, and every coding version is scored on right codes, wrong properties and duplicates missed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the coding versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.ironledger.ai.</h2>
+  <p>Before building the tool, I looked at www.ironledger.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.ironledger.ai/, title “IronLedger”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>38 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version would leave the least to fix at month end?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI built for real estate accounting”. This set plants the cases that break that kind of coding: one card swipe split across two properties, a texted photo of an order the vendor feed already pulled, a water heater replacement next to a large roof patch that is still a repair, refunds, a building that belongs to a second entity, a sender whose usual property is not the one on the memo, a mileage trip claimed twice, and a restock that looks like a duplicate but is not. The correct coding is computed from each item's hand-marked truth (tax spread across lines, miles times the rate, a placeholder capitalisation rule). Pick a version to see its score, the pass rate per trap, the billback statement it would produce per entity, and every item with its receipt and what to fix. Coding v1 gets 9 of 17 items fully right; v2 gets 13 of 17, but it puts all of one split receipt’s tax on one property, still bills the Building D glass to the wrong entity, drops the second Quillmere restock as a duplicate and codes the roof patch as capital. Use ‘Paste my own’ to score any coding in the same JSON shape.</p></div>
+  <div class="tool"><details class="card" style="margin-bottom:12px"><summary>Entities and chart of accounts used by the set</summary><div id="irl-ref" style="margin-top:10px"></div></details><div id="irl-tabs" class="tabs"></div><div id="irl-own" style="display:none;margin-bottom:12px"><div class="label">Coding by item id: action post or duplicate, lines with prop, entity, gl, job, amount</div><textarea id="irl-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button id="irl-score" class="btn small">Score</button><span id="irl-err" class="err"></span></div></div><label class="small row" style="margin-bottom:10px"><input id="irl-fails" type="checkbox"> Show only items that need fixing</label><div id="irl-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every receipt, vendor, card, person, entity and amount is synthetic, and the chart of accounts, the $1,500 capitalisation rule, the 8% tax and the $0.70 mileage rate are simplified placeholders, not GAAP or tax guidance. The two coding versions are hand-written outputs, not a real model. A paid-trial version would use your chart of accounts and entity map, a few hundred items drawn from real coding patterns with reviewer labels, and output in the shape your PMS import expects.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=IronLedger%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ironledger">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for IronLedger. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with IronLedger.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

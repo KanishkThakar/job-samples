@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>RTL verification evaluation set with hidden testbenches · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SigmanticAI: small RTL specs with planted-bug and clean designs, hidden testbenches run by an in-browser Verilog-subset simulator, static checks for latches, synthesizability, clock crossings and reset style, and a scorer for each agent version.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sgm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media (max-width:760px){.sgm-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SigmanticAI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SigmanticAI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">RTL verification evaluation set · sample for SigmanticAI</div>
+  <h1>The bugs that cost a respin are the ones that <em>pass</em> a quick simulation.</h1>
+  <p class="lede">Nine small Verilog designs, six with a planted bug, all of which pass the short testbench shipped with them. Hidden testbenches against reference RTL and static checks catch every planted bug, and each agent version is scored on bugs caught, false passes and whether its fixes hold up.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the agent versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.sigmanticai.com.</h2>
+  <p>Before building the tool, I looked at www.sigmanticai.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.sigmanticai.com/, title “SigmanticAI — An AI Teammate for Chip Design Teams”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6 URLs listed; the 6 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>8 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does the agent catch what the shipped testbench missed?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Ship verified RTL faster.” This set is built from the cases where a quick simulation says yes: a decade counter that visits 10 before wrapping, a reset that is synchronous in the spec and asynchronous in the code, a toggle crossing from clk_a to clk_b with no synchroniser, a case statement with no default, a saturating accumulator whose shipped testbench never sums past 255, and a ones count whose loop bound is an input, plus three clean designs that should pass. A small Verilog-subset parser and two-state simulator in this page run each design against hidden reference RTL (itself checked against separate JavaScript models during testing), and static checks report inferred latches, unsynthesizable constructs, unsynchronised crossings and the wrong reset style. Agent v1 catches 3 of 6 bugs with 3 false passes; v2 catches 5 of 6, but its counter fix wraps at 8, it passes the unsynthesizable loop and it flags the clean synchroniser. Open any case to see the design, the first failing samples and the agent's fix, or edit a design yourself below and run the hidden checks on it.</p></div>
+  <div class="tool"><div class="label">The planted designs: shipped testbench versus hidden checks</div><div id="sgm-matrix"></div><h3 style="margin-top:24px">Score an agent version</h3><div id="sgm-tabs" class="tabs"></div><div id="sgm-own" style="display:none;margin-bottom:12px"><div class="label">Per case: verdict pass or bug, bug class (wraparound, reset-style, cdc, latch, weak-tb, unsynth), optional fix as Verilog text</div><textarea id="sgm-ta" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button id="sgm-score" class="btn small">Score</button><span id="sgm-err" class="err"></span></div></div><div id="sgm-out"></div><h3 style="margin-top:24px">Run the hidden checks on your own RTL</h3><div class="row"><select id="sgm-pg-case" style="max-width:460px"></select></div><p id="sgm-pg-spec" class="small note"></p><textarea id="sgm-pg-ta" class="mono" spellcheck="false" style="min-height:260px"></textarea><div class="row" style="margin-top:8px"><button id="sgm-pg-run" class="btn small">Run hidden checks</button><button id="sgm-pg-reset" class="btn ghost small">Restore the design</button></div><div id="sgm-pg-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All modules, specs, testbenches and agent outputs are invented, and the two agent versions are hand-written answers, not a real model. The simulator covers a small Verilog-2001 subset with two-state values (no X or Z) and zero delay, and the latch, synthesizability and clock-crossing checks are simple structural rules, far short of a commercial simulator, lint or CDC tool. A paid-trial version would run on your simulator and lint flow, use SystemVerilog and UVM testbenches with coverage, and grow to a few hundred cases drawn from real bug classes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SigmanticAI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/sigmanticai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SigmanticAI. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SigmanticAI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

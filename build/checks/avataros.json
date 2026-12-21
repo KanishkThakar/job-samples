@@ -1,0 +1,36 @@
+{
+ "domain": "avataros.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://avataros.com/, title “Avataros, makers of Gameable”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Sitemap",
+   "11 URLs listed; the 11 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "11 of 11 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "19 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": [
+  "a made-up URL such as <code>/this-page-does-not-exist-check</code> shows your “Page not found” screen but answers HTTP 200 instead of 404, so search engines can index mistyped or removed URLs as real pages. Returning a 404 status from that page would fix it."
+ ]
+}
