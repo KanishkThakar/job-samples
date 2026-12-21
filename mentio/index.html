@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mention relevance and intent scoring test set with hard cases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Mentio: twelve invented posts from several platforms with planted hard cases, each marked by hand with relevance, sentiment and intent, and every scoring build run through them and scored for false alerts, missed leads and sentiment flips.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#mzv-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#mzv-stats{grid-template-columns:1fr 1fr}}#mzv-chart svg{max-width:100%;height:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mentio</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mentio</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Mention relevance and intent scoring test set · sample for Mentio</div>
+  <h1>Run every scoring build on the posts where <em>the meaning is not on the surface</em>.</h1>
+  <p class="lede">An invented uptime monitor called Driftwood, a short company context, and twelve invented posts that each test one hard case. Each scoring build reads the posts in your browser, scores relevance, sentiment and intent, and is checked against the hand labels.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on mentio.dev.</h2>
+  <p>Before building the tool, I looked at mentio.dev the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://mentio.dev/, title “Mentio: Social Listening API for Developers &amp; AI Agents”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>131 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>13 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which scoring build would you let post to the alerts channel?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Mentio is a social listening API and MCP server.” Mention scoring is easiest to trust on plain posts and hardest on the ones the hook names: a brand name that is also a common word, a sarcastic thank-you thread, a comment that praises a competitor while asking for an alternative, a review that mixes two languages, and a bug report that is also a buying signal. This miniature holds 12 invented posts about an invented uptime monitor called Driftwood and an invented competitor, Pingrove, each marked by hand as kept or dropped with sentiment and intent labels; 3 of them are leads. Scorer Build 1 matches 6 of 12: it alerts on 2 posts about beach wood and a grill, reads ‘Thanks a lot Driftwood’ as praise, ignores the Spanish complaint words, and misses 2 leads, the Pingrove switching ask and the GitHub issue that offers to pay once fixed. Scorer Build 2 scores against the company context and fixes 4 posts, reaching 9 of 12, but its higher alert threshold of 75 drops a plain Reddit lead at relevance 60. Open Custom (it starts from Scorer Build 2), set the Spanish lexicon on, let bug reports carry other intents, and keep the threshold at 60, and all 12 match.</p></div>
+  <div class="tool"><div class="tabs" id="mzv-tabs"></div><div class="card" id="mzv-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="mzv-stats"></div><p class="note" id="mzv-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="mzv-chart"></div><div class="card" id="mzv-context"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="mzv-filter"><option value="all">every post</option><option value="bad">only posts that do not match</option></select></label></div><div id="mzv-posts"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every post, account, company and community here is invented, platform names are only source labels, and the scoring builds are small lexicon rules rather than a language model, so they say nothing about how Mentio scores mentions. The Spanish words in one review are not native-checked, and the relevance formula and alert threshold are simplified placeholders. A paid-trial version would grow the set to hundreds of hand-labelled posts per hard case across every platform and language a customer tracks, run each real scoring release through it, and report false alerts, missed leads and sentiment flips per release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mentio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mentio">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mentio. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mentio.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

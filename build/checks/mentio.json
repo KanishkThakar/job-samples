@@ -1,0 +1,34 @@
+{
+ "domain": "mentio.dev",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://mentio.dev/, title “Mentio: Social Listening API for Developers &amp; AI Agents”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "131 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "13 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
