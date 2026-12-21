@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Synthetic data audit test set with planted flaws · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Fair AI Data: eleven synthetic tabular datasets with flaws planted on purpose and marked by hand, real fidelity, fairness and privacy metrics, and a scorer for each audit version on flaws caught, false alarms and intersectional gaps missed, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Fair AI Data</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Fair AI Data</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Synthetic data audit test set · sample for Fair AI Data</div>
+  <h1>An audit should catch the flaw <em>a quick check lets through</em>.</h1>
+  <p class="lede">Eleven invented synthetic datasets: eight with a flaw planted on purpose and three clean ones that should pass. Pick an audit version, or set your own checks, and see which flaws it catches, which clean sets it holds back and which intersectional gaps slip past.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an audit version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on fairaidata.com.</h2>
+  <p>Before building the tool, I looked at fairaidata.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fairaidata.com/, title “Fair AI Data | Pre-model data risk control for trustworthy AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>11 URLs listed; the 11 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>9 of 9 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these synthetic sets should reach a model?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Synthetic data is not automatically good data.” This miniature is a test set for the audit that decides which synthetic data is. An invented loan-style dataset (1,600 training rows and 800 holdout rows with sex, age, born abroad, job tenure, income and approved) feeds 11 synthetic sets, each marked by hand. Eight carry 9 planted flaws: near-copies of real rows, a born-abroad group balanced to 50% but given the majority's incomes, label noise in one subgroup, a broken age and income correlation, duplicates, two hidden intersectional gaps, and one set with both near-copies and duplicates. Three are clean, including a small one and one rebalanced the right way. In S08, approval for women 50+ drops from 0.79 to 0.65 while every rate by sex or by age band stays within 0.03 of the real data. Audit v1 (marginal KS, duplicates, parity gaps) catches 2 of 9 flaws. Audit v2 catches 7, but raises 4 false alarms and misses the label noise and the gap for born-abroad women. Open ‘Your audit’ to change checks and thresholds (the default catches 9 of 9 with no false alarms), or paste flags from your own audit. Click a set to see its metrics, a heat map of subgroup approval rates and its audit note.</p></div>
+  <div class="tool"><div class="tabs" id="fad-tabs"></div><div class="card" id="fad-opts" style="margin-bottom:14px"></div><div class="grid3" id="fad-stats"></div><div class="label" style="margin-top:18px">The 11 synthetic sets (click a row)</div><div class="tablewrap" style="max-height:560px;overflow-y:auto"><table id="fad-table"></table></div><div class="card" id="fad-detail" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every row, group difference and approval rule is invented, and each generator plants one flaw (two in S11). Some flaws also produce symptoms that the hand marks accept, such as a moved parity gap. Label noise is estimated from agreement with the 5 nearest real rows, privacy from distance to the closest real record against a holdout baseline, and significance from asymptotic KS and two-proportion z-tests at α = 0.001 without correcting for the many cells tested. A paid-trial version would add more generators and flaw strengths per flaw type, categorical and text columns, membership-inference and attribute-disclosure tests, confidence intervals on every score, and runs on each audit version you ship.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fair AI Data%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fair-ai-data">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Fair AI Data. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fair AI Data.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

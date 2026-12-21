@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rent payment matching test set for bank files · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for TenFAST: twelve invented leases with rent notices, three bank files with traps planted on purpose and every payment matched by hand to a lease and period, and a scorer for each matching version on right matches, wrong matches and payments left unmatched, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for TenFAST</b> · by Kanishk Thakar</span><span>Not made by or affiliated with TenFAST</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Rent payment matching test set · sample for TenFAST</div>
+  <h1>Every krona should land on <em>the right lease</em>.</h1>
+  <p class="lede">Twelve invented leases with February and March rent notices, three bank files and traps planted on purpose. Pick a matching version, or set your own rules, and see which payments it places right, which it books wrong and which tenants it shows behind on rent after they have paid.</p>
+  <div class="btns"><a class="btn" href="#tool">Run a matching version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.tenfast.se.</h2>
+  <p>Before building the tool, I looked at www.tenfast.se the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.tenfast.se/, title “TenFAST - Fastighetssystem”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>65 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>20 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which of these payments would land on the wrong lease?</h2>
+  <div style="margin-bottom:16px"><p>Your site says TenFAST gives landlords one web-based property system for leases, rent notices, bank-linked payments and bookkeeping export to Fortnox. This miniature tests the step where bank payments meet rent notices. An invented landlord has 12 current leases (ten flats, a café and an office) with February and March notices, each with an OCR reference that ends in a check digit. Three bank files bring 16 rows, each matched by hand to a lease, a period and a line type. The traps are a mistyped OCR reference, one transfer for two months, a partial payment, two flatmates paying half each on the same day, and a payment from a tenant's old account after a move. There is also an index increase from 15 February (24,000 kr × 414.0 / 400.0 = 24,840 kr, so February is 24,420 kr plus 6,105 kr VAT), a café lease created from the residential template, a deposit paid with the first rent, a Swish file imported twice, and clean payments. Matching v1 gets 5 right, books the duplicate file a second time and leaves 8 in suspense, so 7 tenants look further behind than they are. Matching v2 gets 12 right but treats the deposit as rent, books the café without VAT, puts Nils Ormträsk's rent on his old lease and drops one flatmate's half as a duplicate. Its whole-month index increase also shows Vindö Design AB 525 kr behind. Open ‘Your rules’ to change each rule. Click a row to see the Luhn check, the notice arithmetic and the allocation lines; the ledger and arrears tables update for every version.</p></div>
+  <div class="tool"><div class="tabs" id="tnf-tabs"></div><div class="card" id="tnf-opts" style="margin-bottom:14px"></div><div class="grid2" id="tnf-stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div><div class="label" style="margin-top:18px">16 bank rows from three files (click a row)</div><div class="tablewrap" style="max-height:560px;overflow-y:auto"><table id="tnf-table"></table></div><div class="card" id="tnf-detail" style="margin-top:14px"></div><div class="grid2" style="margin-top:14px"><div><div class="label">Bookkeeping export lines, summed</div><div class="tablewrap"><table id="tnf-ledger"></table></div></div><div><div class="label">February rent still open per lease</div><div class="tablewrap"><table id="tnf-arrears"></table></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All landlords, tenants, firms, account numbers (fake, starting 9300), index values and amounts are invented. The VAT rule (25% on commercial premises in a VAT-registered property, none on homes), the two-month deposit, the OCR format with a Luhn check digit, proration by days and the ledger account names are simplified placeholders, not Swedish rent, deposit, indexation, VAT or bookkeeping rules. A paid-trial version would run on anonymised bank files and notices, add Autogiro, credit notes, reminders and accruals across several months, and score each matching release on all of them.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TenFAST%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tenfast">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for TenFAST. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with TenFAST.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
