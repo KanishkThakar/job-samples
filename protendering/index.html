@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tender evaluation test set with planted bid and model traps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ProTendering: three invented tenders with MUST, SHOULD and FUNCTIONAL requirements and supplier bids with traps planted on purpose, the correct result and the reason for every point, and a scorer for wrong awards, missed disqualifications and points given twice.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ptd-flow{gap:6px}.ptd-row{cursor:pointer}.ptd-row:hover td{background:#faf9f6}.ptd-sel td{background:var(--accent-soft)}.ptd-flow+details summary{cursor:pointer}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ProTendering</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ProTendering</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Tender evaluation test set · sample for ProTendering</div>
+  <h1>An award has to hold up when <em>the losing supplier asks why</em>.</h1>
+  <p class="lede">Three invented tenders, each with extracted requirements, a published evaluation model and four supplier bids returned in the response form. Traps are planted in the bids and in the model, and every evaluation version is scored against the correct result for each bid.</p>
+  <div class="btns"><a class="btn" href="#tool">Score an evaluation version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.protendering.com.</h2>
+  <p>Before building the tool, I looked at www.protendering.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.protendering.com/, title “ProTendering”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>31 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.protendering.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which trap turns a fair award into an appeal?</h2>
+  <div style="margin-bottom:16px"><p>Your site calls ProTendering “The procurement tool for requirements management and evaluation”. This miniature tests the evaluation half. It has three invented tenders from made-up buyers, each with MUST requirements (pass or fail), weighted SHOULD requirements and, in one tender, a FUNCTIONAL requirement scored 0 to 5 at a demo. Each uses a different published model: relative price against quality (40/60), total cost of ownership over four years with deductions for SHOULD requirements met, and an absolute price scale with 50 quality points. Twelve bids carry the traps: a yes that the hosting annex or an expired certificate contradicts, annual prices typed per month in two bids, a bid that arrives 127 minutes late, a support requirement extracted twice from the main text and an appendix, a deduction raised from SEK 60 000 to SEK 200 000 44 hours after opening, an offline-mode answer given only in the cover letter, and six clean bids. The correct result follows seven written rules and gives a reason for every point. Evaluation v1 awards all three tenders to the wrong supplier, keeps all 3 bids that should be out and scores one strength twice in 4 bids. Evaluation v2 gets 2 of 3 awards right, but its new overlap check treats the two training requirements (administrators and end users) as one, which drops Tessaro Data from 85.09 to 76.09 points and hands T1 to Norrlace Software (79.00). It still counts the cover-letter answer. Click a bid for its point-by-point reasons, or paste your own output and score it the same way.</p></div>
+  <div class="tool"><div class="row ptd-flow"><span class="pill info">1 · Requirement document</span><span class="pill info">2 · Requirements extracted: MUST, SHOULD, FUNCTIONAL</span><span class="pill info">3 · RFP sent as a response form</span><span class="pill info">4 · Bids returned in the same form</span><span class="pill info">5 · Evaluation model shows the best offer</span><span class="pill warn">This test set checks step 5</span></div><details class="card" style="margin-top:14px"><summary class="small"><b>Evaluation rules in the tender documents</b> (simplified placeholders written for this demo, not the text of LOU, LUF or the EU procurement directives)</summary><div id="ptd-rules"></div></details><div class="label" style="margin-top:16px">Evaluation version</div><div id="ptd-tabs" class="tabs"></div><p id="ptd-note" class="small note" style="margin:4px 0 10px"></p><div id="ptd-sum" class="grid3"></div><div id="ptd-traps" class="tablewrap" style="margin-top:12px"></div><div class="row" style="margin:16px 0 8px"><label class="small" style="flex:1;min-width:280px">Tender <select id="ptd-t"></select></label></div><div id="ptd-reqs"></div><div class="label" style="margin-top:14px">Bids (click one for the reason behind every point)</div><div id="ptd-bids" class="tablewrap"></div><div id="ptd-bid" style="margin-top:12px"></div><details style="margin-top:14px"><summary class="small">Paste my own evaluation output (JSON per tender: award, and per bid status, price_sek, total, points)</summary><textarea id="ptd-ta" spellcheck="false" style="min-height:200px;margin-top:8px"></textarea><div class="row" style="margin-top:8px"><button id="ptd-go" class="btn small">Score this output</button></div><div id="ptd-err" class="small"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Buyers, suppliers, bids, prices and dates are invented, and the seven rules are simplified placeholders, not the text of LOU, LUF or the EU procurement directives; thresholds, procedures, clarification requests and abnormally low bids are not modelled. Attachment contents are given as already-extracted facts, and the correct results are computed from the written rules (checked by a separate re-implementation) rather than by a procurement panel. A paid trial would use anonymised past tenders with their published models and documented award decisions, many bids per trap, and traps taken from real review cases agreed with your procurement experts.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ProTendering%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/protendering">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ProTendering. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ProTendering.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
