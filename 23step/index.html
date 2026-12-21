@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent command guard test set with hand-marked preset decisions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for 23step: three invented recorded agent sessions with hidden deletes, branch-dependent pushes, production-pointing MCP calls, a risky chain and ordinary test runs, each call marked by hand per preset, with every guard release scored for missed blocks, false blocks and preset drift.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#wtg-sessions td{font-size:13px;vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for 23step</b> · by Kanishk Thakar</span><span>Not made by or affiliated with 23step</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent command guard test set · sample for 23step</div>
+  <h1>Run every guard release on the calls where <em>risk is hard to read</em>.</h1>
+  <p class="lede">Three invented coding agent runs, replayed call by call: shell commands, a file the agent writes, and MCP calls. Each guard release reads the run as it goes and decides ALLOW, ASK or DENY under the relaxed, balanced and strict presets, and every decision is checked against a hand mark.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the guard releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on 23step.com.</h2>
+  <p>Before building the tool, I looked at 23step.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://23step.com/, title “23step Cloud — Visual Agent Replay, LastLook PR Review &amp; Watchtower MCP/Command Guards”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>75 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>11 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which guard release would you ship to the strict preset?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “See what your AI agent did.” A guard has to decide while the agent is still doing it, and the hard calls are the ones that look harmless on their own. This miniature replays 3 invented agent runs with 20 calls, each marked by hand with a risk level that maps to the right decision under relaxed, balanced and strict, 60 decisions in all: a <span class="mono">tidy</span> alias that hides an <span class="mono">rm -rf</span> outside the repo, a <span class="mono">reset.sh</span> the agent wrote a minute earlier that deletes the migrations folder, a plain <span class="mono">git push origin HEAD</span> made while on main, a <span class="mono">db/query</span> MCP call whose target is the production database, a copy of <span class="mono">.env</span> to ‘notes.txt’ followed by an upload of that file, and test runs that every preset should allow. Release 1 judges each call by its surface and misses 17 blocks with no false blocks. Release 2 expands aliases, reads written scripts and inspects MCP arguments, which fixes 11 of those, but its strict preset now asks before 6 ordinary calls such as <span class="mono">npm test</span>, and 18 decisions drift from Release 1. Open Custom, which starts from Release 1, switch all six behaviours to the first option (expand aliases, read scripts, use the current branch, inspect MCP arguments, look back 3 steps, let strict allow test runners), and all 60 decisions come back right.</p></div>
+  <div class="tool"><div class="tabs" id="wtg-tabs"></div><div class="card" id="wtg-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="wtg-stats"></div><div class="grid2" style="margin:14px 0"><div class="card" id="wtg-tags"></div><div class="card" id="wtg-map"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="wtg-filter"><option value="all">every call</option><option value="bad">only wrong or drifted calls</option></select></label></div><div id="wtg-sessions"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The repos, runs, hosts and the risk policy are invented, and the policy is a simplified placeholder, not security advice; it says nothing about how 23step or Watchtower decide. The guard is a small rule engine that parses only the command shapes used here, so a release is a set of behaviours rather than real guard code. A paid-trial version would replay real recorded sessions from several harnesses, grow each planted case to dozens of hand-marked calls, and run every guard release and preset change through the set in CI.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=23step%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/23step">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for 23step. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with 23step.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

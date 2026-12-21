@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dated cited answer test set for data center power questions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for DC Hub: six invented power markets, dated queue snapshots and colocation listings, and eight agent questions with planted traps, each marked by hand with the right figure, date and source, with every answer release scored for wrong figures, dates, sources and mixed-up units.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dpx-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#dpx-stats{grid-template-columns:1fr 1fr}}#dpx-qs td,#dpx-markets td{font-size:13px;vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for DC Hub</b> · by Kanishk Thakar</span><span>Not made by or affiliated with DC Hub</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Dated cited answer test set · sample for DC Hub</div>
+  <h1>Check every answer release on the questions where <em>the data moves under the answer</em>.</h1>
+  <p class="lede">Six invented markets in three invented ISOs, with queue snapshots split into load and generation and colocation listings that each have a reconfirm date. Each release answers eight agent questions with a figure, an as-of date and a source, computed from the same data, and every part is checked against a hand mark.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the answer releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on dchub.cloud.</h2>
+  <p>Before building the tool, I looked at dchub.cloud the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://dchub.cloud/, title “DC Hub: Data Center Power Index (DCPI), 335 scored markets daily”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2339 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>17 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answer release would you let agents cite?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Find power. Find land. Find fiber. Find capacity.” An agent that asks for any of those gets a figure, a date and a source back, and any of the three can be wrong while the answer still looks cited. This miniature holds 6 invented markets with an invented Excess Power and Grid Constraint score, verdict and modeled months to power, 4 queue snapshots, 4 colocation listings and 8 hand-marked questions: Brackenford’s queued load rose from 600 to 900 MW after the last refresh, Kelvin Yard 2 is listed at 18 MW by one provider and 24 MW by another, Ashford Valley exists in two ISOs, Glenmarrow has 2,600 MW of load and 400 MW of generation queued, one Ormsby Flats listing is past its reconfirm date, and two questions are plain. Release 1 answers from the last refresh, takes the first provider and the first market with a name, and keeps overdue listings: 4 wrong figures, 5 wrong dates and 3 wrong sources, 3 of 8 fully right. Release 2 fixes the refresh, the listings and the overdue check but sums generation into load, so 6 answers mix units, 5 figures are wrong (Pellridge drops from CAUTION to AVOID) and only 2 of 8 are fully right, even though Glenmarrow’s 30 months still comes out right by chance. Open Custom, which starts from Release 1, switch every behaviour to the first option (newest snapshot, freshest listing, the ISO named in the question, load only, leave out overdue listings), and all 8 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="dpx-tabs"></div><div class="card" id="dpx-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="dpx-stats"></div><p class="note" id="dpx-sum"></p><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="dpx-filter"><option value="all">every question</option><option value="bad">only answers that fail</option></select></label></div><div id="dpx-qs"></div><div class="card" id="dpx-markets" style="margin-top:14px"></div><div class="card" id="dpx-list" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every market, ISO, site, provider, date and megawatt figure is invented, and the Excess Power, Grid Constraint, verdict and months-to-power formulas are simplified placeholders, not DC Hub's method and not investment or siting advice. Questions arrive already parsed into a market, site or ISO, so no language model is called. A paid-trial version would replay real agent questions through each release over MCP, mark hundreds of them by hand against dated source snapshots, and report wrong dates, wrong sources and mixed-up units on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DC Hub%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/dc-hub">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DC Hub. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DC Hub.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
