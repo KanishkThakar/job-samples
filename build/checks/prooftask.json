@@ -1,0 +1,30 @@
+{
+ "domain": "prooftask.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://prooftask.com/, title “ProofTask · Result agreements and delivery acceptance”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "535 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "2 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

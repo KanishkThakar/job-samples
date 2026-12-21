@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Acceptance criteria and result record test set for deliveries · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ProofTask: six scripted buyer and supplier projects with hard cases planted on purpose, each marked by hand with the result record a correct system should hold, with every release&#x27;s records checked field by field for the wrong version, decision, timestamp or submitter.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ptq-projects td{font-size:13.5px;vertical-align:top}#ptq-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#ptq-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ProofTask</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ProofTask</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Acceptance criteria and result record test set · sample for ProofTask</div>
+  <h1>Check every release on the deliveries where acceptance is <em>easy to dispute</em>.</h1>
+  <p class="lede">Six invented projects, each a log of agreement versions, submissions, uploads, buyer opens and per-criterion decisions. Each release builds a result record from the log, and every field is compared with the record written by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on prooftask.com.</h2>
+  <p>Before building the tool, I looked at prooftask.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://prooftask.com/, title “ProofTask · Result agreements and delivery acceptance”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>535 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>2 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would both sides accept as the record?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Agree on criteria before delivery. Review each one afterward.” A result record is easiest to dispute when the log is not simple. This miniature holds 6 invented projects: ‘Page loads fast’ clarified in a signed agreement v2, a delivered file replaced after the buyer opened it, a partial acceptance where 3 criteria pass and 1 fails, a deadline of 18:00 at UTC+05:30 met at 15:30 at UTC+01:00 (two hours late in UTC), an agent that submits for an analyst, and a plain project that is accepted after one round of changes. Each has a hand-written record with five fields: agreement version, delivered file, decision, on-time check and submitter. Release A gets 2 of 6 records right: it links agreement v1, records the replacement file, compares local clock times and names only the agent. Release B fixes R1, R2, R4 and R5 but accepts any delivery where most criteria pass, which turns R3's partial acceptance into ‘accepted’. Open Custom, set partial acceptance to ‘accept only when every criterion passes’, and all 6 records match.</p></div>
+  <div class="tool"><div class="tabs" id="ptq-tabs"></div><div class="card" id="ptq-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="ptq-stats"></div><p class="note" id="ptq-reg"></p><div class="card" id="ptq-traps" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="ptq-filter"><option value="all">every project</option><option value="bad">only records that do not match</option></select></label></div><div id="ptq-projects"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Parties, projects, files and logs are invented, and the releases are sets of record-building behaviours, so no file is hashed, signed or stored. The on-time rule (submitted at or before the deadline instant), the decision rule and the choice to record the file the buyer opened are labelled simplified placeholders, not legal or contract advice and not ProofTask's own rules. A paid-trial version would replay hundreds of scripted projects per case through real releases and APIs, cover more templates, agents and amendment patterns, and diff every record field on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ProofTask%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/prooftask">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ProofTask. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ProofTask.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CV to job listing fit score test set with hand-marked gaps · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CVoria: seven invented CV and job listing pairs with hard cases planted on purpose, each marked by hand with the expected fit band and the gaps a correct review should name, with every release scored for wrong bands, unstable scores, missed gaps and invented ones.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cvz-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#cvz-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CVoria</b> · by Kanishk Thakar</span><span>Not made by or affiliated with CVoria</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">CV to job listing fit score test set · sample for CVoria</div>
+  <h1>Check every release on the CV and listing pairs where the fit is <em>not obvious</em>.</h1>
+  <p class="lede">Seven invented candidates and job listings, from a CV that calls JavaScript ‘JS’ to a listing padded with perks. Each release scores every pair twice, once as pasted and once with the listing lines reversed, and its score and named gaps are compared with a hand label.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on cvoria.com.</h2>
+  <p>Before building the tool, I looked at cvoria.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.cvoria.com/, title “Stop Guessing Why You Aren&#x27;t Getting Interviews | CVoria”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>107 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>21 of 21 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust to tell someone where they fall short?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Paste a job listing to see how well your CV fits, save the role, and track it from application to offer.” A fit score is easy to trust on pairs where the match is not obvious. This miniature holds 7 invented pairs: a CV that writes ‘JS’ and ‘React.js’, a listing that mixes must-have and nice-to-have items, a teacher whose data work is in a project, a listing in German for a CV in English, a backend listing with 5 lines of company boilerplate among 11, a clear miss and a clear match. Each pair is marked by hand with a fit band (high from 75, medium from 45) and the gaps a correct review should name. Release A puts 3 pairs in the wrong band, names 12 invented gaps and misses Kubernetes on the boilerplate listing, where reading only the first 8 lines gives 40 as pasted and 27 reversed. Release B fixes P1, P3 and P5 but stops translating listing terms, so the German listing drops to 29 and two skills the candidate has are named as gaps. Open Custom, set listing language to ‘translate listing terms first’, and all 7 pairs pass.</p></div>
+  <div class="tool"><div class="tabs" id="cvz-tabs"></div><div class="card" id="cvz-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="cvz-stats"></div><p class="note" id="cvz-reg"></p><div class="card" id="cvz-traps" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="cvz-filter"><option value="all">every pair</option><option value="bad">only pairs that fail</option></select></label></div><div id="cvz-pairs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Candidates, employers, CVs and listings are invented, the skill lists are pre-extracted by hand and the releases are sets of scoring behaviours, so no document is parsed and no language model is called; the score reads skills only and holds no name, age, photo or other personal trait. The German listing terms and glossary are not native-checked, and the band cut-offs and the 5-point stability limit are simplified placeholders, not CVoria's scoring or advice on hiring. A paid-trial version would use hundreds of hand-reviewed pairs per case across languages and roles, run real releases on CV and listing files, and track score drift and gap wording on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CVoria%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cvoria">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CVoria. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CVoria.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
