@@ -1,0 +1,34 @@
+{
+ "domain": "tritium.legal",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://tritium.legal/, title “An embeddable IDE for lawyers and agents | Tritium”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "21 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "8 of 8 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "2 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

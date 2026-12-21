@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Root cause analysis incident replay set with SLO burn and scoring · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Coroot: nine invented incidents with planted hard cases, simulated minute by minute on a small service map, with two root cause analysis versions replayed in time order and scored on right causes, wrong blames, evidence and time to answer.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#crt-table th,#crt-table td,#crt-pct th,#crt-pct td{padding:5px 7px}.crt-edge{stroke:#c9ccd6;stroke-width:1.5}.crt-n{fill:#fff;stroke:#9aa0ae}.crt-hot{fill:#fbe7e5;stroke:#b3261e}.crt-cold{fill:#e8eefe;stroke:#5d7bd8}.crt-gold{fill:none;stroke:#c99700;stroke-width:2.5}.crt-t{font:600 11px ui-monospace,Menlo,monospace;fill:#17181c}.crt-sub{font:10px -apple-system,Segoe UI,sans-serif;fill:#5d6170}.crt-blame{font:700 10px -apple-system,Segoe UI,sans-serif;fill:#b3261e}.crt-bok{fill:#1f7a4d}.crt-thr{stroke:#b3261e;stroke-dasharray:4 3}.crt-fault{stroke:#8a5a00;stroke-dasharray:2 3}.crt-det{stroke:#2f5bea;stroke-dasharray:2 3}.crt-now{stroke:#17181c;opacity:.35}.crt-al{fill:none;stroke:#b3261e;stroke-width:1.8}.crt-ll{fill:none;stroke:#2f5bea;stroke-width:1.8}.crt-k{display:inline-block;width:14px;height:3px;margin:0 4px 2px 8px;vertical-align:middle}.crt-kal{background:#b3261e}.crt-kll{background:#2f5bea}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Coroot</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Coroot</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">RCA incident replay set · sample for Coroot</div>
+  <h1>Root cause analysis is judged on the incidents that <em>mislead a human too</em>.</h1>
+  <p class="lede">Nine invented incidents on a small service map, simulated minute by minute from sampled requests. Two analysis versions are replayed in time order from the SLO alert and scored on right causes, wrong blames, evidence cited and time to answer.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the incidents</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on coroot.com.</h2>
+  <p>Before building the tool, I looked at coroot.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://coroot.com/, title “Coroot - Full-stack observability in minutes”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>175 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which incidents send the analysis the wrong way?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Coroot uses eBPF to capture metrics, logs, traces, and profiles with zero code changes”. The hard part comes after capture: naming the cause when the loudest signal points somewhere else. This replay set has nine invented incidents on an invented shop: frontend, gateway, auth, checkout, catalog, payments, inventory, Postgres and Redis on three nodes, an external identity provider, a batch job and cluster DNS. Each incident is simulated minute by minute: 120 sampled requests per service-minute give p50, p95, p99 and error rate, next to CPU delay, retries, DNS and TLS errors, restarts, lock waits, disk latency, evictions and deploys. The planted cases are a noisy neighbour, a deploy that lines up with a Redis memory limit, a retry storm, an expired certificate behind 5xx errors, DNS failures, two faults at once and three plain single-cause incidents, each marked by hand with the true cause and the signals that prove it. Two analysis versions run every minute from the frontend SLO alert on only the data seen so far. Version 1 (earliest anomaly, recent deploys first) names 4 of the 10 true causes and blames 5 wrong components. Version 2 (walks the service map down from the SLO, then checks CPU delay, retries, DNS and TLS errors) names 8 and blames 1: in I1, a plain lock contention incident that version 1 got right, it blames the report job, because it never checks that the neighbour’s CPU rose before Postgres slowed down. Neither version finds both faults in I7. Click an incident and move the replay minute to see each answer change, or paste your own analysis output to score it.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="tabs" id="crt-ver" style="margin:0"></div><div class="small" id="crt-reg"></div></div><div class="grid3" id="crt-stats"></div><div class="label" style="margin-top:14px">Incident replay set (click a row)</div><div class="tablewrap" id="crt-table"></div><div class="row" style="margin:14px 0 6px"><label class="small" style="flex:1;min-width:260px">Replay minute <b id="crt-min-v"></b><input id="crt-min" type="range" min="0" max="59" step="1" value="59" style="width:100%"></label></div><div class="grid2"><div class="card" id="crt-map"></div><div class="card" id="crt-says"></div></div><div class="card" id="crt-burn" style="margin-top:14px"></div><div class="tablewrap" id="crt-pct" style="margin-top:14px"></div><p class="note small">Percentiles use linear interpolation over 120 sampled requests per service-minute. An anomaly is |z| above 4 for two minutes in a row, with z measured against the median and MAD of minutes 0 to 14. The SLOs (99.5% of frontend requests succeed, 99% finish under 250 ms) and the alert rule (1-minute and 5-minute burn rate both above 14.4) are synthetic settings scaled down to a 60-minute replay.</p><details style="margin-top:14px"><summary>Score your own analysis output</summary><p class="note small">Paste a JSON object keyed by incident id (I1 to I9). Each value needs causes (component names as on the map), evidence (signal keys such as postgres.lock_wait or deploy:payments) and answeredAt (the minute from which the answer was right and stayed right). It starts as analysis v2’s final answers.</p><textarea id="crt-paste" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="crt-score">Score pasted output</button><span id="crt-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every service, incident and number is synthetic, and the simulator is a simple model (mean latencies add along calls, request times are log-normal, payments has one queue), not eBPF data. Both analysis versions are short rule sets written for this page, and the SLO and anomaly settings are scaled down for a 60-minute replay. A paid-trial version would replay recorded incidents next to the synthetic ones, score your actual RCA builds against hand-marked causes, and add logs, traces and profiles as evidence.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Coroot%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/coroot">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Coroot. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Coroot.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

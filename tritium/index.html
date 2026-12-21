@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Redline and agent edit accuracy test set for Word, PDF and markdown · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Tritium: eleven invented agreement excerpts with planted hard cases, run through two editor-plus-agent builds and checked against hand-marked redlines for lost changes, broken cross-references and unmarked edits.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#trt-table th,#trt-table td{padding:5px 7px}.trt-p{display:flex;gap:10px;margin:6px 0;font-size:14px;line-height:1.5}.trt-num{min-width:38px;color:#5d6170}.trt-away{opacity:.65}.trt-away>div{text-decoration:line-through;text-decoration-color:#2f5bea}.trt-here>div{border-bottom:2px double #2f5bea}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Tritium</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Tritium</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Redline and agent edit test set · sample for Tritium</div>
+  <h1>A redline should show <em>every change and nothing else</em>.</h1>
+  <p class="lede">Eleven invented agreement excerpts with planted hard cases, run through two editor-plus-agent builds in your browser. A checker compares each output with the hand-marked redline and reports lost changes, broken cross-references and edits that went unmarked.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the redline test</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tritium.legal.</h2>
+  <p>Before building the tool, I looked at tritium.legal the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://tritium.legal/, title “An embeddable IDE for lawyers and agents | Tritium”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>21 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>8 of 8 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>2 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which edits would reach a signed contract unreviewed?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Tritium gives lawyers and agents a shared workspace to draft, redline and review Word, PDF and markdown documents.” A redline is only safe if it shows every change and nothing else. This test set has 11 invented agreement excerpts between two invented companies, in Word, PDF and markdown: an agent inserting a clause that renumbers the ones after it, a Word to markdown to Word round trip with the counterparty’s pending tracked changes, a defined term rename, a comparison where a paragraph moved from 12.3 to 8.4, two adjacent suggestions where only one is accepted, a deleted clause that is still cited, a returned PDF with line-break hyphens, an agent that also edits a clause outside its target, and three plain edits. Each case is marked by hand with the expected tracked changes, the pending changes that must survive and what each cross-reference should read. Two editor-plus-agent builds run every case with a real word-level LCS diff, and a separate checker rejects every change in the output to see whether the original text comes back. Build 1 passes 4 of 11: it leaves cross-references pointing at renumbered clauses, flattens pending changes on the round trip, renames the term only in its definition, shows the move as a deletion plus an insertion, accepts the neighbouring suggestion and turns PDF hyphens into changes. Build 2 passes 8 but credits the round-tripped changes to the import instead of counterparty counsel, joins ‘third-party’ into ‘thirdparty’, and stops tracking agent edits outside the target clause, so ‘may’ quietly becomes ‘shall’ in 14.3, a case build 1 got right. Click any case to compare the input with each build’s redline.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="tabs" id="trt-tabs" style="margin:0"></div><div class="small" id="trt-reg"></div></div><div class="grid3" id="trt-stats"></div><div class="label" style="margin-top:14px">Test set (click a row)</div><div class="tablewrap" id="trt-table"></div><div id="trt-detail"></div><p class="note small">The agreements, parties, Jurisdictions A and B and every clause are invented to test redlines. Nothing here is legal advice or a model clause.</p></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Eleven short excerpts stand in for full agreements, the formats are simulated (a PDF is text with line breaks, a Word file is paragraphs with tracked-change runs), and both builds are small rule sets written for this page. Nothing here is legal advice. A paid-trial version would build real .docx, PDF and markdown files for every hard case, run your actual editor and agent releases on them, and add cases for tables, numbered lists, comments and field codes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Tritium%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tritium">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Tritium. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Tritium.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

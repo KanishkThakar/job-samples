@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Signing flow regression test set: fields, signing order, audit trail · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Documenso: twelve invented documents with planted hard cases, replayed through two synthetic signing engines and checked for misplaced fields, broken signing orders, audit trail gaps and seal hash mismatches.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dcs-table th,#dcs-table td,#dcs-detail th,#dcs-detail td{padding:5px 7px}.dcs-pg{fill:#fff;stroke:#bbb}.dcs-exp{fill:rgba(31,122,77,.12);stroke:#1f7a4d;stroke-dasharray:3 2}.dcs-ok{fill:none;stroke:#2f5bea;stroke-width:1.5}.dcs-bad{fill:rgba(179,38,30,.15);stroke:#b3261e;stroke-width:1.5}.dcs-key{display:inline-block;width:14px;height:9px;margin:0 3px 0 8px;vertical-align:middle;border:1.5px solid}.dcs-kexp{border-color:#1f7a4d;border-style:dashed;background:rgba(31,122,77,.12)}.dcs-kok{border-color:#2f5bea}.dcs-kbad{border-color:#b3261e;background:rgba(179,38,30,.15)}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Documenso</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Documenso</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Signing flow regression test set · sample for Documenso</div>
+  <h1>Fields, signing order and the audit trail should survive <em>every awkward document</em>.</h1>
+  <p class="lede">Twelve invented documents, each replayed step by step through two synthetic signing engines in your browser. A separate checker compares every run with hand-marked field positions, signing outcomes and audit events, and re-hashes the audit chain and the sealed file with SHA-256.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the signing test</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on documenso.com.</h2>
+  <p>Before building the tool, I looked at documenso.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://documenso.com/, title “Documenso - The Open Source DocuSign Alternative”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>273 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which documents would break quietly?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Fully compliant signatures out of the box.” The documents that test that promise are the awkward ones. This set has 12 invented documents, each with recipients (signers and a CC, with a signing order), fields placed as percentages of the page as displayed (SIGNATURE, NAME, INITIALS, DATE) and a script of steps. The planted cases are a landscape page stored with /Rotate 90, a page stored with /Rotate 270, Letter, A4 and Legal pages in one file, a signer removed mid-flow, a signing order swapped before sending, a file replaced after fields were placed, a signer email changed after the invite, a link opened after it expired, two signers sharing one order, a seal certificate that expired before completion, and two clean documents. Every case is marked by hand with the field rectangles in PDF points, which signing attempts must be accepted or refused, the final status and the audit events in order. Release A passes 4 of 12: among other faults it ignores page rotation, sizes every page like page 1, deletes a removed signer’s audit entries (which breaks the hash chain), accepts a revoked link and seals with an expired certificate. Release B passes 9 but treats /Rotate 270 as 90, hashes the original upload instead of the replacement file, and refuses a valid parallel signer that Release A handled. Click any row to see expected and actual field boxes on the page, each signing attempt and the audit chain re-hashed in your browser, or paste your own engine output to score it.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="tabs" id="dcs-tabs" style="margin:0"></div><div class="small" id="dcs-reg"></div></div><div class="grid3" id="dcs-stats"></div><p class="note small">The audit and seal checks are simplified placeholders loosely shaped like ESIGN / UETA record keeping and eIDAS AES-style integrity checks. They are for regression testing only, are not legal advice and say nothing about whether a real signature meets any standard; QES is not modelled. Certificates are clearly fake.</p><div class="label" style="margin-top:14px">Test set (click a row)</div><div class="tablewrap" id="dcs-table"></div><div id="dcs-detail"></div><details style="margin-top:14px"><summary>Score your own engine output</summary><p class="note small">Paste a JSON object keyed by document id (C01 to C12). Each value needs status, fields (id, type, page, rect in PDF points [x0, y0, x1, y1], filled), attempts in step order (rid, link, ok, why), audit entries (seq, ts, ev, actor, detail, prev, hash, where hash is the SHA-256 of prev|seq|ts|ev|actor|detail) and, when sealed, certificate and finalDoc. It starts as Release B’s output.</p><textarea id="dcs-paste" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="dcs-score">Score pasted output</button><span id="dcs-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All documents, people, example.com addresses and both seal certificates are invented, each PDF is reduced to page sizes, rotation and field stamps written out as text, and both engines are small simulations written for this page. The audit and seal checks are simplified placeholders, not legal advice. A paid-trial version would generate real PDFs for every hard case, run them through your actual release builds and API, and add cases for templates, direct links, approvers and webhooks.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Documenso%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/documenso">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Documenso. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Documenso.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
