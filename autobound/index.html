@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buying signal accuracy test set for a B2B signal feed · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Autobound: 27 synthetic news items, filings, job posts and profile changes with planted traps, replayed through three extraction versions and scored per feed in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#abd-cfg select:disabled,#abd-cfg input:disabled{background:#f3f2ee;color:var(--muted)} #abd-items td{min-width:90px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Autobound</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Autobound</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Buying signal accuracy test set · sample for Autobound</div>
+  <h1>A signal feed is judged by the triggers that <em>never happened</em>.</h1>
+  <p class="lede">27 invented items from five feeds, each marked by hand with the right company, signal type and event date, or as a trap that should stay silent. Each extraction version replays them in time order, and the scorer counts wrong matches, duplicates, false triggers, date errors and missed signals per feed.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.autobound.ai.</h2>
+  <p>Before building the tool, I looked at www.autobound.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.autobound.ai/, title “B2B Signal Intelligence: 700+ Signals | Autobound”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4984 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>26 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which version sends a rep after a trigger that never happened?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Search, Alerts, the REST API and MCP share one account and one credit balance.” So this test set also counts what each version would spend on signals that should not exist, at a credit price per record that you set. The miniature holds 27 synthetic items (news, press releases, filings, job posts and profile changes) about seven invented registry companies and one look-alike that is not in the registry yet. Ten events should fire once each, and traps are planted on purpose: a look-alike name, a title change posing as a new CFO, a job reposted every four weeks, an analyst quote attributed to the buyer, an old appointment in new coverage, and one funding round arriving from three feeds. v1 finds 8 of 10 events at 38% precision, v2 finds 9 at 60%, and v3 reaches 100% precision but its cross-feed dedup merges two separate Tessivo rounds 14 days apart and loses E4. Open Custom and set Duplicates to match on the round or person to get all 10, or paste your own signals as JSON to score them against the same hand labels.</p></div>
+  <div class="tool"><div class="tabs" id="abd-tabs"></div><div id="abd-cfg" class="card" style="margin-bottom:12px"></div><div class="row" style="gap:16px;margin-bottom:12px"><label class="small" style="width:180px">Date tolerance <select id="abd-tol"><option value="0">exact day</option><option value="1">± 1 day</option><option value="3">± 3 days</option></select></label><label class="small" style="width:180px">Credits per record (your price) <input id="abd-cost" type="number" min="0" step="1" value="1"></label></div><div id="abd-stats"></div><div class="label" style="margin-top:22px">Every version on the same 27 items, in time order</div><div id="abd-cmp"></div><div class="label" style="margin-top:22px">Per feed, selected version</div><div id="abd-feeds"></div><div class="label" style="margin-top:22px">Timeline: each dot is one item, coloured by what the selected version did</div><div id="abd-svg" class="card"></div><div class="label" style="margin-top:22px">The test set, with hand labels</div><div id="abd-items"></div><details style="margin-top:18px"><summary>Paste my own signals (JSON)</summary><p class="small note">One object per signal: item id, company domain, signal type, event date. The box starts with the selected version&#39;s output.</p><textarea id="abd-ta"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="abd-go">Score pasted signals</button><span id="abd-msg"></span></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The 27 items, the companies, the people and every figure are invented, and the extractors are small rule sets written for this page: regex signal typing, edit-distance name matching, word-shingle Jaccard for reposts and fixed 60-day windows. Each item carries one hand label from one annotator, and nothing here uses live data or runs at scale. A paid trial would sample a few thousand real items per feed, label them with two annotators and measured agreement, replay logged extraction versions instead of simulated ones, and break the report down by signal type and by week.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Autobound%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/autobound">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Autobound. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Autobound.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
