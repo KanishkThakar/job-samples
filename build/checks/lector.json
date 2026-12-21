@@ -1,0 +1,34 @@
+{
+ "domain": "lector.page",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://lector.page/, title “Lector - Offline TTS &amp; Audiobook Reader for Android”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "33 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "29 of 29 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

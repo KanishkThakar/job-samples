@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Offline TTS text normalization test set with highlight timing · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Lector: eight short passages from invented books with planted reading traps, each word marked by hand with how a correct reading says it, in which language and in whose voice, and every release scored for misread numbers, wrong languages, wrong voices and highlight drift.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#lcn-stats{grid-template-columns:repeat(3,1fr)}@media (max-width:760px){#lcn-stats{grid-template-columns:1fr 1fr}}#lcn-cases td{font-size:13.5px}.lcn-src{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px;white-space:pre-wrap;margin:8px 0}#lcn-cases tr.lcn-bad td{background:#fff1ef;color:#15171d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Lector</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Lector</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Offline TTS text normalization test set · sample for Lector</div>
+  <h1>Read every release aloud on the passages that are <em>hard to say right</em>.</h1>
+  <p class="lede">Eight short passages written for this test: a Roman numeral chapter beside the pronoun I, a date, price and phone number in one sentence, untagged dialogue, French and German words in English, two PDF line breaks, plain prose and a Spanish chapter. Each release normalizes the text, and its reading and word highlight are compared with a hand-marked reading.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on lector.page.</h2>
+  <p>Before building the tool, I looked at lector.page the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://lector.page/, title “Lector - Offline TTS &amp; Audiobook Reader for Android”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>33 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>29 of 29 answered; none returned 404 or failed DNS</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you ship to readers?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Reads numbers, Roman numerals, dialogue, and tricky words naturally across 11 languages”. This miniature holds 8 passages from invented books, 7 in English and 1 in Spanish, with every source word marked by hand with how it should be said, in which language and in whose voice. A release is a set of normalizer behaviours; the tool reads each passage and moves the highlight word by word using a fixed timing rule, so a misread word pushes every later highlight. Release A reads 4 of 8 correctly: it reads the pronoun I as ‘one’ in P1 and P3, reads the date, price and phone number in P2 as plain numbers (‘two thousand twenty seven’, ‘five hundred fifty five minus one hundred forty two’), which moves the highlight by up to 682 ms, puts 9 untagged dialogue words in the wrong voice, and reads 3 French and German words as English. Release B fixes all of those but joins the PDF break in ‘self-’ ‘made’ into ‘selfmade’, so it gets 7 of 8 with the highlight 170 ms early on the rest of that line. Open Custom, set PDF line breaks to ‘join, keep the hyphen after self, well, half’ with the Release B choices elsewhere, and all 8 pass.</p></div>
+  <div class="tool"><div class="tabs" id="lcn-tabs"></div><div class="card" id="lcn-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="lcn-stats"></div><p class="note" id="lcn-reg"></p><div class="card" id="lcn-rules" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="lcn-filter"><option value="all">every passage</option><option value="bad">only passages that fail</option></select></label></div><div id="lcn-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Books and passages are invented and written for this test, word timings come from a fixed rule instead of real synthesized audio, and each release is a small rule-based normalizer, so nothing here describes Lector's real voices or reading. Only English and one Spanish passage are covered, with a few French and German words; the non-English text and readings are not native-checked, and the date, price and phone reading conventions are simplified placeholders. A paid-trial version would run real release builds on device, align their audio to get true highlight timings, and grow the set to many hand-marked passages per trap in every supported language.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Lector%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lector">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Lector. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Lector.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

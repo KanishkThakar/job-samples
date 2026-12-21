@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lip-sync and caption timing test set with hand-marked word timings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ClipFlux: seven invented script lines with planted timing traps, each with hand-marked spoken words and timings, and every release&#x27;s captions and mouth cues scored for caption drift, mouth-sync gaps, split words and captions that no longer match the voice after an edit.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#lsy-stats{grid-template-columns:repeat(3,1fr)}@media (max-width:760px){#lsy-stats{grid-template-columns:1fr 1fr}}#lsy-cases td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ClipFlux</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ClipFlux</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Lip-sync and caption timing test set · sample for ClipFlux</div>
+  <h1>Check every release on the lines where <em>timing is easy to break</em>.</h1>
+  <p class="lede">Seven invented lines from made-up channels: numbers and acronyms, a fast cut between two characters, a caption edited by hand, a very long word, a pause the voice skips, and two plain lines. Each release builds its captions and mouth cues, and both are compared with the words the voice really says and when.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on clipflux.ai.</h2>
+  <p>Before building the tool, I looked at clipflux.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://clipflux.ai/, title “ClipFlux: Faceless AI Video Generator for YouTube”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>175 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release keeps mouths and captions on the word?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Change any scene, voice line or caption by hand”. Each hand edit and each line the voice reads its own way can leave a mouth or a caption out of step. This miniature holds 7 invented lines, each with the spoken words marked by hand and timed by a fixed voice rule; a caption edge or mouth onset more than 80 ms (2 frames at 25 fps) away from the voice fails. A release is a set of timing behaviours. Release A keeps 3 of 7 lines in sync: it maps one script word to one spoken word, so captions on L1 run up to 458 ms ahead of ‘At 3 AM the HQ vault held 40 bars’; it moves the mouth on the shot list, so Odo's first words start 240 ms (6 frames) late; it changes only the caption when 1712 is edited to 1721, so the caption no longer matches the voice; and it times L5 from the script's pause the voice skipped, putting captions and mouths 600 ms late. Release B fixes all four but breaks a 25-letter place name across two captions, so it gets 6 of 7. Open Custom, set Long words to ‘long word gets its own caption’ with the Release B choices elsewhere, and all 7 pass.</p></div>
+  <div class="tool"><div class="tabs" id="lsy-tabs"></div><div class="card" id="lsy-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="lsy-stats"></div><p class="note" id="lsy-reg"></p><div class="card" id="lsy-rules" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="lsy-filter"><option value="all">every line</option><option value="bad">only lines that fail</option></select></label></div><div id="lsy-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Lines, channels and characters are invented, word timings come from a fixed rule (90 ms plus 22 ms per letter) instead of real audio, and each release is a set of behaviours, so no voice is generated and nothing here describes ClipFlux's real output. The 80 ms tolerance and the 24-character caption line are simplified placeholders, and mouth sync is one onset per word instead of a viseme track. A paid-trial version would force-align real generated voice lines, track visemes per frame, and grow the set to many hand-timed lines per trap across languages and voices, diffed on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ClipFlux%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/clipflux-vilgot">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ClipFlux. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ClipFlux.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
