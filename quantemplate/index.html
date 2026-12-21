@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Partner-file mapping and validation test set for bordereaux · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Quantemplate: six synthetic bordereau files with planted hard cases, hand-marked mappings and failing rows, and a scorer that runs mapping and validation workflow versions on them in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#qmt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}@media(max-width:820px){#qmt-stats{grid-template-columns:1fr 1fr}}#qmt-files td,#qmt-view td{vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Quantemplate</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Quantemplate</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bordereau mapping and validation test set · sample for Quantemplate</div>
+  <h1>Score a mapping workflow on the partner files that look <em>almost right</em>.</h1>
+  <p class="lede">Six invented coverholder bordereaux, each with one trap planted on purpose and marked by hand. Two workflow versions map and validate them for real, and the page counts wrong mappings, bad rows let through, good rows rejected and the premium that reaches the report.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on www.quantemplate.com.</h2>
+  <p>Before building the tool, I looked at www.quantemplate.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.quantemplate.com/, title “Quantemplate”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>56 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which rows would reach the report?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Catch and correct missing or invalid data before it hits your systems.” This is a small test set for that step. It has six synthetic partner files: 70 rows, 59 columns and one planted case each. The cases are a clean file that should map straight through, premium and commission swapping places from row 8, dates switching to month-first, missing and mistyped currency codes, a postcode buried in a full risk address, and unfamiliar headers such as GWP, TIV and Brokerage %. Each file carries a hand-marked mapping and the 15 rows that should fail. Version v1 maps by header name only: it gets 10 columns wrong, lets 14 of the 15 bad rows through and rejects 11 good ones. Version v2 adds value profiling and the full rule set, but it rejects a genuine endorsement as a duplicate and maps the line reference ‘Bdx Ref’ as the policy number, so a real duplicate gets through. Click a file to see each row’s hand mark beside the version’s decision, or paste your own version’s output as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="qmt-tabs"></div><p class="small note" id="qmt-vnote" style="margin:0 0 12px"></p><div id="qmt-paste" style="display:none;margin-bottom:14px"><div class="label">Version output as JSON: per file, a mapping (source column to target field or ignore) and the rejected row numbers</div><textarea id="qmt-json" class="mono" spellcheck="false" style="width:100%;height:170px;font-size:12px"></textarea><div class="row" style="margin-top:6px"><button class="btn small" id="qmt-score">Score</button><span class="small" id="qmt-err" style="color:#b3261e"></span></div></div><div id="qmt-stats"></div><p class="small" id="qmt-check" style="margin:10px 0"></p><div class="label" style="margin-top:6px">Per partner file (click a row to inspect it)</div><div class="tablewrap" id="qmt-files"></div><div class="card" style="margin-top:14px"><div class="label">Gross premium each file sends to the report, converted to TVR</div><div id="qmt-chart"></div></div><div id="qmt-view" style="margin-top:14px"></div><div id="qmt-diff" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All partners, policies, currencies (TVR, OBL, MLK), exchange rates, postcodes and figures are invented, and the validation rules are simplified placeholders I made up. They are not Lloyd's or any other market reporting standard. The two versions are small rule-based mappers rather than trained models, and row scoring is binary, so the reasons a row fails are shown but not scored. A paid-trial version would use real anonymised partner files, a larger labelled set per hard case, per-field confidence scores and a run against each of your mapping workflow versions.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Quantemplate%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/quantemplate">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Quantemplate. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Quantemplate.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
