@@ -1,0 +1,14 @@
+{
+ "title": "Quote template rendering test set for hard deal data",
+ "description": "A job sample for ExtraflowDoc: ten synthetic deals laid out on a quote template, each marked with what the finished page must show, with two renderer releases scored for overflow, broken tables, missing characters and layout gaps.",
+ "kicker": "Quote template rendering test set · sample for ExtraflowDoc",
+ "h1": "A polished template should still look right when <em>the deal data does not fit</em>.",
+ "lede": "Ten invented deals are rendered on one A4 quote template by a small layout model. For each, the reference layout fixes the page count, the lines of the longest item name, the characters that must print, the space left by empty fields and the logo contrast.",
+ "button": "Score the renderers",
+ "h2": "Which deals break the template?",
+ "intro": "<p>Your site says \"Pick from 30 section types, or create and save your own.\" Every one of those sections has to survive real deal data. This miniature pairs one quote template with ten synthetic deals: a 118-character product name that wraps to 3 lines, 40 line items that run onto a second page, an accented Latin name the template font already covers, Vietnamese, Cyrillic and Japanese company names, a deal with an empty PO number and delivery date, a dark logo with a transparent background on a dark header (contrast 1.35, so it needs a light plate) and two plain quotes that should render cleanly. Renderer release A passes 4 of 10: it splits a table row across pages without repeating the header, cannot print 19 distinct Cyrillic characters, leaves a 28 pt gap and prints the dark logo straight on the header. Release B passes 9 of 10: it fixes all of that but cuts the long product name to 2 lines. Each case shows the expected page layout as thumbnails.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Layout rules behind the expected pages</summary><div id=\"eft-rules\" style=\"margin-top:10px\"></div></details><div id=\"eft-scorer\"></div>",
+ "limits": "The layout model is simplified: fixed character widths instead of real font metrics, one template, block heights instead of real section content, and font coverage given as code point ranges. The Vietnamese, Cyrillic and Japanese names are invented and not checked by a native speaker. A paid-trial version would render real PDFs from each release, compare them with reviewed reference pages using text extraction and image diffs, and cover every section type and document language.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Quote template rendering test set for hard deal data · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ExtraflowDoc: ten synthetic deals laid out on a quote template, each marked with what the finished page must show, with two renderer releases scored for overflow, broken tables, missing characters and layout gaps.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ExtraflowDoc</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ExtraflowDoc</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Quote template rendering test set · sample for ExtraflowDoc</div>
+  <h1>A polished template should still look right when <em>the deal data does not fit</em>.</h1>
+  <p class="lede">Ten invented deals are rendered on one A4 quote template by a small layout model. For each, the reference layout fixes the page count, the lines of the longest item name, the characters that must print, the space left by empty fields and the logo contrast.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the renderers</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on extraflowdoc.com.</h2>
+  <p>Before building the tool, I looked at extraflowdoc.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.extraflowdoc.com/, title “Document Generation Software: Signed Quotes in Minutes, Free”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>374 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which deals break the template?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Pick from 30 section types, or create and save your own." Every one of those sections has to survive real deal data. This miniature pairs one quote template with ten synthetic deals: a 118-character product name that wraps to 3 lines, 40 line items that run onto a second page, an accented Latin name the template font already covers, Vietnamese, Cyrillic and Japanese company names, a deal with an empty PO number and delivery date, a dark logo with a transparent background on a dark header (contrast 1.35, so it needs a light plate) and two plain quotes that should render cleanly. Renderer release A passes 4 of 10: it splits a table row across pages without repeating the header, cannot print 19 distinct Cyrillic characters, leaves a 28 pt gap and prints the dark logo straight on the header. Release B passes 9 of 10: it fixes all of that but cuts the long product name to 2 lines. Each case shows the expected page layout as thumbnails.</p></div>
+  <div class="tool"><details style="margin-bottom:12px"><summary>Layout rules behind the expected pages</summary><div id="eft-rules" style="margin-top:10px"></div></details><div id="eft-scorer"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The layout model is simplified: fixed character widths instead of real font metrics, one template, block heights instead of real section content, and font coverage given as code point ranges. The Vietnamese, Cyrillic and Japanese names are invented and not checked by a native speaker. A paid-trial version would render real PDFs from each release, compare them with reviewed reference pages using text extraction and image diffs, and cover every section type and document language.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ExtraflowDoc%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/extraflowdoc-cao">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ExtraflowDoc. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ExtraflowDoc.</div></footer>
+<script src="../assets/scorer.js"></script><script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+ "title": "3D mockup artwork placement test set with planted hard cases",
+ "description": "A job sample for AmosMind: eleven synthetic designs on invented T-shirt, hoodie and mailer box layouts, each marked with where the artwork must sit and how it must look, with two renderer releases scored against them.",
+ "kicker": "3D mockup artwork placement test set · sample for AmosMind",
+ "h1": "A mockup preview should put the artwork <em>where it will be printed</em>.",
+ "lede": "Eleven designs are placed on flat layouts of a T-shirt, a hoodie and a mailer box, with seams and folds in centimetres. For each, a reference placement fixes the panels covered, the seams crossed, the centring, whether thin lines survive and the colour shift against the print file.",
+ "button": "Score the renderers",
+ "h2": "Which designs come out wrong?",
+ "intro": "<p>Your site says \"Rotate the model and watch your artwork follow seams, folds and box edges.\" This miniature checks the placement behind that view. The products are invented flat layouts: a torso with side seams, a hoodie with a pocket seam at 48 cm and a mailer box with fold lines. The designs include artwork over the pocket seam, a wide print meant to run over both side seams, box art across the top to front fold, a PNG with a 4 cm soft shadow, 0.5 mm strokes that come to 0.70 px at preview size, a 56 cm back print on a 52 cm back panel, red and yellow prints on dark garments, and three simple placements that should pass. Release A passes 5 of 11: it centres the shadow canvas (2 cm off), wraps the back print onto the side, breaks the thin lines and leaves the warm scene light in (Delta E up to 6.98). Release B passes 9 of 11: it fixes those but drops the underbase on dark garments (Delta E 81.02 and 102.91). Each case draws the expected artwork area on the flat layout.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Placement and colour rules behind the expected results</summary><div id=\"amk-rules\" style=\"margin-top:10px\"></div></details><div id=\"amk-scorer\"></div>",
+ "limits": "Products are flat rectangles with straight seams and folds, artwork is a rectangle with one ink colour, and the renderer is a placement model, not a 3D render: no cloth drape, curvature or texture. The underbase and white-balance rules and the Delta E 2 threshold are simplified placeholders, not printing standards. A paid-trial version would render each release's real 3D previews from fixed camera angles, compare them with reviewed reference images per panel, and cover the full range of garment, box and device models.",
+ "assets": ["scorer.js"],
+ "css": ""
+}

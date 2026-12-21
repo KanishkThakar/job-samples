@@ -1,0 +1,33 @@
+{
+ "domain": "amosmind.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://amosmind.com/, title “Free 3D Mockup Generator | AmosMind”"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "2 URLs listed; the 2 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "40 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to amosmind.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.",
+  "the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that."
+ ]
+}

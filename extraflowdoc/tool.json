@@ -1,0 +1,16 @@
+{
+ "title": "MCP quote generation test set with planted CRM traps",
+ "description": "A job sample for ExtraflowDoc: ten plain-words quote requests against a synthetic CRM, each marked with the right deal, action and totals, with two connector releases scored against them.",
+ "kicker": "MCP quote generation test set · sample for ExtraflowDoc",
+ "h1": "A quote from a chat should land on <em>the right deal at the right total</em>.",
+ "lede": "Ten requests someone might type to an AI assistant, run against six invented deals. Each one is marked with the deal it should use, what the connector should do, and the subtotal, discount, tax and total to the cent.",
+ "button": "Score the releases",
+ "h2": "Which requests send the wrong quote?",
+ "intro": "<p>Your site says \"The deal's products with catalog prices and discounts. Ask for a change, and the totals are recalculated.\" This miniature tests that step. The synthetic CRM has six deals, two of them with look-alike titles (clinic 2 and clinic 2B), a desk frame whose catalog price rose from 450.00 to 480.00 after the deal was created, an unapproved quote someone asks to send, and a contact on deals at two organizations. The ten requests also include plain quotes and mixed discounts, such as 10% off one line plus 250 off the total, which should come to 2,454.00. The expected answers are computed by a reference resolver from the rules shown under the CRM. Release A passes 4 of 10: it picks the newer look-alike deal, keeps the old price and sends the unapproved quote. Release B passes 6 of 10: it fixes those but applies a line discount to every line. Both still pick the first deal for the shared contact instead of asking which organization. Open a release to see each failure, or paste your own outputs as JSON.</p>",
+ "html": "<details style=\"margin-bottom:12px\"><summary>Synthetic CRM, catalog and the rules behind the expected quotes</summary><div id=\"efq-crm\" style=\"margin-top:10px\"></div></details><div id=\"efq-scorer\"></div>",
+ "limits": "All accounts, contacts, products and prices are invented, and each request comes with its intent already marked, so this tests deal resolution and quote maths, not language understanding. Tax rates and the rule that fixed discounts come off before tax are simplified placeholders, not tax or billing advice. A paid-trial version would call the real connector on a sandbox CRM for every release, cover many more request phrasings, currencies and rounding rules, and record the PDF version and share link each run produced.",
+ "assets": [
+  "scorer.js"
+ ],
+ "css": ""
+}
