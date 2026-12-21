@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demand evidence test set for idea validation decisions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Creatives Takeover: nine invented idea briefs with evidence packs and planted weak evidence, each marked by hand with the right Build, Narrow, Pivot or Stop decision, with every reviewer release scored on overconfident decisions, missed red flags and wrong deciding evidence.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cvq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#cvq-stats{grid-template-columns:1fr 1fr}}#cvq-briefs td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Creatives Takeover</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Creatives Takeover</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Demand evidence test set · sample for Creatives Takeover</div>
+  <h1>Test every reviewer release on evidence that <em>looks stronger than it is</em>.</h1>
+  <p class="lede">Nine invented idea briefs, each with an evidence pack of demand page visits, pre-orders, a problem survey, interviews, a search keyword and competitors. Each release reads the pack, rates and 95% intervals are computed from the raw counts, and its decision is checked against a hand mark.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the reviewer releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on creatives-takeover.com.</h2>
+  <p>Before building the tool, I looked at creatives-takeover.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://creatives-takeover.com/, title “Creatives Takeover | Start and Test Your Startup Idea”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>393 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>32 of 32 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>1 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which reviewer would you trust with a founder's next step?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “validate demand with reliable evidence”. The evidence that misleads is the kind that looks strong: a waitlist padded by one shared link, answers from friends of the founder, a keyword that means something else, a competitor that shut down, interviews built on leading questions. This miniature holds 9 invented idea briefs with those traps planted, plus button clicks reported as signups, a sample too small to trust and two plain briefs with clean evidence. Each brief is marked by hand with the right Build, Narrow, Pivot or Stop decision, its red flags and the evidence that decides it, and every rate is shown with its Wilson 95% interval. Reviewer v1 gets 4 of 9 right and says Build on five briefs that should not get it: on Kilnbook it counts 94 emails from 830 visits (11.3%), but 71 of those emails came from one link in a deal forum; without it the page converts 23 of 420 (5.5%, interval 3.7% to 8.1%) and only shared studios clear the 5% bar, so the mark is Narrow. On Tallyroost, friends lift the problem survey to 36 of 66, while strangers alone give 13 of 40 (lower end 20.1%, under the 40% bar), so the mark is Stop. On Fernquill, 2 emails from 14 visits look like 14.3% with an interval from 4.0% to 39.9%. Reviewer v2 fixes those three and Cratewise, passing 7 of 9, but still treats the shut-down competitor as proof and now reads 96 button clicks as signups on Pantrypulse, where 12 emails from 600 visits is 2.0%. Open Custom, set Signups to ‘count only emails left’ and Competitors to ‘only competitors still trading’, and all 9 pass.</p></div>
+  <div class="tool"><div class="tabs" id="cvq-tabs"></div><div class="card" id="cvq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="cvq-stats"></div><p class="note" id="cvq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="cvq-traps"></div><div class="card" id="cvq-rule"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="cvq-filter"><option value="all">every brief</option><option value="bad">only briefs that fail</option></select></label></div><div id="cvq-briefs"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The ideas, channels, counts, keywords and competitors are invented, and the decision rule and its bars are simplified placeholders, not business or investment advice and not Creatives Takeover's method. Each release is a fixed set of behaviours that reads a structured pack, so no language model is called and no free text is parsed. A paid-trial version would grow the set to hundreds of hand-marked briefs per trap, run real reviewer releases on them, and diff decisions, flags and cited evidence on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Creatives Takeover%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/creatives-takeover">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Creatives Takeover. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Creatives Takeover.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

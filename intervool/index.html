@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Interview insight and theme extraction test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Intervool: six invented customer interview transcripts with planted traps, every line and theme marked by hand with exact quotes and participant counts, and each synthesis release scored for unsupported themes, merged or split pain points, misattributed quotes and the roadmap columns they move.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ivq-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#ivq-stats{grid-template-columns:1fr 1fr}}#ivq-library td{font-size:13px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Intervool</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Intervool</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Interview theme extraction test set · sample for Intervool</div>
+  <h1>Check every theme against <em>the quotes and people behind it</em>.</h1>
+  <p class="lede">Six invented interviews about an invented appointments and invoicing product, with every line marked by hand. Each synthesis release pulls out insights, groups them into themes and labels each one, and the script compares quotes, participants, labels and roadmap columns with the hand mark.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the synthesis releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on intervool.com.</h2>
+  <p>Before building the tool, I looked at intervool.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://intervool.com/, title “Customer Interview Software &amp; Repository | Intervool”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>158 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>38 of 38 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>22 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which synthesis release would you let near the roadmap?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Prioritize with evidence, not opinions”. That only holds if each theme counts the right quotes and the right people. This miniature holds 6 invented interview transcripts with 6 participants and 18 hand-marked quotes in 6 themes, with traps planted: praise that hides a workaround, one pain point worded four ways across four interviews, three requests from the one 900-seat customer, an interviewer question that a careless extractor quotes, themes that rest on two interviews, and a plain praise theme. Synthesis v1 reproduces 2 of 6 themes. It groups by keyword, so the reconciliation pain (5 quotes from 4 people) splits into ‘spreadsheet’, ‘bank deposits’, ‘sync’ and a praise theme for the invoice screen, and its ‘sync’ theme mixes bank sync with calendar sync and credits the interviewer's ‘So calendar sync is a pain for you too, right?’ to a customer who answered ‘Not really’, giving 5 quotes from 4 participants where the calendar theme has 3 quotes from 2. It also calls phone check-in and the reminders pain common on two interviews each. Synthesis v2 fixes the grouping, the praise and the interviewer line and reproduces 4 of 6, but counts quotes instead of people, so the 3 single sign-on requests from one customer and the 3 calendar quotes from 2 customers are both called common and move to Must on the roadmap. Open Custom, set Theme strength to ‘count distinct participants’, and all 6 themes come back exactly.</p></div>
+  <div class="tool"><div class="tabs" id="ivq-tabs"></div><div class="card" id="ivq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="ivq-stats"></div><p class="note" id="ivq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="ivq-chart"></div><div class="card" id="ivq-board"></div></div><div class="label">Themes in this release</div><div id="ivq-themes"></div><details style="margin-top:14px"><summary>Interview library: every transcript line and its hand mark</summary><div id="ivq-library"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The participants, firms, product and transcripts are invented, and each release is a fixed set of behaviours that reads hand annotations on each line, so no language model or transcription runs and no free text is interpreted. Theme labels use a simplified placeholder rule (common from half of the interviews, some from two, single from one) and are not Intervool's method. A paid-trial version would run real extraction releases on dozens of hand-marked transcripts per trap, check every quote's speaker and timestamp, and diff themes, counts and roadmap columns on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Intervool%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/intervool">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Intervool. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Intervool.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
