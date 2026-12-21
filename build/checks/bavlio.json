@@ -1,0 +1,34 @@
+{
+ "domain": "bavlio.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://bavlio.com/, title “Bavlio - AI Sales Outreach That Researches Every Lead”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "173 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "16 of 16 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "7 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

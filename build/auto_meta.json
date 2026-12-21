@@ -5498,5 +5498,21 @@
    "M1107"
   ],
   "checked": "22 Dec 2026"
+ },
+ "skillfully": {
+  "company": "Skillfully",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1108"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "bavlio": {
+  "company": "Bavlio",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1109"
+  ],
+  "checked": "22 Dec 2026"
  }
 }

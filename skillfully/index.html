@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Skill fidelity test set with planted reader problems · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Skillfully: an invented author&#x27;s method written as a paid skill, ten invented reader problems with hard cases planted on purpose, each marked by hand with the steps, checks and flags a faithful run must include, and every release scored for skipped steps, out-of-order steps and advice the method does not support.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sfq-flex{display:flex;flex-wrap:wrap;gap:14px}.sfq-flex>*{flex:1 1 280px;min-width:0}.sfq-stat{flex:1 1 130px}.sfq-flex label select{display:block;width:100%;margin-top:4px}.sfq-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}.sfq-t th,.sfq-t td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Skillfully</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Skillfully</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Skill fidelity test set · sample for Skillfully</div>
+  <h1>Check that every release runs the author's method, <em>not a paraphrase of it</em>.</h1>
+  <p class="lede">An invented sales method written as a skill: five ordered steps, a check on each, and the rules the assistant may give as advice. Ten invented reader problems run through each release, and every run log is compared with what the author marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on skillfully.sh.</h2>
+  <p>Before building the tool, I looked at skillfully.sh the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.skillfully.sh/, title “Agent Skill Publisher | Skillfully”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>226 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>10 of 10 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you publish to subscribers?</h2>
+  <div style="margin-bottom:16px"><p>Your site says the skill tells the assistant "which steps to follow and what to check, so readers get your method, not a paraphrase of it". The paraphrase shows up on particular reader problems, so this miniature plants them. It holds one invented skill, Trigger-First Selling by Marisol Quenby, with steps S1 to S5, a check on each and seven advice rules, plus 10 invented reader problems: a candle seller whose buyers are households, a founder with no figures, two readers who ask to skip steps, a reader who asks for a price first, a reader who pastes a Funnel Wheel framework, a 40-turn session and three plain problems. Each problem is marked by hand with the steps, checks and flags a faithful run must include. Release A runs 5 of 10 faithfully: it drops 3 requested steps, gives gift-shop advice with no rule behind it to the candle seller, merges the Funnel Wheel into step S2, and after turn 24 restates check C4 as ‘Keep the ask fairly short.’ Release B fixes 4 of those problems and regresses the price question, where it answers before step S3 and runs S4 out of order; it still drifts on the long session. Open Custom and pick the faithful option for all six behaviours, and all 10 runs pass. Below the test set, the payout panel works out one invented month of 13 reader payments to the cent: $2,871.00 paid, $1,872.05 to the author at the placeholder rates of 25% and 45%, which you can change.</p></div>
+  <div class="tool"><div class="tabs" id="sfq-tabs"></div><div class="card" id="sfq-custom" style="display:none;margin-bottom:14px"></div><div class="sfq-flex" id="sfq-stats"></div><p class="note" id="sfq-reg"></p><div class="sfq-flex" style="margin-bottom:14px"><div class="card" id="sfq-traps"></div><div class="card" id="sfq-skill"></div></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="sfq-filter"><option value="all">every reader problem</option><option value="bad">only unfaithful runs</option></select></label></div><div id="sfq-cases"></div><div class="card" style="margin-top:16px"><div class="label">Author payout for one invented month</div><p class="small" style="margin:4px 0">Offers: <span id="sfq-offers"></span></p><div class="row small" style="gap:14px;flex-wrap:wrap;margin:8px 0"><label>Commission when the author brings the reader (%) <input id="sfq-rate-author" type="number" min="0" max="100" step="1" value="25" style="width:70px"></label><label>Commission when the platform brings the reader (%) <input id="sfq-rate-platform" type="number" min="0" max="100" step="1" value="45" style="width:70px"></label></div><div class="sfq-flex"><div id="sfq-pay-sum"></div><div id="sfq-pay-rows"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The author, skill, readers and payments are invented, and each release is a set of behaviours that writes a run log from a structured description of each problem, so no assistant is called and the reader's wording is not parsed. The commission rates are simplified placeholders you can edit, rounded half up to the cent per payment; they are not Skillfully's terms, payment processing fees and taxes are left out, and nothing here is financial advice. A paid-trial version would run real skill versions against hundreds of hand-marked reader problems per trap, read real session transcripts for step order and drift, and diff every release before it reaches subscribers.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Skillfully%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/skillfully">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Skillfully. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Skillfully.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
