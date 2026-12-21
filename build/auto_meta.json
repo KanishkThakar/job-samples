@@ -4450,5 +4450,29 @@
    "M960"
   ],
   "checked": "21 Dec 2026"
+ },
+ "maven": {
+  "company": "Maven",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M962"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "trunk": {
+  "company": "Trunk",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M963"
+  ],
+  "checked": "21 Dec 2026"
+ },
+ "lilac": {
+  "company": "Lilac",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M964"
+  ],
+  "checked": "21 Dec 2026"
  }
 }

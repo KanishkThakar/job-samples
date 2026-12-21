@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GPU burn-in and failure detection test set with planted faults · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A GPU burn-in and failure detection test set with twelve synthetic servers, planted faults, hand-marked actions and three detection versions scored on faults caught, healthy servers pulled and billing errors, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Lilac</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Lilac</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">GPU burn-in and failure detection test set · sample for Lilac</div>
+  <h1>Catch the bad GPU <em>before the customer does</em>, without pulling the good ones.</h1>
+  <p class="lede">Twelve invented 8-GPU servers with burn-in reports, ECC counts, soak telemetry, repair history and usage records. Three detection versions pick an action for each server, and the page scores them against the state and action marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the detectors</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getlilac.com.</h2>
+  <p>Before building the tool, I looked at getlilac.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getlilac.com/, title “Lilac: helping neoclouds operate quality GPUs at scale”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>25 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>14 of 14 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>6 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which detection version would you trust with a delivery?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Lilac turns any GPU cluster into a reliable neocloud.” This miniature plants the cases that decide whether a cluster is reliable: correctable ECC errors rising slowly on a card that passed burn-in, a node that runs hot only when its neighbour is busy, a GPU link at half speed that only all-reduce exposes, a burn-in stopped by the harness watchdog rather than a device, a repaired node back with the same fault, a drained GPU still billed, a one-day ECC burst on a healthy card and a plain burn-in failure. D1 reads only the burn-in report and catches 1 of 5 faulty servers; D2 adds ECC trends and gets 3, but its least-squares slope pulls the healthy burst server; D3 catches all 5, picks the right action for 11 of 12 servers and corrects the 36 over-billed GPU-hours, yet holds a healthy server that warms 7.0 °C with its neighbour while peaking at 76.1 °C. Pick a version, then click a server to see its charts.</p></div>
+  <div class="tool"><div class="tabs" id="lil-tabs"></div><p class="note" id="lil-note" style="margin:0 0 10px"></p><div class="grid3" id="lil-stats"></div><div class="label" style="margin-top:18px">Every server, marked by hand (click a server to inspect it)</div><div class="tablewrap" id="lil-table"></div><div id="lil-detail" style="margin-top:14px"></div><div class="label" style="margin-top:18px">Planted cases, every version</div><div class="tablewrap" id="lil-kinds"></div><p class="small note">Thresholds (87 °C peak, 83 °C mean, 0.8 errors/day ECC slope, 360 GB/s expected all-reduce bus bandwidth with a 0.75 floor, 380 GB/s point-to-point with a 0.8 floor, r above 0.6 with 6 °C lift, 30-day repeat window) are simplified placeholders, not vendor values.</p></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Servers, telemetry, repair records and usage records are generated from a seeded random source, and every threshold is a simplified placeholder rather than a vendor limit. The maths is real: least-squares and Theil-Sen slopes, Pearson correlation, ring all-reduce bus bandwidth (algbw x 2(n-1)/n) and drain-window billing reconciliation. A paid trial would replay your own burn-in logs, telemetry and usage exports, mark true states with your operators, and add per-GPU thermals, PCIe link checks and vendor-specific limits.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Lilac%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lilac">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Lilac. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Lilac.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

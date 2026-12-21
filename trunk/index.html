@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>CI job skipping test set: traps, hand-marked jobs, three selectors · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A CI job skipping test set on a synthetic monorepo with planted traps, hand-marked required jobs and three selection versions scored on breaks missed, minutes saved and flaky noise, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Trunk</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Trunk</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">CI job skipping test set · sample for Trunk</div>
+  <h1>A skipped job only saves money if it was <em>never the one that mattered</em>.</h1>
+  <p class="lede">Thirteen invented commits to an invented monorepo, each marked by hand with the CI jobs that had to run. Three selection versions make a run or skip call per job, and the page counts breaks missed, runner minutes saved and flaky failures that blocked a PR.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the selectors</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on trunk.io.</h2>
+  <p>Before building the tool, I looked at trunk.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://trunk.io/, title “Trunk | Dynamic CI, Merge Queue &amp; Flaky Tests”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>201 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>37 of 37 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which selection version lets a broken merge reach main?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Only run the jobs you need.” This miniature tests what “need” means on a small repo with ten jobs and a declared build graph. The commits plant a config file read at runtime by a distant service, a shared test fixture, a lockfile bump, flaky end-to-end and billing suites, 140 regenerated files, a file moved between owners, and changes that really are safe to skip. Running every job costs 1,404 runner minutes. v1 maps paths to owners, saves 84.8% and misses 5 of 7 breaking commits; v2 follows the build graph, saves 71.6% and misses 3; v3 adds lockfile parsing, co-failure history and auto-quarantine, saves 59.0% and misses 1, the fixture break, because its quarantine rule hid a real failure in a suite with a 15.6% measured flake rate. Pick a version, then click a commit to see why each job ran or was skipped.</p></div>
+  <div class="tool"><div class="tabs" id="trk-tabs"></div><p class="note" id="trk-note" style="margin:0 0 10px"></p><div class="grid3" id="trk-stats"></div><div class="label" style="margin-top:18px">Run or skip call per job, every commit (click a commit to inspect it)</div><div class="tablewrap" id="trk-matrix"></div><p class="small note">FAIL: a real break that ran and blocked. MISS: a real break skipped or quarantined. skip (red): a had-to-run job skipped. flake: a flaky failure that blocked the PR. q: a flaky failure quarantined. run (green): needed and ran. run (plain): ran without need. Dot: skipped and not needed.</p><div class="grid2" style="margin-top:12px"><div id="trk-commit"></div><div class="card"><div class="label">Dependency graph for this commit</div><div id="trk-graph"></div></div></div><div class="label" style="margin-top:18px">Traps, every version (failing jobs missed, flaky blocks, runner minutes)</div><div class="tablewrap" id="trk-tags"></div><details style="margin-top:14px"><summary>Flake rates measured from 270 run-everything history builds</summary><div class="tablewrap" id="trk-flake" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The repo, paths, code owners, commits, CI history and the 0.008 USD per runner-minute price are invented, and each history build touches one file, so co-failure counts are cleaner than real ones. The graph closure, flake rate (failed then passed on a retry of the same SHA) and co-failure ratios are computed exactly as described. A paid trial would replay real merged PRs from your history with your selector in a scoring-only mode, mark the required jobs with the owning teams, and add stacked PRs, matrix jobs and batch failures in the queue.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Trunk%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/trunk">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Trunk. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Trunk.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
