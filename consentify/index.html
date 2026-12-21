@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pre-consent tracker detection test set with planted hidden trackers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Consentify: eight invented client sites with trackers planted on purpose, each marked with every tracker that fires before consent and when, and every scanner release scored for missed trackers, false alarms and wrong Consent Mode results.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#czv-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#czv-stats{grid-template-columns:1fr 1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Consentify</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Consentify</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Pre-consent tracker detection test set · sample for Consentify</div>
+  <h1>Scan every release against sites that <em>pass a quick look and still track</em>.</h1>
+  <p class="lede">Eight small invented client sites, six with a tracker that fires before the visitor answers the banner and two that are clean. Each scanner release replays every site under its own crawl settings and is checked against the hand-marked list of what fires, and when.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the scanner releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on consentify.app.</h2>
+  <p>Before building the tool, I looked at consentify.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.consentify.app/en, title “Cookie Banner for GDPR Consent, Free for One Site | Consentify”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1085 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>29 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which scanner release would you trust on a client portfolio?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “See what runs before consent”. This miniature holds 8 invented client sites on .example domains with 6 trackers planted to fire before consent: a tag manager tag that loads 4.0 s after load, a heatmap that waits for 60% scroll, a pixel injected from inside a video player iframe, analytics sent through the site's own /t/collect path, a chat widget cookie set only on page view 2, and a Consent Mode default that grants analytics storage for visitors in SE only. Two sites are clean, and one of them sets only strictly necessary cookies. Release 1 waits 3 s, does not scroll, matches known hosts only, loads one page and visits from DE: it misses 5 of the 6 trackers and reads the SE default as denied, so 3 of 8 sites pass. Release 2 waits 10 s, scrolls, matches payloads, loads two pages and visits from DE, FR and SE, so it finds those five, but it stopped following iframes and it flags the 2 necessary cookies, so 6 of 8 pass. Pick Custom to set each crawl setting yourself and watch the timelines change.</p></div>
+  <div class="tool"><div class="tabs" id="czv-tabs"></div><div class="card" id="czv-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="czv-stats"></div><p class="note" id="czv-reg"></p><div class="card" id="czv-key" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="czv-filter"><option value="all">every site</option><option value="bad">only sites that fail</option></select></label></div><div id="czv-sites"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Sites, vendors, hosts and cookies are invented, and each site is a list of planted items with triggers that the tool replays under a release's crawl settings, so no real page is loaded and nothing is fetched. What counts as a tracker, as strictly necessary, or as a wrong Consent Mode default is a simplified placeholder rule for this demo, not legal advice and not Consentify's own rules. A paid-trial version would serve real local test sites from a container, run every scanner release in a headless browser across regions and page paths, and diff the found trackers, timings and Consent Mode readings on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Consentify%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/consentify">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Consentify. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Consentify.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
