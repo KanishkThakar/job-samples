@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Map digitizing and georeferencing test set with a release report · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Bunting Labs: eleven invented map sheets, as-builts and deeds with planted hard cases, scored per model version on feature accuracy, control point error and reviewer edits.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#bnt-detail th,#bnt-detail td{padding:6px 8px}#bnt-sheet mark{background:var(--warn-soft);color:var(--warn);padding:0 2px;border-radius:3px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bunting Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bunting Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Map digitizing test set · sample for Bunting Labs</div>
+  <h1>A model release is better when the reviewer has <em>less to fix</em>.</h1>
+  <p class="lede">Eleven invented sheets, each with a hand-marked answer: geologic maps and as-builts to vectorize, scans to georeference and deeds to plot. Two scripted model versions run on all of them, and the report counts IoU, check point error, closure and the edits a reviewer would still make.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the test set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on buntinglabs.com.</h2>
+  <p>Before building the tool, I looked at buntinglabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://buntinglabs.com/, title “Bunting Labs | Modern Map Digitization Software”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>45 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>30 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to buntinglabs.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which sheets send a reviewer back to tracing by hand?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Our AI model scans your map and places control points. All you have to do is review and accept them.” This test set measures what is left for that reviewer. It holds eleven invented sheets drawn in code: five to vectorize (two units with nearly the same fill, a coffee stain over a contour, legend swatches, dashed and dash-dot utility lines, a clean sheet), three to georeference on an invented local grid (a control point on a road bend that moved about 14 m, a folded sheet, a clean grid) and three deeds (a call that does not close, a commencement leg before the point of beginning, a clean deed). Every sheet has a hand-marked answer. Pick a model version and a sheet to see IoU, line coverage, residuals, check point error, distance to close and the edits a reviewer would make. On G2 under model v1, untick point 4 and the check point error falls from 5.85 m to 0.32 m.</p></div>
+  <div class="tool"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div class="tabs" id="bnt-ver" style="margin:0"></div><span class="note small">Synthetic sheets, scripted model outputs</span></div><div id="bnt-sum"></div><div id="bnt-cases" style="margin:18px 0 10px"></div><div class="grid2"><div id="bnt-sheet"></div><div id="bnt-detail"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All sheets, grid coordinates and deeds are invented and drawn in code, and the two model versions are scripted outputs with planted mistakes, not a trained model. Vectorizing is scored on vector shapes rather than raster scans, georeferencing fits only affine and second-order polynomial transforms, and the deeds have straight calls only. A paid-trial version would use real scans traced by hand, run each real model version on them, and add thin plate spline fits, curved calls and time per edit.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bunting Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bunting-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bunting Labs. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bunting Labs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
