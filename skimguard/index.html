@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Card reader wireless scan test set for app builds · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SkimGuard: nine recorded guided inspections from invented stores with hard cases planted on purpose, each marked by hand with the readers to flag and the log entry to write, with every app build scored for false alerts, missed devices and log entries with the wrong store or time.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sgz-stats{grid-template-columns:repeat(4,1fr);margin-bottom:10px}@media (max-width:760px){#sgz-stats{grid-template-columns:1fr 1fr}}#sgz-sessions td{font-size:12.5px;white-space:nowrap}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SkimGuard</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SkimGuard</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Card reader wireless scan test set · sample for SkimGuard</div>
+  <h1>A wireless scan is only as good as <em>the visits where the signal is unclear</em>.</h1>
+  <p class="lede">Nine recorded inspections from invented stores, reader by reader, with a crowded counter, a passing vehicle, two phone models, a check done offline and two neighbouring stores planted on purpose. Each app build makes its detection decisions and writes its log entries, and both are compared with a hand-marked result.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the app builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on skimguard.io.</h2>
+  <p>Before building the tool, I looked at skimguard.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://skimguard.io/, title “SkimGuard: card skimmer protection for store groups and chains”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>120 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>11 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which app build would you send to the stores?</h2>
+  <div style="margin-bottom:16px"><p>Your site offers “a guided inspection with a wireless scan, and an inspection log you can show anyone.” Both halves can go wrong on the visits where the signal is unclear. This test set holds 9 recorded guided inspections from 9 invented stores, every reader scanned in 3 sweeps with invented device names and signal readings, each marked by hand with the readers that should be flagged and the log entry that should be written. Build A gets 3 of 9 right: it raises 7 false alerts (a passing car heard in 1 sweep at two pumps, the same device flagged at every pump that heard it, and a neighbouring store's device heard at -82 dBm through the wall), misses the device that an older Android phone reports as ‘vanta_link ’, logs 2 checks at their sync time, including an offline check done at 07:42 and synced at 13:15, and files the unit 14 check under unit 15, so unit 14 shows as missed. Build B fixes all of that and gets 8 of 9 right, but flags Lane 3 at the crowded counter because ‘Vanta Linkbuds’ contains a watch-list name. Open Custom and pick the normalised name match, 2 of 3 sweeps, -70 dBm, the strongest reader, check time and the chosen store, and all 9 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="sgz-tabs"></div><div class="card" id="sgz-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="sgz-stats"></div><p class="note" id="sgz-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="sgz-log"></div><div><div class="card" id="sgz-group" style="margin-bottom:14px"></div><div class="card" id="sgz-rules"></div></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="sgz-filter"><option value="all">every inspection</option><option value="bad">only inspections that differ from the hand-marked result</option></select></label></div><div id="sgz-sessions"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Stores, readers, device names, the watch list, signal readings and the decision rule are invented placeholders for testing detection decisions, and they say nothing about SkimGuard's app, its scan or its results. App builds are sets of behaviours applied to recorded readings, so radio conditions, phone scanning differences and sync are simplified to a few fields per session. A paid-trial version would replay real recorded scan sessions from each supported phone model through every app build, grow the hand-marked set to hundreds of sessions per case, and compare the written log entries field by field.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SkimGuard%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/skimguard">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SkimGuard. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SkimGuard.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI usage billing and margin test set for billing releases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Tanso: seven invented customers&#x27; November usage event streams with hard cases planted on purpose, each marked by hand with its invoice lines, credit balance and margin, with every billing release scored for wrong charges, wrong balances and margin errors.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#tnz-stats{grid-template-columns:repeat(4,1fr);margin-bottom:10px}@media (max-width:760px){#tnz-stats{grid-template-columns:1fr 1fr}}#tnz-cust td{font-size:12.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Tanso</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Tanso</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI usage billing and margin test set · sample for Tanso</div>
+  <h1>An invoice can add up and still <em>bill the wrong amount</em>.</h1>
+  <p class="lede">Seven invented customers of an invented AI product, with retried events, a credit grant that expires mid-job, a plan change on the 15th, a provider price change and a failed usage report planted on purpose. Each billing release rates every stream with exact arithmetic, and its invoices, credit balances and margins are compared with hand-marked answers.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the billing releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tansohq.com.</h2>
+  <p>Before building the tool, I looked at tansohq.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://tansohq.com/, title “Bill AI usage. Know your margin. | Tanso”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>28 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>12 of 12 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>1 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which billing release would you trust with an invoice?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Connect usage, pricing, credits and entitlements, and see cost, revenue and margin by customer, feature and model.” This test set checks those numbers on the events where they are easy to get wrong. It holds November usage streams for 7 invented customers on invented plans (flat, usage-based and graduated), two invented models with credit burn weights, one prepaid credit grant and one provider price change on 16 November, each marked by hand with invoice lines, credit balance, cost and margin. Release A gets 3 of 7 right and invoices $928.25 in all against a hand-marked $883.50: it counts 2 retried events twice, bills a whole long-running job at its start time so an expired grant still pays for 200 credits, rates a plan change on the 15th as a whole month on the new plan ($337.00 instead of $293.00), and drops a usage report that failed after its entitlement check passed, losing $11.25 of charges and $2.10 of cost. Release B fixes the job, the plan change and the failed report and gets 5 of 7 right, but merges two genuine events that share a time, feature, model and size, and prices a model at its month-end provider price, so one customer's margin shows $135.00 instead of $133.00. Open Custom and pick event ids, each event's own time, each plan's tiers from zero, the price when the event happened and outbox retries, and all 7 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="tnz-tabs"></div><div class="card" id="tnz-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="tnz-stats"></div><p class="note" id="tnz-reg"></p><div class="grid2" style="margin-bottom:14px"><div><div class="card" id="tnz-chart" style="margin-bottom:14px"></div><div class="card" id="tnz-setup"></div></div><div class="card" id="tnz-dims"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="tnz-filter"><option value="all">every customer</option><option value="bad">only customers billed wrong</option></select></label></div><div id="tnz-cust"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The product, customers, plans, models, providers, prices and every billing rule here (proration by days, tiers restarting at a plan change, revenue counted from burned credits) are invented, simplified placeholders, not a billing or accounting standard, and they say nothing about Tanso's own behaviour or numbers. Billing releases are sets of behaviours applied to one month of events, with no taxes, currencies, refunds or payment collection. A paid-trial version would replay synthetic event streams through each real release's API, grow the hand-marked set to many streams per case, and compare invoice lines, credit transactions and margin by customer, feature and model on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Tanso%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tanso">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Tanso. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Tanso.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

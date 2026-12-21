@@ -1,0 +1,30 @@
+{
+ "domain": "fillvisa.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://fillvisa.com/, title “Explore interactive immigration guides, sample forms, and templates.”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "262 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "4 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
