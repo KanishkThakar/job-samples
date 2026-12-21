@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Submittal, drawing revision and invoice check test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Constructable: sixteen synthetic job documents with planted problems, a reference checker, and a scorer that counts real findings caught, false flags and misses for each model release, running in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Constructable</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Constructable</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Submittal and drawing revision check test set · sample for Constructable</div>
+  <h1>Score a document model on the pages a <em>superintendent would miss</em> too.</h1>
+  <p class="lede">Six submittals checked against a spec book with one addendum, five sheets compared rev A to rev B, and five subcontractor invoices imported into a draft pay app. Every planted problem has a hand-marked answer, and each model release is scored on what it catches, what it flags wrongly and what it misses.</p>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on constructable.ai.</h2>
+  <p>Before building the tool, I looked at constructable.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://constructable.ai/, title “AI Construction Management Software | Constructable”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>246 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which planted problems does each release catch?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI that checks submittals, imports invoices, and compares drawing revisions.” This is a small test set for all three, on one invented clinic fit-out. The <b>Test set</b> tab shows the raw documents: submittal product data with package pages, the governing spec paragraphs after Addendum 2, each sheet drawn rev A over rev B with its revision clouds, and the invoice stack with the draft continuation sheet. The hard cases are planted on purpose: an aluminum bus where the spec says copper, a paint that meets the spec as bid but not the addendum, a discontinued lever set, a fax-quality scan read at confidence 0.41, a dimension string changed from 12 ft 6 in to 12 ft 0 in with no cloud, a sheet rescanned rotated 90 degrees with nothing changed, a rough-in line billed again under a new invoice number, and an invoice dated after the period. A reference checker computes all 14 findings from the documents and agrees with the hand marks. Open <b>Score a release</b>: r14 catches 9 of 14 with 2 false flags, r15 catches 12 with 1 false flag but stops checking billing dates. Use <b>Toggle checks</b> to switch capabilities on and off, or paste your own findings as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="cbl-tabs"></div><div id="cbl-set"></div><div id="cbl-score" style="display:none"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is synthetic: the project, firms, products, sheets and money are invented, product data arrives as already-extracted fields with a read confidence rather than as PDFs, and sheets are small vector entity lists rather than raster scans. Retainage at 10%, the billing period cut-off and the rule that no line bills past its scheduled value are simplified placeholders, not contract or lien law, and the two releases are the reference checker with capabilities switched off, not real models. A paid trial would use real submittal packages, drawing sets and invoice PDFs from your own test projects, score the package page and spec paragraph cited for each finding, and run every model version on a few hundred documents.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Constructable%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/constructable">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Constructable. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Constructable.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
