@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Emergency release logic test set with hand-marked timelines · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for If Required: eleven invented timelines of reports, confirmations, cancels and contact changes, each marked by hand with which letters a correct flow releases, to whom and when, with every release build scored for early, late, wrong-recipient and should-have-stayed-private releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ifz-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#ifz-stats{grid-template-columns:1fr 1fr}}#ifz-list table{width:100%}#ifz-list td,#ifz-list th{font-size:13px;text-align:left;padding:3px 6px;vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for If Required</b> · by Kanishk Thakar</span><span>Not made by or affiliated with If Required</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Emergency release logic test set · sample for If Required</div>
+  <h1>Run every release build on the timelines where <em>the states are easy to get wrong</em>.</h1>
+  <p class="lede">One invented owner with four private letters, three trusted contacts and a 24-hour safety delay. Eleven timelines of reports, confirmations, cancels, contact changes and offline phones, each marked by hand with the releases a correct flow makes.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the release builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on ifrequired.com.</h2>
+  <p>Before building the tool, I looked at ifrequired.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.ifrequired.com/, title “If Required — Private letters, delivered only if needed”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>12 URLs listed; the 12 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>19 of 19 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which build would you trust with someone's letters?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “24-hour safety delay with 1-tap cancel”. The flow around that delay holds several states at once, and a slip in any of them can send a private letter early or hold one that should go out. This miniature holds an invented vault (4 letters for a partner, a brother and two children, the children's letter delivered through an adult), 3 trusted contacts of whom any 2 must confirm, and 11 timelines: two plain emergencies, two contacts confirming 2 seconds apart, one contact tapping twice, a cancel with 30 seconds of the delay left, a report filed again after a cancel, a contact replaced while a report is pending, a phone offline when the delay ends, a confirmation 1 minute after the 72-hour window, missed check-ins followed by one report, and the children's letter rerouted while pending. Each timeline is marked by hand with the letters a correct flow releases, to whom and when. Build A gets 7 of 11 right: it counts one contact's two taps as two confirmations, ignores the cancel in the final hour, keeps a replaced contact's confirmation and releases 5 h 15 min early, and waits for the owner's phone and releases 33 h 5 min late. Build B fixes all four but carries confirmations over a cancel, so a single new report releases letters that should stay private, and delivers the children's letter through the adult named at report time, not the one chosen later. Open Custom to switch each behaviour on its own; every wrong choice is caught by exactly one timeline, and the all-correct set gets 11 of 11.</p></div>
+  <div class="tool"><div class="tabs" id="ifz-tabs"></div><div class="card" id="ifz-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="ifz-stats"></div><p class="note" id="ifz-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="ifz-vault"></div><div class="card" id="ifz-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="ifz-filter"><option value="all">every timeline</option><option value="bad">only timelines that fail</option></select></label></div><div id="ifz-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The owner, letters, contacts, addresses and timelines are invented, and the release rules (2 of 3 confirmations, a 72-hour confirmation window, delivery settings read at release time) are a simplified placeholder model, not If Required's real behaviour and not legal or estate advice. Builds are sets of behaviours run by a small in-browser simulator, so no app, server or notification is involved. A paid-trial version would run real release builds against a few hundred hand-marked timelines, add clock skew, retries and partial deliveries, and report every early, late or wrong-recipient release per build.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=If Required%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/if-required">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for If Required. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with If Required.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
