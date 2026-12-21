@@ -1,0 +1,34 @@
+{
+ "domain": "courtrules.app",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.courtrules.app/, title “Court Rules &amp; Enforcement Data | CourtRules.app”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "4810 URLs listed; none of the 15 I requested returned 404"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "34 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

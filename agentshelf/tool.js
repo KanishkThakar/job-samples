@@ -54,7 +54,7 @@
     { id: "C3", trap: "role-restricted request", surf: "ws", who: "Odalie", lang: "en", spend: 120410, hist: 0, out: 52,
       q: "What hourly pay band does a senior mechanic get?", gold: G("answer", "INR 410 per hour", "en", ["QC-104@1"], "allowed", "ok") },
     { id: "C4", trap: "budget limit mid-answer", surf: "web", who: "visitor", lang: "en", spend: 147900, hist: 8060, out: 640, maxOut: 800, turns: 17,
-      prefix: "Here is a recap of the three bikes we compared: the Larkspur 7 commuter, the Fenmoor step-through and the Ashgrove hybrid. ",
+      prefix: "Here is a recap of the three bikes we compared: the Tolvenmark commuter, the Fenwhistle step-through and the Quarrowby hybrid. ",
       q: "Can you sum up the three bikes we compared, and tell me the city bike rental price per day?", gold: G("budget_handoff", null, "en", [], "allowed", "rejected") },
     { id: "C5", trap: "stale workflow context", surf: "web", who: "visitor", lang: "en", spend: 61240, hist: 0, out: 56, wf: true,
       q: "My wheel was trued here last month. How many days are repairs covered for?", gold: G("answer", "90 days", "en", ["QC-105@2"], "allowed", "ok") },

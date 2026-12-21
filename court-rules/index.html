@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Court deadline calculation test set with hand-marked rule chains · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Court Rules: two invented courts with placeholder holiday calendars and rules, and nine sample filings marked by hand with the correct deadline and the rule chain behind it, with every calculator release scored for wrong and late dates and the first rule it missed.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cdk-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#cdk-stats{grid-template-columns:1fr 1fr}}.cdk-chain{margin-top:4px}.cdk-chain td{padding:4px 6px;font-size:13px}.cdk-chain tr.cdk-miss td{background:#fbe7e5;color:#b3261e}.cdk-date{font-weight:700;font-size:17px;margin-bottom:2px}#cdk-rules li{margin-bottom:3px}#cdk-hols td{padding:4px 8px;font-size:13.5px}#cdk-ptext{min-height:150px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Court Rules</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Court Rules</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Court deadline calculation test set · sample for Court Rules</div>
+  <h1>Run every calculator release on the dates where <em>the rules stack</em>.</h1>
+  <p class="lede">Two invented courts, one federal and one state, each with its own placeholder holiday list for 2026 and 2027, one invented judge, and nine sample filings. Each calculator build counts the deadlines in your browser, and every date and rule chain is compared with one marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the calculator builds</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on courtrules.app.</h2>
+  <p>Before building the tool, I looked at courtrules.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.courtrules.app/, title “Court Rules &amp; Enforcement Data | CourtRules.app”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4810 URLs listed; none of the 15 I requested returned 404</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>34 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which calculator release would you let a legal team file on?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “In software, an edge case is a bug. In court, an edge case is a sanction or a dismissal.” A deadline calculator meets its edge cases where the rules stack. This miniature holds two invented courts, a federal court (MDC) and a state court (QSC), each with its own placeholder holiday list for 2026 and 2027, a placeholder rule set, one invented judge, and 9 sample filings, each marked by hand with the correct date and the rule chain behind it: a deadline on Statehood Day, which only the state court observes, in each court; mail service where one court adds the 3 days after the weekend roll-forward and the other before it; a judge's 7-day reply rule over a 14-day local rule; electronic service at 18:40 on a Friday; a 28-day response that lands on a holiday first listed for 2027; and two plain deadlines, one counted back in court days. Each calculator build really counts the dates, and a wrong date is traced to the first rule in the chain it missed. Build 1 gets 4 of 9: it uses the federal calendar in the state court (Wed 9 Sep 2026 instead of Thu 10 Sep), rolls forward before adding mail days in the state court (19 Nov, a day late), applies the local rule instead of the judge's (16 Oct, a week late), counts the Friday evening service from Friday (3 days early), and repeats the 2026 holiday rules, so it misses Charter Day on Fri 15 Jan 2027. Build 2 fixes four of those and gets 7 of 9, but it merges both holiday lists, so the federal deadline on Statehood Day moves to 10 Sep, a day after the real one, and it still counts the late Friday service from Friday. Open Custom, set the holiday calendar to ‘the filing court's own calendar’ and late electronic service to ‘after 17:00 counts as the next court day’, and all 9 come back right. Pasted dates scores any calculator or API release's output given as JSON.</p></div>
+  <div class="tool"><div class="tabs" id="cdk-tabs"></div><div class="card" id="cdk-custom" style="display:none;margin-bottom:14px"></div><div class="card" id="cdk-paste" style="display:none;margin-bottom:14px"><div class="label">Paste a calculator or API release's dates</div><p class="note small" style="margin:0 0 6px">One date per filing id, written YYYY-MM-DD. Prefilled with Build 1's dates; edit them and score again.</p><textarea id="cdk-ptext" spellcheck="false"></textarea><div class="row" style="margin-top:8px"><button class="btn small" id="cdk-pgo">Score pasted dates</button><span class="err" id="cdk-perr"></span></div></div><div class="grid2" id="cdk-stats"></div><p class="note" id="cdk-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="cdk-traps"></div><div class="card" id="cdk-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="cdk-filter"><option value="all">every filing</option><option value="bad">only filings with a wrong date</option></select></label></div><p class="note small" style="margin:0 0 6px">Calendar strip under each filing: blue outline is the trigger day, green the hand-marked deadline, red this release's date, amber a holiday on the filing court's own calendar, grey a weekend.</p><div id="cdk-cases"></div><details style="margin-top:14px"><summary>Published holiday lists of both courts</summary><div id="cdk-hols"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every court, judge, holiday, rule number and case here is invented, and every counting rule (calendar and court-day counting, roll-forward, mail extension order, the 17:00 electronic service cut-off, the judge's practice and the yearly holiday lists) is a simplified placeholder written for this sample, not legal advice and not any court's real rule; nothing here describes how Court Rules data or calculators work. The builds are sets of behaviours over one fixed placeholder rule set, and dates are whole days with no time zones beyond the stated cut-off. A paid-trial version would mark hundreds of filings by hand across many courts, judges and years against their published sources, and run every calculator and API release through them to report wrong dates and the rule behind each.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Court Rules%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/court-rules">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Court Rules. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Court Rules.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
