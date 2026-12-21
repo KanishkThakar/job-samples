@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Drawing scale and room detection test set for plan PDFs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CostLogic: eight invented plan pages with hard cases planted on purpose, each marked by hand with its page name, scale and room areas, and every release scored for wrong scales, missed or merged rooms and area errors.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ctk-stats{grid-template-columns:repeat(6,1fr);margin-bottom:6px}@media (max-width:760px){#ctk-stats{grid-template-columns:1fr 1fr}}#ctk-pages td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CostLogic</b> · by Kanishk Thakar</span><span>Not made by or affiliated with CostLogic</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Drawing scale and room detection test set · sample for CostLogic</div>
+  <h1>Run every release on the sheets where the scale and rooms <em>look right and are not</em>.</h1>
+  <p class="lede">An invented plan set of eight pages: clean floor plans, an enlarged plans sheet with two details at different scales, a not to scale existing plan, a crooked scan, a unit plan with a dashed split, an alcove with no fourth wall and a revised sheet. Each release reads the page name, the scale and the rooms, and every square foot is checked against a hand-marked answer.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on costlogic.co.</h2>
+  <p>Before building the tool, I looked at costlogic.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://costlogic.co/, title “CostLogic - Construction Takeoff &amp; Estimating Software”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>11 URLs listed; the 11 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>7 of 7 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>24 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust with the takeoff?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Pages are named automatically and the scale is read from the title block." This miniature holds an invented eight-page plan set, each page marked by hand with its page name, the scale of every detail and the area of every room (22 rooms in all). Each release is a set of reading behaviours that runs over every page; the sketch shows each room outline in green when the area is right, red when it is wrong or missed, and amber when it was merged with a neighbour. Build 41 gets 2 of 8 pages right: it reads the 1/4 inch title block scale on A-501, so Toilet 105 comes out at 192.00 sq ft instead of 48.00; it reuses the previous page's scale on the NTS sheet, so Warehouse 107 is 432.00 instead of 1,728.00; it snaps the 1.5 degree scan to the page axes, so Suite 301 is 405.77 instead of 384.00; it merges Kitchen 401 and Dining 402 across the dashed line; and it gives both A-101 pages the same name. Build 42 fixes five of those pages but still reads the crooked scan wrong and now misses Alcove 501, whose open side lets the fill escape into the corridor. Open Custom, set skewed scans to ‘deskew the page, then trace’ and open walls to ‘close the opening across the gap’, and all 8 pages pass.</p></div>
+  <div class="tool"><div class="tabs" id="ctk-tabs"></div><div class="card" id="ctk-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="ctk-stats"></div><p class="note" id="ctk-reg"></p><div class="card" id="ctk-traps" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="ctk-filter"><option value="all">every page</option><option value="bad">only pages that fail</option></select></label></div><div id="ctk-pages"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The plan set, rooms and releases are invented, and each release is a small set of reading behaviours applied to room outlines already stored as polygons, so no PDF is parsed, no image is read and nothing here describes CostLogic's software or results. Real sheets add text recognition of title blocks, hatching, furniture and wall thickness, which this sketch leaves out. A paid-trial version would use a few hundred real-style sheets marked by hand, add wall thickness and net versus gross area rules, and run every release through the set with a diff per page.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CostLogic%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/costlogic">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CostLogic. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CostLogic.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

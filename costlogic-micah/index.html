@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Estimate draft math test set for takeoff-to-estimate drafts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CostLogic: seven invented jobs with measured quantities and hard cases planted on purpose, each with hand-checked line items and totals, and every assistant release scored for wrong lines, wrong totals and totals that do not add up.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cem-stats{grid-template-columns:repeat(5,1fr);margin-bottom:6px}@media (max-width:760px){#cem-stats{grid-template-columns:1fr 1fr}}#cem-jobs td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CostLogic</b> · by Kanishk Thakar</span><span>Not made by or affiliated with CostLogic</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Estimate draft math test set · sample for CostLogic</div>
+  <h1>Run every assistant release on the jobs where the estimate <em>looks clean and bills the wrong amount</em>.</h1>
+  <p class="lede">Seven invented jobs, each with measured takeoff quantities, a small price book and a tax zone. Each release drafts the line items, markup, tax, total and deposit, and every cent is compared with a hand-checked answer.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on costlogic.co.</h2>
+  <p>Before building the tool, I looked at costlogic.co the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://costlogic.co/, title “CostLogic - Construction Takeoff &amp; Estimating Software”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>11 URLs listed; the 11 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>7 of 7 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>24 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which assistant release would you let draft the estimate?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Measured quantities flow into line items. Ask Onyx to draft the estimate and it fills in the math." This miniature holds seven invented jobs, each with measured quantities, an invented price book and an invented tax zone, and a hand-checked answer for every line, the subtotal, a 12% markup, the tax, the total and a 30% deposit, all in whole cents. The planted cases: carpet measured in square feet and priced per square yard, a 10% waste factor that belongs on the vinyl plank and not on its labour, two offices whose 44 LF perimeters share a 10 LF wall, a bathroom in a zone that taxes materials only, a hallway whose tile changes from 180 to 204 SF after the draft, and two plain jobs. Build 41 gets 3 of 7 right: it prices 432 SY of carpet instead of 48, so the bedroom job totals $23,573.91 instead of $3,188.13; it puts waste on the LVP labour; it frames 88 LF instead of 78; and after the tile change it updates the material line, leaves the labour line at 180 SF and keeps the old total of $3,146.18, which no longer adds up from its own lines. Across the seven jobs it bills $21,243.00 wrong. Build 42 fixes all four but taxes labour in the materials-only zone, so the bathroom comes out at $3,157.77 instead of $3,047.38. Open Custom, set tax to ‘follow the job's tax zone’, and all 7 jobs pass.</p></div>
+  <div class="tool"><div class="tabs" id="cem-tabs"></div><div class="card" id="cem-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="cem-stats"></div><p class="note" id="cem-reg"></p><div class="card" id="cem-traps" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="cem-filter"><option value="all">every job</option><option value="bad">only jobs that fail</option></select></label></div><div id="cem-jobs"></div><details style="margin-top:14px"><summary>Price book and pricing rules</summary><div id="cem-book" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The jobs, prices, markup, deposit and both tax zones are invented, and the tax rules are simplified placeholders, not tax advice or any real jurisdiction's rules. Each release is a set of drafting behaviours applied to structured quantities, so no language model is called and nothing here describes CostLogic's assistant or results. A paid-trial version would use a few hundred real-style jobs marked by hand, cover more units (cubic yards, squares, bundles), rounding and markup orders, and run every assistant release through the set with a per-line diff.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CostLogic%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/costlogic-micah">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CostLogic. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CostLogic.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>FMLA deadline and case record test set for leave tracking · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for AI SoloHR: eight invented employee cases with hard cases planted on purpose, each with a hand-checked record of deadlines, hours, owner and next action, and every release scored for wrong deadlines, wrong hour balances and missing steps.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#shx-stats{grid-template-columns:repeat(4,1fr)}@media (max-width:760px){#shx-stats{grid-template-columns:1fr 1fr}}#shx-cases td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for AI SoloHR</b> · by Kanishk Thakar</span><span>Not made by or affiliated with AI SoloHR</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">FMLA deadline and case record test set · sample for AI SoloHR</div>
+  <h1>Run every release on the cases where a deadline or next step is <em>quietly wrong</em>.</h1>
+  <p class="lede">Eight invented cases for an invented small business: plain leave, intermittent partial days, a deadline that lands on a weekend before a holiday, a move to a state with its own leave law, a reopened case, two overlapping requests and an accommodation request. Each release builds the case record, and every date, hour balance, owner and next action is compared with a hand-checked answer.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on aisolohr.com.</h2>
+  <p>Before building the tool, I looked at aisolohr.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://aisolohr.com/, title “AI SoloHR | FMLA Tracking &amp; HR Case Management Software for Small Business”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>201 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>12 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to aisolohr.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust with the case record?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Keep deadlines, owner, next action, and proof in one case record." This miniature holds eight invented employee cases, each with a timeline of events, leave taken and a hand-checked record: status, certification due date, hours used against a 480-hour entitlement, the next action with its due date and owner, and the leave tracks that apply. Every rule is a labelled placeholder written for the demo, and medical details are withheld. Build 41 gets 4 of 8 right: it counts Dana Wellcourt's partial days as full days in the calendar year only, so it shows 24 hours used instead of 100; it puts Ilse Brannock's certification due on Saturday 2026-09-05 instead of Tuesday 2026-09-08, after the weekend and a company holiday; it ignores Odile Marchbank's move to State L, so the next action is a return-to-work check-in instead of the State L notice due 2026-06-22; and it keeps Tomas Elderby's reopened case closed with no next step instead of a recertification due 2026-09-29. Build 42 fixes all four but adds Wren Halvorsen's two overlapping requests together, so it shows 160 hours used instead of 120. Open Custom, set overlapping requests to ‘count each leave day once’, and all 8 records match.</p></div>
+  <div class="tool"><div class="tabs" id="shx-tabs"></div><div class="card" id="shx-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="shx-stats"></div><p class="note" id="shx-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="shx-traps"></div><div class="card"><div class="label">Placeholder rules used by every release</div><div id="shx-rules"></div></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="shx-filter"><option value="all">every case</option><option value="bad">only cases that fail</option></select></label></div><div id="shx-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Employees, cases, the company holiday calendar and State L are invented, and every leave and accommodation rule here (P1 to P6) is a simplified placeholder written for this demo, not legal advice and not a statement of FMLA, ADA or any state law. Each release is a set of record-keeping behaviours, so nothing here describes AI SoloHR's product or results, and medical details are never modelled beyond a withheld leave reason. A paid-trial version would encode rules reviewed by employment counsel, grow the set to a few hundred hand-checked cases with part-time schedules and more state tracks, and run every release through it with a per-field diff.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI SoloHR%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ai-solohr">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for AI SoloHR. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AI SoloHR.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
