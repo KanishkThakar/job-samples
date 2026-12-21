@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Consent banner audit accuracy test set with simulated visits · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SecureSpells: eight invented websites with planted delayed trackers, a mobile-only Reject failure, a misleadingly named necessary cookie, a late tag manager pixel and a country-specific banner, each marked by hand, with every scanner release scored for missed trackers, false findings and wrong rule mappings.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#sgx-stats{grid-template-columns:repeat(5,1fr)}@media (max-width:760px){#sgx-stats{grid-template-columns:1fr 1fr}}#sgx-sites td{font-size:13.5px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SecureSpells</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SecureSpells</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Consent banner audit accuracy test set · sample for SecureSpells</div>
+  <h1>Score every scanner release on the sites where <em>the evidence is easy to misread</em>.</h1>
+  <p class="lede">Eight invented websites, each described as the cookies and requests it makes, when they fire, and how its banner behaves by screen width and visitor location. Each scanner release replays first-time visits, and the trackers, findings and rule mappings it records are compared with what a correct audit should record.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the scanner releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on securespells.com.</h2>
+  <p>Before building the tool, I looked at securespells.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://securespells.com/, title “SecureSpells: GDPR Website Compliance Audit &amp; Runtime Cookie Evidence”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>65 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>24 of 25 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>5 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which scanner release would you put in front of a lawyer?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “SecureSpells is an automated GDPR and ePrivacy compliance auditor for websites.” An automated audit is only as good as the visits it makes, and some sites hide what they do from a short visit. This miniature holds 8 invented websites, each described as the cookies and requests it makes and when they fire, with 10 trackers and 6 findings marked by hand: a travel site whose trackers wait for a scroll and a second page, a restaurant whose Reject fails only at mobile width, a bookshop whose consent platform sets a necessary cookie called ‘ck_adchoice’, a cafe whose tag manager fires an ad pixel 6 seconds after the banner closes, an optics shop with no Reject button for visitors from one EU test location, a garden centre that fails openly, and two compliant sites. Each scanner release replays first-time visits, records what loads before a choice and after Reject, classifies each cookie and request, and maps every finding to one of three placeholder rules. Scanner v1 loads only the first page and watches 3 seconds, so it misses 7 of the 10 trackers and 4 of the 6 findings, and it maps a Reject failure to the rule about storage before a choice: 3 of 8 sites right. Scanner v2 scrolls, opens a second page, watches 10 seconds and tries both widths, so it records every planted tracker, but it classifies by name, records ‘ck_adchoice’ as a tracker and raises 2 false findings on the bookshop that v1 got right, and it still visits from one location only: 6 of 8. Open Custom, set cookie classification to ‘classify by the host that set it’ and visitor locations to ‘visit from every EU test location’, and all 8 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="sgx-tabs"></div><div class="card" id="sgx-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="sgx-stats"></div><p class="note" id="sgx-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="sgx-traps"></div><div class="card" id="sgx-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="sgx-filter"><option value="all">every site</option><option value="bad">only sites this release gets wrong</option></select></label></div><div id="sgx-sites"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The websites, cookies, hosts (consentkit, metricowl, heatloom and pixelharbor on .example) and visits are invented and simulated from event lists, so this says nothing about SecureSpells' scanner, checks or results. Rules R1 to R3 are simplified placeholders invented for this test set, not legal advice; they do not describe what GDPR, ePrivacy or any regulator requires, and a real mapping would come from a lawyer. A paid-trial version would serve the planted sites from real test hosts, drive a real browser at several widths and EU locations, grow the set per planted case, and diff recorded cookies, requests, findings and mappings on every scanner release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SecureSpells%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/securespells">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SecureSpells. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SecureSpells.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

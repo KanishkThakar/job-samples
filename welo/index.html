@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Website trust check test set with marked verdicts and signals · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Welo: nine invented store pages and thirty reviews with planted hard cases, each marked by hand with the right verdict, the signals that justify it and a decision for every review, with every checker release scored for wrong verdicts and the signals that caused them.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#wbq-stats{grid-template-columns:repeat(4,1fr);margin-bottom:6px}@media (max-width:760px){#wbq-stats{grid-template-columns:1fr 1fr}}#wbq-stores td{font-size:13px}#wbq-stores .tablewrap{margin-top:4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Welo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Welo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Website trust check test set · sample for Welo</div>
+  <h1>A trust check should reach the right verdict <em>for the right reasons</em>.</h1>
+  <p class="lede">Nine invented store pages where the signals point in different directions, each marked by hand with its verdict, the signals behind it and a decision for every review. Run a checker release through them and see which verdicts it gets wrong and which signals pushed it there.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the checker releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on welobadge.com.</h2>
+  <p>Before building the tool, I looked at welobadge.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.welobadge.com/, title “Welo Badge | Know who you’re buying from”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>297 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>30 of 30 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>28 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which signals pushed each wrong verdict?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Trust online should be something you can check for yourself.” A trust check earns that only if every release reaches the right verdict for the right reasons on stores where the signals disagree. This miniature holds 9 invented store pages with 30 reviews and the facts a check gathers: domain record and age, a DNS control check, HTTPS, company details against an invented registry lookup, policy pages, a support test and the badge link. Each store is marked by hand with its verdict (proceed, request documents or decline), the signals that justify it and a decision for every review (publish, hold or reject). The planted cases: a 140-day-old tea shop with order-matched reviews and no address yet, a knitwear store with 3 reviews copied from a supplier page, a stationer behind a WHOIS privacy service, a badge image whose link returns HTTP 404, another that opens a live badge page for a different store, a genuine order-matched review in simple non-native English, a clearly fake store, a clearly honest one and one missing its refund page. Checker v1 gets 5 verdicts wrong: it declines the young shop for its age, asks the stationer for documents over the privacy service, holds the copied reviews instead of rejecting them, and passes both badge cases on the image alone. It declines the fake store too, but for its age, private WHOIS record and writing style rather than for its copied reviews and unbacked badge. Checker v2 fixes five stores and matches 7 of 9, but it lowers the template threshold to 3, so it rejects the review ‘Very good candles, smell is strong and stay long time. Fast shipping. I recommend this shop.’ and declines that candle shop, and it still accepts a badge that opens another store's page. Open Custom, which starts from Checker v2: require the badge page to match the domain and stop rejecting on writing style, and all 9 match; then switch any other behaviour and see which store's verdict moves.</p></div>
+  <div class="tool"><div class="tabs" id="wbq-tabs"></div><div class="card" id="wbq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="wbq-stats"></div><p class="note" id="wbq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="wbq-traps"></div><div class="card" id="wbq-rules"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:300px">Show <select id="wbq-filter"><option value="all">every store</option><option value="bad">only stores that fail</option></select></label></div><div id="wbq-stores"></div><details style="margin-top:14px"><summary>Text found on other sites, and how the template score is counted</summary><div id="wbq-else"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The stores, reviews, supplier page, registry lookup and badge pages are invented, and the check rules, verdict thresholds and score weights are simplified placeholders written for this page: they are not legal advice, not a real identity or business-verification standard and not Welo's method, and nothing here says any real business is or is not trustworthy. Each release is a set of behaviours over fixed facts, the duplicate check is a 3-word overlap measure, and the non-native review was written for this page in simple English to model the case. A paid-trial version would use real page snapshots gathered with consent, grow the set to hundreds of marked stores and reviews per hard case, and run every release of the checker and the fake review detector through it with per-signal error reports.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Welo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/welo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Welo. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Welo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
