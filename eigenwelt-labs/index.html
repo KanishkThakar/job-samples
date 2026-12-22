@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Legal assistant answer test set for a sample firm wiki · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Eigenwelt Labs: an invented law firm wiki with clients, matters and English and German documents, twelve hand-marked questions with planted hard cases, and a script that reports wrong-matter answers, stale sources and missed refusals for each release.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ewz-stats{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.ewz-sbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}.ewz-sbs>div{min-width:0}.ewz-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.ewz-opts select{display:block;max-width:100%}.ewz-wrap{min-width:0;max-width:100%;overflow-x:auto}.ewz-wrap table{min-width:520px}.ewz-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}.ewz-bar{display:flex;align-items:center;gap:10px;margin:4px 0}.ewz-bar>span:first-child{flex:0 1 190px;min-width:0}.ewz-bar .bar{flex:1;min-width:60px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Eigenwelt Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Eigenwelt Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Legal assistant answer test set · sample for Eigenwelt Labs</div>
+  <h1>Check that the assistant <em>knows when it does not know</em>.</h1>
+  <p class="lede">An invented sample firm wiki with five clients, two of them with almost the same name, and documents in English and German. Every release runs the same twelve hand-marked questions and is scored on matter, source version, value and refusals.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on eigenweltlabs.com.</h2>
+  <p>Before building the tool, I looked at eigenweltlabs.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://eigenweltlabs.com/, title “Legal AI, owned by your firm”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>78 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>36 of 36 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>14 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to eigenweltlabs.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you let answer a client question?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Connect clients, matters and documents in a private wiki." This miniature holds an invented firm wiki: 5 clients with one matter each, including Vossberg Freight GmbH and Vossberg Freight Ltd, and 12 document versions in English and German. Twelve questions, two per hard case, are marked by hand with the right answer and source or the right refusal: similar client names, superseded versions, moved deadlines, German documents asked about in English, questions the wiki does not answer, and plain lookups. Release 1 gets 4 of 12 right: it reads Vossberg Freight Ltd as the GmbH and gives 2 answers from the wrong matter, quotes the draft lease and the first supplier agreement as 2 stale sources, and refuses 4 questions the wiki does answer because it skips German documents and the GmbH has no defence date. Release 2 gets 8 of 12: it fixes the names, versions and languages, but takes the first court order for 2 moved deadlines, so the defence comes back as 2026-11-20 instead of 2027-01-15, and misses 2 refusals by answering from another matter, including a hearing date that belongs to the Ltd. Open Custom, which starts from Release 1, and choose the full client name, the latest version, the latest filing, English and German, and a refusal when the matter has no answer: all 12 match. Invented data only; this is not legal advice.</p></div>
+  <div class="tool"><div class="tabs" id="ewz-tabs"></div><div class="card" id="ewz-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="ewz-stats"></div><p class="note" id="ewz-reg"></p><div class="ewz-sbs" style="margin-bottom:14px"><div class="card" id="ewz-traps"></div><div class="card" id="ewz-cfg"></div></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="ewz-filter"><option value="all">every question</option><option value="bad">only questions that fail</option></select></label></div><div id="ewz-qs"></div><details style="margin-top:14px"><summary>Every client, matter and document in the sample wiki</summary><div id="ewz-wiki"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The firm, clients, matters, documents, dates and clause values are invented, the clauses and deadlines are simplified placeholders and nothing here is legal advice or a statement of any law; the German titles and values were not checked by a native speaker. Releases are sets of retrieval behaviours over structured fields, so no language model is called, question wording is not parsed and nothing is said about Eigenwelt Labs' assistant or results. A paid-trial version would run real model and retrieval changes against a larger hand-marked wiki in English and German, with free-text answers checked for matter, source version and refusal.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Eigenwelt Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eigenwelt-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Eigenwelt Labs. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Eigenwelt Labs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

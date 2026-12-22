@@ -5794,5 +5794,29 @@
    "M1153"
   ],
   "checked": "22 Dec 2026"
+ },
+ "eigenwelt-labs": {
+  "company": "Eigenwelt Labs",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1154"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "superpowers-ai": {
+  "company": "SuperPowers AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1156"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "subatix": {
+  "company": "Subatix",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M1157"
+  ],
+  "checked": "22 Dec 2026"
  }
 }
