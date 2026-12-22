@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cross-model answer and credit test set for mid-thread model switches · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Bike4Mind: eight fixed team threads with hard cases planted on purpose, run per release across three placeholder models and checked for dropped context, format breaks and credit estimates that miss the real cost.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#bfm-stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#bfm-stats{grid-template-columns:1fr 1fr}}.bfm-two>*{min-width:0}.bfm-wrap{min-width:0;max-width:100%;overflow-x:auto}.bfm-wrap table{min-width:620px}.bfm-bad td{color:var(--bad)}.bfm-pre{white-space:pre-wrap;margin:0 0 6px;background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Bike4Mind</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Bike4Mind</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Cross-model answer and credit test set · sample for Bike4Mind</div>
+  <h1>Check what survives when a thread <em>switches models</em>, and what it really costs.</h1>
+  <p class="lede">Eight invented team threads, each marked by hand with what a correct answer must keep. Pick a release to see what each model is sent, read its answer, and compare the credit estimate with the real cost worked out to the milli-credit.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the test set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on bike4mind.com.</h2>
+  <p>Before building the tool, I looked at bike4mind.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://bike4mind.com/, title “Bike4Mind — Open-core AI workbench for builders”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>170 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>31 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release keeps the thread, the format and the bill right?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Access all the features of top models in one space you share with your team”. That promise is tested when a user switches models mid-thread. This miniature holds 8 invented team threads and three placeholder models: Model 1 (1,000,000-token context), Model 2 (128,000) and Model 3, a local model with a 32,000-token context that cannot read files. The planted cases are a 300,000-token thread switched from Model 1 to Model 2, a PDF quote moved to Model 3, JSON asked of Model 3 and of Model 1, a 3,000-word guide whose estimate can be far off, a short question that should cost little, a switch to Model 3 that fits, and a PDF invoice read by Model 2. Each release decides what each model is sent; the run builds the answer, parses any JSON and prices it with placeholder rates in exact milli-credits. Release 1 passes 5 of 8: cutting the long thread drops the pinned ‘budget cap 4,800 credits a month’, Model 3 wraps its JSON in a sentence that does not parse, and a flat 500-token answer estimate gives 19.5 credits for a guide that really costs 73.5. Release 2 fixes all three (the guide is now estimated at 72) but drops the PDF when moving to Model 3, so the deposit date is lost. Open Custom, set attachments to ‘send the extracted text’, and all 8 pass.</p></div>
+  <div class="tool"><div class="tabs" id="bfm-tabs"></div><div class="card" id="bfm-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="bfm-stats"></div><p class="note" id="bfm-reg"></p><div class="card" id="bfm-credits" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="bfm-filter"><option value="all">every case</option><option value="bad">only cases that fail</option></select></label></div><div id="bfm-cases"></div><details style="margin-top:14px"><summary>Placeholder models and rates</summary><div id="bfm-models"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Threads, teams, models, context sizes and credit rates are invented placeholders, the 20% and 3-credit tolerance is a simplified placeholder rule, and none of it describes Bike4Mind's real models, prices or billing. Answers are built by fixed behaviours from facts placed at known token positions, so no model is called and only exact fact matches and JSON parsing are checked. A paid-trial version would run real threads across the workspace's models on every release, mark many more cases by hand per trap, and compare estimates with metered usage.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Bike4Mind%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/bike4mind">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Bike4Mind. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Bike4Mind.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

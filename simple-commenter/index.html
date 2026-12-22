@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Client comment to dev brief test set with planted hard cases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Simple Commenter: nine invented client comments on an invented bakery site, eight of them scored, each marked by hand with the right dev brief or a question back, and every brief-writing release checked for invented requirements, wrong targets and conflicts that were not flagged.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#scm-stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#scm-stats{grid-template-columns:1fr 1fr}}.scm-two>*{min-width:0}.scm-wrap{min-width:0;max-width:100%;overflow-x:auto}.scm-wrap table{min-width:480px}.scm-brief{background:#f3f2ed;color:#15171d;border-radius:8px;padding:10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Simple Commenter</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Simple Commenter</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Client comment to dev brief test set · sample for Simple Commenter</div>
+  <h1>Score every brief-writing change on the comments that <em>should not become a brief yet</em>.</h1>
+  <p class="lede">Client comments on an invented bakery site, each with its page, viewport, browser and click point, and each marked by hand with the right brief or a question back to the client. Pick a release, read the briefs it writes, and see which invent requirements, point at the wrong element or miss a conflict.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on simplecommenter.com.</h2>
+  <p>Before building the tool, I looked at simplecommenter.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.simplecommenter.com/, title “Website Commenting Tool for Client Feedback | Simple Commenter”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>156 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you let write briefs for a coding agent?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Feedback your AI agent can fix”. That holds only when the dev brief says what the client meant. This miniature holds 9 invented comments on an invented bakery site; 8 are scored and one is the earlier half of a conflicting pair. The planted cases are two vague requests, a phone comment whose click point lands on a different element at desktop width, two clients asking for a darker and a lighter hero background, a comment in Spanish, a comment from a logged-in account page, and two clear small fixes. Each release finds the clicked element by hit-testing the page layout at a viewport, then writes a brief or asks the client. Release 1 handles 4 of 8: it invents requirements for ‘Can you make this pop more?’ and for the vague footer comment, looks up the phone click at 1440 × 900 and targets .pricing .card-1 .price instead of .pricing .card-2 .cta, and lets the later background comment win without flagging the conflict. Release 2 fixes all four but reads the Spanish comment as English and asks the client a question where a brief was expected. Open Custom, set other languages to ‘translate first’, and all 8 pass.</p></div>
+  <div class="tool"><div class="tabs" id="scm-tabs"></div><div class="card" id="scm-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="scm-stats"></div><p class="note" id="scm-reg"></p><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="scm-filter"><option value="all">every comment</option><option value="bad">only comments that fail</option></select></label></div><div id="scm-cases"></div><details style="margin-top:14px"><summary>Page layout used to find the clicked element</summary><div id="scm-layout"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The site, clients, comments and layouts are invented, and each release is a fixed set of brief-writing behaviours working from a hand-written reading of each comment, so no language model is called and nothing here describes Simple Commenter's product or results. The Spanish comment and its gloss are not native-checked, and element lookup uses a small table of boxes, not a real rendered page. A paid-trial version would run the real brief writer on many more hand-marked comments from sample sites, check selectors against rendered pages at each viewport, and report every brief-writing change against the set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Simple Commenter%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/simple-commenter">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Simple Commenter. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Simple Commenter.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

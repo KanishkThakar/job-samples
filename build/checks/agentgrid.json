@@ -1,0 +1,34 @@
+{
+ "domain": "agentgrid.sh",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://agentgrid.sh/, title “AgentGrid | Infinite Canvas for AI Agents”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "97 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "15 of 15 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "24 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}
