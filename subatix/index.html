@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Plant loss reconciliation test set for a copper concentrator · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Subatix: eight invented days of historian tags, maintenance log, lab assays and shift notes with planted traps, each day marked with its true losses, and every reconciler release scored for double counts, missed losses and loss Pareto ranking errors.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#zlb-stats .card{min-width:0}.zlb-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin:10px 0}.zlb-two>div{min-width:0}.zlb-tw{min-width:0;overflow-x:auto}.zlb-tw table{min-width:520px}.zlb-bar{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;margin:6px 0}.zlb-track{background:#ecebe5;border-radius:4px;height:12px;display:block;overflow:hidden}.zlb-track span{display:block;height:100%;background:#2f6f8f}.zlb-spark{width:100%;height:48px;color:#2f6f8f;display:block}#zlb-custom select{max-width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Subatix</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Subatix</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Plant loss reconciliation test set · sample for Subatix</div>
+  <h1>Check the loss Pareto <em>before</em> it goes to the plant team.</h1>
+  <p class="lede">Eight invented days at an invented copper concentrator, with historian tags every 10 minutes, a maintenance log, lab assays and shift notes. Each reconciler release turns them into losses in tonnes of copper, and the result is compared day by day with the true losses and their causes.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the reconciler releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on subatix.com.</h2>
+  <p>Before building the tool, I looked at subatix.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.subatix.com/, title “Subatix - Self-improving operating systems for metals &amp; mining”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>9 URLs listed; the 9 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>19 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you let rank the losses?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "We connect the plant data you already have, find where production is leaking, and recommend the actions to recover it, continuously." A ranked loss list only gets acted on if its numbers hold up. This miniature holds 8 invented days at a 500 t/h concentrator with an 88 % recovery target: a mill trip logged at 06:10 in the historian and 06:25 in the maintenance log, a feed tag frozen at its last value for 4 hours while the feed conveyor stood, a 12 hour planned liner change, a lab export that switched tails to 1450 ppm, a shift note blaming pump CP-1 for a 3 hour stop the drive tags put on CP-2, and 3 clean days. Every loss is worked out in tonnes of copper from the same data with the right rules, and recovery comes from the two-product formula with a copper balance that closes. The true Pareto puts flotation bank B first at 12.16 t. Release 1 gets 4 of 8 days right: it counts the drifted trip twice (6.38 t extra), misses 19.18 t (the frozen tag stop, and day 5's 76.28 % recovery read as 99.76 % after a ppm to fraction slip), and moves the pump stop to CP-1, so the mill tops its Pareto. Release 2 fixes those but counts the planned liner change as 33.26 t of loss, putting the mill first at 42.37 t: 7 of 8 days. Open Custom and set planned shutdowns to ‘Exclude work orders marked planned’, and all 8 days match.</p></div>
+  <div class="tool"><div class="tabs" id="zlb-tabs"></div><div class="card" id="zlb-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="zlb-stats"></div><div class="card" id="zlb-rules" style="margin:12px 0"></div><div class="zlb-two" id="zlb-pareto"></div><h3 style="margin:18px 0 8px">Day by day</h3><div class="tabs" id="zlb-days"></div><div id="zlb-day"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The concentrator, equipment tags, assays, work orders, shift notes and the US$ 9,000 per tonne copper value are invented placeholders, and losses use a simplified model (nameplate rate times stop hours, and recovery shortfall against one target), so nothing here describes Subatix's systems, a real plant or real economics. Real reconciliation also needs throughput losses below nameplate, moisture, stockpile buffers and assay error. A paid-trial version would build months of synthetic data per source with many more planted cases, mark true losses for each period, and run every module change through it with double counts, missed losses and Pareto ranking errors tracked release by release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Subatix%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/subatix">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Subatix. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Subatix.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

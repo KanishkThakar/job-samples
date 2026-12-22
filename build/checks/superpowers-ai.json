@@ -1,0 +1,30 @@
+{
+ "domain": "getsupers.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://getsupers.com/, title “SuperPowers AI | Super, the AI Assistant with Her Own Apps”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "11955 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "40 of 40 answered; none returned 404 or failed DNS"
+  ]
+ ],
+ "suggestions": []
+}

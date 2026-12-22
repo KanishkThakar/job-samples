@@ -1,0 +1,34 @@
+{
+ "domain": "subatix.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.subatix.com/, title “Subatix - Self-improving operating systems for metals &amp; mining”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "9 URLs listed; the 9 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "19 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

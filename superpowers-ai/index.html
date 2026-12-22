@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Assistant task completion test set with planted hard cases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SuperPowers AI: twelve invented requests by text and glasses, each marked by hand with what done means and when to ask first, with every release run through a scripted world and scored for false done messages and missed confirmations.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#qvk-stats{margin-bottom:10px}#qvk-stats .card{min-width:0}.qvk-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px;margin:8px 0}.qvk-two>div{min-width:0}.qvk-tw{min-width:0;overflow-x:auto}.qvk-tw table{min-width:460px}#qvk-custom select{max-width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SuperPowers AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SuperPowers AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Assistant task completion test set · sample for SuperPowers AI</div>
+  <h1>Catch the <em>done</em> message for a task that did not happen.</h1>
+  <p class="lede">Twelve invented requests across rides, orders, reports, messages, payments and a small website, sent by text or spoken into glasses. Each release runs against a scripted world, every step is recorded, and the result is checked against what done means and which questions had to come first.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getsupers.com.</h2>
+  <p>Before building the tool, I looked at getsupers.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getsupers.com/, title “SuperPowers AI | Super, the AI Assistant with Her Own Apps”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>11955 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you ship to people who just want it handled?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "One place to ask." That works only if the assistant stops to ask when it should and never reports done for something that did not happen. This miniature holds 12 invented requests: a ride to a library name with two matches, a food order with an out-of-stock wrap, a morning report whose web stats source returns 503, a spoken message heard as ‘fifty minutes late’ at confidence 0.61, a ₹1,499 renewal and a ₹2,600 ticket purchase above the user's ₹1,000 ask limit, and 6 plain tasks that should just work. Each is marked by hand with what done means and which questions must come first. Release 1 passes 7 of 12: it sends 4 false done messages, misses 4 confirmations and pays ₹1,499 without a yes. Release 2 fixes T-901, T-903, T-905 and T-909 but still sends the wrong late message, and now asks before every payment, so the plain ₹180 ride and ₹640 grocery order fail with needless questions: 9 of 12. Open Custom, choose ‘Read back when confidence is under 0.80’ and ‘Ask above the user's ₹1,000 limit’, and all 12 pass. Open any request to see the step trace.</p></div>
+  <div class="tool"><div class="tabs" id="qvk-tabs"></div><div class="card" id="qvk-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="qvk-stats"></div><p class="note" id="qvk-reg"></p><div class="card" id="qvk-policy" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="qvk-filter"><option value="all">every request</option><option value="bad">only requests that fail</option></select></label></div><div id="qvk-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The requests, people, places, apps, prices and the ₹1,000 ask limit are invented, and each release is a set of behaviours run against a scripted world with scripted user replies, so no model, app or payment is called and nothing here describes SuperPowers AI's assistant or results. Speech is represented by a fixed transcript and confidence rather than real audio. A paid-trial version would grow the set to hundreds of hand-marked requests per hard case, replay real release traces against sandboxed apps, and track false done messages and missed confirmations release by release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SuperPowers AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/superpowers-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SuperPowers AI. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SuperPowers AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
