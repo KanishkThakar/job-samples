@@ -1,0 +1,37 @@
+{
+ "h2": "Three things on olymplabs.io I would fix first",
+ "intro": "I loaded public pages of olymplabs.io with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://olymplabs.io/robots.txt",
+   "seen": "/robots.txt answers with a 302 redirect to the homepage, so crawlers get the homepage HTML instead of crawl rules, and the sitemap at /sitemap.xml (22 URLs) is not declared anywhere a crawler reads.",
+   "fix": "# public/robots.txt (served as text/plain, status 200)\nUser-agent: *\nAllow: /\nSitemap: https://olymplabs.io/sitemap.xml"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://olymplabs.io/context-engine",
+   "seen": "The Context Engine page has 0 H1 tags. Its main headline, \"Ship fast. Ship secure.\", is split across two H2 tags.",
+   "fix": "<h1>Ship fast. <span>Ship secure.</span></h1>"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://olymplabs.io/",
+   "seen": "The homepage meta description is 335 characters. Search results often cut descriptions near 155 to 160 characters, so everything after \"found and fixed\" can be cut off.",
+   "fix": "<meta name=\"description\" content=\"The security engine for AI-native development: unsafe code is prevented at generation, and what slips through is found and fixed, with few false positives.\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and how crawlers see it, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up with a search result preview and what a crawler gets for /robots.txt and /context-engine, before and after.",
+  "before": "<div class=\"rb-olymp-wrap\"><div class=\"rb-olymp-hero\"><h3>Secure Everything You Build From Day One.</h3><p>The security engine for AI-native development.</p><span class=\"rb-olymp-btn\">Book a demo</span></div><div class=\"rb-olymp-serp\"><span class=\"rb-olymp-cap\">Search result preview</span><span class=\"rb-olymp-st\">Olymp Labs | The Security Engine for AI-Native Development</span><span class=\"rb-olymp-su\">olymplabs.io</span><span class=\"rb-olymp-sd\">Olymp Labs builds the security engine for AI-native development: vulne <span class=\"rb-olymp-bad\">[265 more characters, cut off in results]</span></span></div><div class=\"rb-olymp-list\"><span class=\"rb-olymp-cap\">What a crawler gets</span><ul><li><code>/robots.txt</code> <span class=\"rb-olymp-bad\">302 to / (homepage HTML)</span></li><li><code>/context-engine</code> <span class=\"rb-olymp-bad\">0 H1 tags</span></li></ul></div></div>",
+  "after": "<div class=\"rb-olymp-wrap\"><div class=\"rb-olymp-hero\"><h3>Secure Everything You Build From Day One.</h3><p>The security engine for AI-native development.</p><span class=\"rb-olymp-btn\">Book a demo</span></div><div class=\"rb-olymp-serp\"><span class=\"rb-olymp-cap\">Search result preview</span><span class=\"rb-olymp-st\">Olymp Labs | The Security Engine for AI-Native Development</span><span class=\"rb-olymp-su\">olymplabs.io</span><span class=\"rb-olymp-sd\"><span class=\"rb-olymp-ok\">The security engine for AI-native development: unsafe code is prevented at generation, and what slips through is found and fixed, with few false positives.</span></span></div><div class=\"rb-olymp-list\"><span class=\"rb-olymp-cap\">What a crawler gets</span><ul><li><code>/robots.txt</code> <span class=\"rb-olymp-ok\">200, plain text with a Sitemap line</span></li><li><code>/context-engine</code> <span class=\"rb-olymp-ok\">1 H1: Ship fast. Ship secure.</span></li></ul></div></div>",
+  "css": ".rb-olymp-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-olymp-hero{background:#17184B;color:#F0EEE9;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-olymp-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-olymp-hero p{margin:0;color:#c9cbe0;font-size:15px;max-width:52ch}.rb-olymp-btn{display:inline-block;background:#D8E63C;color:#17184B;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-olymp-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-olymp-serp,.rb-olymp-bar,.rb-olymp-list{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-olymp-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-olymp-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-olymp-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-olymp-bad{background:#fde8e8;border-radius:3px}.rb-olymp-ok{background:#e6f4ea;border-radius:3px}.rb-olymp-list code{font-size:13px;overflow-wrap:anywhere}.rb-olymp-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-olymp-fill{display:block;height:100%;background:#D8E63C}.rb-olymp-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-olymp-hero{padding:20px 16px}.rb-olymp-st{font-size:16px}}",
+  "notes": [
+   "Meta description cut from 335 to 155 characters so the whole sentence fits in the result.",
+   "/robots.txt served as a plain text file with a Sitemap line instead of redirecting to the homepage.",
+   "The Context Engine headline becomes the page's single H1.",
+   "Hero keeps your headline, navy and lime; images are replaced by plain shapes."
+  ]
+ }
+}
