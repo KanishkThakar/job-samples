@@ -5858,5 +5858,29 @@
    "M1163"
   ],
   "checked": "22 Dec 2026"
+ },
+ "adjourn": {
+  "company": "Adjourn",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1165"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "keibisoft": {
+  "company": "KeibiSoft",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1167"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "npsbeacon": {
+  "company": "NPSBeacon",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1168"
+  ],
+  "checked": "22 Dec 2026"
  }
 }
