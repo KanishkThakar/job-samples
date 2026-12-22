@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Draft score back-test set for a score out of 100 · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ClimbX: thirteen invented posts from synthetic accounts of different sizes, with their later replies and views and hard cases planted on purpose, scored by two judge versions and checked for ranking match, run-to-run movement and suggested fixes that made results worse.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#cxb-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media (max-width:760px){#cxb-main,#cxb-stats{grid-template-columns:1fr}}#cxb-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}#cxb-table tr[data-k]:hover{background:#f3f2ed;color:#15171d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ClimbX</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ClimbX</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Draft score back-test set · sample for ClimbX</div>
+  <h1>Check that the score <em>tracks what happens</em> after the post.</h1>
+  <p class="lede">Thirteen invented posts from synthetic accounts between 800 and 3000 followers, each with the replies and views it got afterwards. Each judge version scores every post out of 100 at 09:00 and again at 21:00, and the tool compares the ranking with organic replies per 1k followers.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the back-test</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on climbx.so.</h2>
+  <p>Before building the tool, I looked at climbx.so the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://climbx.so/, title “ClimbX - Grow on X and get paid with 1-2k followers”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>259 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does a higher score mean more replies, every time you ask?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Score a draft out of 100 before you post.” A score that changes what people post has to track what happens afterwards. This miniature holds 13 invented posts with hard cases planted on purpose: a plain one-line question that beat a polished thread, a post that got 50 of its 61 replies after a large synthetic account replied, an ironic post about a deploy that breaks before a demo, three rewrite pairs where a draft and its suggested fix were both posted, and a clear winner and loser. Release A rewards length and threads, reads every negative word as negative and adds an evening bonus: its ranking matches results on 30.3% of post pairs, the same text scores 53 at 09:00 and 69 at 21:00, it scores up the ‘add a hook line’ fix that cut replies per 1k followers from 22 to 7, and it passes 0 of 6 hard cases. Release B rewards one clear question, spots irony and scores the text only, so it matches on 86.9% of pairs with no movement between runs, but it was tuned on raw replies and gives launch words a bonus, so the boosted post scores 65, above the ironic post at 55 that did better organically: 5 of 6. Pick a post in the table to see why it scored what it did, or open Custom, which starts from the settings that pass all 6 and match on 88.3%.</p></div>
+  <div class="tool"><div class="tabs" id="cxb-tabs"></div><div class="card" id="cxb-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="cxb-stats" style="margin-bottom:10px"></div><p class="note" id="cxb-reg"></p><div class="grid2" id="cxb-main"><div class="card" id="cxb-checks" style="min-width:0"></div><div class="card" id="cxb-detail" style="min-width:0"></div></div><div class="tablewrap" id="cxb-table" style="min-width:0;overflow-x:auto;margin-top:12px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Accounts, posts, replies and views are invented, and each judge version is a short set of text rules (length, thread format, a question at the end, negative and ironic words, launch words, an evening bonus) rather than a model, so this says nothing about how ClimbX scores drafts. Organic replies per 1k followers is a simplified placeholder for what really happened, and the boosted replies are marked by hand. A paid-trial version would use consenting users' past posts with their real outcomes, many more hard cases per account size, repeated runs of the real judge, and a report on every judge or prompt change before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ClimbX%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/climbx">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ClimbX. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ClimbX.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
