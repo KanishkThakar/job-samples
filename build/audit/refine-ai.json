@@ -1,0 +1,36 @@
+{
+ "h2": "Three things on getrefine.ai I would fix first",
+ "intro": "I loaded public pages of getrefine.ai with normal page loads only (28 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://getrefine.ai/blog",
+   "seen": "The /blog index is 327,532 bytes of HTML and links all 164 posts on one page, about 55 KB of it inline SVG. Your other pages I loaded are 53 to 133 KB.",
+   "fix": "// app/blog/page.tsx: show 24 posts, then /blog/page/2 and so on\nconst posts = all.slice(0, 24);\n// and reuse one icon sprite instead of repeating inline SVG per card"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://getrefine.ai/",
+   "seen": "The homepage meta description is cut with an ellipsis mid-phrase: \"...publish the content that gets you cited in…\", while og:description has the full sentence.",
+   "fix": "<meta name=\"description\" content=\"Refine AI tracks your brand in ChatGPT, Claude, Gemini and Perplexity, and its AI agents publish the content that gets you cited.\">"
+  },
+  {
+   "kind": "Links",
+   "url": "https://getrefine.ai/",
+   "seen": "twitter:site and twitter:creator are set to @refinai, but the X link on the homepage goes to x.com/refineappai. Cards shared on X can credit a different handle from the one you link.",
+   "fix": "<meta name=\"twitter:site\" content=\"@refineappai\">\n<meta name=\"twitter:creator\" content=\"@refineappai\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero, search result and blog weight, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up, with its search result and the /blog page weight, before and after. The after weight is an estimate.",
+  "before": "<div class=\"rb-rfn-wrap\"><div class=\"rb-rfn-hero\"><h3>Your buyers stopped searching. They ask.</h3><p>AI SEO on autopilot, tracked in ChatGPT, Claude, Gemini and Perplexity.</p><span class=\"rb-rfn-btn\">Start free</span></div><div class=\"rb-rfn-serp\"><span class=\"rb-rfn-cap\">Search result preview</span><span class=\"rb-rfn-st\"><span class=\"rb-rfn-bad\">Refine AI: AI SEO That Gets Your Brand Recommended by ChatGPT</span></span><span class=\"rb-rfn-su\">getrefine.ai</span><span class=\"rb-rfn-sd\">AI SEO on autopilot: Refine AI tracks your brand in ChatGPT, Claude, Gemini and Perplexity, and its AI agents publish the content that gets you cited in…</span></div><div class=\"rb-rfn-bar\"><span class=\"rb-rfn-cap\">/blog HTML size</span><span class=\"rb-rfn-track\"><span class=\"rb-rfn-fill\" style=\"width:100%\"></span></span><span class=\"rb-rfn-val\">328 KB of HTML (after: estimate with 24 posts per page)</span></div></div>",
+  "after": "<div class=\"rb-rfn-wrap\"><div class=\"rb-rfn-hero\"><h3>Your buyers stopped searching. They ask.</h3><p>AI SEO on autopilot, tracked in ChatGPT, Claude, Gemini and Perplexity.</p><span class=\"rb-rfn-btn\">Start free</span></div><div class=\"rb-rfn-serp\"><span class=\"rb-rfn-cap\">Search result preview</span><span class=\"rb-rfn-st\"><span class=\"rb-rfn-ok\">Refine AI: AI SEO That Gets Your Brand Recommended by ChatGPT</span></span><span class=\"rb-rfn-su\">getrefine.ai</span><span class=\"rb-rfn-sd\">Refine AI tracks your brand in ChatGPT, Claude, Gemini and Perplexity, and its AI agents publish the content that gets you cited.</span></div><div class=\"rb-rfn-bar\"><span class=\"rb-rfn-cap\">/blog HTML size</span><span class=\"rb-rfn-track\"><span class=\"rb-rfn-fill\" style=\"width:23%\"></span></span><span class=\"rb-rfn-val\">75 KB of HTML (after: estimate with 24 posts per page)</span></div></div>",
+  "css": ".rb-rfn-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-rfn-hero{background:#000000;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-rfn-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-rfn-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-rfn-btn{display:inline-block;background:#ffffff;color:#000000;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-rfn-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-rfn-serp,.rb-rfn-card,.rb-rfn-list,.rb-rfn-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-rfn-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-rfn-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-rfn-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-rfn-bad{background:#fde8e8;border-radius:3px}.rb-rfn-ok{background:#e6f4ea;border-radius:3px}.rb-rfn-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-rfn-img.rb-rfn-has{background:#ffffff;color:#000000}.rb-rfn-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-rfn-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-rfn-fill{display:block;height:100%;background:#ffffff}.rb-rfn-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-rfn-hero{padding:20px 16px}.rb-rfn-st{font-size:16px}}",
+  "notes": [
+   "Meta description ends on a whole sentence.",
+   "Blog index paginated so the first page stays light.",
+   "X card handle matches the account you link; black and white from your pages, no logo reused."
+  ]
+ }
+}

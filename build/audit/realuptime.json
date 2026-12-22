@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on realuptime.io I would look at first",
+ "intro": "I loaded public pages of realuptime.io with normal page loads only (27 requests in total). Each item below was re-checked on 22 Dec 2026. The rest of what I checked was in good shape.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://realuptime.io/demo",
+   "seen": "The live demo, linked from the homepage, carries <meta name=\"robots\" content=\"noindex, nofollow\"> and has no canonical tag. If you want people searching for a status page demo to find it, search engines are told to drop it and not follow its links.",
+   "fix": "<meta name=\"robots\" content=\"index, follow\">\n<link rel=\"canonical\" href=\"https://realuptime.io/demo\">"
+  },
+  {
+   "kind": "Speed",
+   "url": "https://realuptime.io/demo",
+   "seen": "The /demo HTML is 194,485 bytes, about 7 times the 27,939-byte homepage, before scripts load.",
+   "fix": "// Render the first region panel in HTML and fetch the example data for the rest after load\nconst rest = await fetch(\"/demo/data.json\");"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and the /demo search result, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up, with how /demo would show in search and its HTML size, before and after. The after size is an estimate.",
+  "before": "<div class=\"rb-rup-wrap\"><div class=\"rb-rup-hero\"><h3>Know when your service breaks, and where.</h3><p>Checks from several regions, error tracking, and a public status page.</p><span class=\"rb-rup-btn\">Start free</span></div><div class=\"rb-rup-serp\"><span class=\"rb-rup-cap\">Search result preview</span><span class=\"rb-rup-st\"><span class=\"rb-rup-bad\">Not shown: page is set to noindex</span></span><span class=\"rb-rup-su\">realuptime.io › demo</span><span class=\"rb-rup-sd\">Search engines are told to drop /demo.</span></div><div class=\"rb-rup-bar\"><span class=\"rb-rup-cap\">/demo HTML size</span><span class=\"rb-rup-track\"><span class=\"rb-rup-fill\" style=\"width:100%\"></span></span><span class=\"rb-rup-val\">194 KB of HTML (after: estimate)</span></div></div>",
+  "after": "<div class=\"rb-rup-wrap\"><div class=\"rb-rup-hero\"><h3>Know when your service breaks, and where.</h3><p>Checks from several regions, error tracking, and a public status page.</p><span class=\"rb-rup-btn\">Start free</span></div><div class=\"rb-rup-serp\"><span class=\"rb-rup-cap\">Search result preview</span><span class=\"rb-rup-st\"><span class=\"rb-rup-ok\">Live demo | RealUptime</span></span><span class=\"rb-rup-su\">realuptime.io › demo</span><span class=\"rb-rup-sd\">A read-only example status page that shows each probe region&#x27;s reading, with Monitor checks and Errors.</span></div><div class=\"rb-rup-bar\"><span class=\"rb-rup-cap\">/demo HTML size</span><span class=\"rb-rup-track\"><span class=\"rb-rup-fill\" style=\"width:31%\"></span></span><span class=\"rb-rup-val\">60 KB of HTML (after: estimate)</span></div></div>",
+  "css": ".rb-rup-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-rup-hero{background:#0b1220;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-rup-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-rup-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-rup-btn{display:inline-block;background:#22c55e;color:#0b1220;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-rup-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-rup-serp,.rb-rup-card,.rb-rup-list,.rb-rup-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-rup-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-rup-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-rup-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-rup-bad{background:#fde8e8;border-radius:3px}.rb-rup-ok{background:#e6f4ea;border-radius:3px}.rb-rup-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-rup-img.rb-rup-has{background:#22c55e;color:#0b1220}.rb-rup-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-rup-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-rup-fill{display:block;height:100%;background:#22c55e}.rb-rup-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-rup-hero{padding:20px 16px}.rb-rup-st{font-size:16px}}",
+  "notes": [
+   "/demo can be indexed, with a canonical, if you want it found.",
+   "Example data for the demo loads after the first panel.",
+   "Neutral dark and green used as a stand-in; no logo or screenshots reused."
+  ]
+ }
+}
