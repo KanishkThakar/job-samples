@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Arabic and English retail question test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Datajar: an invented sports chain with branch tills, an online store and a returns log, six questions asked in both English and Arabic with hard cases planted on purpose, and a check that scores every rule release for wrong numbers, wrong steps and pairs where the two languages disagree.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dju-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#dju-main{grid-template-columns:1fr}}.dju-wrap{min-width:0;overflow-x:auto}.dju-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:8px 0}.dju-side{min-width:0}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-dj-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-dj-hero{background:#12100e;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-dj-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-dj-hero p{margin:0;color:#d4d2d8;font-size:15px;max-width:52ch}.rb-dj-btn{display:inline-block;background:#FD5006;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-dj-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6f6f6d;margin-bottom:4px}.rb-dj-serp{background:#ffffff;border:1px solid #d4d2d8;border-radius:12px;padding:14px 16px;color:#202124;display:grid;gap:2px}.rb-dj-st{color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-dj-su{color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-dj-sd{color:#4d5156;font-size:14px;line-height:1.45}.rb-dj-bad{background:#fde8e8;border-radius:3px}.rb-dj-ok{background:#e6f4ea;border-radius:3px}.rb-dj-val{font-size:12px;color:#6f6f6d;margin-top:4px}@media (max-width:560px){.rb-dj-hero{padding:20px 16px}.rb-dj-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Datajar</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Datajar</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Arabic and English retail question test set · sample for Datajar</div>
+  <h1>The same question should get <em>the same number in both languages</em>.</h1>
+  <p class="lede">One invented chain with three branch tills, an online store, 21 days of sales rows and a returns log, and six questions asked in English and Arabic: last week when the week starts on Sunday, a branch spelled three ways, sales with VAT and without it, an English product name inside an Arabic question, returns posted a week late and a plain unit count. Each release answers both versions with its working, and the tool checks the number and the steps against the hand-marked answer.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the question check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>One thing on datajar.co I would fix first</h2>
+  <p>I loaded public pages of datajar.co with normal page loads only (26 requests in total). The site is in good shape: titles, canonical, Open Graph image, structured data and alt text all check out. The one item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://datajar.co/use-cases/competitor-repricing" rel="nofollow noopener">https://datajar.co/use-cases/competitor-repricing</a> · seen 22 Dec 2026</div><p style="margin:8px 0">Three use-case pages have meta descriptions longer than the roughly 160 characters search results usually show: /use-cases/competitor-repricing (196), /use-cases/inventory-stock-actions (182) and /use-cases/meta-ad-optimisation (172). The end of each can be cut off.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/(site)/use-cases/competitor-repricing/page.tsx
+export const metadata = {
+  description: &quot;Datajar tracks competitor prices on Idealo, Otto and Noon and reprices your SKUs above your margin floor. Every change is logged.&quot;
+};</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your competitor repricing page in search, with the fix</h2>
+  <p>I rebuilt the top of the competitor repricing use case as a mock-up, with its search result preview before and after the shorter description.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Datajar's site, not affiliated with Datajar, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-dj-wrap"><div class="rb-dj-hero"><h3>Competitor Repricing</h3><p>Answers you can check. Actions you approve.</p><span class="rb-dj-btn">Start free</span></div><div class="rb-dj-serp"><span class="rb-dj-cap">Search result preview</span><span class="rb-dj-st">Competitor Repricing | Datajar</span><span class="rb-dj-su">datajar.co &rsaquo; use-cases &rsaquo; competitor-repricing</span><span class="rb-dj-sd">Datajar tracks competitor prices across Idealo, Otto, Noon and other marketplaces, then adjusts your SKUs to stay competitive while respecting your margin <span class="rb-dj-bad">...</span></span><span class="rb-dj-val">196 characters, cut off</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-dj-wrap"><div class="rb-dj-hero"><h3>Competitor Repricing</h3><p>Answers you can check. Actions you approve.</p><span class="rb-dj-btn">Start free</span></div><div class="rb-dj-serp"><span class="rb-dj-cap">Search result preview</span><span class="rb-dj-st">Competitor Repricing | Datajar</span><span class="rb-dj-su">datajar.co &rsaquo; use-cases &rsaquo; competitor-repricing</span><span class="rb-dj-sd"><span class="rb-dj-ok">Datajar tracks competitor prices on Idealo, Otto and Noon and reprices your SKUs above your margin floor. Every change is logged.</span></span><span class="rb-dj-val">131 characters, shown in full</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Meta description cut to 131 characters so it can show in full.</li><li>The same change applies to /use-cases/inventory-stock-actions and /use-cases/meta-ad-optimisation.</li><li>Dark and orange from your theme colours; no logo or images reused.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Does each answer match, and do both languages agree?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Ask in Arabic or English, and every number shows its working." This miniature answers 6 questions in both languages over 168 seeded till rows and 30 returns from an invented chain, in your browser, and checks each number and each step against an answer marked by hand. Release A gets 2 of 6 pairs right: it starts last week on Monday (SAR 48,898.00 instead of SAR 45,100.00), matches only one of the three spellings of the Nakheel branch, sums till amounts with VAT still in and takes returns off the week they were posted, for 6 wrong numbers out of 12 and 8 wrong steps, since its Marjan total including VAT is right only by luck. Release B fixes the branch, VAT and returns rules but starts the week on Monday only for English questions and translates the whole Arabic question, so the English product name finds no match: 4 of 6, 2 wrong numbers and 2 pairs where English and Arabic disagree. Pick a question to see both versions side by side with their working, or open Custom, which starts from the rule set that gets all 6 pairs right.</p></div>
+  <div class="tool"><div class="tabs" id="dju-tabs"></div><div class="card" id="dju-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="dju-stats" style="margin-bottom:10px"></div><p class="note" id="dju-reg"></p><div class="grid2" id="dju-main"><div id="dju-list" style="min-width:0"></div><div class="card" id="dju-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The chain, branches, products, prices and every sales and returns row are invented and generated from a fixed seed; the 15% VAT rate and the rule that returns belong to the week of the sale are simplified placeholders, not tax or accounting advice. The Arabic questions were written for this demo and are not native-checked, and each release is a fixed set of parsing rules rather than a model, so this says nothing about how Datajar answers questions. A paid-trial version would use a few hundred question pairs written by native speakers of both languages over a fuller sample chain with ERP and ad data, each answer and its steps checked by hand, and run every prompt or model change through the set before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Datajar%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/datajar">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Datajar. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Datajar.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

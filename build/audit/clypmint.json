@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on clypmint.com I would fix first",
+ "intro": "I loaded public pages of clypmint.com with normal page loads only (24 requests in total). Most of the basics are already right; each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://clypmint.com/clypmint-social-card.png",
+   "seen": "The share image used for og:image and twitter:image is a 733 KB PNG (733,126 bytes, 1200 x 630). Some chat apps can skip preview images that large, and every share has to fetch it.",
+   "fix": "<!-- export the same card as JPG or WebP, quality 80 (usually under 100 KB) -->\n<meta property=\"og:image\" content=\"https://clypmint.com/clypmint-social-card.jpg\">\n<meta name=\"twitter:image\" content=\"https://clypmint.com/clypmint-social-card.jpg\">"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://clypmint.com/",
+   "seen": "The homepage title is 77 characters: \"AI Video Editor: Turn Prompts &amp; Footage into Ready-to-Post Videos | Clypmint\". Search results usually show about 60, so the brand name at the end can be cut off.",
+   "fix": "export const metadata = {\n  title: \"AI Video Editor: Prompts and Footage to Posts | Clypmint\"\n};"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and share preview, with the fixes",
+  "intro": "I rebuilt the homepage hero as a mock-up, with the link preview weight and the search result title before and after.",
+  "before": "<div class=\"rb-clyp-wrap\"><div class=\"rb-clyp-hero\"><h3>Make your videos look like the creators you watch</h3><p>Paste a video you love or pick a creator look.</p><span class=\"rb-clyp-btn\">Start editing</span></div><div class=\"rb-clyp-card\"><span class=\"rb-clyp-cap\">Share image weight</span><span class=\"rb-clyp-track\"><span class=\"rb-clyp-fill rb-clyp-big\"></span></span><span class=\"rb-clyp-val\">clypmint-social-card.png: 733 KB</span></div><div class=\"rb-clyp-card\"><span class=\"rb-clyp-cap\">Search result preview</span><span class=\"rb-clyp-st\"><span class=\"rb-clyp-bad\">AI Video Editor: Turn Prompts &amp; Footage into Ready-to-Post ...</span></span><span class=\"rb-clyp-su\">clypmint.com</span><span class=\"rb-clyp-sd\">Make your videos look like the creators you watch.</span></div></div>",
+  "after": "<div class=\"rb-clyp-wrap\"><div class=\"rb-clyp-hero\"><h3>Make your videos look like the creators you watch</h3><p>Paste a video you love or pick a creator look.</p><span class=\"rb-clyp-btn\">Start editing</span></div><div class=\"rb-clyp-card\"><span class=\"rb-clyp-cap\">Share image weight</span><span class=\"rb-clyp-track\"><span class=\"rb-clyp-fill rb-clyp-small\"></span></span><span class=\"rb-clyp-val\">clypmint-social-card.jpg: under 100 KB target</span></div><div class=\"rb-clyp-card\"><span class=\"rb-clyp-cap\">Search result preview</span><span class=\"rb-clyp-st\"><span class=\"rb-clyp-ok\">AI Video Editor: Prompts and Footage to Posts | Clypmint</span></span><span class=\"rb-clyp-su\">clypmint.com</span><span class=\"rb-clyp-sd\">Make your videos look like the creators you watch.</span></div></div>",
+  "css": ".rb-clyp-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-clyp-hero{background:#101010;color:#f2f4f3;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-clyp-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-clyp-hero p{margin:0;color:#c9cbca;font-size:15px;max-width:52ch}.rb-clyp-btn{display:inline-block;background:#9aceff;color:#101010;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-clyp-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-clyp-card{background:#ffffff;border:1px solid #e4e2dc;border-radius:12px;padding:14px 16px;color:#202124;display:grid;gap:2px}.rb-clyp-st{color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-clyp-su{color:#188038;font-size:13px}.rb-clyp-sd{color:#4d5156;font-size:14px;line-height:1.45}.rb-clyp-bad{background:#fde8e8;border-radius:3px}.rb-clyp-ok{background:#e6f4ea;border-radius:3px}.rb-clyp-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-clyp-fill{display:block;height:100%;background:#e990e0}.rb-clyp-big{width:100%}.rb-clyp-small{width:13%;background:#a3bf86}.rb-clyp-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-clyp-hero{padding:20px 16px}.rb-clyp-st{font-size:16px}}",
+  "notes": [
+   "Share card re-exported as a compressed JPG so link previews load fast.",
+   "Homepage title trimmed to 57 characters so the brand name stays visible.",
+   "Dark background and blue accent from your homepage; no logo or images reused."
+  ]
+ }
+}

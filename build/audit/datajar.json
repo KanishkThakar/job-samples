@@ -1,0 +1,24 @@
+{
+ "h2": "One thing on datajar.co I would fix first",
+ "intro": "I loaded public pages of datajar.co with normal page loads only (26 requests in total). The site is in good shape: titles, canonical, Open Graph image, structured data and alt text all check out. The one item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://datajar.co/use-cases/competitor-repricing",
+   "seen": "Three use-case pages have meta descriptions longer than the roughly 160 characters search results usually show: /use-cases/competitor-repricing (196), /use-cases/inventory-stock-actions (182) and /use-cases/meta-ad-optimisation (172). The end of each can be cut off.",
+   "fix": "// app/(site)/use-cases/competitor-repricing/page.tsx\nexport const metadata = {\n  description: \"Datajar tracks competitor prices on Idealo, Otto and Noon and reprices your SKUs above your margin floor. Every change is logged.\"\n};"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your competitor repricing page in search, with the fix",
+  "intro": "I rebuilt the top of the competitor repricing use case as a mock-up, with its search result preview before and after the shorter description.",
+  "before": "<div class=\"rb-dj-wrap\"><div class=\"rb-dj-hero\"><h3>Competitor Repricing</h3><p>Answers you can check. Actions you approve.</p><span class=\"rb-dj-btn\">Start free</span></div><div class=\"rb-dj-serp\"><span class=\"rb-dj-cap\">Search result preview</span><span class=\"rb-dj-st\">Competitor Repricing | Datajar</span><span class=\"rb-dj-su\">datajar.co &rsaquo; use-cases &rsaquo; competitor-repricing</span><span class=\"rb-dj-sd\">Datajar tracks competitor prices across Idealo, Otto, Noon and other marketplaces, then adjusts your SKUs to stay competitive while respecting your margin <span class=\"rb-dj-bad\">...</span></span><span class=\"rb-dj-val\">196 characters, cut off</span></div></div>",
+  "after": "<div class=\"rb-dj-wrap\"><div class=\"rb-dj-hero\"><h3>Competitor Repricing</h3><p>Answers you can check. Actions you approve.</p><span class=\"rb-dj-btn\">Start free</span></div><div class=\"rb-dj-serp\"><span class=\"rb-dj-cap\">Search result preview</span><span class=\"rb-dj-st\">Competitor Repricing | Datajar</span><span class=\"rb-dj-su\">datajar.co &rsaquo; use-cases &rsaquo; competitor-repricing</span><span class=\"rb-dj-sd\"><span class=\"rb-dj-ok\">Datajar tracks competitor prices on Idealo, Otto and Noon and reprices your SKUs above your margin floor. Every change is logged.</span></span><span class=\"rb-dj-val\">131 characters, shown in full</span></div></div>",
+  "css": ".rb-dj-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-dj-hero{background:#12100e;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-dj-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-dj-hero p{margin:0;color:#d4d2d8;font-size:15px;max-width:52ch}.rb-dj-btn{display:inline-block;background:#FD5006;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-dj-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6f6f6d;margin-bottom:4px}.rb-dj-serp{background:#ffffff;border:1px solid #d4d2d8;border-radius:12px;padding:14px 16px;color:#202124;display:grid;gap:2px}.rb-dj-st{color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-dj-su{color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-dj-sd{color:#4d5156;font-size:14px;line-height:1.45}.rb-dj-bad{background:#fde8e8;border-radius:3px}.rb-dj-ok{background:#e6f4ea;border-radius:3px}.rb-dj-val{font-size:12px;color:#6f6f6d;margin-top:4px}@media (max-width:560px){.rb-dj-hero{padding:20px 16px}.rb-dj-st{font-size:16px}}",
+  "notes": [
+   "Meta description cut to 131 characters so it can show in full.",
+   "The same change applies to /use-cases/inventory-stock-actions and /use-cases/meta-ad-optimisation.",
+   "Dark and orange from your theme colours; no logo or images reused."
+  ]
+ }
+}

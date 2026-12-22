@@ -1,0 +1,34 @@
+{
+ "domain": "draftly.blog",
+ "rows": [
+  [
+   "Home page",
+   "200, title and meta description present"
+  ],
+  [
+   "Canonical and structured data",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "Images on the home page",
+   "none missing alt text"
+  ],
+  [
+   "robots.txt and sitemap",
+   "both present and valid"
+  ],
+  [
+   "Home page weight",
+   "about 35 KB compressed"
+  ],
+  [
+   "Outbound links",
+   "the only redirect is a single hop"
+  ]
+ ],
+ "suggestions": []
+}
