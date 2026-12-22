@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PostgreSQL backup and restore verification test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for mnemosyne systems: nine invented PostgreSQL clusters with hard cases planted on purpose, each restored by every release in a browser simulation and checked step by step, then by row counts and checksums per table.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mbv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.mbv-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:8px}.mbv-split>div{min-width:0}.mbv-wrap{min-width:0;overflow-x:auto}.mbv-wrap table{min-width:520px}.mbv-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.mbv-opts select{display:block;width:100%;max-width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for mnemosyne systems</b> · by Kanishk Thakar</span><span>Not made by or affiliated with mnemosyne systems</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Backup and restore verification test set · sample for mnemosyne systems</div>
+  <h1>A backup only counts if it <em>restores the right state</em>.</h1>
+  <p class="lede">Nine invented clusters, each a starting state plus a WAL stream, with one hard case planted in most of them. Every release restores each cluster, and the run reports which cases failed and at which step: read backup, check chain, copy files, replay WAL, start server or compare.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on mnemosyne-systems.ai.</h2>
+  <p>Before building the tool, I looked at mnemosyne-systems.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://mnemosyne-systems.ai/, title “mnemosyne systems”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>57 URLs listed; the 15 I requested all answered 200</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to mnemosyne-systems.ai shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which cases does each release restore correctly?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Intelligent solutions for PostgreSQL". A backup tool earns that only if each backup restores to the right state. This miniature holds 9 invented clusters: a plain one, a table spanning 3 segment files, an archive table on a second tablespace, a WAL segment that arrives late, a base backup copied during heavy writes, a restore from 16.4 to 16.6, an incremental chain with its second incremental missing, a restore from 16.4 to 17.2 that must be refused, and a compressed and encrypted chain. The gold state for each cluster comes from replaying its whole WAL stream on the starting state, and each release takes the real restore path instead: base copy, incrementals, then replay from a start LSN. Release 1 passes 4 of 9. In 4 of its failures it still reports the restore as done: it restores invoices_2025 with 0 of 80 rows copied, stops replay when the third WAL segment is missing, replays the torn copy from the backup end LSN, and restores the broken chain. It also refuses the valid 16.6 restore. Release 2 passes 7 of 9 and fixes C3 to C6, but now copies only 1,000 of 2,400 rows of meter_reads, and it still restores the broken chain: stock and moves come back with the right row counts (59 and 75) and the wrong checksums, so only the checksums catch it. Open Custom and set the chain to ‘verify every link before restoring’ and large tables to ‘copy every segment file of a table’, and all 9 pass.</p></div>
+  <div class="tool"><div class="tabs" id="mbv-tabs"></div><div class="card" id="mbv-custom" style="display:none;margin-bottom:14px"></div><div class="mbv-stats" id="mbv-stats"></div><p class="note" id="mbv-reg"></p><div class="card" id="mbv-steps" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="mbv-filter"><option value="all">every case</option><option value="bad">only failing cases</option></select></label></div><div id="mbv-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clusters, tables, rows and WAL records are invented, and backup, restore and replay are simulated in the browser on small row maps, so no PostgreSQL server, container or command is involved and segment sizes are scaled down (1,000 rows per data file, 16 records per WAL segment). The release behaviours are simplified placeholders for the kinds of faults named here and say nothing about mnemosyne systems' software or results. A paid-trial version would script real PostgreSQL clusters in disposable containers, plant the same cases with real tablespaces, WAL archiving and incremental backups, restore each one across several versions and compare row counts and checksums against the source, all from one command per release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=mnemosyne systems%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mnemosyne-systems">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for mnemosyne systems. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with mnemosyne systems.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

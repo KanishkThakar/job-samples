@@ -1,0 +1,32 @@
+{
+ "domain": "kettio.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://kettio.com/, title “Kettio — Ad Creative Ranking &amp; Scoring Platform”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "86 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "38 of 38 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "34 checked; none returned 404"
+  ]
+ ],
+ "suggestions": [
+  "the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to kettio.com shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that."
+ ]
+}
