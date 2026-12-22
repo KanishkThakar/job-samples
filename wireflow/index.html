@@ -7,24 +7,34 @@
 <title>Brand consistency test set for generated ads and videos · a job sample by Kanishk Thakar</title>
 <meta name="description" content="A job sample for Wireflow: seven invented ad briefs over four invented brand kits, each marked by hand with what must stay fixed, run through two releases and checked for altered logos, wrong text, colour drift and invented features.">
 <link rel="stylesheet" href="../assets/style.css">
-<style>#wqv-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#wqv-main,#wqv-stats,.wqv-pair{grid-template-columns:1fr}}</style>
+<style>#wqv-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#wqv-main,#wqv-stats,.wqv-pair{grid-template-columns:1fr}}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-wflw-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-wflw-hero{background:#1A1A1A;color:#FEFEFE;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-wflw-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-wflw-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-wflw-btn{display:inline-block;background:#d97757;color:#FEFEFE;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-wflw-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-wflw-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-wflw-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-wflw-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-wflw-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-wflw-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-wflw-fill{display:block;height:100%;background:#d97757}.rb-wflw-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-wflw-hero{padding:20px 16px}}</style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Job sample for Wireflow</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Wireflow</span></div></div>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Wireflow</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Wireflow</span></div></div>
 <div class="wrap">
 <header class="hero">
   <div class="kicker">Brand consistency test set · sample for Wireflow</div>
   <h1>Check that every ad stays <em>in brand</em> before it is scheduled.</h1>
   <p class="lede">Seven invented briefs with a logo at label size, two near-identical bottle sizes in one video, a strict brand red on a model swap, a claim the brief says not to make, a price that changed this month and two plain briefs. Each release turns the brief into an ad, and the tool checks logos letter by letter, labels per frame, colour in delta E, claims and the caption price.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the brand check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the brand check</a><a class="btn ghost" href="#finding">See what I found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I checked · 22 Dec 2026</div>
-  <h2>Nothing broken in the checks I ran on wireflow.ai.</h2>
-  <p>Before building the tool, I looked at wireflow.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
-  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.wireflow.ai/, title “Wireflow - AI Ads, Product Photos and Video, Run by Claude”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>791 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
-  
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>One thing on wireflow.ai I would fix first</h2>
+  <p>I loaded public pages of wireflow.ai with normal page loads only (30 requests in total). The item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.wireflow.ai/features" rel="nofollow noopener">https://www.wireflow.ai/features</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /features page HTML is 1.73 MB uncompressed (166 KB gzipped) before any image loads. It renders 368 feature cards in one go, each image with an 8-width srcSet, and 602 KB of the HTML is the Next.js data payload repeating the same list.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/features/page.tsx: render the first 24 cards, load the rest on scroll
+const first = features.slice(0, 24);
+// and pass only {slug, title, image} to the client component, not full feature objects</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your hero and /features page weight, with the fix</h2>
+  <p>I rebuilt the homepage hero as a mock-up, with the /features HTML weight before and after paging the cards.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Wireflow's site, not affiliated with Wireflow, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-wflw-wrap"><div class="rb-wflw-hero"><h3>Your content team, run by Claude.</h3><p>Ads, product photos and videos with every top model.</p><span class="rb-wflw-btn">Start free</span></div><div class="rb-wflw-card"><span class="rb-wflw-cap">/features HTML, uncompressed</span><span class="rb-wflw-val">Total, 368 cards: 1.73 MB</span><span class="rb-wflw-track"><span class="rb-wflw-fill" style="width:100%"></span></span><span class="rb-wflw-val">Next.js data payload: 602 KB</span><span class="rb-wflw-track"><span class="rb-wflw-fill" style="width:35%"></span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-wflw-wrap"><div class="rb-wflw-hero"><h3>Your content team, run by Claude.</h3><p>Ads, product photos and videos with every top model.</p><span class="rb-wflw-btn">Start free</span></div><div class="rb-wflw-card"><span class="rb-wflw-cap">/features HTML, uncompressed</span><span class="rb-wflw-val">Total, first 24 cards: about 150 KB (estimate)</span><span class="rb-wflw-track"><span class="rb-wflw-fill" style="width:9%"></span></span><span class="rb-wflw-val">Next.js data payload, slim fields: about 30 KB (estimate)</span><span class="rb-wflw-track"><span class="rb-wflw-fill" style="width:2%"></span></span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>First 24 cards rendered, the rest loaded on scroll.</li><li>Client props trimmed to the fields the card shows.</li><li>Ink and clay accent from your homepage; no logo reused.</li></ul>
 </section>
 
 <section id="tool">

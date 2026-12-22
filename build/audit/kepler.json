@@ -1,0 +1,24 @@
+{
+ "h2": "One small thing on keplercrm.com I would fix",
+ "intro": "I loaded public pages of keplercrm.com with normal page loads only (24 requests in total). The item below was re-checked on 22 Dec 2026; the rest of what I loaded was clean.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://keplercrm.com/features/ai-matching/",
+   "seen": "Of 13 feature pages I loaded, 10 have no brand in the title (e.g. \"AI candidate matching with the evidence for every score\"), while 3 end in \"Kepler\" (/features/screening/, /features/linkedin-extension/, /features/outreach-enrichment/). Searchers can see the result without seeing it is Kepler CRM.",
+   "fix": "// scripts/generate-seo.mjs: append the brand when the title has room\nconst full = title.length <= 48 ? `${title} | Kepler CRM` : title;"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your feature pages in search, with the fix",
+  "intro": "I rebuilt the homepage hero as a small mock-up with the search result for the AI matching page, before and after.",
+  "before": "<div class=\"rb-kep-wrap\"><div class=\"rb-kep-hero\"><h3>The AI recruitment CRM for agencies.</h3><p>Recruit like you remember every candidate.</p><span class=\"rb-kep-btn\">Book a demo</span></div><div class=\"rb-kep-serp\"><span class=\"rb-kep-cap\">Search result preview</span><span class=\"rb-kep-st\">AI candidate matching with the evidence for every score</span><span class=\"rb-kep-su\">keplercrm.com &rsaquo; features &rsaquo; ai-matching</span><span class=\"rb-kep-sd\"><span class=\"rb-kep-bad\">No brand in the title</span></span></div></div>",
+  "after": "<div class=\"rb-kep-wrap\"><div class=\"rb-kep-hero\"><h3>The AI recruitment CRM for agencies.</h3><p>Recruit like you remember every candidate.</p><span class=\"rb-kep-btn\">Book a demo</span></div><div class=\"rb-kep-serp\"><span class=\"rb-kep-cap\">Search result preview</span><span class=\"rb-kep-st\"><span class=\"rb-kep-ok\">AI Candidate Matching with Evidence | Kepler CRM</span></span><span class=\"rb-kep-su\">keplercrm.com &rsaquo; features &rsaquo; ai-matching</span><span class=\"rb-kep-sd\">Brand shown on every feature page, in one format.</span></div></div>",
+  "css": ".rb-kep-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-kep-hero{background:#111111;color:#FDFDFD;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-kep-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-kep-hero p{margin:0;color:#d4d4d4;font-size:15px;max-width:52ch}.rb-kep-btn{display:inline-block;background:BTN#111111;color:BTN#FDFDFD;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-kep-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-kep-serp,.rb-kep-card,.rb-kep-list,.rb-kep-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-kep-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-kep-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-kep-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-kep-bad{background:#fde8e8;border-radius:3px}.rb-kep-ok{background:#e6f4ea;border-radius:3px}.rb-kep-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-kep-img.rb-kep-has{background:#111111;color:#FDFDFD}.rb-kep-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-kep-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-kep-fill{display:block;height:100%;background:#111111}.rb-kep-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-kep-hero{padding:20px 16px}.rb-kep-st{font-size:16px}}",
+  "notes": [
+   "Feature titles end in \"| Kepler CRM\" when they fit under about 60 characters.",
+   "One brand format instead of a mix.",
+   "Your #FDFDFD theme colour on dark ink; no logo or screenshots reused."
+  ]
+ }
+}

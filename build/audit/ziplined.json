@@ -1,0 +1,36 @@
+{
+ "h2": "Three things on ziplined.io I would fix first",
+ "intro": "I loaded public pages of ziplined.io with normal page loads only (25 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://ziplined.io/",
+   "seen": "The homepage HTML is 670,458 bytes (about 670 KB) with 318 img tags but only 81 distinct image files; the same avatars repeat up to 17 times (female-08.jpg 17, slack.svg 17). About 288 KB of the HTML is inline Next.js page data.",
+   "fix": "// render the repeated avatar strip once and reuse it with CSS\n<div className=\"avatars\" aria-hidden=\"true\" />\n.avatars{background:url(/avatars/strip.webp) repeat-x;height:32px}"
+  },
+  {
+   "kind": "Speed",
+   "url": "https://ziplined.io/linkedin-mcp",
+   "seen": "The /linkedin-mcp page HTML is 710,266 bytes (about 710 KB) before any image, script or font loads.",
+   "fix": "// move long example tables and transcripts below the fold into a client-loaded chunk\nconst Examples = dynamic(() => import(\"./Examples\"), { ssr: false });"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://ziplined.io/integrations",
+   "seen": "The meta description is 182 characters, so results that show about 155 can cut it before \"webhooks on Team, from $99\".",
+   "fix": "<meta name=\"description\" content=\"Send warm LinkedIn leads to Slack, email, CSV, AI agents, HeyReach, Instantly, lemlist, Clay and more. Team plan from $99.\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and page weight, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up with a weight bar for the HTML and the integrations search result, before and after.",
+  "before": "<div class=\"rb-zip-wrap\"><div class=\"rb-zip-hero\"><h3>The LinkedIn radar that finds your ideal clients for you</h3><p>Finds who engages with your team, competitors and market.</p><span class=\"rb-zip-btn\">7 days free</span></div><div class=\"rb-zip-bar\"><span class=\"rb-zip-cap\">Homepage HTML weight</span><span class=\"rb-zip-track\"><span class=\"rb-zip-fill\" style=\"width:100%\"></span></span><span class=\"rb-zip-val\">670 KB, 318 img tags for 81 files</span></div><div class=\"rb-zip-serp\"><span class=\"rb-zip-cap\">Search result preview</span><span class=\"rb-zip-st\">LinkedIn integrations for warm Leads | Ziplined</span><span class=\"rb-zip-su\">ziplined.io &rsaquo; integrations</span><span class=\"rb-zip-sd\">Ziplined sends warm LinkedIn Leads to Slack, email, CSV and AI agents on every plan, and to HeyReach, Instantly, lemlist, Waalaxy, Clay, Google Sheets<span class=\"rb-zip-bad\">...</span></span></div></div>",
+  "after": "<div class=\"rb-zip-wrap\"><div class=\"rb-zip-hero\"><h3>The LinkedIn radar that finds your ideal clients for you</h3><p>Finds who engages with your team, competitors and market.</p><span class=\"rb-zip-btn\">7 days free</span></div><div class=\"rb-zip-bar\"><span class=\"rb-zip-cap\">Homepage HTML weight</span><span class=\"rb-zip-track\"><span class=\"rb-zip-fill\" style=\"width:60%\"></span></span><span class=\"rb-zip-val\">Lighter: each image file referenced once, repeats drawn with CSS</span></div><div class=\"rb-zip-serp\"><span class=\"rb-zip-cap\">Search result preview</span><span class=\"rb-zip-st\">LinkedIn integrations for warm Leads | Ziplined</span><span class=\"rb-zip-su\">ziplined.io &rsaquo; integrations</span><span class=\"rb-zip-sd\"><span class=\"rb-zip-ok\">Send warm LinkedIn leads to Slack, email, CSV, AI agents, HeyReach, Instantly, lemlist, Clay and more. Team plan from $99.</span></span></div></div>",
+  "css": ".rb-zip-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-zip-hero{background:#0f172a;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-zip-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-zip-hero p{margin:0;color:#cbd5e1;font-size:15px;max-width:52ch}.rb-zip-btn{display:inline-block;background:BTN#0f172a;color:BTN#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-zip-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-zip-serp,.rb-zip-card,.rb-zip-list,.rb-zip-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-zip-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-zip-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-zip-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-zip-bad{background:#fde8e8;border-radius:3px}.rb-zip-ok{background:#e6f4ea;border-radius:3px}.rb-zip-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-zip-img.rb-zip-has{background:#0f172a;color:#ffffff}.rb-zip-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-zip-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-zip-fill{display:block;height:100%;background:#0f172a}.rb-zip-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-zip-hero{padding:20px 16px}.rb-zip-st{font-size:16px}}",
+  "notes": [
+   "Repeated avatar and logo images collapse into one reusable strip instead of 318 tags.",
+   "Integrations description cut from 182 to 122 characters.",
+   "Neutral dark and white palette with Inter, as on your site; no logo or screenshots reused."
+  ]
+ }
+}

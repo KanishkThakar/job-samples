@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on subatix.com I would fix first",
+ "intro": "I loaded public pages of subatix.com with normal page loads only (25 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://www.subatix.com/",
+   "seen": "The homepage hero plays /subatix-hero-loop.mp4, which is 16.9 MB, with preload=\"auto\", so the browser can start fetching the whole file on first load, plus a 432 KB poster JPG.",
+   "fix": "<video src=\"/subatix-hero-loop-720p.mp4\" poster=\"/subatix-hero-poster.webp\"\n  preload=\"metadata\" autoplay muted loop playsinline></video>\n<!-- re-encode to about 2 MB (720p, H.264 CRF 28) and the poster to WebP -->"
+  },
+  {
+   "kind": "Speed",
+   "url": "https://www.subatix.com/",
+   "seen": "The CTA band image /_next/static/media/band-cta-molten.d9d932de.jpg is served at its original size, 577 KB, because it is imported as a static file and not through the Next.js image optimizer.",
+   "fix": "<Image src={molten} alt=\"\" fill sizes=\"100vw\" quality={70} />\n// remove unoptimized, so Next.js serves resized WebP/AVIF"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero, with the weight fixed",
+  "intro": "I rebuilt the homepage hero as a mock-up with plain shapes, with the bytes it asks for on first load, before and after.",
+  "before": "<div class=\"rb-subx-wrap\"><div class=\"rb-subx-hero\"><h3>Self-improving operating systems to find and capture hidden production capacity.</h3><p>For non-ferrous metals and mining operations.</p><span class=\"rb-subx-btn\">Book an intro</span></div><div class=\"rb-subx-card\"><span class=\"rb-subx-cap\">Hero bytes on first load</span><span class=\"rb-subx-val\">Video, preload auto: 16.9 MB</span><span class=\"rb-subx-track\"><span class=\"rb-subx-fill\" style=\"width:100%\"></span></span><span class=\"rb-subx-val\">Poster JPG: 432 KB</span><span class=\"rb-subx-track\"><span class=\"rb-subx-fill\" style=\"width:3%\"></span></span></div></div>",
+  "after": "<div class=\"rb-subx-wrap\"><div class=\"rb-subx-hero\"><h3>Self-improving operating systems to find and capture hidden production capacity.</h3><p>For non-ferrous metals and mining operations.</p><span class=\"rb-subx-btn\">Book an intro</span></div><div class=\"rb-subx-card\"><span class=\"rb-subx-cap\">Hero bytes on first load</span><span class=\"rb-subx-val\">Video, preload metadata, 720p: about 2 MB, fetched after paint</span><span class=\"rb-subx-track\"><span class=\"rb-subx-fill\" style=\"width:12%\"></span></span><span class=\"rb-subx-val\">Poster WebP: about 120 KB</span><span class=\"rb-subx-track\"><span class=\"rb-subx-fill\" style=\"width:1%\"></span></span></div></div>",
+  "css": ".rb-subx-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-subx-hero{background:#06070a;color:#f5f5f5;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-subx-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-subx-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-subx-btn{display:inline-block;background:#a6f2cc;color:#06070a;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-subx-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-subx-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-subx-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-subx-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-subx-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-subx-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-subx-fill{display:block;height:100%;background:#a6f2cc}.rb-subx-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-subx-hero{padding:20px 16px}}",
+  "notes": [
+   "Hero video re-encoded and set to preload=\"metadata\".",
+   "Poster and CTA images served through the image optimizer.",
+   "Near-black and mint colours from your homepage; no logo or photos reused."
+  ]
+ }
+}

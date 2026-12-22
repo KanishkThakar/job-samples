@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on wysera.ai I would fix first",
+ "intro": "I loaded public pages of wysera.ai with normal page loads only (32 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://wysera.ai/robots.txt",
+   "seen": "robots.txt has Disallow: /opengraph-image for User-Agent: * and every named bot. That rule also matches the homepage og:image, /opengraph-image.png, so link preview bots that obey robots.txt can skip the image and show no preview image.",
+   "fix": "# robots.txt, under User-Agent: *\nAllow: /opengraph-image.png\nAllow: /*/opengraph-image\n# or remove the two Disallow lines for opengraph-image"
+  },
+  {
+   "kind": "Speed",
+   "url": "https://wysera.ai/",
+   "seen": "The homepage HTML is 515 KB uncompressed (82 KB gzipped). 88 KB of it is JSON-LD and 114 KB is inline SVG, before any script or image loads.",
+   "fix": "// keep Organization + SoftwareApplication + FAQPage on the homepage,\n// move HowTo, ItemList and the long lists to the pages they describe\n<svg><use href=\"/icons.svg#check\"/></svg>"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and link preview, with the fixes",
+  "intro": "I rebuilt the homepage hero as a mock-up, with the link preview and the HTML weight, before and after.",
+  "before": "<div class=\"rb-wysr-wrap\"><div class=\"rb-wysr-hero\"><h3>Your competitor replies in minutes. Do you?</h3><p>One AI to run sales, marketing and ops.</p><span class=\"rb-wysr-btn\">Request a demo</span></div><div class=\"rb-wysr-card\"><span class=\"rb-wysr-cap\">Link preview</span><ul><li>Image: <span class=\"rb-wysr-bad\">/opengraph-image.png, disallowed in robots.txt</span></li></ul></div><div class=\"rb-wysr-card\"><span class=\"rb-wysr-cap\">Homepage HTML, uncompressed</span><span class=\"rb-wysr-val\">Total: 515 KB</span><span class=\"rb-wysr-track\"><span class=\"rb-wysr-fill\" style=\"width:100%\"></span></span><span class=\"rb-wysr-val\">JSON-LD: 88 KB</span><span class=\"rb-wysr-track\"><span class=\"rb-wysr-fill\" style=\"width:17%\"></span></span><span class=\"rb-wysr-val\">Inline SVG: 114 KB</span><span class=\"rb-wysr-track\"><span class=\"rb-wysr-fill\" style=\"width:22%\"></span></span></div></div>",
+  "after": "<div class=\"rb-wysr-wrap\"><div class=\"rb-wysr-hero\"><h3>Your competitor replies in minutes. Do you?</h3><p>One AI to run sales, marketing and ops.</p><span class=\"rb-wysr-btn\">Request a demo</span></div><div class=\"rb-wysr-card\"><span class=\"rb-wysr-cap\">Link preview</span><ul><li>Image: <span class=\"rb-wysr-ok\">/opengraph-image.png, allowed</span></li></ul></div><div class=\"rb-wysr-card\"><span class=\"rb-wysr-cap\">Homepage HTML, uncompressed</span><span class=\"rb-wysr-val\">Total: about 340 KB (estimate)</span><span class=\"rb-wysr-track\"><span class=\"rb-wysr-fill\" style=\"width:66%\"></span></span><span class=\"rb-wysr-val\">JSON-LD: about 15 KB (estimate)</span><span class=\"rb-wysr-track\"><span class=\"rb-wysr-fill\" style=\"width:3%\"></span></span><span class=\"rb-wysr-val\">Inline SVG as shared sprite: about 10 KB (estimate)</span><span class=\"rb-wysr-track\"><span class=\"rb-wysr-fill\" style=\"width:2%\"></span></span></div></div>",
+  "css": ".rb-wysr-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-wysr-hero{background:#1A1428;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-wysr-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-wysr-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-wysr-btn{display:inline-block;background:#F99538;color:#1A1428;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-wysr-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-wysr-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-wysr-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-wysr-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-wysr-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-wysr-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-wysr-fill{display:block;height:100%;background:#F99538}.rb-wysr-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-wysr-hero{padding:20px 16px}}",
+  "notes": [
+   "robots.txt allows the share image again.",
+   "JSON-LD trimmed to what the homepage needs; icons moved to one sprite.",
+   "Plum, orange and cream from your homepage; no logo reused."
+  ]
+ }
+}

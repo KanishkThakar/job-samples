@@ -1,0 +1,24 @@
+{
+ "h2": "One thing on pealhq.com I would fix first",
+ "intro": "I loaded public pages of pealhq.com with normal page loads only (27 requests in total). The site is in good shape; the item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://pealhq.com/signup",
+   "seen": "/signup and /login both have the bare title \"pealHQ\", no meta description and no noindex, and robots.txt does not exclude them, so they can show up in search with an empty snippet.",
+   "fix": "<title>Create your free feedback portal | pealHQ</title>\n<meta name=\"description\" content=\"Start free. Feedback portal, public roadmap and changelog, connected to Linear.\">\n<!-- and on /login -->\n<meta name=\"robots\" content=\"noindex\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and the signup search result, with the fix",
+  "intro": "I rebuilt the homepage hero as a mock-up, with how /signup can appear in search, before and after.",
+  "before": "<div class=\"rb-peal-wrap\"><div class=\"rb-peal-hero\"><h3>The feedback portal that moves your product forward.</h3><p>Feedback portal, public roadmap and changelog.</p><span class=\"rb-peal-btn\">Start free</span></div><div class=\"rb-peal-card\"><span class=\"rb-peal-cap\">Search result preview, /signup</span><ul><li><span class=\"rb-peal-bad\">pealHQ</span></li><li>pealhq.com &rsaquo; signup</li><li>No description.</li></ul></div></div>",
+  "after": "<div class=\"rb-peal-wrap\"><div class=\"rb-peal-hero\"><h3>The feedback portal that moves your product forward.</h3><p>Feedback portal, public roadmap and changelog.</p><span class=\"rb-peal-btn\">Start free</span></div><div class=\"rb-peal-card\"><span class=\"rb-peal-cap\">Search result preview, /signup</span><ul><li><span class=\"rb-peal-ok\">Create your free feedback portal | pealHQ</span></li><li>pealhq.com &rsaquo; signup</li><li>Start free. Feedback portal, public roadmap and changelog, connected to Linear.</li></ul></div></div>",
+  "css": ".rb-peal-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-peal-hero{background:#1f1d3a;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-peal-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-peal-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-peal-btn{display:inline-block;background:#6865df;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-peal-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-peal-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-peal-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-peal-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-peal-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-peal-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-peal-fill{display:block;height:100%;background:#6865df}.rb-peal-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-peal-hero{padding:20px 16px}}",
+  "notes": [
+   "/signup gets its own title and description.",
+   "/login set to noindex.",
+   "Violet accent from your homepage; no logo reused."
+  ]
+ }
+}

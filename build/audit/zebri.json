@@ -1,0 +1,36 @@
+{
+ "h2": "Three things on zebri.com.au I would fix first",
+ "intro": "I loaded public pages of zebri.com.au with normal page loads only (20 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.zebri.com.au/",
+   "seen": "The canonical tag and og:url both say https://zebri.com.au, but that address answers with a 307 temporary redirect to https://www.zebri.com.au/. The page names a URL that is not the one it lives on.",
+   "fix": "<link rel=\"canonical\" href=\"https://www.zebri.com.au/\">\n<meta property=\"og:url\" content=\"https://www.zebri.com.au/\">\n// Next.js: metadataBase: new URL(\"https://www.zebri.com.au\")"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://www.zebri.com.au/sitemap.xml",
+   "seen": "robots.txt points to https://zebri.com.au/sitemap.xml (307 to www), and every <loc> in the sitemap uses the bare domain, so each listed page is a redirect.",
+   "fix": "# robots.txt\nSitemap: https://www.zebri.com.au/sitemap.xml\n<!-- sitemap.xml -->\n<loc>https://www.zebri.com.au/guides</loc>"
+  },
+  {
+   "kind": "Speed",
+   "url": "https://www.zebri.com.au/site/hero-dashboard.png",
+   "seen": "The og:image is a 571 KB PNG at 2560 x 1472, reached through the same 307 redirect. Link previews use 1200 x 630.",
+   "fix": "<meta property=\"og:image\" content=\"https://www.zebri.com.au/site/og.jpg\">\n<meta property=\"og:image:width\" content=\"1200\">\n<meta property=\"og:image:height\" content=\"630\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and the URLs behind it, with the fixes",
+  "intro": "I rebuilt the homepage hero as a mock-up, with the URLs it hands to search engines and link previews, before and after.",
+  "before": "<div class=\"rb-zebr-wrap\"><div class=\"rb-zebr-hero\"><h3>You run the event. Zebri does the rest.</h3><p>For wedding MCs and Celebrants.</p><span class=\"rb-zebr-btn\">Start free</span></div><div class=\"rb-zebr-card\"><span class=\"rb-zebr-cap\">Declared URLs (each one 307s)</span><ul><li>canonical: <span class=\"rb-zebr-bad\">https://zebri.com.au/</span></li><li>sitemap loc: <span class=\"rb-zebr-bad\">https://zebri.com.au/guides</span></li><li>og:image: <span class=\"rb-zebr-bad\">https://zebri.com.au/site/hero-dashboard.png</span></li></ul></div></div>",
+  "after": "<div class=\"rb-zebr-wrap\"><div class=\"rb-zebr-hero\"><h3>You run the event. Zebri does the rest.</h3><p>For wedding MCs and Celebrants.</p><span class=\"rb-zebr-btn\">Start free</span></div><div class=\"rb-zebr-card\"><span class=\"rb-zebr-cap\">Declared URLs (each one 200)</span><ul><li>canonical: <span class=\"rb-zebr-ok\">https://www.zebri.com.au/</span></li><li>sitemap loc: <span class=\"rb-zebr-ok\">https://www.zebri.com.au/guides</span></li><li>og:image: <span class=\"rb-zebr-ok\">https://www.zebri.com.au/site/hero-dashboard.png</span></li></ul></div><div class=\"rb-zebr-card\"><span class=\"rb-zebr-cap\">Link preview image</span><span class=\"rb-zebr-val\">Before, PNG 2560 x 1472: 571 KB</span><span class=\"rb-zebr-track\"><span class=\"rb-zebr-fill\" style=\"width:100%\"></span></span><span class=\"rb-zebr-val\">After, JPG 1200 x 630: about 90 KB (estimate)</span><span class=\"rb-zebr-track\"><span class=\"rb-zebr-fill\" style=\"width:16%\"></span></span></div></div>",
+  "css": ".rb-zebr-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-zebr-hero{background:#111111;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-zebr-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-zebr-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-zebr-btn{display:inline-block;background:#ffffff;color:#111111;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-zebr-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-zebr-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-zebr-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-zebr-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-zebr-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-zebr-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-zebr-fill{display:block;height:100%;background:#ffffff}.rb-zebr-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-zebr-hero{padding:20px 16px}}",
+  "notes": [
+   "Canonical, og:url, sitemap and robots.txt all use the www host the site serves.",
+   "Link preview image cut to 1200 x 630.",
+   "Black and white from your homepage; no logo or screenshots reused."
+  ]
+ }
+}

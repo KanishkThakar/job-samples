@@ -1,0 +1,30 @@
+{
+ "h2": "Two small things on aismartdecor.com I would fix",
+ "intro": "I loaded public pages of aismartdecor.com with normal page loads only (21 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://aismartdecor.com/ai-room-design",
+   "seen": "Two landing pages have no brand in the title: /ai-room-design is \"Artificial Intelligence Interior Design &amp; AI Room Design\" and /bathroom-design-ai is \"AI Bathroom Design &amp; Remodel Visualizer\", while /ai-kitchen-design and the others end in \"| AI Smart Decor\".",
+   "fix": "<title>AI Room Design from Your Photo | AI Smart Decor</title>\n<title>AI Bathroom Design and Remodel Visualizer | AI Smart Decor</title>"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://aismartdecor.com/pricing",
+   "seen": "Titles mix two separators: the homepage, /pricing and /blog use \" - AI Smart Decor\" while the feature pages use \" | AI Smart Decor\".",
+   "fix": "<title>Pricing | AI Smart Decor</title>\n<title>Blog | AI Smart Decor</title>"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your room design page in search, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up with the search results for /ai-room-design and /pricing, before and after.",
+  "before": "<div class=\"rb-asd-wrap\"><div class=\"rb-asd-hero\"><h3>See your room redesigned before you buy.</h3><p>Upload a photo to redesign any room in seconds.</p><span class=\"rb-asd-btn\">Try it</span></div><div class=\"rb-asd-serp\"><span class=\"rb-asd-cap\">Search result preview</span><span class=\"rb-asd-st\"><span class=\"rb-asd-bad\">Artificial Intelligence Interior Design &amp; AI Room Design</span></span><span class=\"rb-asd-su\">aismartdecor.com &rsaquo; ai-room-design</span></div><div class=\"rb-asd-serp\"><span class=\"rb-asd-cap\">Search result preview</span><span class=\"rb-asd-st\">Pricing <span class=\"rb-asd-bad\">-</span> AI Smart Decor</span><span class=\"rb-asd-su\">aismartdecor.com &rsaquo; pricing</span></div></div>",
+  "after": "<div class=\"rb-asd-wrap\"><div class=\"rb-asd-hero\"><h3>See your room redesigned before you buy.</h3><p>Upload a photo to redesign any room in seconds.</p><span class=\"rb-asd-btn\">Try it</span></div><div class=\"rb-asd-serp\"><span class=\"rb-asd-cap\">Search result preview</span><span class=\"rb-asd-st\"><span class=\"rb-asd-ok\">AI Room Design from Your Photo | AI Smart Decor</span></span><span class=\"rb-asd-su\">aismartdecor.com &rsaquo; ai-room-design</span></div><div class=\"rb-asd-serp\"><span class=\"rb-asd-cap\">Search result preview</span><span class=\"rb-asd-st\">Pricing <span class=\"rb-asd-ok\">|</span> AI Smart Decor</span><span class=\"rb-asd-su\">aismartdecor.com &rsaquo; pricing</span></div></div>",
+  "css": ".rb-asd-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-asd-hero{background:#1c1917;color:#fafaf9;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-asd-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-asd-hero p{margin:0;color:#d6d3d1;font-size:15px;max-width:52ch}.rb-asd-btn{display:inline-block;background:BTN#1c1917;color:BTN#fafaf9;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-asd-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-asd-serp,.rb-asd-card,.rb-asd-list,.rb-asd-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-asd-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-asd-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-asd-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-asd-bad{background:#fde8e8;border-radius:3px}.rb-asd-ok{background:#e6f4ea;border-radius:3px}.rb-asd-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-asd-img.rb-asd-has{background:#1c1917;color:#fafaf9}.rb-asd-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-asd-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-asd-fill{display:block;height:100%;background:#1c1917}.rb-asd-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-asd-hero{padding:20px 16px}.rb-asd-st{font-size:16px}}",
+  "notes": [
+   "Every landing page title ends in \"| AI Smart Decor\".",
+   "One separator across the site.",
+   "Neutral palette; room photos replaced by plain shapes, no logo reused."
+  ]
+ }
+}

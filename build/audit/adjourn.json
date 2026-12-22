@@ -1,0 +1,36 @@
+{
+ "h2": "Three things on getadjourn.com I would fix first",
+ "intro": "I loaded public pages of getadjourn.com with normal page loads only (13 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://getadjourn.com/robots.txt",
+   "seen": "/robots.txt and /sitemap.xml both return 404, so crawlers get no sitemap of the homepage, /about/ and /privacy/.",
+   "fix": "# robots.txt\nUser-agent: *\nAllow: /\nSitemap: https://getadjourn.com/sitemap.xml\n\n<!-- sitemap.xml -->\n<url><loc>https://getadjourn.com/</loc></url>\n<url><loc>https://getadjourn.com/about/</loc></url>"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://getadjourn.com/",
+   "seen": "The homepage has og:title and og:description but no og:image and no twitter:card, so shared links can show no preview image.",
+   "fix": "<meta property=\"og:image\" content=\"https://getadjourn.com/static/og.png\">\n<meta property=\"og:url\" content=\"https://getadjourn.com/\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://getadjourn.com/",
+   "seen": "No canonical tag and no structured data on the homepage.",
+   "fix": "<link rel=\"canonical\" href=\"https://getadjourn.com/\">\n// plus a JSON-LD block: {\"@context\":\"https://schema.org\",\"@type\":\"SoftwareApplication\",\"name\":\"Adjourn\"}"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and link preview, with the fixes",
+  "intro": "I rebuilt the homepage hero as a mock-up, with the link preview and the crawl files, before and after.",
+  "before": "<div class=\"rb-adjn-wrap\"><div class=\"rb-adjn-hero\"><h3>Co-op board applications, on time and in one place.</h3><p>Less time gathering, reviewing and deciding.</p><span class=\"rb-adjn-btn\">See how it works</span></div><div class=\"rb-adjn-card\"><span class=\"rb-adjn-cap\">Link preview</span><ul><li>Image: <span class=\"rb-adjn-bad\">none (no og:image)</span></li><li>Adjourn: co-op board applications, on time</li></ul></div><div class=\"rb-adjn-card\"><span class=\"rb-adjn-cap\">Crawl files</span><ul><li>/robots.txt <span class=\"rb-adjn-bad\">404</span></li><li>/sitemap.xml <span class=\"rb-adjn-bad\">404</span></li></ul></div></div>",
+  "after": "<div class=\"rb-adjn-wrap\"><div class=\"rb-adjn-hero\"><h3>Co-op board applications, on time and in one place.</h3><p>Less time gathering, reviewing and deciding.</p><span class=\"rb-adjn-btn\">See how it works</span></div><div class=\"rb-adjn-card\"><span class=\"rb-adjn-cap\">Link preview</span><ul><li>Image: <span class=\"rb-adjn-ok\">og.png, 1200 x 630</span></li><li>Adjourn: co-op board applications, on time</li></ul></div><div class=\"rb-adjn-card\"><span class=\"rb-adjn-cap\">Crawl files</span><ul><li>/robots.txt <span class=\"rb-adjn-ok\">200</span></li><li>/sitemap.xml <span class=\"rb-adjn-ok\">200, 3 URLs</span></li></ul></div></div>",
+  "css": ".rb-adjn-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-adjn-hero{background:#1B1F27;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-adjn-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-adjn-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-adjn-btn{display:inline-block;background:#185ABD;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-adjn-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-adjn-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-adjn-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-adjn-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-adjn-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-adjn-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-adjn-fill{display:block;height:100%;background:#185ABD}.rb-adjn-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-adjn-hero{padding:20px 16px}}",
+  "notes": [
+   "robots.txt and sitemap.xml added.",
+   "og:image, twitter:card and canonical added to the homepage.",
+   "Ink and blue from your site.css; no logo reused."
+  ]
+ }
+}
