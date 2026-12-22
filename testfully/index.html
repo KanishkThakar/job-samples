@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Import regression check for Postman and Insomnia style collections · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Testfully: invented Postman and Insomnia style exports with planted hard cases, each paired with the exact requests it should send, imported and run in order against an in-browser echo server to report which header, body, URL or run order changed after the move.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#tfz-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#tfz-main{grid-template-columns:1fr}}#tfz-diff pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}#tfz-list .case{font:inherit;color:#15171d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Testfully</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Testfully</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Import regression check for API collections · sample for Testfully</div>
+  <h1>Check that an imported collection <em>sends the same requests</em> it sent before the move.</h1>
+  <p class="lede">Three invented exports, two in a Postman-like shape and one in an Insomnia-like shape, each with the requests it should send written out by hand. Each importer release turns the file into requests, runs them in order against an echo server inside your browser, and lists every header, body, URL and order that changed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the import check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on testfully.io.</h2>
+  <p>Before building the tool, I looked at testfully.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://testfully.io/, title “Testfully”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>120 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 26 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>7 checked; none returned 404</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which header, body or variable changed after the move?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Easily transfer your data from Postman or Insomnia directly into Testfully.” The first import is where a switch is judged. This miniature holds 3 invented exports with 8 requests: a plain catalogue, an orders collection where an admin report inherits its API key through two folder levels, a test script stores ‘cartId’ from the first response for the next two requests, and the environment and the collection both define baseUrl and adminKey, plus an uploads workspace with a multipart file part and requests ordered by sort key rather than by name. Release A sends 3 of 8 requests as expected: it looks for auth only in the direct parent folder, so 4 requests go out with no Authorization or X-Api-Key header, it lets the collection baseUrl win over the environment, and it sends the avatar file as its path text, 9 changes in all. Release B fixes all 9 but sorts folders and requests by name, so 3 exports run in a new order and ‘Add item’ goes out before the cart exists, with {{cartId}} left in its URL. Pick an export to see the diff, the requests the echo server received and the export file, or open Custom, which starts from the settings that send all 8 requests unchanged.</p></div>
+  <div class="tool"><div class="tabs" id="tfz-tabs"></div><div class="card" id="tfz-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="tfz-stats" style="margin-bottom:10px"></div><p class="note" id="tfz-reg"></p><div class="grid2" id="tfz-main"><div id="tfz-list" style="min-width:0"></div><div class="card" id="tfz-diff" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The exports are small invented files in simplified Postman-like and Insomnia-like shapes, the script runner understands only variable-setting lines, and the echo server is a function in the page, so no request leaves your browser. Variable precedence, auth inheritance and sort-key rules are modelled as simplified placeholders and say nothing about how Testfully, Postman or Insomnia actually behave. A paid-trial version would collect real anonymised export files across format versions, run each import against a local echo server, and diff every request on every importer change.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Testfully%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/testfully">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Testfully. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Testfully.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

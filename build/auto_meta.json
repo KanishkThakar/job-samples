@@ -2732,7 +2732,7 @@
   "checked": "18 Dec 2026"
  },
  "aio": {
-  "company": "ÄIO",
+  "company": "\u00c4IO",
   "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
   "entries": [
    "M723"
@@ -3468,7 +3468,7 @@
   "checked": "19 Dec 2026"
  },
  "atsur": {
-  "company": "ATSÚR",
+  "company": "ATS\u00daR",
   "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that screen package labels and keep image-region evidence for human review, and I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US.",
   "entries": [
    "M821"
@@ -5880,6 +5880,14 @@
   "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
   "entries": [
    "M1168"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "testfully": {
+  "company": "Testfully",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "M1171"
   ],
   "checked": "22 Dec 2026"
  }
