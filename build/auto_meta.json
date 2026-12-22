@@ -2732,7 +2732,7 @@
   "checked": "18 Dec 2026"
  },
  "aio": {
-  "company": "\u00c4IO",
+  "company": "ÄIO",
   "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran an 11-model forecasting benchmark with chronological evaluation against naive controls, and I co-authored LeafScope, where 99.41% internal accuracy fell to 17.51% on external images.",
   "entries": [
    "M723"
@@ -3468,7 +3468,7 @@
   "checked": "19 Dec 2026"
  },
  "atsur": {
-  "company": "ATS\u00daR",
+  "company": "ATSÚR",
   "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built NyayaLens OCR pipelines on PaddleOCR, Tesseract and OpenCV that screen package labels and keep image-region evidence for human review, and I am researching open-source LLMs for source-linked extraction from takeover documents across India, the UK, Hong Kong and the US.",
   "entries": [
    "M821"
@@ -6298,7 +6298,7 @@
    "none": true,
    "title": "Two fixes for taskhorse.ai",
    "description": "A short site check of taskhorse.ai with three verified fixes, by Kanishk Thakar.",
-   "kicker": "Site check \u00b7 taskhorse.ai",
+   "kicker": "Site check · taskhorse.ai",
    "h1": "Two small fixes for taskhorse.ai",
    "lede": "I checked taskhorse.ai with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
   },
@@ -6321,7 +6321,7 @@
    "none": true,
    "title": "Three fixes for kailashlabs.com",
    "description": "A short site check of kailashlabs.com with three verified fixes, by Kanishk Thakar.",
-   "kicker": "Site check \u00b7 kailashlabs.com",
+   "kicker": "Site check · kailashlabs.com",
    "h1": "Three small fixes for kailashlabs.com",
    "lede": "I checked kailashlabs.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
   },
@@ -6359,7 +6359,7 @@
    "none": true,
    "title": "Three fixes for arcimus.com",
    "description": "A short site check of arcimus.com with three verified fixes, by Kanishk Thakar.",
-   "kicker": "Site check \u00b7 arcimus.com",
+   "kicker": "Site check · arcimus.com",
    "h1": "Three small fixes for arcimus.com",
    "lede": "I checked arcimus.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
   },
@@ -6380,5 +6380,28 @@
   ],
   "cta_h2": "Want this built on your real release feeds?",
   "cta": "Happy to build the full version as a paid trial, or help with the build, deploy and update tooling behind ToDesktop."
+ },
+ "openwrench": {
+  "company": "OpenWrench",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S80"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "humangraph",
+   "stack"
+  ],
+  "notool": {
+   "none": true,
+   "title": "Two fixes for useopenwrench.com",
+   "description": "A short site check of useopenwrench.com with two verified fixes, by Kanishk Thakar.",
+   "kicker": "Site check · useopenwrench.com",
+   "h1": "Two small fixes for useopenwrench.com",
+   "lede": "I checked useopenwrench.com with normal page loads only, re-checked each finding by hand on 23 Dec 2026, and rebuilt one section with the fixes applied."
+  },
+  "cta_h2": "Want more of this?",
+  "cta": "Happy to make these changes, or help with the frontend side of OpenWrench, as a paid trial."
  }
 }

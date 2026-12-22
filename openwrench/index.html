@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Two fixes for useopenwrench.com · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A short site check of useopenwrench.com with two verified fixes, by Kanishk Thakar.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ow-wrap{display:grid;gap:14px;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ow-hero{background:#030712;color:#fff;border-radius:14px;padding:26px 22px;display:grid;gap:12px}.rb-ow-k{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#c7d2fe}.rb-ow-hero h3{margin:0;font-size:clamp(22px,4.5vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.02em;max-width:24ch}.rb-ow-hero p{margin:0;color:#f3f4f6;font-size:16px;line-height:1.6;max-width:52ch}.rb-ow-btn{justify-self:start;background:linear-gradient(to right,#9333ea,#4f46e5);color:#fff;padding:10px 20px;border-radius:6px;font-weight:600;font-size:14px}.rb-ow-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ow-serp,.rb-ow-hops{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-ow-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-ow-su{display:block;color:#188038;font-size:13px}.rb-ow-sd{display:block;color:#4d5156;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.rb-ow-bad{background:#fde8e8;border-radius:3px}.rb-ow-ok{background:#e6f4ea;border-radius:3px}.rb-ow-hops ol{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for OpenWrench</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with OpenWrench</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site check · useopenwrench.com</div>
+  <h1>Two small fixes for useopenwrench.com</h1>
+  <p class="lede">I checked useopenwrench.com with normal page loads only, re-checked each finding by hand on 23 Dec 2026, and rebuilt one section with the fixes applied.</p>
+  <div class="btns"><a class="btn" href="#rebuild">See the fixed version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>Two things on useopenwrench.com I would fix first</h2>
+  <p>I loaded public pages of useopenwrench.com with normal page loads only. Each item below was re-checked on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.useopenwrench.com/" rel="nofollow noopener">https://www.useopenwrench.com/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The home page title is 70 characters ("Facilities Maintenance Software for Multi-Location Brands | OpenWrench"), so Google can cut it off before it reaches the brand name.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;Facility Maintenance Software for Chains | OpenWrench&lt;/title&gt;
+// Next.js app router: export const metadata = { title: &#x27;Facility Maintenance Software for Chains | OpenWrench&#x27; }</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://useopenwrench.com/" rel="nofollow noopener">https://useopenwrench.com/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">https://useopenwrench.com/ answers 302 (temporary) to www, and http://useopenwrench.com/ takes two hops: 301 to the https apex, then that 302 to www.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>Vercel → Project → Settings → Domains → useopenwrench.com → Redirect to www.useopenwrench.com, status 308 (Permanent)
+// result: http://useopenwrench.com/ and https://useopenwrench.com/ → 308 → https://www.useopenwrench.com/</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your home page hero and search result, with the fixes</h2>
+  <p>I rebuilt the home page hero as a mock-up in your colours and type, with the search result and redirect path before and after the two fixes.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not OpenWrench's site, not affiliated with OpenWrench, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-ow-wrap"><div class="rb-ow-hero"><span class="rb-ow-k">Facilities maintenance software</span><h3>Maintenance software that facilities teams, service providers, and store managers love.</h3><p>Facilities teams get visibility across every location. Service providers get work orders and invoicing, free.</p><span class="rb-ow-btn">Book a demo</span></div><div class="rb-ow-serp"><span class="rb-ow-cap">Search result preview</span><span class="rb-ow-st"><span class="rb-ow-bad">Facilities Maintenance Software for Multi-Location Brands | OpenWre…</span></span><span class="rb-ow-su">www.useopenwrench.com</span></div><div class="rb-ow-hops"><span class="rb-ow-cap">Redirects</span><ol><li>http://useopenwrench.com/ → 301 → https://useopenwrench.com/</li><li>https://useopenwrench.com/ → <span class="rb-ow-bad">302 (temporary)</span> → https://www.useopenwrench.com/</li></ol><span class="rb-ow-sd">70-character title (can be cut off); two hops from http, and the last one is temporary.</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ow-wrap"><div class="rb-ow-hero"><span class="rb-ow-k">Facilities maintenance software</span><h3>Maintenance software that facilities teams, service providers, and store managers love.</h3><p>Facilities teams get visibility across every location. Service providers get work orders and invoicing, free.</p><span class="rb-ow-btn">Book a demo</span></div><div class="rb-ow-serp"><span class="rb-ow-cap">Search result preview</span><span class="rb-ow-st"><span class="rb-ow-ok">Facility Maintenance Software for Chains | OpenWrench</span></span><span class="rb-ow-su">www.useopenwrench.com</span></div><div class="rb-ow-hops"><span class="rb-ow-cap">Redirects</span><ol><li>http://useopenwrench.com/ → <span class="rb-ow-ok">308</span> → https://www.useopenwrench.com/</li><li>https://useopenwrench.com/ → <span class="rb-ow-ok">308</span> → https://www.useopenwrench.com/</li></ol><span class="rb-ow-sd">52-character title that keeps the brand; one permanent hop from every apex variant.</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>M</li><li>o</li><li>c</li><li>k</li><li>-</li><li>u</li><li>p</li><li> </li><li>o</li><li>n</li><li>l</li><li>y</li><li>:</li><li> </li><li>n</li><li>o</li><li> </li><li>l</li><li>o</li><li>g</li><li>o</li><li>,</li><li> </li><li>i</li><li>m</li><li>a</li><li>g</li><li>e</li><li>s</li><li> </li><li>o</li><li>r</li><li> </li><li>l</li><li>i</li><li>n</li><li>k</li><li>s</li><li> </li><li>f</li><li>r</li><li>o</li><li>m</li><li> </li><li>y</li><li>o</li><li>u</li><li>r</li><li> </li><li>s</li><li>i</li><li>t</li><li>e</li><li>.</li><li> </li><li>T</li><li>h</li><li>e</li><li> </li><li>h</li><li>e</li><li>r</li><li>o</li><li> </li><li>t</li><li>e</li><li>x</li><li>t</li><li> </li><li>i</li><li>s</li><li> </li><li>q</li><li>u</li><li>o</li><li>t</li><li>e</li><li>d</li><li> </li><li>f</li><li>r</li><li>o</li><li>m</li><li> </li><li>y</li><li>o</li><li>u</li><li>r</li><li> </li><li>h</li><li>o</li><li>m</li><li>e</li><li> </li><li>p</li><li>a</li><li>g</li><li>e</li><li>.</li></ul>
+</section>
+
+
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want more of this?</h2>
+  <p>Happy to make these changes, or help with the frontend side of OpenWrench, as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=OpenWrench%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/openwrench">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for OpenWrench. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with OpenWrench.</div></footer>
+
+<script>
+
+</script>
+</body>
+</html>
