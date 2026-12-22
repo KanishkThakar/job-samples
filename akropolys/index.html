@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Multilingual catalogue answer test set with exact prices · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Akropolys: an invented catalogue of property listings, live shop items and news with names in five languages, twelve hand-marked questions in English, Urdu, Korean, Japanese and Hindi, and every pipeline version scored for wrong items, stale values and invented answers per language.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#akz-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:6px}.akz-pair{display:flex;flex-wrap:wrap;gap:12px}.akz-pair>*{flex:1 1 240px;min-width:0}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Akropolys</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Akropolys</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Multilingual catalogue answer test set · sample for Akropolys</div>
+  <h1>Check that every reply comes from <em>the current catalogue</em>, in the asker's language.</h1>
+  <p class="lede">An invented catalogue with six property listings, three shop items with live prices and stock, and two news items, three of them changed this morning. Twelve questions in five languages run through each pipeline version, and every reply is compared with a hand-marked item and an exact value.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the pipeline versions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on akropolys.cloud.</h2>
+  <p>Before building the tool, I looked at akropolys.cloud the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://akropolys.cloud/, title “Akropolys — Conversational infrastructure for your customers”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>33 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>39 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which pipeline version would you put in front of visitors?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Bringing everyday conversation to the web, in every human language.” A fluent reply only earns trust if it names the right item at today’s value. This miniature holds an invented catalogue (6 listings, 3 shop items, 2 news items) and 12 questions in English, Urdu, Korean, Japanese and Hindi, each marked by hand with the right item and the exact reply value or the no-answer reply. Planted cases: an Urdu question with English words in it, a Korean budget in won, a listing and two shop items that changed after the 06:00 index snapshot, two questions the catalogue cannot answer, and plain lookups. Pipeline v1 gets 5 of 12 right: it drops ‘Saffron Heights’ and ‘2 bedroom’ from the Urdu question and names the wrong flat, reads ₩600,000,000 as dollars and picks a flat over budget, gives 3 stale values from the snapshot, and invents 2 answers instead of saying there is none. Pipeline v2 fixes all of that but swaps in a compact model that rounds figures to 4 significant digits, so it gets 10 of 12 and newly breaks a plain Urdu price (Rs 150,800,000 instead of Rs 150,780,000). Open Custom, set the reply model to ‘standard model (exact figures)’ with v2’s other choices, and all 12 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="akz-tabs"></div><div class="card" id="akz-custom" style="display:none;margin-bottom:14px"></div><div id="akz-stats"></div><p class="note" id="akz-reg"></p><div class="akz-pair" style="margin-bottom:14px"><div class="card" id="akz-beh"></div><div class="card" id="akz-langs"></div></div><div class="row" style="margin-bottom:8px"><label class="small" style="max-width:320px">Show <select id="akz-filter"><option value="bad">only questions that fail</option><option value="all">every question</option></select></label></div><div id="akz-qs"></div><details style="margin-top:14px"><summary>The invented catalogue</summary><label class="small" style="display:block;max-width:240px;margin:10px 0">Show names in <select id="akz-lang"><option value="en">English</option><option value="ur">Urdu</option><option value="ko">Korean</option><option value="ja">Japanese</option><option value="hi">Hindi</option></select></label><div id="akz-cat"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The catalogue, names, prices, news and exchange rates are invented; the rates are fixed placeholders, not market rates, and nothing here describes Akropolys or Kiku behaviour. Questions are stored already cut into words with the condition each word carries, so no language model or parser runs and the pipeline versions are sets of behaviours; the Urdu, Korean, Japanese and Hindi text was not checked by native speakers. A paid-trial version would build hand-marked question sets per catalogue and language with native reviewers, run real model and pipeline changes against live and snapshot data, and report wrong items, stale values and invented answers per language on every release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Akropolys%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/akropolys">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Akropolys. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Akropolys.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -5842,5 +5842,21 @@
    "M1160"
   ],
   "checked": "22 Dec 2026"
+ },
+ "elite-hoops": {
+  "company": "Elite Hoops",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1162"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "akropolys": {
+  "company": "Akropolys",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 500 optimizer steps.",
+  "entries": [
+   "M1163"
+  ],
+  "checked": "22 Dec 2026"
  }
 }
