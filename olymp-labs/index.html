@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Secure code generation test set for coding agents · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Olymp Labs: six tiny invented repositories with coding tasks where the easy answer is unsafe, each answer run in the browser against a feature test and a security test, comparing a simulated agent with and without context rules for flaws prevented, features broken and false alarms.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#olx-main{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}#olx-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media (max-width:760px){#olx-main,#olx-pair{grid-template-columns:1fr}}#olx-list tr[data-k]:hover{background:#f3f2ed;color:#15171d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Olymp Labs</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Olymp Labs</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Secure code generation test set · sample for Olymp Labs</div>
+  <h1>Prove the flaw was <em>never written</em>, and the feature still works.</h1>
+  <p class="lede">Six tiny invented repositories: a route that checks the login but not the tenant, a query made safe in one file and rebuilt by string in another, a token in the logs, a flawed fix for an old path bug, safe code that should be left alone and a plain task. Each answer is a real function here, run against a feature test and a security test.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the task set</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on olymplabs.io.</h2>
+  <p>Before building the tool, I looked at olymplabs.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://olymplabs.io/, title “Olymp Labs — The Security Engine for AI-Native Development”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>22 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>18 of 18 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>37 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which flaws were prevented, which features broke, which warnings were noise?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Accelerate AI coding by preventing security flaws before they're even written”. Prevention is hard to prove because the good result is code nobody notices, so this miniature runs every answer. It holds 6 tasks in invented repositories, each paired with a feature test and a security test. A simulated agent without context takes the easy answer and writes 4 flaws. Release A gives it context that scopes lookups by tenant and redacts tokens, so it prevents 3 of the 4, but it checks only the file being edited, so the report that rebuilds the query by string still ships, and its path fix blocks any name containing two dots, which closes the old bug and breaks ‘notes..v2.md’: 1 flaw shipped, 1 feature broken, 0 false alarms. Release B follows query builders across files and fixes the path rule properly, so it also prevents 3 of 4, but it logs whole headers again, so the token ships, and it warns on any SQL string, which flags the now safe report and the already safe profile query: 1 flaw shipped, 0 features broken, 2 false alarms. Custom starts from the rules that prevent all 4 with nothing broken and no false alarms. Click a task to see both answers as code and their test results.</p></div>
+  <div class="tool"><div class="tabs" id="olx-tabs"></div><div class="card" id="olx-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="olx-stats" style="margin-bottom:10px"></div><p class="note" id="olx-reg"></p><div class="grid2" id="olx-main"><div id="olx-list" style="min-width:0"></div><div class="card" id="olx-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Repositories, tasks, tokens and data are invented, the code is a few lines per answer, and the agent is a fixed rule table rather than a real coding agent, so this says nothing about how Olymp Labs works or how any agent behaves. The query runner and path checks are toys that only model the planted patterns, and the security rules are simplified placeholders, not security advice. A paid-trial version would use larger sample repositories, run real coding agents several times per task with and without your context on every release, and add more planted classes with their own feature and security tests.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Olymp Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/olymp-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Olymp Labs. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Olymp Labs.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

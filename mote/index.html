@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Markdown round-trip regression suite for a live editor · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Mote: eight invented .md notes with hard cases planted on purpose, each opened, edited in one known place and saved by a simulated editor, with every byte that changed outside the edit counted for two releases.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#mtx-main{grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}#mtx-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}@media (max-width:760px){#mtx-main,#mtx-pair{grid-template-columns:1fr}}#mtx-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Mote</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Mote</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Markdown round-trip regression suite · sample for Mote</div>
+  <h1>Save exactly what was there, <em>plus the one edit</em>.</h1>
+  <p class="lede">Eight invented notes: an uneven table, front matter with a comment, a list mixing tabs and spaces, a fence that holds another fence, a wiki link with an alias and an embed, emoji with right-to-left text, a note changed by another app while open and a plain note. Each one is edited in a known place and saved, and the tool compares the saved bytes with the original plus that edit.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the round trip</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getmote.md.</h2>
+  <p>Before building the tool, I looked at getmote.md the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.getmote.md/, title “Mote for Mac — Native Floating Markdown Notepad”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>55 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which notes came back with bytes nobody changed?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Renders as you type, plain .md files”. A plain file is only plain if the editor gives back exactly what it was given, so this miniature checks every byte. It holds 8 invented notes; each is opened, edited in one known place, saved by a simulated editor and compared byte by byte with the original plus that one edit. Release A pads the uneven table, drops the comment from the front matter, rewrites ‘[[Project Kestrel|the plan]]’ as a Markdown link and saves its open buffer over a note another app had changed: 4 of 8 notes come back byte for byte, with 180 bytes changed outside the edit. Release B fixes all 4, but it turns leading tabs into spaces, closes a four-backtick fence on the inner ```js line so a tab inside the code is converted too, and normalises a decomposed accent while dropping two right-to-left marks: 5 of 8, with 61 bytes changed. Custom starts from the save rules that keep all 8 notes byte for byte. Pick a note to see the expected and saved text side by side, with tabs and trailing spaces made visible.</p></div>
+  <div class="tool"><div class="tabs" id="mtx-tabs"></div><div class="card" id="mtx-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="mtx-stats" style="margin-bottom:10px"></div><p class="note" id="mtx-reg"></p><div class="grid2" id="mtx-main"><div id="mtx-list" style="min-width:0"></div><div class="card" id="mtx-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The notes are invented and short, and the editor is a small line-based simulation with one switch per known failure rather than a real Markdown parser, so this says nothing about how Mote saves files. Bytes changed counts the span between the first and last differing byte of the UTF-8 output, and the short Hebrew line was not native-checked. A paid-trial version would drive real release builds over a larger set of notes, including vault folders and edits from other apps at different moments, and run on every release from one command.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mote%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mote">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mote. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mote.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

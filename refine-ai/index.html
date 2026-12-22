@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Publish advice back-test set for AI answer visibility · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Refine AI: six invented brands with 45 days of simulated daily AI answers, hard cases planted on purpose and the true cause marked, run through two advice checks and scored against a no-change control for false wins, missed wins and days of data needed.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rfx-main{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}@media (max-width:760px){#rfx-main{grid-template-columns:1fr}}#rfx-list tr[data-k]:hover{background:#f3f2ed;color:#15171d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Refine AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Refine AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Publish advice back-test set · sample for Refine AI</div>
+  <h1>Check that a publish <em>caused</em> the change before you credit it.</h1>
+  <p class="lede">Six invented brands, each with 45 days of simulated answers to its tracked questions: a model update in the week of a publish, plain day-to-day noise, a 3 question set, a page crawled ten days late, competitor news and an easy real win. Each release is a rule for saying a publish worked, and the tool compares its verdicts with the cause marked on every history.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the back-test</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on getrefine.ai.</h2>
+  <p>Before building the tool, I looked at getrefine.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://getrefine.ai/, title “Refine AI: AI SEO That Gets Your Brand Recommended by ChatGPT”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>472 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which wins were real, and how many days did each one need?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Refine shows you when it's yours, when it's a competitor's, and what to publish to change the answer.” Advice on what to publish is a claim about cause, so this miniature back-tests it. It holds 6 invented brands, each with 45 days of simulated daily answers from a seeded generator, a reference brand on the same assistant, and the true cause marked: 2 publishes that really worked and 4 changes with another cause. A naive no-change control never claims a win, so it gets 4 of 6 right with 2 missed wins. Release A has no reference brand and counts from the publish day: it credits the publish when Assistant 2 changed model the same week (1 false win) and misses the page crawled ten days late (1 missed win), so it also gets 4 of 6. Release B subtracts the reference brand and counts from the crawl, but it credits any lift over 5 points and ignores competitor news, so the 3 question set (lift 12.5 points by chance) and the competitor that lost a review site mention become 2 false wins: 4 of 6 again. Custom starts from the check that gets all 6 right, and it shows the plain improvement needs 4 days of data after the crawl and the late crawl needs 1. Click a brand to see its chart and what truly happened.</p></div>
+  <div class="tool"><div class="tabs" id="rfx-tabs"></div><div class="card" id="rfx-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="rfx-stats" style="margin-bottom:10px"></div><p class="note" id="rfx-reg"></p><div class="grid2" id="rfx-main"><div id="rfx-list" style="min-width:0"></div><div class="card" id="rfx-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Brands, questions, assistants and every daily answer are invented and simulated with a seeded generator, with each question answered independently, so this says nothing about how Refine works or about any real assistant. The win test is a simple two-window comparison with a normal-approximation standard error, not a full causal model, and the competitor news flag is a placeholder for a real events feed. A paid-trial version would add past-style histories from real tracked questions, many seeds per planted case, and run every scoring or advice change through the set before it ships.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Refine AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/refine-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Refine AI. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Refine AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
