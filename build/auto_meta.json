@@ -6327,5 +6327,43 @@
   },
   "cta_h2": "Want more of this?",
   "cta": "Happy to make these changes, or help with the software side of Kailash Labs, as a paid trial."
+ },
+ "agentcollect": {
+  "company": "AgentCollect",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S77"
+  ],
+  "checked": "22 Dec 2026",
+  "facts": [
+   "voice",
+   "humangraph",
+   "taiuo"
+  ],
+  "cta_h2": "Want this built on your real accounts?",
+  "cta": "Happy to build the full version as a paid trial, or help with the voice, email and SMS agent work behind AgentCollect."
+ },
+ "arcimus": {
+  "company": "Arcimus",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S78"
+  ],
+  "checked": "22 Dec 2026",
+  "facts": [
+   "taiuo",
+   "bench",
+   "stack"
+  ],
+  "notool": {
+   "none": true,
+   "title": "Three fixes for arcimus.com",
+   "description": "A short site check of arcimus.com with three verified fixes, by Kanishk Thakar.",
+   "kicker": "Site check \u00b7 arcimus.com",
+   "h1": "Three small fixes for arcimus.com",
+   "lede": "I checked arcimus.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
+  },
+  "cta_h2": "Want more of this?",
+  "cta": "Happy to make these changes, or help with the engineering behind Arcimus, as a paid trial."
  }
 }

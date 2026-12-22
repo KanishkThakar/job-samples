@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Three fixes for arcimus.com · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A short site check of arcimus.com with three verified fixes, by Kanishk Thakar.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-arci-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-arci-hero{background:#fcfcfa;color:#1c1c1c;border:1px solid #e8ecf2;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-arci-hero h3{margin:0;font-size:clamp(20px,4.5vw,32px);line-height:1.15}.rb-arci-hero p{margin:0;font-size:15px;max-width:52ch;opacity:.85}.rb-arci-btn{display:inline-block;background:#e85d04;color:#fff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-arci-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#64748b;margin-bottom:4px}.rb-arci-serp,.rb-arci-list,.rb-arci-card{background:#fff;border:1px solid #e8ecf2;border-radius:12px;padding:14px 16px;color:#202124}.rb-arci-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-arci-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-arci-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-arci-note{display:inline-block;margin-top:6px;font-size:12px;padding:2px 6px}.rb-arci-bad{background:#fde8e8;border-radius:3px}.rb-arci-ok{background:#e6f4ea;border-radius:3px}.rb-arci-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace}.rb-arci-cu{color:#e85d04;font-style:italic}.rb-arci-ogimg{display:flex;align-items:center;justify-content:center;aspect-ratio:1200/630;max-height:180px;border-radius:8px;margin-bottom:8px;font-size:13px;color:#1c1c1c}.rb-arci-card .rb-arci-st{color:#1c1c1c;font-weight:600;font-size:16px}@media (max-width:560px){.rb-arci-hero{padding:20px 16px}.rb-arci-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Arcimus</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Arcimus</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site check · arcimus.com</div>
+  <h1>Three small fixes for arcimus.com</h1>
+  <p class="lede">I checked arcimus.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied.</p>
+  <div class="btns"><a class="btn" href="#rebuild">See the fixed version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Three things on arcimus.com I would fix first</h2>
+  <p>I loaded public pages of arcimus.com with normal page loads only. Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.arcimus.com/" rel="nofollow noopener">https://www.arcimus.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has no Open Graph tags at all (no og:title, og:description or og:image), so links shared on LinkedIn, Slack or X can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/layout.tsx metadata
+openGraph: {
+  title: &#x27;Arcimus&#x27;,
+  description: &#x27;Give your recruiters engineering intuition.&#x27;,
+  url: &#x27;https://www.arcimus.com&#x27;,
+  images: [{ url: &#x27;/og.png&#x27;, width: 1200, height: 630 }]
+}</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.arcimus.com/" rel="nofollow noopener">https://www.arcimus.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has no canonical tag, so search engines have to guess the preferred URL.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>metadataBase: new URL(&#x27;https://www.arcimus.com&#x27;),
+alternates: { canonical: &#x27;/&#x27; }</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.arcimus.com/" rel="nofollow noopener">https://www.arcimus.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has no structured data (no JSON-LD), so search engines get no Organization details such as name, URL and contact email.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;script type=&quot;application/ld+json&quot;&gt;{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;Arcimus&quot;,&quot;url&quot;:&quot;https://www.arcimus.com&quot;,&quot;email&quot;:&quot;hussein@arcimus.com&quot;}&lt;/script&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero and link preview, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a mock-up, with the link preview card and the head tags, before and after the three fixes.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Arcimus's site, not affiliated with Arcimus, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-arci-wrap"><div class="rb-arci-hero"><h3>A stream of engineering candidates who <em class="rb-arci-cu">ship</em>.</h3><p>Sourced and filtered by a technical founder. Real engineering judgment, not resumes or keyword filters.</p><span class="rb-arci-btn">Talk to us</span></div><div class="rb-arci-card"><span class="rb-arci-cap">Link preview</span><span class="rb-arci-ogimg rb-arci-bad">no og:image</span><span class="rb-arci-st">Arcimus - Engineering Intuition for Recruiters</span><span class="rb-arci-sd">Give your recruiters engineering intuition. A technical founder helping recruiting teams surface better engineers.</span><span class="rb-arci-note rb-arci-bad">No Open Graph tags, so shared links can show no preview image.</span></div><div class="rb-arci-list"><span class="rb-arci-cap">Homepage head</span><ul><li><span class="rb-arci-bad">no canonical tag</span></li><li><span class="rb-arci-bad">no structured data</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-arci-wrap"><div class="rb-arci-hero"><h3>A stream of engineering candidates who <em class="rb-arci-cu">ship</em>.</h3><p>Sourced and filtered by a technical founder. Real engineering judgment, not resumes or keyword filters.</p><span class="rb-arci-btn">Talk to us</span></div><div class="rb-arci-card"><span class="rb-arci-cap">Link preview</span><span class="rb-arci-ogimg rb-arci-ok">og.png, 1200 x 630</span><span class="rb-arci-st">Arcimus - Engineering Intuition for Recruiters</span><span class="rb-arci-sd">Give your recruiters engineering intuition. A technical founder helping recruiting teams surface better engineers.</span><span class="rb-arci-note rb-arci-ok">og:title, og:description, og:image and og:url set.</span></div><div class="rb-arci-list"><span class="rb-arci-cap">Homepage head</span><ul><li><span class="rb-arci-ok">&lt;link rel="canonical" href="https://www.arcimus.com/"/&gt;</span></li><li><span class="rb-arci-ok">Organization JSON-LD: name, url, email</span></li></ul></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Open Graph title, description, URL and a 1200 x 630 image added, so shares get a preview image.</li><li>Canonical tag set to https://www.arcimus.com/.</li><li>Organization JSON-LD added to the layout.</li><li>Off-white, near-black and the copper accent from your homepage styles; no logo reused.</li></ul>
+</section>
+
+
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want more of this?</h2>
+  <p>Happy to make these changes, or help with the engineering behind Arcimus, as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arcimus%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arcimus">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arcimus. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arcimus.</div></footer>
+
+<script>
+
+</script>
+</body>
+</html>
