@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on ffmpeg-micro.com I would fix first",
+ "intro": "I loaded public pages of ffmpeg-micro.com with normal page loads only (35 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.ffmpeg-micro.com/blog",
+   "seen": "/blog, /learn, /vs, /with, /mcp and /support set twitter:card to a large image card and set og:title, but have no og:image or twitter:image. The homepage and /about do set og-image.jpg. Shared links to these pages can show no preview image.",
+   "fix": "// app/layout.tsx: a site-wide default every page inherits\nexport const metadata = {\n  openGraph: { images: [\"/og-image.jpg\"] },\n  twitter: { card: \"summary_large_image\", images: [\"/og-image.jpg\"] },\n};"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://www.ffmpeg-micro.com/creators",
+   "seen": "The creator program page has no Open Graph or Twitter tags at all (no og:title, og:description, og:image or twitter:card).",
+   "fix": "// app/creators/page.tsx\nexport const metadata = {\n  openGraph: { title: \"Free FFmpeg API Access for Creators\", images: [\"/og-image.jpg\"] },\n  twitter: { card: \"summary_large_image\" },\n};"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and the /blog share preview, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up, with the link preview for /blog and the preview image for each page, before and after.",
+  "before": "<div class=\"rb-ffmc-wrap\"><div class=\"rb-ffmc-hero\"><h3>The FFmpeg API</h3><p>Video processing at scale, no servers.</p><span class=\"rb-ffmc-btn\">Get started</span></div><div class=\"rb-ffmc-card\"><span class=\"rb-ffmc-cap\">Link preview for /blog on LinkedIn or X</span><div class=\"rb-ffmc-img\">No og:image</div><span class=\"rb-ffmc-st\">FFmpeg Tutorials and Video Automation Guides | FFmpeg Micro</span><span class=\"rb-ffmc-sd\">Large card requested, but no image is set.</span></div><div class=\"rb-ffmc-list\"><span class=\"rb-ffmc-cap\">Preview image by page</span><ul><li>/ : og-image.jpg</li><li><span class=\"rb-ffmc-bad\">/blog, /learn, /vs, /with, /mcp, /support: none</span></li><li><span class=\"rb-ffmc-bad\">/creators: no Open Graph or Twitter tags</span></li></ul></div></div>",
+  "after": "<div class=\"rb-ffmc-wrap\"><div class=\"rb-ffmc-hero\"><h3>The FFmpeg API</h3><p>Video processing at scale, no servers.</p><span class=\"rb-ffmc-btn\">Get started</span></div><div class=\"rb-ffmc-card\"><span class=\"rb-ffmc-cap\">Link preview for /blog on LinkedIn or X</span><div class=\"rb-ffmc-img rb-ffmc-has\">og-image.jpg, 1200 x 630</div><span class=\"rb-ffmc-st\">FFmpeg Tutorials and Video Automation Guides | FFmpeg Micro</span><span class=\"rb-ffmc-sd\">FFmpeg guides and video automation recipes.</span></div><div class=\"rb-ffmc-list\"><span class=\"rb-ffmc-cap\">Preview image by page</span><ul><li>/ : og-image.jpg</li><li><span class=\"rb-ffmc-ok\">/blog, /learn, /vs, /with, /mcp, /support: og-image.jpg (or a page image)</span></li><li><span class=\"rb-ffmc-ok\">/creators: full Open Graph and Twitter tags</span></li></ul></div></div>",
+  "css": ".rb-ffmc-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ffmc-hero{background:#282c34;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-ffmc-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-ffmc-hero p{margin:0;color:#abb2bf;font-size:15px;max-width:52ch}.rb-ffmc-btn{display:inline-block;background:#98c379;color:#282c34;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-ffmc-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ffmc-serp,.rb-ffmc-card,.rb-ffmc-list,.rb-ffmc-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-ffmc-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-ffmc-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ffmc-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-ffmc-bad{background:#fde8e8;border-radius:3px}.rb-ffmc-ok{background:#e6f4ea;border-radius:3px}.rb-ffmc-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-ffmc-img.rb-ffmc-has{background:#282c34;color:#ffffff}.rb-ffmc-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-ffmc-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-ffmc-fill{display:block;height:100%;background:#98c379}.rb-ffmc-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-ffmc-hero{padding:20px 16px}.rb-ffmc-st{font-size:16px}}",
+  "notes": [
+   "One default og:image in the root layout covers every page that does not set its own.",
+   "/creators gets the same Open Graph and Twitter tags as the homepage.",
+   "Dark and green from colours used on your homepage; no logo reused."
+  ]
+ }
+}

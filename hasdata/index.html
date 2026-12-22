@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI extraction field accuracy test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for HasData: eight frozen saved pages on invented .example sites, every field marked by hand with its true value or as absent, and a check that scores each parser release for wrong values, guessed values and fields that moved.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#hdh-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#hdh-main{grid-template-columns:1fr}}.hdh-wrap{min-width:0;overflow-x:auto}.hdh-q{background:#f3f2ed;color:#15171d;padding:8px 10px;border-radius:6px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-hasd-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-hasd-hero{background:#082e67;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-hasd-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-hasd-hero p{margin:0;color:#c9d6ea;font-size:15px;max-width:52ch}.rb-hasd-btn{display:inline-block;background:#0e8d7c;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-hasd-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-hasd-serp,.rb-hasd-card,.rb-hasd-list,.rb-hasd-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-hasd-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-hasd-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-hasd-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-hasd-bad{background:#fde8e8;border-radius:3px}.rb-hasd-ok{background:#e6f4ea;border-radius:3px}.rb-hasd-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-hasd-img.rb-hasd-has{background:#082e67;color:#ffffff}.rb-hasd-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-hasd-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-hasd-fill{display:block;height:100%;background:#0e8d7c}.rb-hasd-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-hasd-hero{padding:20px 16px}.rb-hasd-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for HasData</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with HasData</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">AI extraction field accuracy test set · sample for HasData</div>
+  <h1>Valid JSON is not the same as <em>the right value in each field</em>.</h1>
+  <p class="lede">Eight saved pages written by hand in shop, listing and article layouts, with hard cases planted on purpose: a crossed-out price, a rating that only appears in a related-items block, a specs table whose header spans two columns, a listing with missing fields, the same listing saved before and after a layout change, and two plain pages. Each release parses the page text in your browser into JSON, and the tool compares every field with the hand-marked value.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the field check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Three things on hasdata.com I would fix first</h2>
+  <p>I loaded public pages of hasdata.com with normal page loads only (19 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Links</b> · <a href="https://hasdata.com/google-search-incidents/" rel="nofollow noopener">https://hasdata.com/google-search-incidents/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage links to /google-search-incidents/ (with a slash), and that page's canonical tag names the same slash URL. Loading it returns a 301 whose Location is http://hasdata.com/google-search-incidents: the slash is dropped and the scheme falls back to http. So the canonical points at a redirect, and the redirect goes through plain http.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- in the page head --&gt;
+&lt;link rel=&quot;canonical&quot; href=&quot;https://hasdata.com/google-search-incidents&quot;&gt;
+&lt;!-- and in the homepage link --&gt;
+&lt;a href=&quot;/google-search-incidents&quot;&gt;
+// and make the trailing-slash redirect build an https Location (or use a relative one)</code></pre></div><div class="card afind"><div class="small"><b>Links</b> · <a href="https://hasdata.com/" rel="nofollow noopener">https://hasdata.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage links to /apis once, /scrapers twice and /datasets twice without a trailing slash. Each one returns a 301 to the same path with a slash (/apis/, /scrapers/, /datasets/), while 22 other homepage links already use the slash form.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;a href=&quot;/apis/&quot;&gt;APIs&lt;/a&gt;
+&lt;a href=&quot;/scrapers/&quot;&gt;Scrapers&lt;/a&gt;
+&lt;a href=&quot;/datasets/&quot;&gt;Datasets&lt;/a&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://hasdata.com/apis/" rel="nofollow noopener">https://hasdata.com/apis/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The meta description is 49 characters: "Extract structured data from any website at scale". It does not name any of the APIs on the page, so Google may write its own snippet.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;description&quot; content=&quot;Scraper APIs for Google SERP, Maps, Amazon, Zillow and more. Get structured JSON from one API call, with proxies and retries handled.&quot;&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero, its links and the /apis/ search result, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a small mock-up, with where its links land and the search result for /apis/, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not HasData's site, not affiliated with HasData, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-hasd-wrap"><div class="rb-hasd-hero"><h3>Web scraping service for data pipelines and AI</h3><p>From any URL to JSON or Markdown in one API call.</p><span class="rb-hasd-btn">Start free</span></div><div class="rb-hasd-list"><span class="rb-hasd-cap">Homepage links and where they land</span><ul><li><span class="rb-hasd-bad">/google-search-incidents/</span>: 301 to an http:// address without the slash; canonical still names the slash URL</li><li><span class="rb-hasd-bad">/apis, /scrapers, /datasets</span>: 301 to the same path with a slash</li></ul></div><div class="rb-hasd-serp"><span class="rb-hasd-cap">Search result preview</span><span class="rb-hasd-st">Scraper APIs | HasData</span><span class="rb-hasd-su">hasdata.com &rsaquo; apis</span><span class="rb-hasd-sd"><span class="rb-hasd-bad">Extract structured data from any website at scale</span> (49 characters)</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-hasd-wrap"><div class="rb-hasd-hero"><h3>Web scraping service for data pipelines and AI</h3><p>From any URL to JSON or Markdown in one API call.</p><span class="rb-hasd-btn">Start free</span></div><div class="rb-hasd-list"><span class="rb-hasd-cap">Homepage links and where they land</span><ul><li><span class="rb-hasd-ok">/google-search-incidents</span>: 200 directly; canonical matches</li><li><span class="rb-hasd-ok">/apis/, /scrapers/, /datasets/</span>: 200 directly, no hop</li></ul></div><div class="rb-hasd-serp"><span class="rb-hasd-cap">Search result preview</span><span class="rb-hasd-st">Scraper APIs | HasData</span><span class="rb-hasd-su">hasdata.com &rsaquo; apis</span><span class="rb-hasd-sd"><span class="rb-hasd-ok">Scraper APIs for Google SERP, Maps, Amazon, Zillow and more. Get structured JSON from one API call, with proxies and retries handled.</span> (136 characters)</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Canonical and homepage link point at the URL that answers 200, and the slash redirect stays on https.</li><li>Homepage links use the slash form, so no extra hop.</li><li>/apis/ description names the APIs.</li><li>Navy and teal from your homepage styles; no logo reused.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which fields came back wrong, guessed or shifted?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "From any URL to JSON or Markdown in one API call." This miniature runs a small rule-based parser over 8 frozen saved pages in your browser, never fetching anything, and checks 31 fields against values marked by hand. Release A gets 3 of 8 pages and 24 of 31 fields right: it reads the crossed-out 89.00 as the price, takes a 4.8 rating from a related product, pairs Weight with ‘30 cm’ under a merged header, reads a floor number as a rating, and on the Tuesday layout takes list values by position so a delivery badge shifts the price, rating and weight by one. Release B fixes all of that (6 of 8, 29 of 31 fields) but fills a missing rating with a typical 4.5 on the 2 pages that have none. Pick a page to see its saved source, the parser JSON and each field, or open Custom, which starts from rules that get all 8 right.</p></div>
+  <div class="tool"><div class="tabs" id="hdh-tabs"></div><div class="card" id="hdh-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="hdh-stats" style="margin-bottom:10px"></div><p class="note" id="hdh-reg"></p><div class="grid2" id="hdh-main"><div id="hdh-list" style="min-width:0"></div><div class="card" id="hdh-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The pages are short invented HTML on .example domains, written for this test and never fetched, and the parser is five fixed rules rather than an AI model, so this says nothing about how HasData extracts data. Real pages are longer and messier; a paid-trial version would freeze a few hundred saved pages across common layouts, mark each field by hand, keep before and after copies of layout changes and run every parser or model version through the set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=HasData%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/hasdata">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for HasData. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with HasData.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

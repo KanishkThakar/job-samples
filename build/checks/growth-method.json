@@ -1,0 +1,34 @@
+{
+ "domain": "growthmethod.com",
+ "rows": [
+  [
+   "Pages checked",
+   "13 public pages"
+  ],
+  [
+   "Titles and meta descriptions",
+   "present and within normal length"
+  ],
+  [
+   "Canonical tags",
+   "present"
+  ],
+  [
+   "Share images",
+   "present and load"
+  ],
+  [
+   "H1 and image alt text",
+   "fine on every page checked"
+  ],
+  [
+   "Internal links",
+   "none broken"
+  ],
+  [
+   "Page weight",
+   "/archives is 75 KB as sent (compressed)"
+  ]
+ ],
+ "suggestions": []
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Transcode output regression test suite · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for FFmpeg Micro: eight invented source clips with hard cases planted on purpose, each paired with the expected duration, frame timing, audio offset and look, and a check that reports which output of each release drifted, by how much and under which option.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#fmh-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#fmh-main{grid-template-columns:1fr}}.fmh-wrap{min-width:0;overflow-x:auto}.fmh-q{background:#f3f2ed;color:#15171d;padding:8px 10px;border-radius:6px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ffmc-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ffmc-hero{background:#282c34;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-ffmc-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-ffmc-hero p{margin:0;color:#abb2bf;font-size:15px;max-width:52ch}.rb-ffmc-btn{display:inline-block;background:#98c379;color:#282c34;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-ffmc-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ffmc-serp,.rb-ffmc-card,.rb-ffmc-list,.rb-ffmc-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-ffmc-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-ffmc-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ffmc-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-ffmc-bad{background:#fde8e8;border-radius:3px}.rb-ffmc-ok{background:#e6f4ea;border-radius:3px}.rb-ffmc-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-ffmc-img.rb-ffmc-has{background:#282c34;color:#ffffff}.rb-ffmc-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-ffmc-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-ffmc-fill{display:block;height:100%;background:#98c379}.rb-ffmc-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-ffmc-hero{padding:20px 16px}.rb-ffmc-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for FFmpeg Micro</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with FFmpeg Micro</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Transcode output regression test suite · sample for FFmpeg Micro</div>
+  <h1>A success status is not a good file until <em>the output matches the source</em>.</h1>
+  <p class="lede">Eight invented source clips: a phone clip with a rotation flag, a variable frame rate screen recording, twenty minutes of audio from a slow device clock, a 22050 Hz voice memo, Hebrew captions, a clip with no audio track, a night clip with an untagged colour range and a plain 1080p clip. Each release is a set of transcode defaults; the tool runs every clip through it and compares the probed output with the expected one.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the regression suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Two things on ffmpeg-micro.com I would fix first</h2>
+  <p>I loaded public pages of ffmpeg-micro.com with normal page loads only (35 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.ffmpeg-micro.com/blog" rel="nofollow noopener">https://www.ffmpeg-micro.com/blog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/blog, /learn, /vs, /with, /mcp and /support set twitter:card to a large image card and set og:title, but have no og:image or twitter:image. The homepage and /about do set og-image.jpg. Shared links to these pages can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/layout.tsx: a site-wide default every page inherits
+export const metadata = {
+  openGraph: { images: [&quot;/og-image.jpg&quot;] },
+  twitter: { card: &quot;summary_large_image&quot;, images: [&quot;/og-image.jpg&quot;] },
+};</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.ffmpeg-micro.com/creators" rel="nofollow noopener">https://www.ffmpeg-micro.com/creators</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The creator program page has no Open Graph or Twitter tags at all (no og:title, og:description, og:image or twitter:card).</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/creators/page.tsx
+export const metadata = {
+  openGraph: { title: &quot;Free FFmpeg API Access for Creators&quot;, images: [&quot;/og-image.jpg&quot;] },
+  twitter: { card: &quot;summary_large_image&quot; },
+};</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero and the /blog share preview, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a small mock-up, with the link preview for /blog and the preview image for each page, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not FFmpeg Micro's site, not affiliated with FFmpeg Micro, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-ffmc-wrap"><div class="rb-ffmc-hero"><h3>The FFmpeg API</h3><p>Video processing at scale, no servers.</p><span class="rb-ffmc-btn">Get started</span></div><div class="rb-ffmc-card"><span class="rb-ffmc-cap">Link preview for /blog on LinkedIn or X</span><div class="rb-ffmc-img">No og:image</div><span class="rb-ffmc-st">FFmpeg Tutorials and Video Automation Guides | FFmpeg Micro</span><span class="rb-ffmc-sd">Large card requested, but no image is set.</span></div><div class="rb-ffmc-list"><span class="rb-ffmc-cap">Preview image by page</span><ul><li>/ : og-image.jpg</li><li><span class="rb-ffmc-bad">/blog, /learn, /vs, /with, /mcp, /support: none</span></li><li><span class="rb-ffmc-bad">/creators: no Open Graph or Twitter tags</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ffmc-wrap"><div class="rb-ffmc-hero"><h3>The FFmpeg API</h3><p>Video processing at scale, no servers.</p><span class="rb-ffmc-btn">Get started</span></div><div class="rb-ffmc-card"><span class="rb-ffmc-cap">Link preview for /blog on LinkedIn or X</span><div class="rb-ffmc-img rb-ffmc-has">og-image.jpg, 1200 x 630</div><span class="rb-ffmc-st">FFmpeg Tutorials and Video Automation Guides | FFmpeg Micro</span><span class="rb-ffmc-sd">FFmpeg guides and video automation recipes.</span></div><div class="rb-ffmc-list"><span class="rb-ffmc-cap">Preview image by page</span><ul><li>/ : og-image.jpg</li><li><span class="rb-ffmc-ok">/blog, /learn, /vs, /with, /mcp, /support: og-image.jpg (or a page image)</span></li><li><span class="rb-ffmc-ok">/creators: full Open Graph and Twitter tags</span></li></ul></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>One default og:image in the root layout covers every page that does not set its own.</li><li>/creators gets the same Open Graph and Twitter tags as the homepage.</li><li>Dark and green from colours used on your homepage; no logo reused.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which outputs drifted, by how much, and under which option?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Process video in the cloud with a simple API." A job can still report success on a bad file, so this miniature runs 8 invented source clips through a simulated transcode in your browser and checks duration, frame timing, audio offset, sample rate, picture size, brightness and caption text against what is expected. Release A gets 4 of 8 right: it drops the rotation flag so the phone clip comes out 1920x1080 sideways, forces 30 fps on the screen recording and drops 69 of 487 frames, trusts the declared sample rate so audio on the twenty-minute talk ends 1.2 s before the video, and fails the job on the clip with no audio track. Release B fixes all four but switches to a new default that treats an untagged colour range as full, which lifts the night clip's mean brightness from 48.22 to 57.38: 7 of 8. Pick a clip to see expected and actual values side by side, or open Custom, which starts from the defaults that get all 8 right.</p></div>
+  <div class="tool"><div class="tabs" id="fmh-tabs"></div><div class="card" id="fmh-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="fmh-stats" style="margin-bottom:10px"></div><p class="note" id="fmh-reg"></p><div class="grid2" id="fmh-main"><div id="fmh-list" style="min-width:0"></div><div class="card" id="fmh-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clips exist only as invented metadata, frame timestamps and 64 brightness samples, and the transcode is a small simulation of option defaults rather than FFmpeg itself, so this says nothing about how FFmpeg Micro runs jobs. The Hebrew caption is not native-checked, and the tolerances (50 ms duration, 5 ms frame timing, 40 ms audio, 2 brightness levels) are placeholders. A paid-trial version would use real short source files, probe real outputs from the API on every release and compare frames and audio directly.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=FFmpeg Micro%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ffmpeg-micro">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for FFmpeg Micro. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with FFmpeg Micro.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
