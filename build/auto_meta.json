@@ -6273,5 +6273,13 @@
    "M1221"
   ],
   "checked": "22 Dec 2026"
+ },
+ "tovan": {
+  "company": "Tovan",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "M1222"
+  ],
+  "checked": "22 Dec 2026"
  }
 }
