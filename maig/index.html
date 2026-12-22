@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Provider fallback and prompt change regression suite · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for MAIG: six invented requests from different app versions run against three mock providers with planted faults, under two routing and prompt configs, reporting what the app receives, what breaks, on which app version and how long the user waits.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#mgk-main{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}@media (max-width:760px){#mgk-main{grid-template-columns:1fr}}#mgk-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-maig-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-maig-hero{background:#0f0f11;color:#e4e4e7;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-maig-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-maig-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-maig-btn{display:inline-block;background:#6366f1;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-maig-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-maig-serp,.rb-maig-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-maig-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-maig-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-maig-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rb-maig-bad{background:#fde8e8;border-radius:3px}.rb-maig-ok{background:#e6f4ea;border-radius:3px}.rb-maig-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px;text-align:center;padding:0 10px}.rb-maig-img.rb-maig-has{background:#6366f1;color:#ffffff}.rb-maig-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-maig-fill{display:block;height:100%;background:#6366f1}.rb-maig-val{font-size:13px;color:#374151}.rb-maig-art{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-maig-art b{display:block;font-size:20px;margin:4px 0}@media (max-width:560px){.rb-maig-hero{padding:20px 16px}.rb-maig-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for MAIG</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with MAIG</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Provider fallback regression suite · sample for MAIG</div>
+  <h1>Check a routing change <em>on the device</em> before every user gets it.</h1>
+  <p class="lede">Six invented requests from app versions 1.4 to 2.3 against three mock providers: a fallback that answers in a different JSON shape, a stream cut off and retried, a slow first token, an old app that never sends a new prompt variable, one busy user using up the rate limit, and a plain request. Each config is simulated on a millisecond timeline and checked against what the app must receive.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the regression suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Three things on maig.dev I would fix first</h2>
+  <p>I loaded public pages of maig.dev with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://maig.dev/blog/how-to-add-ai-to-ios-app-15-minutes.html" rel="nofollow noopener">https://maig.dev/blog/how-to-add-ai-to-ios-app-15-minutes.html</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The page has two identical h1 tags, "How to Add AI to Your iOS App in 15 Minutes": one in the post intro above the description and one again as the first line of the post body, so readers see the headline twice. The same happens on /blog/add-fallback-model-ios-android-app-5-minutes.html and /blog/openai-vs-anthropic-for-mobile-apps.html (3 of 4 posts).</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- keep the h1 in the post intro, and drop the first line of the Markdown body --&gt;
+&lt;div class=&quot;post-body&quot;&gt;
+  &lt;!-- removed: &lt;h1&gt;How to Add AI to Your iOS App in 15 Minutes&lt;/h1&gt; --&gt;
+  &lt;p&gt;...&lt;/p&gt;</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://maig.dev/assets/og-image.png" rel="nofollow noopener">https://maig.dev/assets/og-image.png</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The og:image and twitter:image used on all 15 sitemap pages is a 1,209,985 byte (1.2 MB) PNG at 1536 x 1024. Large link cards use about 1.91:1, so this 3:2 image can be cropped, and a 1.2 MB file is slow for link crawlers to fetch.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code># export at the card size and compress
+sips -z 630 1200 og-image.png --out og-image-1200.png
+pngquant --quality 70-85 og-image-1200.png
+&lt;meta property=&quot;og:image&quot; content=&quot;https://maig.dev/assets/og-image-1200.png&quot;&gt;
+&lt;meta property=&quot;og:image:width&quot; content=&quot;1200&quot;&gt;
+&lt;meta property=&quot;og:image:height&quot; content=&quot;630&quot;&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://maig.dev/blog/ai-provider-downtime-fallback-mobile-apps.html" rel="nofollow noopener">https://maig.dev/blog/ai-provider-downtime-fallback-mobile-apps.html</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The title is 85 characters ("AI Providers Go Down. Here's What Happens to Your App, and What to Do About It" plus the site name). Search results often cut titles near 60 characters, so the end can be lost.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;AI Provider Downtime: Keep Your Mobile App Working | MAIG&lt;/title&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero, a blog post top and its link card, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a small mock-up, the top of one blog post, and the link card weight, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not MAIG's site, not affiliated with MAIG, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-maig-wrap"><div class="rb-maig-hero"><h3>Update your AI without shipping an update.</h3><p>Your prompts, providers and routing live in the dashboard, not the binary.</p><span class="rb-maig-btn">Get started</span></div><div class="rb-maig-art"><span class="rb-maig-cap">Blog post top</span><b>How to Add AI to Your iOS App in 15 Minutes</b><span class="rb-maig-sd">Step-by-step guide to integrating AI into your Swift iOS app.</span><b class="rb-maig-bad">How to Add AI to Your iOS App in 15 Minutes</b></div><div class="rb-maig-card"><span class="rb-maig-cap">Link card image weight</span><span class="rb-maig-track"><span class="rb-maig-fill" style="width:100%"></span></span><span class="rb-maig-val">og-image.png: 1.2 MB, 1536 x 1024</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-maig-wrap"><div class="rb-maig-hero"><h3>Update your AI without shipping an update.</h3><p>Your prompts, providers and routing live in the dashboard, not the binary.</p><span class="rb-maig-btn">Get started</span></div><div class="rb-maig-art"><span class="rb-maig-cap">Blog post top</span><b>How to Add AI to Your iOS App in 15 Minutes</b><span class="rb-maig-sd">Step-by-step guide to integrating AI into your Swift iOS app.</span><span class="rb-maig-sd rb-maig-ok">Body starts with the first paragraph.</span></div><div class="rb-maig-card"><span class="rb-maig-cap">Link card image weight</span><span class="rb-maig-track"><span class="rb-maig-fill" style="width:20%"></span></span><span class="rb-maig-val">og-image-1200.png: about 0.25 MB target, 1200 x 630</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Each blog post shows its headline once.</li><li>The link image is resized to 1200 x 630 and compressed; 0.25 MB is a target, not a measured result.</li><li>Hero keeps your headline and your dark and indigo colours.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What would break, on which app version, and how long would the user wait?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Your prompts, providers, and routing live in the dashboard.” That also means a mistake reaches every user at once. This miniature holds 6 invented requests, 3 mock providers (Provider 1 to 3) with planted faults and an app that gives up after 8 s, and replays each request under a routing and prompt config. Release A gets 3 of 6 working: it passes the fallback provider's JSON through, so app 2.3 cannot parse the reply; it retries a cut stream and keeps appending, so 36 tokens show twice on app 2.1; and it waits up to 30 s for a first token, so a provider that needs 9 s means no reply before the app's 8 s timeout. Release B fixes all 3 of those, falling back after 3 s so the slow request finishes in 5.60 s, but it sends the new template as written, so app 1.4, which never sends the tone variable, gets a reply from a prompt with a raw placeholder, and it keeps one shared limit of 60 requests a minute, so after one busy user sends 58 another user's single request gets a 429: 4 of 6. Pick a request to read its timeline, or open Custom, which starts from the config that gets all 6 working.</p></div>
+  <div class="tool"><div class="tabs" id="mgk-tabs"></div><div class="card" id="mgk-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="mgk-stats" style="margin-bottom:10px"></div><p class="note" id="mgk-reg"></p><div class="grid2" id="mgk-main"><div id="mgk-list" style="min-width:0"></div><div class="card" id="mgk-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Providers, latencies, app versions, users and limits are invented, and the timeline is a simple model (fixed first-token delay plus tokens per second) rather than real network traffic, so this says nothing about how MAIG works. The 8 s app timeout, the 3 s first-token rule and the per-user cap are simplified placeholders, not advice on any provider's or app store's policy. A paid-trial version would replay consenting developers' redacted request logs against recorded provider faults, pin the expected response per app version, and run every routing or prompt change through the set before it goes live.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=MAIG%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/maig">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for MAIG. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MAIG.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

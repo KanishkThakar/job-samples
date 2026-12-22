@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Question-to-SQL answer test set with known answers · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for AskYourDatabase: six invented business questions over a small invented sales database, each with a known answer, run through two releases whose SQL is executed in the page and checked on the result for wrong totals, failed queries and confident answers that should have been a question back.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ayk-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#ayk-main{grid-template-columns:1fr}}#ayk-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}.ayk-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}@media (max-width:760px){.ayk-tables{grid-template-columns:1fr}}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ayd-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ayd-hero{background:#14132b;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-ayd-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-ayd-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-ayd-btn{display:inline-block;background:#6665d2;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-ayd-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ayd-serp,.rb-ayd-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-ayd-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-ayd-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ayd-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rb-ayd-bad{background:#fde8e8;border-radius:3px}.rb-ayd-ok{background:#e6f4ea;border-radius:3px}.rb-ayd-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px;text-align:center;padding:0 10px}.rb-ayd-img.rb-ayd-has{background:#6665d2;color:#ffffff}.rb-ayd-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-ayd-fill{display:block;height:100%;background:#6665d2}.rb-ayd-val{font-size:13px;color:#374151}.rb-ayd-art{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-ayd-art b{display:block;font-size:20px;margin:4px 0}@media (max-width:560px){.rb-ayd-hero{padding:20px 16px}.rb-ayd-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for AskYourDatabase</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with AskYourDatabase</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Question-to-SQL answer test set · sample for AskYourDatabase</div>
+  <h1>Check the <em>answer</em>, not how tidy the SQL looks.</h1>
+  <p class="lede">Six invented questions over four invented tables: a plain lookup, a join that counts an invoice twice, a month boundary in the reporting time zone, a cancelled order, two columns both called status, and a question the tables cannot answer. Each release writes SQL, a small evaluator runs it in this page, and the tool compares the number with the known answer.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the answer check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Two things on askyourdatabase.com I would fix first</h2>
+  <p>I loaded public pages of askyourdatabase.com with normal page loads only (33 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.askyourdatabase.com/opengraph-image-1jdwle?2312260e445f46e9" rel="nofollow noopener">https://www.askyourdatabase.com/opengraph-image-1jdwle?2312260e445f46e9</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage og:image and twitter:image both point to this URL. It answers 200 with type image/png but a body of 0 bytes (content-length: 0), and it is cached as immutable for one year. Shared links to the homepage can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/opengraph-image.tsx (Next.js App Router)
+import { ImageResponse } from &quot;next/og&quot;;
+export const size = { width: 1200, height: 630 };
+export const contentType = &quot;image/png&quot;;
+export default function Image() {
+  return new ImageResponse(
+    &lt;div style={{ width: &quot;100%&quot;, height: &quot;100%&quot;, display: &quot;flex&quot;, alignItems: &quot;center&quot;, justifyContent: &quot;center&quot;, background: &quot;#6665d2&quot;, color: &quot;#fff&quot;, fontSize: 64 }}&gt;
+      Chat with SQL databases.
+    &lt;/div&gt;,
+    size
+  );
+}
+// then redeploy so the empty cached file is replaced</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.askyourdatabase.com/blog/how-to-build-an-embedded-ai-database-chatbot" rel="nofollow noopener">https://www.askyourdatabase.com/blog/how-to-build-an-embedded-ai-database-chatbot</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The meta description is 162 characters. Search results often cut near 155 to 160, so the ending "with a worksheet" can be cut off. Four more pages are at 156 to 157 characters (/sql-query-generator, /contact, /blog/query-erp-data-with-ai, /blog/using-ai-for-natural-language-queries-in-databases).</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;description&quot; content=&quot;Build or embed an AI database chatbot? Compare ownership, usage and costs, then set up authenticated sessions and test tenant access.&quot;&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero and its link preview, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a small mock-up and added the link preview card a chat app would build from your tags, before and after the image fix.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not AskYourDatabase's site, not affiliated with AskYourDatabase, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-ayd-wrap"><div class="rb-ayd-hero"><h3>Chat with SQL databases. Get answers with AI.</h3><p>Turn questions about your database into SQL, answers and charts.</p><span class="rb-ayd-btn">Download</span></div><div class="rb-ayd-card"><span class="rb-ayd-cap">Link preview</span><div class="rb-ayd-img"><span class="rb-ayd-bad">og:image is a 0 byte file: no preview image</span></div><span class="rb-ayd-st">AskYourDatabase - Chat with Your SQL Database Using AI</span><span class="rb-ayd-su">askyourdatabase.com</span></div><div class="rb-ayd-serp"><span class="rb-ayd-cap">Search result preview</span><span class="rb-ayd-st">Embedded AI Database Chatbot: Build vs Buy and Setup</span><span class="rb-ayd-su">askyourdatabase.com &rsaquo; blog</span><span class="rb-ayd-sd">Build or embed an AI database chatbot? Compare ownership, estimate usage and costs, then implement authenticated sessions and test tenant access with a<span class="rb-ayd-bad">...</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ayd-wrap"><div class="rb-ayd-hero"><h3>Chat with SQL databases. Get answers with AI.</h3><p>Turn questions about your database into SQL, answers and charts.</p><span class="rb-ayd-btn">Download</span></div><div class="rb-ayd-card"><span class="rb-ayd-cap">Link preview</span><div class="rb-ayd-img rb-ayd-has">1200 x 630 image: Chat with SQL databases.</div><span class="rb-ayd-st">AskYourDatabase - Chat with Your SQL Database Using AI</span><span class="rb-ayd-su">askyourdatabase.com</span></div><div class="rb-ayd-serp"><span class="rb-ayd-cap">Search result preview</span><span class="rb-ayd-st">Embedded AI Database Chatbot: Build vs Buy and Setup</span><span class="rb-ayd-su">askyourdatabase.com &rsaquo; blog</span><span class="rb-ayd-sd"><span class="rb-ayd-ok">Build or embed an AI database chatbot? Compare ownership, usage and costs, then set up authenticated sessions and test tenant access.</span></span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>The empty og:image is replaced by a real 1200 x 630 image, so link cards can show a picture.</li><li>Blog description cut from 162 to 136 characters, so the whole sentence fits.</li><li>Hero keeps your headline and indigo; screenshots are replaced by plain shapes.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which answers ran cleanly and were still wrong?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AskYourDatabase turns questions about your database into SQL, answers, and charts.” The hard case is an answer that runs cleanly and is still wrong. This miniature holds 6 invented questions over invented customers, orders, invoices and payments tables, each with a known answer, and checks the result of the SQL, not its wording. Release A gets 2 of 6 right: it joins payments before summing, so an invoice paid in two instalments counts twice and paid invoices total 2700 instead of 1700; it reads November in UTC, so revenue comes out 2500 instead of 3400 in the reporting time zone; and it keeps cancelled orders, giving 1300 instead of 700 for one customer and 5300 instead of 4200 for active customers. Release B fixes all 4 of those, but it writes bare column names, so the active-customer query fails because orders and customers both have a status column, and asked for profit margin, which no table can answer, it returns November revenue of 3400 with confidence instead of asking which cost to use: 4 of 6. Pick a question to read the SQL and the tables, or open Custom, which starts from the rules that get all 6 right.</p></div>
+  <div class="tool"><div class="tabs" id="ayk-tabs"></div><div class="card" id="ayk-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="ayk-stats" style="margin-bottom:10px"></div><p class="note" id="ayk-reg"></p><div class="grid2" id="ayk-main"><div id="ayk-list" style="min-width:0"></div><div class="card" id="ayk-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The database, companies, amounts and questions are invented and tiny, the evaluator understands only one SELECT with one JOIN and AND conditions, and each release is a small set of SQL-writing rules rather than a model, so this says nothing about how AskYourDatabase works. The UTC+05:30 reporting time zone is a made-up setting for the demo. A paid-trial version would use several sample databases with consenting teams' redacted schemas, a few hundred questions with answers checked by hand against trusted reports, and a script that runs every model or prompt change through the set before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AskYourDatabase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/askyourdatabase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for AskYourDatabase. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AskYourDatabase.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
