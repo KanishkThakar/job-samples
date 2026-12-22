@@ -11,7 +11,7 @@
   {
    "kind": "SEO",
    "url": "https://www.docjacket.com/",
-   "seen": "The homepage title is 67 characters: \"DocJacket | Contract-to-Close Platform for Transaction Coordinators\". Google usually shows about 60, so the word Coordinators gets cut.",
+   "seen": "The homepage title is 67 characters: \"DocJacket | Contract-to-Close Platform for Transaction Coordinators\". Search results often show about 60 characters, so the word Coordinators can be cut.",
    "fix": "<title>Contract-to-Close Software for TCs | DocJacket</title>"
   }
  ],

@@ -5,13 +5,13 @@
   {
    "kind": "SEO",
    "url": "https://agentcontacts.io/legal/privacy-policy",
-   "seen": "Five pages (/login and the four /legal/ pages: user-agreement, privacy-policy, account-data-deletion, standards-against-csae) all use the homepage title, \"Agent | The Self-Updating Directory for Private Networks\" (56 characters, shown here with a pipe). Search results cannot tell them apart.",
+   "seen": "Five pages (/login and the four /legal/ pages: user-agreement, privacy-policy, account-data-deletion, standards-against-csae) all use the homepage title, \"Agent | The Self-Updating Directory for Private Networks\" (56 characters, shown here with a pipe). They share one title, so they can look identical in search results.",
    "fix": "// app/legal/privacy-policy/page.tsx\nexport const metadata = {\n  title: \"Privacy Policy | Agent\",\n  description: \"How Agent collects, stores and deletes member directory data.\",\n};"
   },
   {
    "kind": "SEO",
    "url": "https://agentcontacts.io/",
-   "seen": "The homepage meta description is 190 characters; Google usually cuts it near 155 to 160, so \"Admins get cleaner records and more engagement\" is lost. The legal pages carry a longer 202-character version of it.",
+   "seen": "The homepage meta description is 190 characters; Search results often cut descriptions near 155 to 160 characters, so \"Admins get cleaner records and more engagement\" can be cut off. The legal pages carry a longer 202-character version of it.",
    "fix": "<meta name=\"description\" content=\"White-label member directories for universities, alumni networks and peer groups. Members update their own data; admins get cleaner records.\">"
   }
  ],
