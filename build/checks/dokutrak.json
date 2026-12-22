@@ -1,0 +1,30 @@
+{
+ "domain": "dokutrak.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://dokutrak.com/, title “DokuTrak: Client Document Collection Software, No Login”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "597 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Images and scripts on the home page",
+   "19 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

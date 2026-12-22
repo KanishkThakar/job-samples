@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Restored speech word-accuracy test set for voice restoration · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Diffio: eight invented clips with known transcripts and hand-marked words that must survive, run through two model releases and scored word by word for lost words, changed words and removed speakers by damage type.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dfo-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#dfo-main{grid-template-columns:1fr}}#dfo-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Diffio</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Diffio</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Restored speech word-accuracy test set · sample for Diffio</div>
+  <h1>Check that a restored voice <em>still says the same words</em>.</h1>
+  <p class="lede">Eight invented clips, each damaged on purpose and marked by hand with the words that must survive. Each model release is transcribed before and after restoration, aligned word by word against the reference, and scored for lost words, changed words, extra words and removed speakers.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the word check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on diffio.ai.</h2>
+  <p>Before building the tool, I looked at diffio.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://diffio.ai/, title “AI Audio Enhancer Online: Voice, Podcasts &amp; Video | Diffio”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>214 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>5 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which words did the restoration lose or change?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Diffio removes background noise and reduces echo and distortion in audio and video.” A cleaner voice can still say something different. This miniature holds 8 invented clips with 114 reference words and 27 must-survive words marked by hand: two under machinery noise, one with room echo, one clipped shout, one call where a second speaker corrects the day, one callback recorded over a narrowband phone line and two clean clips that should pass through unchanged. The transcripts of the damaged originals have a word error rate of 12.3%. Release A raises it to 14.0%: it treats the second speaker as noise and removes them, fills the clipped shout with ‘top’ for ‘stop’, hears ‘fifteen’ as ‘fifty’ on the phone line, doubles words in the echo tail and cuts the breath so a ‘then’ disappears, 9 lost, 5 changed and 2 extra words with 7 must-survive words gone. Release B brings it to 6.1% and fixes 13 of those 16 word errors, but its hiss filter turns ‘six’ into ‘sick’ and ‘fifth’ into ‘fit’, it drops ‘just’ from a clean clip, and the phone-line errors stay, so 7 must-survive words are still lost. Pick a clip to see the word-level diff, or open Custom and tick the kinds of fragile spot your own release gets wrong.</p></div>
+  <div class="tool"><div class="tabs" id="dfo-tabs"></div><div class="card" id="dfo-custom" style="display:none;margin-bottom:14px"></div><div class="grid3" id="dfo-stats" style="margin-bottom:10px"></div><p class="note" id="dfo-reg"></p><div class="tablewrap" id="dfo-bytype" style="min-width:0;overflow-x:auto;margin-bottom:12px"></div><div class="grid2" id="dfo-main"><div id="dfo-list" style="min-width:0"></div><div class="card" id="dfo-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The clips are invented and no audio is processed: each clip carries a synthetic transcript of its damaged original and a list of fragile spots, and a release is modelled only by which kinds of spot it gets wrong, so this says nothing about how Diffio or any real model behaves. Speaker removal is a simple rule (under half of a speaker's words survive). A paid-trial version would use real recorded clips with consent, degrade them on purpose, run a speech recogniser before and after every model version, and keep the hand-marked words as the pass bar.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Diffio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/diffio">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Diffio. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Diffio.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
