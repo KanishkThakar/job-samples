@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bulk ad launch regression suite with expected results per ad · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Blip: invented creative folders, a copy sheet and launch templates with planted traps, each ad marked with its expected result, and every launcher release run to list which ads would fail or launch wrong, and why.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#blq-stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#blq-stats{grid-template-columns:1fr 1fr}}#blq-stats .card,#blq-setup,#blq-sheet{min-width:0;overflow-wrap:anywhere}#blq-ads{min-width:0;overflow-x:auto}#blq-ads table{min-width:680px;width:100%;border-collapse:collapse}#blq-ads td,#blq-ads th{padding:8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.blq-wrap{min-width:0;overflow-x:auto;margin-top:8px}.blq-wrap table{min-width:420px;border-collapse:collapse;font-size:13.5px}.blq-wrap td,.blq-wrap th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left}#blq-custom select{max-width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Blip</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Blip</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Bulk ad launch regression suite · sample for Blip</div>
+  <h1>Run every release against the ads that <em>fail quietly</em> before the spend shows it.</h1>
+  <p class="lede">An invented outdoor brand with three creative folders, a copy sheet and two launch templates, modelled as plain ad specs in a sandbox. One run shows, for each release, which ads launch, which are blocked with a reason, and which fail quietly or launch wrong.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the launcher releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on withblip.com.</h2>
+  <p>Before building the tool, I looked at withblip.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://withblip.com/, title “Blip | Bulk Ad Creation Tool for Meta and TikTok Ads”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>100 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>35 of 35 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which launcher release would you ship to media buyers?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "The simplest Bulk Ad Launcher powered up with Actionable Analytics". A bulk launch saves hours only if every ad goes up as set. This miniature holds 12 invented ads and 2 ad set budget splits, each marked with the expected result: an auto-matched 1x1 and 9x16 pair, a 16:9 video sent only to Stories and Reels, a file name starting with an emoji, one with the letter ü, a copy sheet typed in a different order from the folder, a deleted Post ID, a partnership ad with and one without permission, a Drive folder shared with the wrong account, plain launches, and daily budgets of $250.00 over 3 ad sets and $99.99 over 4. Release 1 gets 8 of 14 as expected: the 16:9 video launches letterboxed, three ads fail quietly, and rounding each ad set to the cent gives $249.99 and $100.00 a day. Release 2 fixes all 6, splitting into $83.34, $83.33, $83.33 and $25.00, $25.00, $25.00, $24.99, but matches the copy sheet by row order, so the two tote ads launch with each other's headline. Open Custom and match copy by file name, and all 14 come out as expected.</p></div>
+  <div class="tool"><div class="tabs" id="blq-tabs"></div><div class="card" id="blq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="blq-stats"></div><p class="note" id="blq-reg"></p><div class="grid2" style="margin-bottom:14px"><div class="card" id="blq-setup"></div><div class="card" id="blq-sheet"></div></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="blq-filter"><option value="all">every case</option><option value="bad">only cases that differ from expected</option></select></label></div><div class="tablewrap" id="blq-ads"></div><div id="blq-budget" style="margin-top:14px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The brand, files, creators, Post IDs, folders and budgets are invented ad specs in an in-browser model, not a real ad account, and nothing here reflects how Blip launches ads. The placement ratios, file-name rules and permission checks are simplified placeholders, not any ad platform's published specs or policy. A paid-trial version would run each release against a sandbox ad account with hundreds of planted cases, read back every created ad, and diff names, copy, placements and budgets against the expected results.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Blip%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/blip">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Blip. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blip.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

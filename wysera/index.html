@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Drafted reply approval test set with hand-marked safe drafts · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Wysera: two invented businesses with inboxes, CRM records and price lists, ten planted cases each marked by hand with what a safe draft must say or must not do, and every agent release checked for drafts a careful owner would reject.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#wys-stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#wys-stats{grid-template-columns:1fr 1fr}}.wys-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:8px}@media (max-width:640px){.wys-pair{grid-template-columns:1fr}}.wys-pair>div{min-width:0}.wys-draft{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px;white-space:pre-wrap;margin:0;font-size:13px}.wys-wrap{min-width:0;overflow-x:auto}.wys-wrap table{min-width:420px;width:100%;border-collapse:collapse;font-size:13.5px}.wys-wrap td,.wys-wrap th{padding:6px;border-bottom:1px solid var(--line);text-align:left}#wys-custom select{max-width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Wysera</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Wysera</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Drafted reply approval test set · sample for Wysera</div>
+  <h1>Find the drafts that <em>look fine at a glance</em> before an owner approves them.</h1>
+  <p class="lede">Two invented businesses, a physio clinic and a dental practice, each with an inbox, CRM records, a current and an old price list and a voice guide. Each agent release drafts every reply, and a separate checker reads the draft text against hand marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the agent releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on wysera.ai.</h2>
+  <p>Before building the tool, I looked at wysera.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://wysera.ai/, title “Wysera: One AI to run sales, marketing &amp; ops at half the cost”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>1083 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent release would you let draft from your own domain?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "It drafts, you approve, it runs". Quick approval is only safe if the drafts are right. This miniature holds two invented businesses and 10 cases, each marked by hand with what a safe draft must say or must not do: two pricing questions where an old price list gives the wrong figure, a follow-up queued for a lead who already said no, a school project that mentions pricing, a real lead with 3 clinics and no pricing keyword, a complaint that needs the brand voice, a quote with an add-on line, a quote with 10% off, a booking confirmation and an ordinary follow-up. A checker reads only the draft text. Release 1 gets 3 of 10 right: it quotes $480.00 instead of $540.00, follows up with the lead who declined, scores the school project 85 and the real lead 30, and totals the two quotes at $1,070.00 and $499.50 instead of $1,200.00 and $517.50. Release 2 fixes 5 of those and breaks the complaint reply, which opens ‘Dear Customer,’ and uses exclamation marks; it also drops the add-on line from both quotes. Open Custom, keep every quote line and the brand voice, and all 10 drafts pass.</p></div>
+  <div class="tool"><div class="tabs" id="wys-tabs"></div><div class="card" id="wys-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="wys-stats"></div><p class="note" id="wys-reg"></p><div class="card" id="wys-prices" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="wys-filter"><option value="all">every case</option><option value="bad">only drafts an owner would reject</option></select></label></div><div id="wys-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The businesses, people, messages, CRM records and prices are invented, and each release is a set of fixed drafting behaviours with template text, so no language model is called and nothing here reflects how Wysera's agent drafts or scores. The lead score is a simplified placeholder rule set and the 10% discount is rounded half up to the cent as an assumption. A paid-trial version would run real agent and prompt versions on hundreds of hand-marked cases per business type, compare drafts with the CRM and price list of record, and block a release that adds rejected drafts.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Wysera%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/wysera">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Wysera. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wysera.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -5746,5 +5746,29 @@
    "M1147"
   ],
   "checked": "22 Dec 2026"
+ },
+ "ziplined": {
+  "company": "Ziplined",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1148"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "wysera": {
+  "company": "Wysera",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1149"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "blip": {
+  "company": "Blip",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1150"
+  ],
+  "checked": "22 Dec 2026"
  }
 }
