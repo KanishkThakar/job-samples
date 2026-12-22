@@ -6365,5 +6365,20 @@
   },
   "cta_h2": "Want more of this?",
   "cta": "Happy to make these changes, or help with the engineering behind Arcimus, as a paid trial."
+ },
+ "todesktop": {
+  "company": "ToDesktop",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S79"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this built on your real release feeds?",
+  "cta": "Happy to build the full version as a paid trial, or help with the build, deploy and update tooling behind ToDesktop."
  }
 }
