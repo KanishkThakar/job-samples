@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>A cross-platform regression suite for a mounted remote folder · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for KeibiSoft: seven hard cases run against a simulated remote folder mounted on Linux, macOS and Windows, each checked by checksum and by the bytes that crossed the link.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.kdm-wrap{min-width:0;overflow-x:auto;margin-bottom:14px}.kdm-wrap table{min-width:640px}.kdm-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.kdm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}.kdm-card{min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px 12px}.kdm-num{display:block;font-size:24px;font-weight:700;line-height:1.2}.kdm-lab{display:block;font-size:12.5px;color:var(--muted,#5b6070);margin-top:4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for KeibiSoft</b> · by Kanishk Thakar</span><span>Not made by or affiliated with KeibiSoft</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Mount regression suite · sample for KeibiSoft</div>
+  <h1>A mounted folder should fail with <em>a clear error</em>, never a corrupted file.</h1>
+  <p class="lede">Seven cases a program hits when it opens files from a mounted remote folder, run on three simulated platforms. Each run compares the checksum of the bytes the program received with the true bytes, and the bytes sent over the link with what the reads needed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the suite</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on keibisoft.com.</h2>
+  <p>Before building the tool, I looked at keibisoft.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://keibisoft.com/, title “KeibiSoft builds KeibiDrop | KEIBISOFT”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>90 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>22 of 22 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>1 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which platform and case broke in this release?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Teleport mounts the other computer's folder on yours, so any program opens the files and only the bytes it reads cross the link." This miniature tests that promise on a simulated remote folder with invented files: a name with an accent and emoji, a file called aux.log, a 20 GiB video read at three points out of order, a spreadsheet saved by writing a temp file and renaming it, a link that drops 40% into a 1 MiB read, a file rewritten from another mount, and a plain copy that should be easy. Every case runs on Linux, macOS and Windows, 21 runs in all. Build 1 passes 12: its readahead sends 24.20 MiB over the link for 208 KiB of scrubbing, it fills a dropped read with zeros and reports success, and it hangs on aux.log under Windows. Build 2 passes 19 and fixes 8, but breaks one that Build 1 passed: the save by rename under Windows leaves the temp file behind. Switch builds to compare them. Hover a cell to see the reason.</p></div>
+  <div class="tool"><div id="kdm-tabs" class="row" style="gap:8px;margin-bottom:10px"></div><div id="kdm-stats" class="kdm-stats"></div><div class="kdm-wrap"><div id="kdm-matrix"></div></div><div class="kdm-split"><div class="card" style="min-width:0"><div class="label">Failures</div><div id="kdm-fails"></div></div><div style="min-width:0"><div class="label">What the one command prints</div><pre id="kdm-cmd" style="max-height:360px;margin:0"></pre></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Everything is simulated in the page: the remote folder, file contents, the link and the three mounts are invented models with flags for each bug, and the checksum is FNV-1a 32, used only to compare bytes. No real filesystem driver, network or encryption is involved, and the Windows reserved-name rule is a simplified placeholder. A real version would drive paired machines on each platform with real programs, measure bytes on the wire, and run every release through the set from one command.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=KeibiSoft%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/keibisoft">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for KeibiSoft. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with KeibiSoft.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
