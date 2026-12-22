@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Document view analytics test set for read-tracking releases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for TiniDrop: nine simulated viewing sessions on an invented pitch deck, each marked with the true viewer and real reading time per page, replayed through every analytics release to report wrong viewers, inflated read times and phantom views.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#tdz-stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#tdz-stats{grid-template-columns:1fr 1fr}}.tdz-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px}@media (max-width:760px){.tdz-grid{grid-template-columns:minmax(0,1fr)}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for TiniDrop</b> · by Kanishk Thakar</span><span>Not made by or affiliated with TiniDrop</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Document view analytics test set · sample for TiniDrop</div>
+  <h1>Check that the page analytics name <em>the right reader on the right page</em>.</h1>
+  <p class="lede">Nine invented viewing sessions on one shared pitch deck link: forwarded links, hidden and idle tabs, a fast scroll, an email scanner pre-open, a re-uploaded deck and plain careful reads. Every release replays the raw events and its viewer and per-page seconds are compared with hand marks.</p>
+  <div class="btns"><a class="btn" href="#tool">Replay the sessions</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on tinidrop.com.</h2>
+  <p>Before building the tool, I looked at tinidrop.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://tinidrop.com/, title “TiniDrop | Secure data rooms for fundraising and deals”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>950 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you trust to tell a founder when to follow up?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Know who viewed it, which pages they read, and when to follow up.” Each session in this miniature is a list of raw events on an invented seed-round-deck.pdf, with a unique link per recipient and an email captured at the gate, marked by hand with the true viewer and real seconds per page. Release 1 gets 4 of 9 sessions right: it credits a forwarded link to the person it was sent to, reports 8 h 22 min on a deck read for 2 min 5 s because the tab was hidden overnight, reports 1 h 11 min for a tab left open with no input instead of 6 min 10 s, counts a quick scroll as eight pages read, and counts an email scanner that opened the link 4 s after send as a view. Release 2 gets 7 of 9: it fixes the viewer, hidden tab, quick scroll and scanner, still inflates the idle tab, and breaks the re-uploaded deck by mapping page numbers to the first upload, so 90 s on the new Pricing page are shown as Traction. In Custom, cap idle visible time at 300 s and map pages to the version viewed, and all 9 sessions match.</p></div>
+  <div class="tool"><div class="tabs" id="tdz-tabs"></div><div class="card" id="tdz-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="tdz-stats"></div><p class="note" id="tdz-reg"></p><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="tdz-filter"><option value="all">every session</option><option value="bad">only sessions that are wrong</option></select></label></div><div id="tdz-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Sessions, people, emails and the deck are invented, and events are a short list of page, hide, show and close times rather than real browser telemetry. The 300 s idle cap, the 2 s page threshold and the scanner rule are simplified placeholders chosen for this demo, not a standard and not how any product works. A paid-trial version would replay recorded real-style sessions across devices, mail scanners and deck versions, grow the set to hundreds of hand-marked sessions, and report every analytics release against it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TiniDrop%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/tinidrop">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for TiniDrop. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with TiniDrop.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OKR quality check test set for AI review releases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for OKRs Tool: nine invented OKR sets with planted drafting problems, each marked by hand with what a good review would flag, and a script that scores every AI review release for missed problems and false alarms.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#oqk-stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#oqk-stats{grid-template-columns:1fr 1fr}}.oqk-wrap{min-width:0;overflow-x:auto;margin-top:8px}.oqk-t{min-width:640px;border-collapse:collapse;font-size:13px}.oqk-t th,.oqk-t td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for OKRs Tool</b> · by Kanishk Thakar</span><span>Not made by or affiliated with OKRs Tool</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">OKR quality check test set · sample for OKRs Tool</div>
+  <h1>Catch the drafts that would make cycle two <em>look like cycle one</em>.</h1>
+  <p class="lede">Nine invented OKR sets from support, product, sales, marketing, finance, engineering, growth, people and design teams, drafted for the next cycle. Each AI review release runs over every set and is compared with hand marks, so a release that misses a task list or raises a false alarm shows up before teams see it.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the review releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on okrstool.com.</h2>
+  <p>Before building the tool, I looked at okrstool.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.okrstool.com/, title “OKR Software That Survives Cycle Two | OKRs Tool”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>582 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>27 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which review release would you let near a team's drafts?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “OKR Software That Survives Cycle Two”. A quick AI review is what lets a weak draft through. This miniature holds 9 invented OKR sets with 8 planted problems marked by hand: two key results in the product set that are really tasks (‘Roll out tooltips on every setup screen’), a pipeline metric with no baseline, a marketing objective copied word for word from last quarter, a finance objective copied with only case and punctuation changed, engineering and growth key results that pull the same release count in opposite directions, and a hiring target already met on day one, plus a support set and a design set that are well-formed and should pass. Release 1 passes 3 of 9 sets and misses 6 of the 8 problems. Release 2 passes 5 of 9 and misses 2, the cross-team conflict on both sides, and adds a target-size rule that raises 2 false alarms on the support and design sets that Release 1 passed. Open Custom, compare key results across all teams and turn the target-size rule off, and all 9 sets match the hand marks. Filter to failing sets to see each missed problem and false alarm with the key results behind it.</p></div>
+  <div class="tool"><div class="tabs" id="oqk-tabs"></div><div class="card" id="oqk-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="oqk-stats"></div><p class="note" id="oqk-reg"></p><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="oqk-filter"><option value="all">every OKR set</option><option value="bad">only sets that fail</option></select></label></div><div id="oqk-sets"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The company, teams, OKR sets and both releases are invented, and each release is a set of rule behaviours standing in for an AI reviewer, so no language model is called and key result wording is not parsed beyond a few verbs. The checks are a simplified placeholder for what a good OKR review flags, not a standard. A paid-trial version would run real review prompts or models over hundreds of hand-marked sets from real-style team types and track missed problems and false alarms per release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=OKRs Tool%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/okrs-tool">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for OKRs Tool. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with OKRs Tool.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Handwriting capture quality test set for cleaning releases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Write Me, Maybe: nine invented handwritten letter pages described as stroke and scan measurements with reference text, each marked with what the cleaned result must keep, and a script that reports lost strokes, warping, background left in, unreadable text and names not in the writer&#x27;s hand for every capture release.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#wmh-stats{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:760px){#wmh-stats{grid-template-columns:1fr 1fr}}.wmh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}@media (max-width:760px){.wmh-grid{grid-template-columns:minmax(0,1fr)}}.wmh-wrap{min-width:0;overflow-x:auto}.wmh-t{min-width:300px;border-collapse:collapse;font-size:13px}.wmh-t th,.wmh-t td{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Write Me, Maybe</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Write Me, Maybe</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Handwriting capture quality test set · sample for Write Me, Maybe</div>
+  <h1>Check that every cleaned page still looks like <em>the writer's own hand</em>.</h1>
+  <p class="lede">Nine invented letter pages, from a clean scan to a light pencil note and a slanted phone shot, each described by its capture measurements and the text it holds. Every capture release runs its cleaning steps over each page and is checked against what the page must keep.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the capture releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on writememaybe.com.</h2>
+  <p>Before building the tool, I looked at writememaybe.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://writememaybe.com/, title “Write Me, Maybe — Send Your Real Handwriting”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>Sitemap</td><td>7 URLs listed; the 7 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>5 of 5 answered; none returned 404 or failed DNS</td></tr></table></div>
+  <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> a made-up URL such as <code>/this-page-does-not-exist-check</code> answers 200 with a page rather than 404, which lets mistyped or removed URLs look like real pages to search engines.</div>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which capture release would you ship to a thousand inboxes?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “One letter. A thousand inboxes. Each one personal.” That promise rests on each photo coming out readable and true to the writer. This miniature holds 9 invented pages with hard cases planted on purpose: blue ink on blue lined paper, a shadow across half the page, a slanted phone shot, light pencil, yellow notepaper, mixed print and cursive, a Circle letter that opens ‘Dear Selma’ with the name swapped in, and two clean captures that should pass. Each page must keep at least 0.95 of its strokes, leave at most 0.05 background, keep skew and keystone at or under 0.5, and give an OCR character error of at most 0.05 on its reference text. Release 1 passes 2 of 9: a global threshold drops every stroke under the shadow, half the page, and all of the pencil, ruled lines and yellow paper stay in, rotation alone leaves the slanted page warped, a print OCR model cannot read the cursive page, and the name is set in a script font. Release 2 passes 7 of 9: it fixes all of that but removes ruled lines by colour, which also deletes 40% of the blue ink on the lined page, and it still typesets the name. In Custom, remove ruled lines by shape and build the name from the writer's own letters, and all 9 pages pass.</p></div>
+  <div class="tool"><div class="tabs" id="wmh-tabs"></div><div class="card" id="wmh-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="wmh-stats"></div><p class="note" id="wmh-reg"></p><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="wmh-filter"><option value="all">every page</option><option value="bad">only pages that fail</option></select></label></div><div id="wmh-list"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Pages, writers and letters are invented, and each page is a handful of capture measurements rather than an image, so the cleaning steps and the OCR error are a simple measurement model, not real image processing or a real OCR engine. The pass thresholds are placeholders chosen for this demo. A paid-trial version would use real-style photos of handwritten pages marked by hand, run each capture change through OpenCV with OCR checks on the readable text, and report lost strokes, warping and background left in per release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Write Me, Maybe%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/write-me-maybe">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Write Me, Maybe. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Write Me, Maybe.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
