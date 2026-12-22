@@ -5674,5 +5674,77 @@
    "M1136"
   ],
   "checked": "22 Dec 2026"
+ },
+ "jobsprout": {
+  "company": "JobSprout",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1137"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "mech-ai": {
+  "company": "MECH AI",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M1140"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "timetotest": {
+  "company": "TimetoTest",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1141"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "pdf-redaction": {
+  "company": "PDF Redaction",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M1142"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "trakker": {
+  "company": "TRAKKER",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M1143"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "trackrev": {
+  "company": "TrackRev",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1144"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "okrs-tool": {
+  "company": "OKRs Tool",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1145"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "tinidrop": {
+  "company": "TiniDrop",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I have built client projects for multiple US clients on FastAPI, Next.js and Expo / React Native with structured response validation, and I built Human Graph, which turns spoken requests into structured agent actions with action-bound approvals, cancellation and artifact receipts.",
+  "entries": [
+   "M1146"
+  ],
+  "checked": "22 Dec 2026"
+ },
+ "write-me-maybe": {
+  "company": "Write Me, Maybe",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I ran Thermal Comfort Forecasting, an 11-model benchmark of recurrent, attention and statistical models against naive controls with chronological evaluation on NASA POWER and IMD data, and I co-authored LeafScope, where models scored 99.41% on internal images and 17.51% on external ones.",
+  "entries": [
+   "M1147"
+  ],
+  "checked": "22 Dec 2026"
  }
 }

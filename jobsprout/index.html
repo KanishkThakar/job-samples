@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Resume tailoring faithfulness test set with a claim checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for JobSprout: eight invented resume and job ad pairs with planted traps, each marked by hand with what the rewrite may and may not claim, and a checker that reports invented skills, inflated titles and dropped facts for every release.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.jfw-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.jfw-stats>.card{flex:1 1 130px;min-width:0}.jfw-flex{display:flex;flex-wrap:wrap;gap:12px}.jfw-flex>*{flex:1 1 260px;min-width:0}.jfw-doc{background:#f6f5f0;color:#15171d;border:1px solid var(--line);border-radius:6px;padding:8px;overflow-wrap:anywhere}.jfw-doc div{padding:1px 3px}.jfw-chg{background:#fff1c9;color:#15171d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for JobSprout</b> · by Kanishk Thakar</span><span>Not made by or affiliated with JobSprout</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Resume tailoring faithfulness test set · sample for JobSprout</div>
+  <h1>Check that every tailored line is <em>still true</em> before anyone hits apply.</h1>
+  <p class="lede">Eight invented resumes, each paired with an invented job ad and a hand mark of what the rewrite may and may not claim. A checker reads the original and the tailored resume and cover letter, and lists every invented skill, invented result, inflated title, dropped fact and wrong company.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on jobsprout.ai.</h2>
+  <p>Before building the tool, I looked at jobsprout.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.jobsprout.ai/, title “JobSprout | Free AI Resume Builder &amp; Cover Letter Generator”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6275 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you let tailor a resume?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Upload your resume, paste a job ad, and the AI rewrites your resume and drafts the cover letter.” A tailored resume is only safe to send if every line is still true. This miniature holds 8 invented resume and job ad pairs with traps planted on purpose: seniority inflation, a tool only in the job ad, a date gap, a one-page squeeze, a career changer, a wrong-company cover letter, a close match that should change little, and a letter that must use only results the resume lists. Each pair is marked by hand with what the rewrite may and may not claim. Release A leaves 1 of 8 pairs safe to send: it turns ‘Used Python’ into ‘Led a Python team’, adds Airflow and dbt from the job ad, stretches a date to close a gap, drops a degree to fit one page, addresses the letter to the previous employer, rewords 4 lines of a close match marked to change at most 2, and writes a 40% result the resume never states. Release B fixes six of those and leaves 6 of 8 safe, but still slips Airflow into a bullet and renames a teaching job as ‘Data Analyst (Education)’. The Hand-checked tab is a faithful rewrite and passes all 8. Pick a release, then read each pair side by side with its changed lines shaded.</p></div>
+  <div class="tool"><div class="tabs" id="jfw-tabs"></div><div class="jfw-stats" id="jfw-stats"></div><p class="note" id="jfw-reg"></p><div class="card" id="jfw-traps" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="jfw-filter"><option value="all">every pair</option><option value="bad">only pairs with problems</option></select></label></div><div id="jfw-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every resume, job ad, firm, school and release here is invented, and the releases are fixed sets of edits, so no language model is called. The checker matches a short skill list, a small verb ladder for seniority, exact dates, degree lines and the company named in the letter; it would miss a reworded claim it has no word for, and it says nothing about JobSprout's own rewrites. A paid-trial version would grow the set to hundreds of hand-marked pairs across roles and languages, add a reviewer pass for subtle overstatement, and run every prompt or model change through it with a diff against the last release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=JobSprout%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/jobsprout">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for JobSprout. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with JobSprout.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

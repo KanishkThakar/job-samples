@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Car symptom and code diagnosis test set with a release checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for MECH AI: eight invented car questions with planted hard cases, each marked by hand with likely causes and a safe next step, and a checker that scores every model release for wrong causes, missed safety warnings and answers that ignore the vehicle.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mqd-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.mqd-stats>.card{flex:1 1 140px;min-width:0}.mqd-flex{display:flex;flex-wrap:wrap;gap:12px}.mqd-flex>*{flex:1 1 260px;min-width:0;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for MECH AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with MECH AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Car symptom diagnosis test set · sample for MECH AI</div>
+  <h1>Score every model release on the questions that are <em>hard to diagnose</em>.</h1>
+  <p class="lede">Eight invented questions about invented cars: a code that means different things on two makes, a clunk described in everyday words, linked codes, a model year inside and one outside a recall, a Spanish question with a local part name, and a simple common fault. Code meanings and recalls come from lookup tables by make and year, and each answer is checked against hand-marked likely causes and a safe next step.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on mechai.app.</h2>
+  <p>Before building the tool, I looked at mechai.app the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://mechai.app/, title “MECH AI — AI Mechanic &amp; Car Repair Diagnostics”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2124 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>3 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which model release would you let answer drivers?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Turn a symptom, a code, or a question into a clear next step.” A next step is trusted on the cases that are hard to diagnose. This miniature holds 8 invented questions about invented vehicles, with hard cases planted on purpose, each marked by hand with sensible likely causes, causes that would be wrong, and a safe next step. Code meanings are looked up by make, so P1456 means a wastegate fault on one invented make and a fuel vapour leak on another, and recalls are looked up by make, model and year. Model 1 passes 3 of 8: it reads P1456 the generic way, ranks new coils ahead of the lean condition that P0171 points to, tells a driver with a soft brake pedal to drive to a shop and misses recall RC-9041, cites that recall for a model year it does not cover, and answers a Spanish question in English. Model 2 passes 4 of 8: it fixes the make-specific code, the recall case and the Spanish answer, but calls the clunk ‘Nothing to check’, still lists coils for the linked codes, still cites the recall for the 2021 car, and answers a 2012 question as if the car were a 2021. The Hand-checked tab passes all 8. This is a test set for scoring releases, not repair or safety advice.</p></div>
+  <div class="tool"><div class="card" style="margin-bottom:12px;border-color:var(--warn)"><b>Not repair or safety advice.</b> <span class="small">Vehicles, recalls, makes, manufacturer-specific code meanings and answers are invented to test a release. For a real car, follow the maker's service information or a qualified mechanic.</span></div><div class="tabs" id="mqd-tabs"></div><div class="mqd-stats" id="mqd-stats"></div><p class="note" id="mqd-reg"></p><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="mqd-filter"><option value="all">every case</option><option value="bad">only failing cases</option></select></label></div><div id="mqd-cases"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Not repair or safety advice: every vehicle, make, recall, manufacturer-specific code meaning and answer is invented, the likely causes and next steps are simplified hand marks for testing, and the generic code wording is shortened from the public OBD2 list. The releases are fixed answer sets, so no language model is called, the Spanish wording is not native-checked, and nothing here describes MECH AI's own answers. A paid-trial version would grow the set to hundreds of cases across real makes and years with causes reviewed by working mechanics, check answers against service bulletins and recall data, and run every model change through it.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=MECH AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mech-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for MECH AI. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MECH AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

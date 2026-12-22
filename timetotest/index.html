@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Testing agent benchmark set with false pass and flaky verdict report · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for TimetoTest: nine tasks on invented sample apps and APIs with bugs planted on purpose, each marked with the correct result, run five times per agent release to count false passes, false fails and flaky verdicts.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.tvb-stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.tvb-stats>.card{flex:1 1 150px;min-width:0}.tvb-wrap{min-width:0;max-width:100%;overflow-x:auto}.tvb-wrap table{min-width:640px;border-collapse:collapse}.tvb-wrap td,.tvb-wrap th{padding:4px 6px;text-align:left;vertical-align:top}.tvb-runs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.tvb-runs>*{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for TimetoTest</b> · by Kanishk Thakar</span><span>Not made by or affiliated with TimetoTest</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Testing agent benchmark set · sample for TimetoTest</div>
+  <h1>Run every agent release on tasks where <em>pass and fail are easy to get wrong</em>.</h1>
+  <p class="lede">Nine tasks on small invented apps, APIs and one pull request, each with a known correct result: late and missing verification emails, buttons below the fold, a flaky chat widget, a 200 with an error body, an input-specific bug and clean flows. Each release runs every task five times in a seeded simulation, and the report counts false passes, false fails and verdicts that change between runs.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the benchmark</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on timetotest.tech.</h2>
+  <p>Before building the tool, I looked at timetotest.tech the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://timetotest.tech/, title “AI Testing and Code Review Agent | TimetoTest”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>55 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>20 of 20 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which agent release would you trust with your test results?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “TimetoTest tests your app in a browser.” A testing agent is trusted when its pass and fail match reality. This miniature holds 9 tasks on invented sample apps and APIs, each marked with the correct result, and runs every agent release on each task 5 times, 45 runs in all, with the email delay, the chat widget outage and the inputs a release tries drawn from a seeded random source. Release 1 is right in every run on 4 of 9 tasks: it gives up on the inbox after 45 s so the late email gives 2 false fails, it never scrolls so a working Save button gives 5 false fails, a chat widget outage fails the contact form once, it reads only the status code so the 200 with an error body passes 5 times, and it tries 2 ordinary names so the apostrophe bug in the pull request passes 5 times; 2 tasks are flaky. Release 2 waits longer, scrolls, ignores third-party errors and reads the body, and is right on 7 of 9, but it now skips a verification email that never arrives, giving 5 false passes, and tries 3 inputs, so it misses the apostrophe bug in 1 run of 5. The Reference agent tab is right in all 45 runs. Pick a release and read each run's steps below the grid.</p></div>
+  <div class="tool"><div class="tabs" id="tvb-tabs"></div><div class="tvb-stats" id="tvb-stats"></div><p class="note" id="tvb-reg"></p><div class="label">Verdict per run</div><div class="tablewrap tvb-wrap" id="tvb-grid" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small">Show <select id="tvb-filter"><option value="all">every task</option><option value="bad">only tasks with problems</option></select></label></div><div id="tvb-tasks"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The apps, APIs, pull request and agent releases are invented, and each release is a small set of behaviours (inbox wait, scrolling, third-party errors, body checks, inputs tried) run in a seeded simulation, so no browser or language model is involved and nothing here describes TimetoTest's agents or results. Five runs per task is enough to show flakiness, not to measure a rate. A paid-trial version would build real sample apps with these bugs, run every agent release through them many times in real browsers, and track false passes, false fails and flaky verdicts per task across releases.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TimetoTest%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/timetotest">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for TimetoTest. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with TimetoTest.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
