@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Room structure preservation test set for room redesigns · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for AI Smart Decor: seven synthetic room scenes with their fixed features marked by hand, run through two redesign releases and checked for features that moved, vanished, appeared or changed size, by room type and by style.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#dzw-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#dzw-main,#dzw-stats,#dzw-by{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for AI Smart Decor</b> · by Kanishk Thakar</span><span>Not made by or affiliated with AI Smart Decor</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Room structure preservation test set · sample for AI Smart Decor</div>
+  <h1>Check that the redesign shows <em>a room that exists</em>.</h1>
+  <p class="lede">Seven synthetic room scenes, standing in for room photos, with a small window, a sloped ceiling, a mirror, a radiator and sockets, a wide-angle narrow kitchen, a radiator behind a cluttered sofa and a plain square room. Each release redesigns every scene, and the tool matches each fixed feature on the main wall against the hand mark.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the room check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on aismartdecor.com.</h2>
+  <p>Before building the tool, I looked at aismartdecor.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://aismartdecor.com/, title “AI Smart Decor - Transform Your Interior Design in Seconds”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>235 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>36 of 36 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What moved, vanished or appeared after the redesign?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “AI updates the furniture, finishes and mood while keeping your room intact.” This miniature holds 7 synthetic room scenes (structured scene data, not photos) across living rooms, bedrooms and a kitchen in four styles, each with its fixed features marked by hand in metres on the main wall. A feature counts as moved if its centre shifts more than 0.1 m. Release A drops anything under 0.1 m², raises ceilings under 2 m, leaves the old room in the mirror and erases a radiator hidden behind the sofa: 2 of 7 rooms intact, 4 features vanished, 1 appeared and 1 ceiling changed height. Release B fixes all of those, but straightens the wide-angle kitchen and widens it for an island, so the window moves 0.14 m, an island appears and the room depth grows from 2.2 m to 3.2 m: 6 of 7 intact. Pick a room to see the wall drawing with the output dashed over the hand mark, or open Custom, which starts from the behaviour that keeps all 7 intact.</p></div>
+  <div class="tool"><div class="tabs" id="dzw-tabs"></div><div class="card" id="dzw-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="dzw-stats" style="margin-bottom:10px"></div><p class="note" id="dzw-reg"></p><div class="grid2" id="dzw-by" style="margin-bottom:10px"></div><div class="grid2" id="dzw-main"><div id="dzw-list" style="min-width:0"></div><div class="card" id="dzw-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Rooms are invented scene descriptions with one main wall each, not photos, and each release is a short list of simulated behaviours (dropping small features, raising ceilings, stale mirrors, erasing hidden fixtures, lens straightening, widening) rather than an image model, so this says nothing about how AI Smart Decor works. A paid-trial version would use consenting users' real room photos, mark fixed features by hand with their image positions, detect them in each output, and run every model or prompt change through the set before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AI Smart Decor%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ai-smart-decor">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for AI Smart Decor. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AI Smart Decor.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
