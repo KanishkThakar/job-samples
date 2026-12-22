@@ -1,0 +1,23 @@
+{
+ "h2": "One thing on ifrequired.com I would fix first",
+ "intro": "I loaded public pages of ifrequired.com with normal page loads only (35 requests in total). The item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://ifrequired.com/",
+   "seen": "The bare domain ifrequired.com answers with a 302 (temporary) redirect to www.ifrequired.com. A temporary redirect tells search engines the move may not last, so links pointing at the bare domain can be credited less reliably than with a 301.",
+   "fix": "// next.config.js (or the same rule in your host's domain settings)\nasync redirects() { return [\n  { source: \"/:path*\", has: [{ type: \"host\", value: \"ifrequired.com\" }],\n    destination: \"https://www.ifrequired.com/:path*\", permanent: true },\n]; }"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and domain redirect, with the fix",
+  "intro": "I rebuilt the homepage hero as a mock-up, with the redirect from the bare domain before and after.",
+  "before": "<div class=\"rb-ifreq-wrap\"><div class=\"rb-ifreq-hero\"><h3>Private letters, delivered only if needed.</h3><p>Write letters for the people who matter most, kept private on your phone.</p><span class=\"rb-ifreq-btn\">Download</span></div><div class=\"rb-ifreq-list\"><span class=\"rb-ifreq-cap\">Bare domain redirect</span><ul><li>ifrequired.com: 302 Found (temporary)</li><li>then www.ifrequired.com: 200</li></ul></div></div>",
+  "after": "<div class=\"rb-ifreq-wrap\"><div class=\"rb-ifreq-hero\"><h3>Private letters, delivered only if needed.</h3><p>Write letters for the people who matter most, kept private on your phone.</p><span class=\"rb-ifreq-btn\">Download</span></div><div class=\"rb-ifreq-list\"><span class=\"rb-ifreq-cap\">Bare domain redirect</span><ul><li>ifrequired.com: 301 Moved Permanently (308 on Next.js)</li><li>then www.ifrequired.com: 200</li></ul></div></div>",
+  "css": ".rb-ifreq-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ifreq-hero{background:#F8FAFC;color:#0f172a;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-ifreq-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-ifreq-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-ifreq-btn{display:inline-block;background:#0f172a;color:#F8FAFC;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-ifreq-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ifreq-serp,.rb-ifreq-card,.rb-ifreq-list,.rb-ifreq-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-ifreq-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-ifreq-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ifreq-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-ifreq-bad{background:#fde8e8;border-radius:3px}.rb-ifreq-ok{background:#e6f4ea;border-radius:3px}.rb-ifreq-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-ifreq-img.rb-ifreq-has{background:#F8FAFC;color:#0f172a}.rb-ifreq-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-ifreq-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-ifreq-fill{display:block;height:100%;background:#0f172a}.rb-ifreq-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-ifreq-hero{padding:20px 16px}.rb-ifreq-st{font-size:16px}}",
+  "notes": [
+   "Bare domain redirect made permanent.",
+   "Light slate background from your theme colour; no logo or app screenshots reused."
+  ]
+ }
+}
