@@ -1,0 +1,24 @@
+{
+ "h2": "One thing on skillfully.sh I would fix first",
+ "intro": "I loaded public pages of skillfully.sh with normal page loads only (19 requests in total). The site is in good shape; this is the one item that held up when re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://www.skillfully.sh/blog",
+   "seen": "The /blog index HTML is 938,491 bytes (about 938 KB) once unzipped, 58 KB over the wire, against 65,939 bytes for the homepage. Phones have to parse all of it before the list is usable.",
+   "fix": "// app/blog/page.tsx: send only what the list needs, 12 posts per page\nconst PAGE_SIZE = 12;\nconst posts = allPosts\n  .slice(0, PAGE_SIZE)\n  .map(({ slug, title, date, excerpt }) => ({ slug, title, date, excerpt }));"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your blog index, with the page weight fixed",
+  "intro": "I rebuilt the top of the blog index as a mock-up: the same heading and post list, sent as a short paged list with only titles and excerpts.",
+  "before": "<div class=\"rb-skill-wrap\"><div class=\"rb-skill-hero\"><h3>Blog</h3><p>Practical writing on agent skill authoring and feedback loops.</p></div><div class=\"rb-skill-list\"><span class=\"rb-skill-cap\">Post list</span><ul><li>Every post, with its full data, in one page</li><li>...</li></ul></div><div class=\"rb-skill-bar\"><span class=\"rb-skill-cap\">HTML size of /blog (unzipped)</span><span class=\"rb-skill-track\"><span class=\"rb-skill-fill\" style=\"width:100%\"></span></span><span class=\"rb-skill-val\">938 KB measured on 22 Dec 2026</span></div></div>",
+  "after": "<div class=\"rb-skill-wrap\"><div class=\"rb-skill-hero\"><h3>Blog</h3><p>Practical writing on agent skill authoring and feedback loops.</p></div><div class=\"rb-skill-list\"><span class=\"rb-skill-cap\">Post list, page 1</span><ul><li>12 posts: title, date, one-line excerpt</li><li>Older posts on /blog/page/2 and onward</li></ul></div><div class=\"rb-skill-bar\"><span class=\"rb-skill-cap\">HTML size of /blog (unzipped)</span><span class=\"rb-skill-track\"><span class=\"rb-skill-fill\" style=\"width:7%\"></span></span><span class=\"rb-skill-val\">Homepage for scale: 66 KB</span></div></div>",
+  "css": ".rb-skill-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-skill-hero{background:#111111;color:#f7f7f2;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-skill-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-skill-hero p{margin:0;color:#cfcfc4;font-size:15px;max-width:52ch}.rb-skill-btn{display:inline-block;background:#d6df3a;color:#111111;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-skill-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-skill-serp,.rb-skill-card,.rb-skill-list,.rb-skill-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-skill-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-skill-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-skill-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-skill-bad{background:#fde8e8;border-radius:3px}.rb-skill-ok{background:#e6f4ea;border-radius:3px}.rb-skill-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-skill-img.rb-skill-has{background:#111111;color:#f7f7f2}.rb-skill-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-skill-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-skill-fill{display:block;height:100%;background:#d6df3a}.rb-skill-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-skill-hero{padding:20px 16px}.rb-skill-st{font-size:16px}}",
+  "notes": [
+   "The list only carries title, date and excerpt for each post.",
+   "Older posts move to numbered pages, which also gives search engines clean archive URLs.",
+   "Black and citron palette taken from your site; no images or logo reused."
+  ]
+ }
+}

@@ -47,7 +47,10 @@ def build(slug, meta):
     t = json.load(open(os.path.join(ROOT, slug, "tool.json")))
     fpath = os.path.join(ROOT, "build", "findings", f"{slug}.json")
     F = json.load(open(fpath)) if os.path.exists(fpath) else None
-    c = json.load(open(os.path.join(ROOT, "build", "checks", f"{slug}.json"))) if not F else {"domain": "", "rows": [], "suggestions": []}
+    apath = os.path.join(ROOT, "build", "audit", f"{slug}.json")
+    AU = json.load(open(apath)) if os.path.exists(apath) else None
+    cp = os.path.join(ROOT, "build", "checks", f"{slug}.json")
+    c = json.load(open(cp)) if (not F and os.path.exists(cp)) else {"domain": "", "rows": [], "suggestions": []}
     host = c["domain"]
     intro = (f"Before building the tool, I looked at {host} the way a crawler and a first-time visitor would. Everything in this table passed; "
              "I list it so you know what was covered." + ({0: "", 1: " One thing I'd consider changing is below, as a suggestion."}.get(len(c["suggestions"]), " Two things I'd consider changing are below, as suggestions.")))
@@ -61,7 +64,7 @@ def build(slug, meta):
         why=facts_for(meta["me"], meta.get("facts")),
         cta_h2=meta.get("cta_h2", "Want this built on your real data?"),
         cta=meta.get("cta", "Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process."),
-        css=t.get("css", ""), assets=t.get("assets", []), local_js=["tool.js"],
+        audit=AU, css=t.get("css", ""), assets=t.get("assets", []), local_js=["tool.js"],
     )
     noun = t["kicker"].split(" · ")[0].strip(); noun = noun if (len(noun) > 1 and noun[1].isupper()) else noun[0].lower() + noun[1:]
     S["lede"] = S["lede"].replace("{TOOL}", noun)

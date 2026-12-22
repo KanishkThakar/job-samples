@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on docjacket.com I would fix first",
+ "intro": "I loaded public pages of docjacket.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://www.docjacket.com/",
+   "seen": "The homepage HTML is 1,072,934 bytes (about 1.07 MB) once unzipped, 179 KB over the wire. Other pages are close: /transaction-coordinator-software 962,597 bytes, /blog 799,200 bytes. Most of it is serialized page data inlined into the HTML.",
+   "fix": "// keep large lists out of the initial HTML\nimport dynamic from \"next/dynamic\";\nconst Resources = dynamic(() => import(\"./ResourcesGrid\"), { ssr: false });\n// and pass only the fields each card renders, not whole objects"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://www.docjacket.com/",
+   "seen": "The homepage title is 67 characters: \"DocJacket | Contract-to-Close Platform for Transaction Coordinators\". Google usually shows about 60, so the word Coordinators gets cut.",
+   "fix": "<title>Contract-to-Close Software for TCs | DocJacket</title>"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and search result, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up, with the search result preview and the HTML weight shown before and after.",
+  "before": "<div class=\"rb-docj-wrap\"><div class=\"rb-docj-hero\"><h3>Meet Sofia, your AI teammate.</h3><p>Reads the contract and prepares every deal's dates, tasks and emails for your approval.</p><span class=\"rb-docj-btn\">Start free</span></div><div class=\"rb-docj-serp \"><span class=\"rb-docj-cap\">Search result preview</span><span class=\"rb-docj-st\">DocJacket | Contract-to-Close Platform for Transaction <span class=\"rb-docj-bad\">...</span></span><span class=\"rb-docj-su\">www.docjacket.com</span><span class=\"rb-docj-sd\">DocJacket reads the contract and prepares every deal's dates, tasks and emails for your approval.</span></div><div class=\"rb-docj-bar\"><span class=\"rb-docj-cap\">Homepage HTML (unzipped)</span><span class=\"rb-docj-track\"><span class=\"rb-docj-fill\" style=\"width:100%\"></span></span><span class=\"rb-docj-val\">1.07 MB measured on 22 Dec 2026</span></div></div>",
+  "after": "<div class=\"rb-docj-wrap\"><div class=\"rb-docj-hero\"><h3>Meet Sofia, your AI teammate.</h3><p>Reads the contract and prepares every deal's dates, tasks and emails for your approval.</p><span class=\"rb-docj-btn\">Start free</span></div><div class=\"rb-docj-serp \"><span class=\"rb-docj-cap\">Search result preview</span><span class=\"rb-docj-st\"><span class=\"rb-docj-ok\">Contract-to-Close Software for TCs | DocJacket</span></span><span class=\"rb-docj-su\">www.docjacket.com</span><span class=\"rb-docj-sd\">DocJacket reads the contract and prepares every deal's dates, tasks and emails for your approval.</span></div><div class=\"rb-docj-bar\"><span class=\"rb-docj-cap\">Homepage HTML (unzipped)</span><span class=\"rb-docj-track\"><span class=\"rb-docj-fill\" style=\"width:30%\"></span></span><span class=\"rb-docj-val\">Goal: under about 300 KB</span></div></div>",
+  "css": ".rb-docj-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-docj-hero{background:#0C111D;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-docj-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-docj-hero p{margin:0;color:#c3cad6;font-size:15px;max-width:52ch}.rb-docj-btn{display:inline-block;background:#3b82f6;color:#0C111D;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-docj-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-docj-serp,.rb-docj-card,.rb-docj-list,.rb-docj-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-docj-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-docj-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-docj-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-docj-bad{background:#fde8e8;border-radius:3px}.rb-docj-ok{background:#e6f4ea;border-radius:3px}.rb-docj-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-docj-img.rb-docj-has{background:#0C111D;color:#ffffff}.rb-docj-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-docj-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-docj-fill{display:block;height:100%;background:#3b82f6}.rb-docj-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-docj-hero{padding:20px 16px}.rb-docj-st{font-size:16px}}",
+  "notes": [
+   "Title shortened to 46 characters so the full line shows in search.",
+   "Large lists load after the first paint instead of being inlined in the HTML.",
+   "Navy and blue taken from your theme colours; no logo or screenshots reused."
+  ]
+ }
+}

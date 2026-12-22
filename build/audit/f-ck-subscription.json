@@ -1,0 +1,24 @@
+{
+ "h2": "One thing on fcksubscription.com I would fix first",
+ "intro": "I loaded public pages of fcksubscription.com with normal page loads only (29 requests in total). The site is in good shape; this is the one item that held up when re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.fcksubscription.com/apps/app8",
+   "seen": "FigVote lives at /apps/app8, while every other app has a named URL (/apps/grapelink, /apps/limeqr). The canonical tag and sitemap both lock in /apps/app8, so the product name never appears in the URL shown in search.",
+   "fix": "// next.config.js\nasync redirects() {\n  return [{ source: \"/apps/app8\", destination: \"/apps/figvote\", permanent: true }];\n}\n// then set canonical and sitemap to /apps/figvote"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your app list and FigVote search result, with the fix",
+  "intro": "I rebuilt the homepage app list as a mock-up and added the search result for the FigVote page, before and after the URL change.",
+  "before": "<div class=\"rb-fck-wrap\"><div class=\"rb-fck-hero\"><h3>Pay once. Own your tools.</h3><p>Simple web apps you pay for once instead of every month.</p><span class=\"rb-fck-btn\">See the bundle</span></div><div class=\"rb-fck-list\"><span class=\"rb-fck-cap\">App links on the homepage</span><ul><li>/apps/grapelink</li><li>/apps/mangoform</li><li>/apps/limeqr</li><li><span class=\"rb-fck-bad\">/apps/app8</span> (FigVote)</li></ul></div><div class=\"rb-fck-serp \"><span class=\"rb-fck-cap\">Search result preview</span><span class=\"rb-fck-st\">FigVote: feedback board, roadmap and changelog, paid once</span><span class=\"rb-fck-su\">www.fcksubscription.com &rsaquo; apps &rsaquo; <span class=\"rb-fck-bad\">app8</span></span><span class=\"rb-fck-sd\">FigVote is a Canny alternative you pay for once.</span></div></div>",
+  "after": "<div class=\"rb-fck-wrap\"><div class=\"rb-fck-hero\"><h3>Pay once. Own your tools.</h3><p>Simple web apps you pay for once instead of every month.</p><span class=\"rb-fck-btn\">See the bundle</span></div><div class=\"rb-fck-list\"><span class=\"rb-fck-cap\">App links on the homepage</span><ul><li>/apps/grapelink</li><li>/apps/mangoform</li><li>/apps/limeqr</li><li><span class=\"rb-fck-ok\">/apps/figvote</span></li></ul></div><div class=\"rb-fck-serp \"><span class=\"rb-fck-cap\">Search result preview</span><span class=\"rb-fck-st\">FigVote: feedback board, roadmap and changelog, paid once</span><span class=\"rb-fck-su\">www.fcksubscription.com &rsaquo; apps &rsaquo; <span class=\"rb-fck-ok\">figvote</span></span><span class=\"rb-fck-sd\">FigVote is a Canny alternative you pay for once.</span></div></div>",
+  "css": ".rb-fck-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-fck-hero{background:#1f2a0a;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-fck-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-fck-hero p{margin:0;color:#d9e6c0;font-size:15px;max-width:52ch}.rb-fck-btn{display:inline-block;background:#FFC325;color:#1f2a0a;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-fck-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-fck-serp,.rb-fck-card,.rb-fck-list,.rb-fck-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-fck-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-fck-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-fck-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-fck-bad{background:#fde8e8;border-radius:3px}.rb-fck-ok{background:#e6f4ea;border-radius:3px}.rb-fck-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-fck-img.rb-fck-has{background:#1f2a0a;color:#ffffff}.rb-fck-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-fck-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-fck-fill{display:block;height:100%;background:#FFC325}.rb-fck-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-fck-hero{padding:20px 16px}.rb-fck-st{font-size:16px}}",
+  "notes": [
+   "FigVote gets a named URL like the other seven apps.",
+   "A permanent redirect keeps any existing links to /apps/app8 working.",
+   "Lime and mango accent colours from your app palette; no logos reused."
+  ]
+ }
+}

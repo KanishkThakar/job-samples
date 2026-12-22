@@ -43,7 +43,31 @@ def render(s):
   <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on {E(checked)}</th></tr>{crow}</table></div>
   {sug}
 </section>"""
-    btn2 = '<a class="btn ghost" href="#finding">See what I found</a>' if s.get("finding") else '<a class="btn ghost" href="#finding">What I checked</a>'
+    A = s.get("audit")
+    if A:
+        frows = "".join(
+            f'<div class="card afind"><div class="small"><b>{E(f["kind"])}</b> · <a href="{E(f["url"])}" rel="nofollow noopener">{E(f["url"])}</a> · seen {E(checked)}</div>'
+            f'<p style="margin:8px 0">{f["seen"]}</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>{E(f["fix"])}</code></pre></div>'
+            for f in A["findings"])
+        rb = A["rebuild"]
+        notes = "".join(f"<li>{x}</li>" for x in rb.get("notes", []))
+        finding_html = f"""<section id="finding">
+  <div class="label">Site check · {E(checked)}</div>
+  <h2>{A['h2']}</h2>
+  <p>{A['intro']}</p>
+  <div class="afinds">{frows}</div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>{rb['h2']}</h2>
+  <p>{rb['intro']}</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not {E(s['company'])}'s site, not affiliated with {E(s['company'])}, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen {E(checked)})</div><div class="aframe">{rb['before']}</div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe">{rb['after']}</div></div></div>
+  <ul class="small" style="margin-top:12px">{notes}</ul>
+</section>"""
+        s["css"] = (s.get("css") or "") + ".afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}" + (rb.get("css") or "")
+    btn2 = '<a class="btn ghost" href="#finding">See what I found</a>' if (s.get("finding") or A) else '<a class="btn ghost" href="#finding">What I checked</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,7 +80,7 @@ def render(s):
 {('<style>' + s['css'] + '</style>') if s.get('css') else ''}
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Job sample for {E(s['company'])}</b> · by Kanishk Thakar</span><span>Not made by or affiliated with {E(s['company'])}</span></div></div>
+<div class="topbar"><div class="wrap"><span><b>Job sample for {E(s['company'])}</b> · by Kanishk Thakar</span><span>{('Unofficial sample by Kanishk Thakar, not affiliated with ' + E(s['company'])) if A else ('Not made by or affiliated with ' + E(s['company']))}</span></div></div>
 <div class="wrap">
 <header class="hero">
   <div class="kicker">{E(s['kicker'])}</div>

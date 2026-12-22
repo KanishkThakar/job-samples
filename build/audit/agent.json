@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on agentcontacts.io I would fix first",
+ "intro": "I loaded public pages of agentcontacts.io with normal page loads only (15 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://agentcontacts.io/legal/privacy-policy",
+   "seen": "Five pages (/login and the four /legal/ pages: user-agreement, privacy-policy, account-data-deletion, standards-against-csae) all use the homepage title, \"Agent | The Self-Updating Directory for Private Networks\" (56 characters, shown here with a pipe). Search results cannot tell them apart.",
+   "fix": "// app/legal/privacy-policy/page.tsx\nexport const metadata = {\n  title: \"Privacy Policy | Agent\",\n  description: \"How Agent collects, stores and deletes member directory data.\",\n};"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://agentcontacts.io/",
+   "seen": "The homepage meta description is 190 characters; Google usually cuts it near 155 to 160, so \"Admins get cleaner records and more engagement\" is lost. The legal pages carry a longer 202-character version of it.",
+   "fix": "<meta name=\"description\" content=\"White-label member directories for universities, alumni networks and peer groups. Members update their own data; admins get cleaner records.\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and how it shows up in search, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up and added the search result previews Google would show for the homepage and the privacy page, before and after.",
+  "before": "<div class=\"rb-agent-wrap\"><div class=\"rb-agent-hero\"><h3>Member directories that maintain themselves.</h3><p>A white-label directory where members keep their own details current.</p><span class=\"rb-agent-btn\">Book a demo</span></div><div class=\"rb-agent-serp \"><span class=\"rb-agent-cap\">Search result preview</span><span class=\"rb-agent-st\">Agent - The Self-Updating Directory for Private Networks</span><span class=\"rb-agent-su\">agentcontacts.io</span><span class=\"rb-agent-sd\">Agent is the white-label directory platform for universities, alumni networks, fraternities, and peer groups. Members maintain their own data. Admins get cl<span class=\"rb-agent-bad\">...</span></span></div><div class=\"rb-agent-serp \"><span class=\"rb-agent-cap\">Search result preview</span><span class=\"rb-agent-st\"><span class=\"rb-agent-bad\">Agent - The Self-Updating Directory for Private Networks</span></span><span class=\"rb-agent-su\">agentcontacts.io &rsaquo; legal &rsaquo; privacy-policy</span><span class=\"rb-agent-sd\">Same title as the homepage, so this result looks like a duplicate.</span></div></div>",
+  "after": "<div class=\"rb-agent-wrap\"><div class=\"rb-agent-hero\"><h3>Member directories that maintain themselves.</h3><p>A white-label directory where members keep their own details current.</p><span class=\"rb-agent-btn\">Book a demo</span></div><div class=\"rb-agent-serp \"><span class=\"rb-agent-cap\">Search result preview</span><span class=\"rb-agent-st\">Agent | The Self-Updating Directory for Private Networks</span><span class=\"rb-agent-su\">agentcontacts.io</span><span class=\"rb-agent-sd\"><span class=\"rb-agent-ok\">White-label member directories for universities, alumni networks and peer groups. Members update their own data; admins get cleaner records.</span></span></div><div class=\"rb-agent-serp \"><span class=\"rb-agent-cap\">Search result preview</span><span class=\"rb-agent-st\"><span class=\"rb-agent-ok\">Privacy Policy | Agent</span></span><span class=\"rb-agent-su\">agentcontacts.io &rsaquo; legal &rsaquo; privacy-policy</span><span class=\"rb-agent-sd\">How Agent collects, stores and deletes member directory data.</span></div></div>",
+  "css": ".rb-agent-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-agent-hero{background:#16243e;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-agent-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-agent-hero p{margin:0;color:#c7cfdd;font-size:15px;max-width:52ch}.rb-agent-btn{display:inline-block;background:#ffffff;color:#16243e;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-agent-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-agent-serp,.rb-agent-card,.rb-agent-list,.rb-agent-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-agent-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-agent-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-agent-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-agent-bad{background:#fde8e8;border-radius:3px}.rb-agent-ok{background:#e6f4ea;border-radius:3px}.rb-agent-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-agent-img.rb-agent-has{background:#16243e;color:#ffffff}.rb-agent-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-agent-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-agent-fill{display:block;height:100%;background:#ffffff}.rb-agent-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-agent-hero{padding:20px 16px}.rb-agent-st{font-size:16px}}",
+  "notes": [
+   "Meta description cut from 190 to 147 characters, so the whole sentence fits in the result.",
+   "Each legal page and /login gets its own title instead of the homepage one.",
+   "Hero keeps your headline and navy; the screenshot is replaced by plain shapes."
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "h2": "Three things on landscapioai.com I would fix first",
+ "intro": "I loaded public pages of landscapioai.com with normal page loads only (28 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.landscapioai.com/",
+   "seen": "The homepage sets twitter:card to \"summary\", so X shows a small square thumbnail even though you have a large before and after image (og:image /marketing-transformations/1/After.jpg).",
+   "fix": "<meta name=\"twitter:card\" content=\"summary_large_image\">"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://www.landscapioai.com/ai-design-studio",
+   "seen": "The title is 85 characters (\"AI Design Studio ... Every AI Home, Room &amp; Yard Design Tool in One Place | LandscapioAI\"), so Google cuts it before your brand name.",
+   "fix": "<title>AI Design Studio: Home, Room and Yard Tools | LandscapioAI</title>"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://www.landscapioai.com/landscaping-cost-calculator",
+   "seen": "The title is 79 characters and the meta description 223 characters, both well past what search results show (about 60 and 155).",
+   "fix": "<title>Landscaping Cost Calculator 2026 | LandscapioAI</title>\n<meta name=\"description\" content=\"Estimate landscaping costs for design, plants, hardscaping and upkeep, with regional pricing. Free calculator.\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and share previews, with the fixes",
+  "intro": "I rebuilt the homepage hero as a mock-up, with the X card and a search result for the design studio page, before and after.",
+  "before": "<div class=\"rb-land-wrap\"><div class=\"rb-land-hero\"><h3>Free AI Landscape Design: See Your Future Yard in 60 Seconds</h3><p>Upload a yard photo and get design ideas with cost estimates.</p><span class=\"rb-land-btn\">Try it free</span></div><div class=\"rb-land-card\"><span class=\"rb-land-cap\">Card on X (summary)</span><div class=\"rb-land-img\" style=\"height:70px;width:70px\">thumb</div><span class=\"rb-land-st\">Free AI Landscape Design Generator | LandscapioAI</span></div><div class=\"rb-land-serp \"><span class=\"rb-land-cap\">Search result preview</span><span class=\"rb-land-st\">AI Design Studio - Every AI Home, Room &amp; Yard Design Tool in One <span class=\"rb-land-bad\">...</span></span><span class=\"rb-land-su\">www.landscapioai.com &rsaquo; ai-design-studio</span><span class=\"rb-land-sd\">Every LandscapioAI design tool in one place: rooms, whole homes, yards, and floor plans.</span></div></div>",
+  "after": "<div class=\"rb-land-wrap\"><div class=\"rb-land-hero\"><h3>Free AI Landscape Design: See Your Future Yard in 60 Seconds</h3><p>Upload a yard photo and get design ideas with cost estimates.</p><span class=\"rb-land-btn\">Try it free</span></div><div class=\"rb-land-card\"><span class=\"rb-land-cap\">Card on X (summary_large_image)</span><div class=\"rb-land-img rb-land-has\">Before and after image, full width</div><span class=\"rb-land-st\">Free AI Landscape Design Generator | LandscapioAI</span></div><div class=\"rb-land-serp \"><span class=\"rb-land-cap\">Search result preview</span><span class=\"rb-land-st\"><span class=\"rb-land-ok\">AI Design Studio: Home, Room and Yard Tools | LandscapioAI</span></span><span class=\"rb-land-su\">www.landscapioai.com &rsaquo; ai-design-studio</span><span class=\"rb-land-sd\">Every LandscapioAI design tool in one place: rooms, whole homes, yards, and floor plans.</span></div></div>",
+  "css": ".rb-land-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-land-hero{background:#000000;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-land-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-land-hero p{margin:0;color:#cfcfcf;font-size:15px;max-width:52ch}.rb-land-btn{display:inline-block;background:#ffffff;color:#000000;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-land-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-land-serp,.rb-land-card,.rb-land-list,.rb-land-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-land-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-land-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-land-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-land-bad{background:#fde8e8;border-radius:3px}.rb-land-ok{background:#e6f4ea;border-radius:3px}.rb-land-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-land-img.rb-land-has{background:#000000;color:#ffffff}.rb-land-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-land-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-land-fill{display:block;height:100%;background:#ffffff}.rb-land-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-land-hero{padding:20px 16px}.rb-land-st{font-size:16px}}",
+  "notes": [
+   "X shows the large image card instead of a small thumbnail.",
+   "Long titles cut to under 60 characters so the brand name stays visible.",
+   "Black and white theme colours from your site; the photo is a plain placeholder."
+  ]
+ }
+}
