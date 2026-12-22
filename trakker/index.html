@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Visitor flow and dwell time accuracy test set for zone metrics · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for TRAKKER: a simulated event floor with consented badge tracks, planted hard cases and true counts per zone, with each release&#x27;s counting pipeline and AI answers scored against them.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.tkq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.tkq-pair{display:flex;flex-wrap:wrap;gap:12px}.tkq-pair>div{flex:1 1 280px;min-width:0}.tkq-wrap{min-width:0;overflow-x:auto}.tkq-wrap table{min-width:560px}.tkq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}.tkq-opts select{width:100%;max-width:100%}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for TRAKKER</b> · by Kanishk Thakar</span><span>Not made by or affiliated with TRAKKER</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Visitor flow and dwell time accuracy test set · sample for TRAKKER</div>
+  <h1>Check every release on the moments that are <em>hard to count</em>.</h1>
+  <p class="lede">Two hours of simulated pings from consented badges on an invented eight-zone floor, with a crowd on a zone border, staff walking every zone, visitors who leave and return, an entrance next to a quiet zone and a zone that opens late. Each release turns the pings into visitors, dwell time and attraction rate per zone, then answers two questions, and every number is checked against the true itinerary.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on trakker.tech.</h2>
+  <p>Before building the tool, I looked at trakker.tech the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.trakker.tech/, title “TRAKKER | Behavioral Intelligence for the Real World”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>14 URLs listed; the 14 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>2 of 2 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>8 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release would you put in front of an exhibitor?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "How people actually move through your space, and what to do about it." Zone metrics are trusted on the moments that are hard to count. This miniature simulates 99 consented badges, ids only (3 on the staff roster), as 114 tracks and 16973 pings, one every 10 s, on an invented floor of 8 zones. 12 visitors stand on the Demo 1 edge with every third ping landing in the Lounge, 10 leave and come back to the Main Stage on a new track, every track passes Info Desk at the entrance, and Demo 3 opens late and gets 5 visitors. True counts and dwell times come from each badge's planned itinerary, a visit counts from 30 s, and attraction rate is zone visitors over unique floor visitors. Release 1 gets 0 of 8 zones exact: it counts 111 floor visitors instead of 96 because 15 badges return on a second track, gives Info Desk 111 visitors and 100% attraction instead of 59 and 61.5%, puts 57 visitors in the Lounge instead of 45, and names Demo 2 as the zone that underperformed when the true answer is Lounge. Release 2 gets all 8 zones exact but names Demo 3, with only 5 visitors, as the zone that underperformed. Open Custom and set AI answers to rank only zones with 20+ visitors to get every check right, or count staff badges and watch every zone gain 3 visitors.</p></div>
+  <div class="tool"><div class="tabs" id="tkq-tabs"></div><div class="card" id="tkq-custom" style="display:none;margin-bottom:14px"></div><div class="tkq-stats" id="tkq-stats"></div><p class="note" id="tkq-reg"></p><div class="tkq-pair" style="margin-bottom:14px"><div class="card" id="tkq-floor"></div><div class="card" id="tkq-ai"></div></div><div class="label">Counting errors by zone</div><div id="tkq-table" style="margin-bottom:14px"></div><details><summary>What is planted in the simulated floor</summary><div class="card" id="tkq-cases" style="margin-top:8px"></div></details></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Every badge, track, zone and ping is simulated, with ids only and no names, and positions are clean except for the planted border noise, so real sensor drift, occlusion and crowd density effects are not modelled. The release pipelines and the AI answers are small rule sets standing in for a real counting model and assistant, the 30 s visit threshold and 20-visitor ranking minimum are placeholder definitions chosen for this set, and none of it describes how TRAKKER counts or answers. A paid-trial version would replay real-style tracks from several floors and event days, mark true counts by hand on sampled video or staffed tallies, and run every release through the set to report counting errors by zone and AI answers the data does not support.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=TRAKKER%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/trakker">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for TRAKKER. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with TRAKKER.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
