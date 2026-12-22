@@ -1,0 +1,38 @@
+{
+ "domain": "bayvis.co",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://bayvis.co/, one H1, canonical and lang set"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200), 1200 x 630"
+  ],
+  [
+   "Structured data",
+   "present"
+  ],
+  [
+   "robots.txt and sitemap",
+   "robots.txt fine; sitemap lists 73 URLs"
+  ],
+  [
+   "Internal links on the home page",
+   "10 of 10 answered 200 with no redirects"
+  ],
+  [
+   "Images on the home page",
+   "none missing alt text"
+  ],
+  [
+   "Home page weight",
+   "218 KB of HTML; no render-blocking script in the head"
+  ]
+ ],
+ "suggestions": []
+}
