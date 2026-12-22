@@ -7,24 +7,38 @@
 <title>Company profile field accuracy test set for a sales call sheet · a job sample by Kanishk Thakar</title>
 <meta name="description" content="A job sample for Kustiq: seven invented domains with hard cases planted on purpose, each field marked by hand with its true value or as one to leave blank, profiled by two pipeline releases and scored for wrong values, stale values and fields that should have been blank.">
 <link rel="stylesheet" href="../assets/style.css">
-<style>#kvf-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#kvf-main{grid-template-columns:1fr}}#kvf-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}</style>
+<style>#kvf-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#kvf-main{grid-template-columns:1fr}}#kvf-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ku-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ku-hero{background:#0b0f14;color:#f8fafc;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-ku-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-ku-hero p{margin:0;color:#cbd5e1;font-size:15px;max-width:52ch}.rb-ku-btn{display:inline-block;background:#10b981;color:#0b0f14;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-ku-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ku-bar{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124;display:grid;gap:6px}.rb-ku-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden}.rb-ku-fill{display:block;height:100%;background:#10b981}.rb-ku-fill.rb-ku-big{background:#facc15}.rb-ku-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-ku-hero{padding:20px 16px}}</style>
 </head>
 <body>
-<div class="topbar"><div class="wrap"><span><b>Job sample for Kustiq</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Kustiq</span></div></div>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Kustiq</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Kustiq</span></div></div>
 <div class="wrap">
 <header class="hero">
   <div class="kicker">Company profile field accuracy test set · sample for Kustiq</div>
   <h1>A blank field beats <em>a wrong one</em> on a call sheet.</h1>
   <p class="lede">Seven invented domains with the evidence a pipeline would see: a 40-person subsidiary of a 4200-person group, a domain acquired last month, a blog about remote work for a dental scheduling product, a catch-all mail server whose contact has left, a news item about another company with the same name, and two plain companies. Each release fills five call-sheet fields and the tool checks them against the hand check.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the profile check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the profile check</a><a class="btn ghost" href="#finding">See what I found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I checked · 22 Dec 2026</div>
-  <h2>Nothing broken in the checks I ran on kustiq.com.</h2>
-  <p>Before building the tool, I looked at kustiq.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
-  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://kustiq.com/, title “AI B2B Sales Intelligence + Verified Contacts | Kustiq”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>2252 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>38 of 38 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>16 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
-  
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Two things on kustiq.com I would fix first</h2>
+  <p>I loaded public pages of kustiq.com with normal page loads only (21 requests in total). Titles, canonicals, sitemap and structured data were in good shape; both items below are page weight and were re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://kustiq.com/directory" rel="nofollow noopener">https://kustiq.com/directory</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The page returns 547,876 bytes of HTML before compression. About 265 KB of that is inline script data (the React Server Components payload) on top of the visible markup, and the page carries 226 links.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/directory/page.tsx: send a first page, load the rest on demand
+const companies = await getCompanies({ limit: 60 });
+// pass only the fields the card shows, not the full profile objects</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://kustiq.com/" rel="nofollow noopener">https://kustiq.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage returns 303,204 bytes of HTML before compression, of which about 208 KB is inline script data, for a page with no img tags.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// keep large data on the server: render it, do not pass it as props
+export default async function Page() {
+  const stats = await getStats();
+  return &lt;StatsTable rows={stats.slice(0, 10)} /&gt;;
+}</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero and page weight, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a mock-up and added the HTML weight of the two heaviest pages, before and after (after figures are targets, not measurements).</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Kustiq's site, not affiliated with Kustiq, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-ku-wrap"><div class="rb-ku-hero"><h3>Paste a domain. Get the sales call sheet.</h3><p>One domain in. Twenty verified fields and one verified contact out.</p><span class="rb-ku-btn">Try it</span></div><div class="rb-ku-bar"><span class="rb-ku-cap">HTML per page, before compression</span><span class="rb-ku-val">/directory: 548 KB</span><span class="rb-ku-track"><span class="rb-ku-fill rb-ku-big" style="width:100%"></span></span><span class="rb-ku-val">Homepage: 303 KB</span><span class="rb-ku-track"><span class="rb-ku-fill rb-ku-big" style="width:55%"></span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ku-wrap"><div class="rb-ku-hero"><h3>Paste a domain. Get the sales call sheet.</h3><p>One domain in. Twenty verified fields and one verified contact out.</p><span class="rb-ku-btn">Try it</span></div><div class="rb-ku-bar"><span class="rb-ku-cap">HTML per page, before compression</span><span class="rb-ku-val">/directory, first 60 companies: 200 KB</span><span class="rb-ku-track"><span class="rb-ku-fill" style="width:36%"></span></span><span class="rb-ku-val">Homepage, trimmed payload: 120 KB</span><span class="rb-ku-track"><span class="rb-ku-fill" style="width:22%"></span></span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Directory sends a first page and loads the rest on demand.</li><li>Only fields the cards show are passed to the client.</li><li>Dark ink and green accent from your homepage; no logo reused.</li></ul>
 </section>
 
 <section id="tool">

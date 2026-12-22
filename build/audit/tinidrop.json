@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on tinidrop.com I would fix first",
+ "intro": "I loaded public pages of tinidrop.com with normal page loads only (28 requests in total). Titles, canonicals, alt text and structured data were in good shape; both items below are page weight and were re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://tinidrop.com/",
+   "seen": "The homepage returns 424,349 bytes of HTML before compression. One inline script block of 129,896 bytes is the full English messages dictionary (titles and text for every page and the app), sent to the browser on the homepage.",
+   "fix": "// pass only the namespaces this page uses\n<NextIntlClientProvider messages={pick(messages, [\"home\", \"nav\", \"footer\"])}>\n  {children}\n</NextIntlClientProvider>"
+  },
+  {
+   "kind": "Speed",
+   "url": "https://tinidrop.com/pricing",
+   "seen": "The pricing page returns 346,260 bytes of HTML before compression, about 217 KB of it inline script data, with the same shared messages payload.",
+   "fix": "// app/[locale]/pricing/page.tsx\nconst messages = pick(await getMessages(), [\"pricing\", \"nav\", \"footer\"]);"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and page weight, with the fixes",
+  "intro": "I rebuilt the homepage hero as a mock-up and added the homepage HTML weight before and after trimming the messages payload (after figure is the measured size minus that one block).",
+  "before": "<div class=\"rb-td-wrap\"><div class=\"rb-td-hero\"><h3>Send proposals. Track every read. Close faster.</h3><p>Share pitch decks and contracts as tracked links.</p><span class=\"rb-td-btn\">Start free</span></div><div class=\"rb-td-bar\"><span class=\"rb-td-cap\">Homepage HTML, before compression</span><span class=\"rb-td-val\">Whole page: 424 KB</span><span class=\"rb-td-track\"><span class=\"rb-td-fill rb-td-big\" style=\"width:100%\"></span></span><span class=\"rb-td-val\">Messages dictionary inside it: 130 KB</span><span class=\"rb-td-track\"><span class=\"rb-td-fill rb-td-big\" style=\"width:31%\"></span></span></div></div>",
+  "after": "<div class=\"rb-td-wrap\"><div class=\"rb-td-hero\"><h3>Send proposals. Track every read. Close faster.</h3><p>Share pitch decks and contracts as tracked links.</p><span class=\"rb-td-btn\">Start free</span></div><div class=\"rb-td-bar\"><span class=\"rb-td-cap\">Homepage HTML, before compression</span><span class=\"rb-td-val\">Whole page, home messages only: 294 KB</span><span class=\"rb-td-track\"><span class=\"rb-td-fill\" style=\"width:69%\"></span></span></div></div>",
+  "css": ".rb-td-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-td-hero{background:#faf9f7;color:#111827;border:1px solid #e7e5e4;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-td-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-td-hero p{margin:0;color:#57534e;font-size:15px;max-width:52ch}.rb-td-btn{display:inline-block;background:#0061FF;color:#fff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-td-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-td-bar{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124;display:grid;gap:6px}.rb-td-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden}.rb-td-fill{display:block;height:100%;background:#0061FF}.rb-td-fill.rb-td-big{background:#f59e0b}.rb-td-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-td-hero{padding:20px 16px}}",
+  "notes": [
+   "Client receives only the message namespaces the page renders.",
+   "About 130 KB less HTML on the homepage, same text on screen.",
+   "Blue #0061FF and warm off-white from your homepage; no logo reused."
+  ]
+ }
+}
