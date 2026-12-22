@@ -1,0 +1,34 @@
+{
+ "domain": "usero.io",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://usero.io/, title “Usero - Everything you need to stay close to your users”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "304 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "26 of 26 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "10 checked; none returned 404"
+  ]
+ ],
+ "suggestions": []
+}

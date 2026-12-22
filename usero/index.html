@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Session replay findings test set with hand-marked findings · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Usero: seven invented sessions written as event logs, each marked by hand with its true findings, severity and timestamp, and every analysis release scored for missed findings, wrong severities, duplicates and false findings.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.usq-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.usq-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}.usq-split>div{min-width:0}.usq-tw{min-width:0;max-width:100%;overflow-x:auto}.usq-tw table{min-width:380px}.usq-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Usero</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Usero</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Session replay findings test set · sample for Usero</div>
+  <h1>Score every analysis change on the sessions where <em>the obvious finding is wrong</em>.</h1>
+  <p class="lede">Seven invented sessions, written as event logs of clicks, requests, errors, spoken words and feedback notes, each with hand-marked true findings. Each analysis release runs its rules over the logs, and its findings are compared with the hand marks for cause, severity, timestamp and duplicates.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on usero.io.</h2>
+  <p>Before building the tool, I looked at usero.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://usero.io/, title “Usero - Everything you need to stay close to your users”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>304 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 26 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>10 checked; none returned 404</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release points at the real problem?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Feedback, session replays and user tests in one place.” This miniature holds 7 invented sessions written as event logs, not recordings, with hard cases planted on purpose: rage clicks on Save while one request takes 8.2 s, a tester who says ‘The filter does nothing, it just ignores me.’ 38 s after using the filter and while the settings page is on screen, a feedback note in Spanish about Export, a second Safari user who reports the same Export problem in other words, a tester who stalls on Roles for 95 s and leaves without a word, a clear HTTP 500 on Import, and a clean session that should produce no finding. Each session is marked by hand with its true findings (6 in all, one of them a duplicate), severity and timestamp. Release 1 gets 2 of 7 sessions right: it files the slow Save as a High bug, times the filter complaint at 02:48 instead of 02:10, skips the Spanish note, files the second Export report as new, and misses the give-up. Release 2 gets 4 of 7: it checks the request before calling rage clicks a bug, times spoken complaints at the matching action and reads notes in every language, but it still files the duplicate, still misses the give-up, and now flags a 1.4 s request in the clean session as a false finding. Open Custom, which starts with duplicates matched by control, cause and browser and give-ups found from idle time, and all 7 come back right.</p></div>
+  <div class="tool"><div class="tabs" id="usq-tabs"></div><div class="card" id="usq-custom" style="display:none;margin-bottom:14px"></div><div class="usq-stats" id="usq-stats"></div><p class="note" id="usq-reg"></p><div class="card" id="usq-rules" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:min(100%,280px)">Show <select id="usq-filter"><option value="all">every session</option><option value="bad">only wrong sessions</option></select></label></div><div id="usq-sessions"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The sessions, people, app and severity rules are invented, and sessions are short event logs rather than real replays, voice or video, so the rules read structured events and a few listed words instead of watching a screen or hearing speech; the Spanish text is not native-checked. Nothing here describes how Usero finds or ranks findings. A paid-trial version would mark real-style replays, user-test transcripts and feedback notes by hand at scale, add more languages and noisy sessions, and run every analysis change through the set with the same counts.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Usero%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/usero">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Usero. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Usero.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

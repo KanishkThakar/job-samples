@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Multi-source order extraction test set for print shop orders · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Zentriq AI: eight invented textile printing orders split across emails, PDFs, portal forms and Excel rosters in German and English, each with a hand-marked work order, and every release scored for guessed values, missed contradictions and wrong sources.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.zqv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.zqv-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}.zqv-split>div{min-width:0}.zqv-tw{min-width:0;max-width:100%;overflow-x:auto}.zqv-tw table{min-width:440px}.zqv-src{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0;background:#fafaf7;color:#15171d}.zqv-pre{white-space:pre-wrap;background:#f3f2ed;color:#15171d;padding:10px;border-radius:8px;margin:0;font-size:13px}.zqv-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zentriq AI</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zentriq AI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Multi-source order extraction test set · sample for Zentriq AI</div>
+  <h1>Score every release on the orders where <em>a guess looks like an answer</em>.</h1>
+  <p class="lede">Eight invented orders for a textile print shop arrive in parts: a PDF, a roster, a portal form, a later email. Each release turns them into a work order and a follow-up, and both are checked against a hand-marked work order that says which values the sources settle and which stay open.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on zentriqai.com.</h2>
+  <p>Before building the tool, I looked at zentriqai.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.zentriqai.com/de, title “Aus jeder Bestellung wird ein sauberer Auftrag | Zentriq AI”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>4 URLs listed; the 4 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>6 of 6 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>2 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which release fills a gap with a guess?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Zentriq reads the order, shows what is missing or contradictory, and writes the follow-up to your customer.” This miniature holds 8 invented orders from emails, PDFs, portal forms and Excel rosters, 4 in German and 4 in English, with hard cases planted on purpose: a PDF that says 22 jerseys next to a roster with 23 rows, a logo moved to the right sleeve by a later email, a logo position given only in a photo of a sketch, the dialect word ‘Leible’ for the garment, a delivery date written as next Friday in two messages (one German, one English), a fabric weight of 180 g/m² in the PDF and 200 g/m² in the portal, a missing delivery date, and two clean orders. Each order has a hand-marked work order: every field is belegt with its source or offen with a reason, and the order total (quantity × (unit price + logo surcharge) + 25.00 € setup, from an invented price list) is only computed when article, quantity and logo are belegt. Release 1 gets 3 of 8 work orders right: it guesses 4 values, misses 2 contradictions, shows the wrong source 3 times, counts ‘next Friday’ from the day the batch is read and so writes 25.12.2026 instead of 11.12.2026 and 18.12.2026, and prices A-901 at 506.80 € on the 22 from the PDF. Release 2 gets 6 of 8: it leaves contradictions and gaps open and cites the right message, but still turns ‘Leible’ into a T-shirt and now guesses the logo from the sketch photo, which breaks A-904. Open Custom and set every behaviour to ask, and all 8 come back right with a follow-up that lists each open point.</p></div>
+  <div class="tool"><div class="tabs" id="zqv-tabs"></div><div class="card" id="zqv-custom" style="display:none;margin-bottom:14px"></div><div class="zqv-stats" id="zqv-stats"></div><p class="note" id="zqv-reg"></p><div class="card" id="zqv-prices" style="margin-bottom:14px"></div><div class="row" style="margin-bottom:8px"><label class="small" style="min-width:min(100%,280px)">Show <select id="zqv-filter"><option value="all">every order</option><option value="bad">only wrong work orders</option></select></label></div><div id="zqv-orders"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The customers, orders, messages, prices and the rule that ‘next Friday’ means the Friday of the following week are invented, and the German text is not native-checked. Each release is a set of resolution behaviours applied to values already read from each source, so no text, PDF, spreadsheet or photo is parsed here and nothing is said about how Zentriq works. A paid-trial version would collect real-style orders with WhatsApp messages, voice notes and call transcripts, mark hundreds of them by hand, and run every model or prompt change through the set with the same three counts.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zentriq AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zentriq-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zentriq AI. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zentriq AI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
