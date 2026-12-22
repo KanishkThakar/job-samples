@@ -1,0 +1,30 @@
+{
+ "h2": "Two things on mentiohunt.com I would fix first",
+ "intro": "I loaded public pages of mentiohunt.com with normal page loads only (21 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://mentiohunt.com/",
+   "seen": "The homepage HTML document is 438,191 bytes (about 428 KB before compression), about three times /features (135,960 bytes). Every visitor downloads and parses it before the page settles.",
+   "fix": "// render below-the-fold sections on the client only when scrolled into view\nconst CaseStudies = dynamic(() => import(\"./CaseStudies\"), { ssr: false });"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://mentiohunt.com/features",
+   "seen": "The /features meta description is 180 characters. Google usually shows about 155 to 160, so \"Preview them free\" can be cut off in search results.",
+   "fix": "<meta name=\"description\" content=\"Mentiohunt finds high-fit backlink opportunities, explains why each fits, and runs outreach to the first reply. Preview them free.\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero, its weight and the features search preview, with the fixes",
+  "intro": "I rebuilt the homepage hero as a small mock-up, with a bar for the HTML weight and the search result preview for /features, before and after.",
+  "before": "<div class=\"rb-mh-wrap\"><div class=\"rb-mh-hero\"><h3>The backlinks that move you up on Google and in AI answers.</h3><p>An AI link-building agent that finds opportunities and follows up until they reply.</p><span class=\"rb-mh-btn\">Preview free</span></div><div class=\"rb-mh-card\"><span class=\"rb-mh-cap\">Homepage HTML size</span><span class=\"rb-mh-track\"><span class=\"rb-mh-fill rb-mh-badf\" style=\"width:100%\"></span></span><span class=\"rb-mh-val\">428 KB of HTML (measured 22 Dec 2026)</span></div><div class=\"rb-mh-serp\"><span class=\"rb-mh-cap\">Search result preview</span><span class=\"rb-mh-st\">Backlink Outreach Automation Features | Mentiohunt</span><span class=\"rb-mh-su\">mentiohunt.com &rsaquo; features</span><span class=\"rb-mh-sd\">Mentiohunt finds high-fit backlink opportunities from your site, competitors and keywords, explains why each one fits, and runs outreach through the first r<span class=\"rb-mh-bad\">...</span></span></div></div>",
+  "after": "<div class=\"rb-mh-wrap\"><div class=\"rb-mh-hero\"><h3>The backlinks that move you up on Google and in AI answers.</h3><p>An AI link-building agent that finds opportunities and follows up until they reply.</p><span class=\"rb-mh-btn\">Preview free</span></div><div class=\"rb-mh-card\"><span class=\"rb-mh-cap\">Homepage HTML size</span><span class=\"rb-mh-track\"><span class=\"rb-mh-fill \" style=\"width:35%\"></span></span><span class=\"rb-mh-val\">Target: about 150 KB, near /features</span></div><div class=\"rb-mh-serp\"><span class=\"rb-mh-cap\">Search result preview</span><span class=\"rb-mh-st\">Backlink Outreach Automation Features | Mentiohunt</span><span class=\"rb-mh-su\">mentiohunt.com &rsaquo; features</span><span class=\"rb-mh-sd\"><span class=\"rb-mh-ok\">Mentiohunt finds high-fit backlink opportunities, explains why each fits, and runs outreach to the first reply. Preview them free.</span></span></div></div>",
+  "css": ".rb-mh-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-mh-hero{background:#0f2f33;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-mh-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-mh-hero p{margin:0;color:#cfe7ea;font-size:15px;max-width:52ch}.rb-mh-btn{display:inline-block;background:#20808d;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-mh-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-mh-serp,.rb-mh-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-mh-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-mh-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-mh-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rb-mh-bad{background:#fde8e8;border-radius:3px}.rb-mh-ok{background:#e6f4ea;border-radius:3px}@media (max-width:560px){.rb-mh-hero{padding:20px 16px}.rb-mh-st{font-size:16px}}.rb-mh-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-mh-fill{display:block;height:100%;background:#22a06b}.rb-mh-fill.rb-mh-badf{background:#c15f3c}.rb-mh-val{font-size:13px;color:#374151}",
+  "notes": [
+   "Below-the-fold homepage sections load later, so the first HTML is smaller.",
+   "Features description cut from 180 to 130 characters.",
+   "Hero uses your #20808D teal; no images or logo."
+  ]
+ }
+}

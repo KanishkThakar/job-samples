@@ -1,0 +1,23 @@
+{
+ "h2": "One thing on mockinterviewpro.com I would fix first",
+ "intro": "I loaded public pages of mockinterviewpro.com with normal page loads only (27 requests in total). The item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.mockinterviewpro.com/",
+   "seen": "The homepage title is 71 characters and the meta description 196. Google usually shows about 60 and 155 to 160, so \"and round\" and the \"One payment, no subscription, 14 day refund\" line can be cut off in search results.",
+   "fix": "<title>AI mock interviews for your exact company | Mock Interview Pro</title>\n<meta name=\"description\" content=\"Answer out loud to an AI interviewer for your company and round, then get feedback that quotes your words. One payment, 14 day refund.\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and its search preview, with the fix",
+  "intro": "I rebuilt the homepage hero as a small mock-up and added the search result preview built from its tags, before and after.",
+  "before": "<div class=\"rb-mip-wrap\"><div class=\"rb-mip-hero\"><h3>The mock interview that feels like your real one.</h3><p>An AI interviewer runs your round and follows up on what you said.</p><span class=\"rb-mip-btn\">Start a mock</span></div><div class=\"rb-mip-serp\"><span class=\"rb-mip-cap\">Search result preview</span><span class=\"rb-mip-st\">Mock Interview Pro: AI mock interviews for your exact comp<span class=\"rb-mip-bad\">...</span></span><span class=\"rb-mip-su\">mockinterviewpro.com</span><span class=\"rb-mip-sd\">Answer out loud to an AI interviewer who runs your round at your company and follows up on what you said, then get feedback that quotes your own words. One <span class=\"rb-mip-bad\">...</span></span></div></div>",
+  "after": "<div class=\"rb-mip-wrap\"><div class=\"rb-mip-hero\"><h3>The mock interview that feels like your real one.</h3><p>An AI interviewer runs your round and follows up on what you said.</p><span class=\"rb-mip-btn\">Start a mock</span></div><div class=\"rb-mip-serp\"><span class=\"rb-mip-cap\">Search result preview</span><span class=\"rb-mip-st\"><span class=\"rb-mip-ok\">AI mock interviews for your exact company | Mock Interview Pro</span></span><span class=\"rb-mip-su\">mockinterviewpro.com</span><span class=\"rb-mip-sd\"><span class=\"rb-mip-ok\">Answer out loud to an AI interviewer for your company and round, then get feedback that quotes your words. One payment, 14 day refund.</span></span></div></div>",
+  "css": ".rb-mip-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-mip-hero{background:#27272a;color:#faf9f5;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-mip-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-mip-hero p{margin:0;color:#e4e4e7;font-size:15px;max-width:52ch}.rb-mip-btn{display:inline-block;background:#ea6702;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-mip-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-mip-serp,.rb-mip-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-mip-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-mip-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-mip-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rb-mip-bad{background:#fde8e8;border-radius:3px}.rb-mip-ok{background:#e6f4ea;border-radius:3px}@media (max-width:560px){.rb-mip-hero{padding:20px 16px}.rb-mip-st{font-size:16px}}",
+  "notes": [
+   "Title cut from 71 to 62 characters, description from 196 to 134, keeping the refund line.",
+   "Hero keeps your #EA6702 orange on dark grey; no images or logo."
+  ]
+ }
+}
