@@ -1,0 +1,30 @@
+{
+ "domain": "lato.com",
+ "rows": [
+  [
+   "Home page",
+   "200, title, meta description, canonical and lang set"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads"
+  ],
+  [
+   "robots.txt and sitemap",
+   "both present and valid"
+  ],
+  [
+   "Images",
+   "no missing alt text"
+  ],
+  [
+   "Internal and outbound links",
+   "none broken; redirects fine"
+  ],
+  [
+   "Careers page",
+   "200 at /careers/founding-member-of-technical-staff-engineering-and-product"
+  ]
+ ],
+ "suggestions": []
+}

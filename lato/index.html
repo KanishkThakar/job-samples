@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Expert-interview agent test set with a claim citation check · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for LATO: eight invented voice interview transcripts with hard cases planted on purpose, scored in the browser for each agent release, with every report claim traced back to the transcript turns it cites.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#ltq-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.ltq-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0}@media (max-width:760px){#ltq-main,.ltq-split{grid-template-columns:1fr}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for LATO</b> · by Kanishk Thakar</span><span>Not made by or affiliated with LATO</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Expert-interview agent test set · sample for LATO</div>
+  <h1>A report claim is only as good as <em>the turn that said it</em>.</h1>
+  <p class="lede">Eight invented expert interviews, each with timestamped speaker turns and the report claims an agent release wrote from them. The tool checks talk-over from the timestamps, leading questions, skipped follow-ups, corrected numbers, dropped hedges and whether every claim's facts sit in the turns it cites.</p>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on lato.com.</h2>
+  <p>Before building the tool, I looked at lato.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200, title, meta description, canonical and lang set</td></tr><tr><td>Share image (og:image)</td><td>present and loads</td></tr><tr><td>robots.txt and sitemap</td><td>both present and valid</td></tr><tr><td>Images</td><td>no missing alt text</td></tr><tr><td>Internal and outbound links</td><td>none broken; redirects fine</td></tr><tr><td>Careers page</td><td>200 at /careers/founding-member-of-technical-staff-engineering-and-product</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which interviews would an investor be able to trust?</h2>
+  <div style="margin-bottom:16px"><p>Your posting describes "the agents behind our research, from sourcing experts and running voice interviews to writing reports". This miniature holds 8 invented expert interviews (data-centre construction, transformer supply, grid queues and more), each with timestamped turns and the claims a release put in its report, and runs 6 checks on every one in your browser. Release A passes 4 of 8: it keeps talking 6.3 s after the expert cuts in, reports a 14-week lead time after the expert corrected it to 18, asks ‘Rates are surely going up everywhere next year, wouldn't you agree?’, and writes a 40% share claim that its cited turn never mentions, so 18 of its 19 claims are supported. Release B fixes all four but moves on to pricing right after ‘we lost two large cooperative customers’ and turns ‘I think roughly 30 percent’ into a flat 30%: 6 of 8. Pick an interview and click any claim to see its cited turns highlighted, or a red ‘no support’ with where the fact really is, or open Custom, which starts from the behaviour that passes all 8.</p></div>
+  <div class="tool"><div class="tabs" id="ltq-tabs"></div><div class="card" id="ltq-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="ltq-stats" style="margin-bottom:10px"></div><div class="card" id="ltq-totals" style="margin-bottom:10px;min-width:0"></div><p class="note" id="ltq-reg"></p><div class="grid2" id="ltq-main"><div id="ltq-list" style="min-width:0"></div><div class="card" id="ltq-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The interviews are short invented scripts with fictional experts and firms, and each release is a fixed choice among hand-written behaviours rather than a model, so this says nothing about how LATO's agents behave. The checks are simplified: talk-over comes from turn timestamps rather than audio, leading questions and follow-up triggers are phrase patterns, and claim support is a search for each claim's key facts in the cited turns rather than a semantic judge. A paid-trial version would use real-style recorded interviews with hand-marked gold labels, score audio overlap directly, use a calibrated support judge checked against human raters, and run every release many times.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real interviews?</h2>
+  <p>This is my application for the Founding Member of Technical Staff role. Happy to walk through how this test set would plug into your agent releases.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=LATO%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/lato">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for LATO. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with LATO.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
