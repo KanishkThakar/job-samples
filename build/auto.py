@@ -44,7 +44,8 @@ def facts_for(me, force=None):
     return [FACTS[f] for f in out[:3]] + [REMOTE]
 
 def build(slug, meta):
-    t = json.load(open(os.path.join(ROOT, slug, "tool.json")))
+    tp = os.path.join(ROOT, slug, "tool.json")
+    t = json.load(open(tp)) if os.path.exists(tp) else meta["notool"]
     fpath = os.path.join(ROOT, "build", "findings", f"{slug}.json")
     F = json.load(open(fpath)) if os.path.exists(fpath) else None
     apath = os.path.join(ROOT, "build", "audit", f"{slug}.json")
@@ -59,12 +60,12 @@ def build(slug, meta):
         h1=(F or {}).get("h1", t["h1"]), lede=(F or {}).get("lede", t["lede"]),
         checks=None if F else dict(h2=f"Nothing broken in the checks I ran on {host}.", intro=intro, rows=c["rows"], suggestions=c["suggestions"]),
         finding=F["finding"] if F else None, fix=F["fix"] if F else None,
-        tool=dict(button=t["button"], h2=t["h2"], intro=t["intro"], html=t["html"], js="", limits=t["limits"]),
+        tool=None if t.get("none") else dict(button=t["button"], h2=t["h2"], intro=t["intro"], html=t["html"], js="", limits=t["limits"]),
         why_lede="I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.",
         why=facts_for(meta["me"], meta.get("facts")),
         cta_h2=meta.get("cta_h2", "Want this built on your real data?"),
         cta=meta.get("cta", "Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process."),
-        audit=AU, css=t.get("css", ""), assets=t.get("assets", []), local_js=["tool.js"],
+        audit=AU, css=t.get("css", ""), assets=t.get("assets", []), local_js=[] if t.get("none") else ["tool.js"],
     )
     noun = t["kicker"].split(" · ")[0].strip(); noun = noun if (len(noun) > 1 and noun[1].isupper()) else noun[0].lower() + noun[1:]
     S["lede"] = S["lede"].replace("{TOOL}", noun)

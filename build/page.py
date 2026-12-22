@@ -67,6 +67,13 @@ def render(s):
   <ul class="small" style="margin-top:12px">{notes}</ul>
 </section>"""
         s["css"] = (s.get("css") or "") + ".afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}" + (rb.get("css") or "")
+    tool_html = "" if not s.get("tool") else f"""<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>{s['tool']['h2']}</h2>
+  <div style="margin-bottom:16px">{s['tool']['intro']}</div>
+  <div class="tool">{s['tool']['html']}</div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> {s['tool']['limits']}</div>
+</section>"""
     btn2 = '<a class="btn ghost" href="#finding">See what I found</a>' if (s.get("finding") or A) else '<a class="btn ghost" href="#finding">What I checked</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -86,18 +93,12 @@ def render(s):
   <div class="kicker">{E(s['kicker'])}</div>
   <h1>{s['h1']}</h1>
   <p class="lede">{s['lede']}</p>
-  <div class="btns"><a class="btn" href="#tool">{E(s['tool']['button'])}</a>{btn2}</div>
+  <div class="btns">{('<a class="btn" href="#tool">' + E(s['tool']['button']) + '</a>') if s.get('tool') else '<a class="btn" href="#rebuild">See the fixed version</a>'}{btn2}</div>
 </header>
 
 {finding_html}
 
-<section id="tool">
-  <div class="label">For the work itself</div>
-  <h2>{s['tool']['h2']}</h2>
-  <div style="margin-bottom:16px">{s['tool']['intro']}</div>
-  <div class="tool">{s['tool']['html']}</div>
-  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> {s['tool']['limits']}</div>
-</section>
+{tool_html}
 
 <section id="me">
   <div class="label">Who made this</div>
@@ -115,7 +116,7 @@ def render(s):
 <footer><div class="wrap">Made by Kanishk Thakar as a job sample for {E(s['company'])}. Site checks were run on {E(checked)}; the sites may have changed since. {s.get('footer', '')} All test data on this page is synthetic. Not affiliated with {E(s['company'])}.</div></footer>
 {scripts}
 <script>
-{s['tool']['js']}
+{(s.get('tool') or {}).get('js','')}
 </script>
 </body>
 </html>

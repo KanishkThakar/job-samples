@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Two fixes for taskhorse.ai · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A short site check of taskhorse.ai with three verified fixes, by Kanishk Thakar.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-taskh-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-taskh-hero{background:#fff;color:#000;border:1px solid #e3e3e3;border-radius:14px;padding:28px 22px;display:grid;gap:10px;border-left:6px solid #c74e0b}.rb-taskh-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-taskh-hero p{margin:0;color:#454545;font-size:15px;max-width:52ch}.rb-taskh-btn{display:inline-block;background:#c74e0b;color:#fff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-taskh-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#696969;margin-bottom:4px}.rb-taskh-serp,.rb-taskh-list{background:#fff;border:1px solid #e3e3e3;border-radius:12px;padding:14px 16px;color:#202124}.rb-taskh-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-taskh-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-taskh-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-taskh-bad{background:#fde8e8;border-radius:3px}.rb-taskh-ok{background:#e6f4ea;border-radius:3px}.rb-taskh-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}@media (max-width:560px){.rb-taskh-hero{padding:20px 16px}.rb-taskh-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Taskhorse</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Taskhorse</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Site check · taskhorse.ai</div>
+  <h1>Two small fixes for taskhorse.ai</h1>
+  <p class="lede">I checked taskhorse.ai with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied.</p>
+  <div class="btns"><a class="btn" href="#rebuild">See the fixed version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Two things on taskhorse.ai I would fix first</h2>
+  <p>I loaded public pages of taskhorse.ai with normal page loads only (27 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="http://taskhorse.ai/" rel="nofollow noopener">http://taskhorse.ai/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">http://taskhorse.ai returns 200 with the full page instead of redirecting to https://taskhorse.ai, so two copies of the homepage can be indexed as separate URLs.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>Cloudflare: turn on the Always Use HTTPS setting
+(every http:// URL then 301s to https://taskhorse.ai)</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://taskhorse.ai/" rel="nofollow noopener">https://taskhorse.ai/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has no structured data (no JSON-LD), so search engines get no Organization details such as name, logo and contact email.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;script type=&quot;application/ld+json&quot;&gt;{&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quot;:&quot;Organization&quot;,&quot;name&quot;:&quot;Taskhorse&quot;,&quot;url&quot;:&quot;https://taskhorse.ai&quot;,&quot;logo&quot;:&quot;https://taskhorse.ai/icon.svg&quot;,&quot;email&quot;:&quot;dan@taskhorse.ai&quot;}&lt;/script&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero and search preview, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a mock-up, with the addresses people type and the search result, before and after the two fixes.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Taskhorse's site, not affiliated with Taskhorse, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-taskh-wrap"><div class="rb-taskh-hero"><h3>AI employees for construction.</h3><p>Handling the paperwork from bid day to closeout: comparing bids, filling out permit forms and chasing down missing files.</p><span class="rb-taskh-btn">See examples</span></div><div class="rb-taskh-list"><span class="rb-taskh-cap">Addresses people type</span><ul><li><span class="rb-taskh-bad">http://taskhorse.ai</span>: 200, a second copy of the homepage</li><li>https://taskhorse.ai: 200</li></ul></div><div class="rb-taskh-serp"><span class="rb-taskh-cap">Search result preview</span><span class="rb-taskh-st"><span class="rb-taskh-bad">Taskhorse | AI employees for construction</span></span><span class="rb-taskh-su">http://taskhorse.ai</span><span class="rb-taskh-sd">A second URL for the same page can be indexed. No structured data, so no Organization details.</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-taskh-wrap"><div class="rb-taskh-hero"><h3>AI employees for construction.</h3><p>Handling the paperwork from bid day to closeout: comparing bids, filling out permit forms and chasing down missing files.</p><span class="rb-taskh-btn">See examples</span></div><div class="rb-taskh-list"><span class="rb-taskh-cap">Addresses people type</span><ul><li><span class="rb-taskh-ok">http://taskhorse.ai</span>: 301 to https://taskhorse.ai</li><li>https://taskhorse.ai: 200, the one indexed URL</li></ul></div><div class="rb-taskh-serp"><span class="rb-taskh-cap">Search result preview</span><span class="rb-taskh-st"><span class="rb-taskh-ok">Taskhorse | AI employees for construction</span></span><span class="rb-taskh-su">https://taskhorse.ai</span><span class="rb-taskh-sd">One indexed homepage, plus Organization data (name, url, logo, email) search engines can read.</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>The http address 301s to the https homepage, so only one URL gets indexed.</li><li>Organization JSON-LD added to the layout.</li><li>White, black and the orange accent from your stylesheet; no logo reused.</li></ul>
+</section>
+
+
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want more of this?</h2>
+  <p>Happy to make these changes, or help with the Python and AI agent work behind Taskhorse, as a paid trial.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Taskhorse%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/taskhorse">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Taskhorse. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Taskhorse.</div></footer>
+
+<script>
+
+</script>
+</body>
+</html>

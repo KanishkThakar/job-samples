@@ -6281,5 +6281,51 @@
    "M1222"
   ],
   "checked": "22 Dec 2026"
+ },
+ "taskhorse": {
+  "company": "Taskhorse",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S75"
+  ],
+  "checked": "22 Dec 2026",
+  "facts": [
+   "taiuo",
+   "humangraph",
+   "stack"
+  ],
+  "notool": {
+   "none": true,
+   "title": "Two fixes for taskhorse.ai",
+   "description": "A short site check of taskhorse.ai with three verified fixes, by Kanishk Thakar.",
+   "kicker": "Site check \u00b7 taskhorse.ai",
+   "h1": "Two small fixes for taskhorse.ai",
+   "lede": "I checked taskhorse.ai with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
+  },
+  "cta_h2": "Want more of this?",
+  "cta": "Happy to make these changes, or help with the Python and AI agent work behind Taskhorse, as a paid trial."
+ },
+ "kailash-labs": {
+  "company": "Kailash Labs",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S76"
+  ],
+  "checked": "22 Dec 2026",
+  "facts": [
+   "taiuo",
+   "humangraph",
+   "stack"
+  ],
+  "notool": {
+   "none": true,
+   "title": "Three fixes for kailashlabs.com",
+   "description": "A short site check of kailashlabs.com with three verified fixes, by Kanishk Thakar.",
+   "kicker": "Site check \u00b7 kailashlabs.com",
+   "h1": "Three small fixes for kailashlabs.com",
+   "lede": "I checked kailashlabs.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
+  },
+  "cta_h2": "Want more of this?",
+  "cta": "Happy to make these changes, or help with the software side of Kailash Labs, as a paid trial."
  }
 }
