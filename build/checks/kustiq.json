@@ -1,0 +1,38 @@
+{
+ "domain": "kustiq.com",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://kustiq.com/, title “AI B2B Sales Intelligence + Verified Contacts | Kustiq”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "2252 URLs listed; the 15 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "38 of 38 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "16 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

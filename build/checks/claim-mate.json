@@ -1,0 +1,38 @@
+{
+ "domain": "claimmate.com.au",
+ "rows": [
+  [
+   "Home page",
+   "200 at https://www.claimmate.com.au/, title “Claim Mate - Receipt Scanner and Expense Tracker for Australian Tradies”"
+  ],
+  [
+   "Meta description",
+   "present"
+  ],
+  [
+   "Share image (og:image)",
+   "present and loads (200)"
+  ],
+  [
+   "A made-up URL",
+   "returns 404, as it should"
+  ],
+  [
+   "Sitemap",
+   "7 URLs listed; the 7 I requested all answered 200"
+  ],
+  [
+   "Links on the home page",
+   "5 of 5 answered; none returned 404 or failed DNS"
+  ],
+  [
+   "Images and scripts on the home page",
+   "13 checked; none returned 404"
+  ],
+  [
+   "Email domains on the home page",
+   "1 found; each has mail servers (MX)"
+  ]
+ ],
+ "suggestions": []
+}

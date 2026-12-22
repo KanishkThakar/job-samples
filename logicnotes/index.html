@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Meeting-to-CRM field accuracy test set for in-person sales · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for LogicNotes: seven scripted in-person sales meetings with hard cases planted on purpose, each marked by hand with the CRM fields and tasks that should be written, run through two releases and scored for wrong values, invented tasks and fields that should have stayed empty.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#lnx-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#lnx-main{grid-template-columns:1fr}}#lnx-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for LogicNotes</b> · by Kanishk Thakar</span><span>Not made by or affiliated with LogicNotes</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Meeting-to-CRM field accuracy test set · sample for LogicNotes</div>
+  <h1>Write the field <em>the rep heard</em>, or leave it empty.</h1>
+  <p class="lede">Seven invented in-person meetings: two buyers talking over each other, noise over a number, a joke about price, a budget in euros repeated in dollars, a sentence that switches language halfway, a demo booked and then taken back, and a plain meeting. Each release fills budget, start month, decision maker and tasks, and the tool compares them with the record marked by hand.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the CRM check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on uselogicnotes.com.</h2>
+  <p>Before building the tool, I looked at uselogicnotes.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://uselogicnotes.com/, title “LogicNotes — AI Meeting Notes App for In-Person Sales”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>66 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>27 of 27 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>7 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which fields were wrong, invented or should have stayed empty?</h2>
+  <div style="margin-bottom:16px"><p>Your site says “Your CRM updates itself after every meeting”. A CRM that updates itself has to hear a room the way the rep did, so this miniature holds 7 scripted in-person meetings, each marked by hand with budget, start month, decision maker and tasks, including fields that should stay empty. Release A takes any amount, uses the last amount mentioned and keeps every next step: 4 of 7 right. It writes a USD 500 budget from ‘If it were 500 dollars we'd sign today (laughs)’, records the rep's USD 43000 conversion instead of the buyer's EUR 40000, and keeps a ‘book demo’ task the buyer took back. Release B fixes all 3, but it reads the number around an inaudible gap and writes USD 2000 where the field should stay empty, and it skips a line that switches language halfway, so the January start goes missing: 5 of 7. Pick a meeting to read the transcript and compare each field, or open Custom, which starts from the rules that get all 7 right.</p></div>
+  <div class="tool"><div class="tabs" id="lnx-tabs"></div><div class="card" id="lnx-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="lnx-stats" style="margin-bottom:10px"></div><p class="note" id="lnx-reg"></p><div class="grid2" id="lnx-main"><div id="lnx-list" style="min-width:0"></div><div class="card" id="lnx-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> People, accounts and amounts are invented, transcripts are short text with overlap and noise markers rather than audio, and each release is a small set of text rules rather than a model, so this says nothing about how LogicNotes works. The one Hindi-English line has not been checked by a native speaker; results are reported per meeting only. A paid-trial version would record consenting reps' scripted meetings in real rooms, mark each by hand with the fields and tasks to write and run every model or prompt change through the set before a CRM record is touched.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=LogicNotes%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/logicnotes">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for LogicNotes. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with LogicNotes.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
