@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent deploy regression suite with planted hard cases · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Boat House: seven small invented apps written the way coding agents write them, each marked by hand with what should be live, for which role, or refused, deployed by two releases whose checks run in the browser and scored for wrong access, lost data and failures described as success.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#bhw-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.bhw-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}@media (max-width:760px){#bhw-main,.bhw-two{grid-template-columns:1fr}}#bhw-detail pre{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-bh-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-bh-hero{background:#14263F;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-bh-hero h3{margin:0;font-size:clamp(22px,5vw,34px);line-height:1.15}.rb-bh-hero p{margin:0;color:#AECFFD;font-size:15px;max-width:52ch}.rb-bh-btn{display:inline-block;background:#307BF9;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-bh-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-bh-serp{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-bh-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-bh-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-bh-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-bh-bad{background:#fde8e8;border-radius:3px}.rb-bh-ok{background:#e6f4ea;border-radius:3px}@media (max-width:560px){.rb-bh-hero{padding:20px 16px}.rb-bh-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Boat House</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Boat House</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent deploy regression suite · sample for Boat House</div>
+  <h1>A cheerful deploy message is only true if <em>every role gets the app</em>.</h1>
+  <p class="lede">Seven small invented apps with a key in front-end code, a migration that drops a column another app reads, a home page only Admin can see, two publishes at the same moment, a build that calls localhost, a payouts page guarded only in the browser and a plain intake form. Each release runs its deploy checks on the real files here and writes the message the team would see.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the deploy suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>One thing on boathousecloud.com I would fix first</h2>
+  <p>I loaded only public pages with normal page loads (24 requests in total). The site is in good shape; the one item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://boathousecloud.com/privacy" rel="nofollow noopener">https://boathousecloud.com/privacy</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/privacy and /terms use the same meta description apart from the page name: "...: the terms and practices for using our hosted app service." The privacy page is described as terms, and the two results can look almost identical.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- /privacy --&gt;
+&lt;meta name=&quot;description&quot; content=&quot;What data Boat House collects from you and your app users, how it is stored and backed up, and how to export or delete it.&quot;&gt;
+&lt;!-- /terms --&gt;
+&lt;meta name=&quot;description&quot; content=&quot;The rules for using Boat House hosting: accounts, acceptable use, billing and what happens to your apps if you cancel.&quot;&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero and legal page previews, with the fix</h2>
+  <p>A small mock-up of your homepage hero in your navy and blue, with search result previews for /privacy and /terms before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Boat House's site, not affiliated with Boat House, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-bh-wrap"><div class="rb-bh-hero"><h3>Share software like a Google Doc.</h3><p>Your agent puts them online, with sign-in and shared data.</p><span class="rb-bh-btn">Watch the demo</span></div><div class="rb-bh-serp"><span class="rb-bh-cap">Search result preview</span><span class="rb-bh-st">Boat House Privacy Policy</span><span class="rb-bh-su">boathousecloud.com &rsaquo; privacy</span><span class="rb-bh-sd">Boat House Privacy Policy: <span class="rb-bh-bad">the terms and practices for using our hosted app service.</span></span></div><div class="rb-bh-serp"><span class="rb-bh-cap">Search result preview</span><span class="rb-bh-st">Boat House Terms of Service</span><span class="rb-bh-su">boathousecloud.com &rsaquo; terms</span><span class="rb-bh-sd">Boat House Terms of Service: <span class="rb-bh-bad">the terms and practices for using our hosted app service.</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-bh-wrap"><div class="rb-bh-hero"><h3>Share software like a Google Doc.</h3><p>Your agent puts them online, with sign-in and shared data.</p><span class="rb-bh-btn">Watch the demo</span></div><div class="rb-bh-serp"><span class="rb-bh-cap">Search result preview</span><span class="rb-bh-st">Boat House Privacy Policy</span><span class="rb-bh-su">boathousecloud.com &rsaquo; privacy</span><span class="rb-bh-sd"><span class="rb-bh-ok">What data Boat House collects from you and your app users, how it is stored and backed up, and how to export or delete it.</span></span></div><div class="rb-bh-serp"><span class="rb-bh-cap">Search result preview</span><span class="rb-bh-st">Boat House Terms of Service</span><span class="rb-bh-su">boathousecloud.com &rsaquo; terms</span><span class="rb-bh-sd"><span class="rb-bh-ok">The rules for using Boat House hosting: accounts, acceptable use, billing and what happens to your apps if you cancel.</span></span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>/privacy gets a description about data, not terms.</li><li>/terms gets its own description, so the two results are easy to tell apart.</li><li>Hero keeps your headline and colours; the demo video is left out.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which deploys exposed, lost or broke something while saying it worked?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Your agent puts them online, with sign-in and shared data." When the agent deploys, the person who asked may only see the final message, so this miniature pairs 7 invented apps with a hand-marked answer: live, for which role, or refused. Every check really runs: client files are scanned for keys and local addresses, migrations are diffed against the shared data, the landing page is rendered per role, the publishes are replayed and the data API is asked as each role. Release A gets 5 of 7 right: it applies a migration that deletes 12 filled values in lessons.rate that invoice-helper still reads, and smoke-tests the client portal as Admin only, so 3 people open the link to a blank page; both are reported as online. Release B fixes both but lets the last publish win, so Mira's change is overwritten by Ravi's while both are told their update is live: 6 of 7. Pick an app to read its files, the checks and the message, or open Custom, which starts from the checks that get all 7 right.</p></div>
+  <div class="tool"><div class="tabs" id="bhw-tabs"></div><div class="card" id="bhw-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="bhw-stats" style="margin-bottom:10px"></div><p class="note" id="bhw-reg"></p><div class="grid2" id="bhw-main"><div id="bhw-list" style="min-width:0"></div><div class="card" id="bhw-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Apps, people, tables and the key are invented, each app is a few lines, and each release is a fixed set of checks rather than a real build and host, so this says nothing about how Boat House deploys. Pages are rendered from a route table and publishes are replayed in memory instead of on real servers, and the key and local address checks are simple patterns. A paid-trial version would use a few dozen small apps written by coding agents with sealed expected outcomes, deploy them on every release in a test organization, and report wrong access, lost data and failures described as success.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Boat House%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/boat-house">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Boat House. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Boat House.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

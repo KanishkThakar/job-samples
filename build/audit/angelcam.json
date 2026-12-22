@@ -1,0 +1,37 @@
+{
+ "h2": "Three things on angelcam.com I would fix first",
+ "intro": "I loaded only public pages with normal page loads (32 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.angelcam.com/timelapse",
+   "seen": "The page title is the single word \"Timelapse\" and there is no meta description tag at all, so search engines can show a random snippet of page text instead.",
+   "fix": "<title>Construction Timelapse from Security Cameras | Angelcam</title>\n<meta name=\"description\" content=\"Turn your existing security cameras into timelapse videos of a site or project, stored in the cloud and easy to share.\">"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://www.angelcam.com/broadcasting",
+   "seen": "The title says Angelcam twice (\"Angelcam: Seamless Live Streaming from Any Camera with Angelcam\") and the meta description is 234 characters, so it can be cut off mid-sentence in results.",
+   "fix": "<title>Live Streaming from Any Camera | Angelcam</title>\n<meta name=\"description\" content=\"Stream any of 99% of camera brands live. Customize the player, control who can watch, and start broadcasting in minutes.\">"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://www.angelcam.com/",
+   "seen": "22 of the 54 images on the homepage have an empty alt attribute, including the product images for AngelBox, AngelCamera Two, custom hardware and the builders section. Empty alt marks them as decoration, so image search and screen readers skip them.",
+   "fix": "<img src=\"/_astro/angelbox...webp\" alt=\"AngelBox camera connector\">\n<img src=\"/_astro/angelcamera-two...webp\" alt=\"AngelCamera Two cloud camera\">\n<!-- keep alt=\"\" only on flags and icons -->"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your homepage hero and search previews, with the fixes",
+  "intro": "A small mock-up of your homepage hero in your blue and green, with search result previews for the two pages above and the product image markup, before and after.",
+  "before": "<div class=\"rb-ac-wrap\"><div class=\"rb-ac-hero\"><h3>Empowering Builders to Innovate with <span class=\"rb-ac-acc\">Security Cameras</span> at Scale</h3><p>Developer-friendly API, OEM hardware and customizable firmware.</p><span class=\"rb-ac-btn\">Request a demo</span></div><div class=\"rb-ac-serp\"><span class=\"rb-ac-cap\">Search result preview</span><span class=\"rb-ac-st\"><span class=\"rb-ac-bad\">Timelapse</span></span><span class=\"rb-ac-su\">angelcam.com &rsaquo; timelapse</span><span class=\"rb-ac-sd\"><span class=\"rb-ac-bad\">No description set, so the search engine picks a random snippet from the page.</span></span></div><div class=\"rb-ac-serp\"><span class=\"rb-ac-cap\">Search result preview</span><span class=\"rb-ac-st\"><span class=\"rb-ac-bad\">Angelcam: Seamless Live Streaming from Any Camera with Angelcam</span></span><span class=\"rb-ac-su\">angelcam.com &rsaquo; broadcasting</span><span class=\"rb-ac-sd\">Broadcasting service is easy to set up, compatible with 99% of camera brands, and allows you to share your view with the world. Customize your video<span class=\"rb-ac-bad\">...</span></span></div><div class=\"rb-ac-card\"><span class=\"rb-ac-cap\">Product image markup</span><code>&lt;img src=\"angelbox.webp\" <span class=\"rb-ac-bad\">alt</span>&gt;</code></div></div>",
+  "after": "<div class=\"rb-ac-wrap\"><div class=\"rb-ac-hero\"><h3>Empowering Builders to Innovate with <span class=\"rb-ac-acc\">Security Cameras</span> at Scale</h3><p>Developer-friendly API, OEM hardware and customizable firmware.</p><span class=\"rb-ac-btn\">Request a demo</span></div><div class=\"rb-ac-serp\"><span class=\"rb-ac-cap\">Search result preview</span><span class=\"rb-ac-st\"><span class=\"rb-ac-ok\">Construction Timelapse from Security Cameras | Angelcam</span></span><span class=\"rb-ac-su\">angelcam.com &rsaquo; timelapse</span><span class=\"rb-ac-sd\"><span class=\"rb-ac-ok\">Turn your existing security cameras into timelapse videos of a site or project, stored in the cloud and easy to share.</span></span></div><div class=\"rb-ac-serp\"><span class=\"rb-ac-cap\">Search result preview</span><span class=\"rb-ac-st\"><span class=\"rb-ac-ok\">Live Streaming from Any Camera | Angelcam</span></span><span class=\"rb-ac-su\">angelcam.com &rsaquo; broadcasting</span><span class=\"rb-ac-sd\"><span class=\"rb-ac-ok\">Stream any of 99% of camera brands live. Customize the player, control who can watch, and start broadcasting in minutes.</span></span></div><div class=\"rb-ac-card\"><span class=\"rb-ac-cap\">Product image markup</span><code>&lt;img src=\"angelbox.webp\" <span class=\"rb-ac-ok\">alt=\"AngelBox camera connector\"</span>&gt;</code></div></div>",
+  "css": ".rb-ac-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ac-hero{background:#040acc;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px;text-align:center;justify-items:center}.rb-ac-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-ac-acc{color:#9df15b}.rb-ac-hero p{margin:0;color:#dfe3ff;font-size:15px;max-width:52ch}.rb-ac-btn{display:inline-block;background:#9df15b;color:#040acc;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px}.rb-ac-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ac-serp,.rb-ac-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-ac-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-ac-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ac-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-ac-bad{background:#fde8e8;border-radius:3px}.rb-ac-ok{background:#e6f4ea;border-radius:3px}.rb-ac-card code{font-size:13px;overflow-wrap:anywhere}@media (max-width:560px){.rb-ac-hero{padding:20px 16px}.rb-ac-st{font-size:16px}}",
+  "notes": [
+   "/timelapse gets a descriptive title and its own meta description.",
+   "/broadcasting title names the brand once and the description fits in about 120 characters.",
+   "Product images get short alt text; flags and icons keep empty alt.",
+   "Hero keeps your headline and colours; images are replaced by plain shapes."
+  ]
+ }
+}
