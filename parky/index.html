@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ride wait forecast and replan back-test on simulated park days · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Parky: six simulated days in an invented park with closures, padded waits, a storm and a holiday week, where each planner release walks the day minute by minute and is scored on rides, minutes waited, distance walked and plan changes made for nothing, against a simple plan and naive forecasts.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#pkg-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#pkg-main{grid-template-columns:1fr}}.pkg-wrap{min-width:0;overflow-x:auto}.pkg-logs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}.pkg-log{background:#f3f2ed;color:#15171d;padding:8px;border-radius:6px;font-size:13px;min-width:0}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-parky-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-parky-hero{background:#efe8d8;color:#221e18;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-parky-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-parky-hero p{margin:0;color:#4a4236;font-size:15px;max-width:52ch}.rb-parky-btn{display:inline-block;background:#b5402c;color:#fffdf6;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-parky-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-parky-serp,.rb-parky-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-parky-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-parky-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-parky-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-parky-bad{background:#fde8e8;border-radius:3px}.rb-parky-ok{background:#e6f4ea;border-radius:3px}.rb-parky-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-parky-fill{display:block;height:100%;background:#b5402c}.rb-parky-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-parky-hero{padding:20px 16px}.rb-parky-st{font-size:16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Parky</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Parky</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Ride wait forecast and replan back-test · sample for Parky</div>
+  <h1>A plan that keeps changing can <em>cost more than the line it avoids</em>.</h1>
+  <p class="lede">Six simulated days in an invented four-land park with hard cases planted on purpose: a short closure, waits padded near closing, a storm that moves the crowd, a holiday week unlike last week, a closed headliner at the far end, and a plain quiet day. Each release plans the same six rides in your browser, and the tool scores it against a simple fixed-order plan and checks its forecasts in time order against last week and right now.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the back-test</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Two things on parkypass.com I would fix first</h2>
+  <p>I loaded public pages of parkypass.com with normal page loads only (30 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://parkypass.com/crowd-calendar" rel="nofollow noopener">https://parkypass.com/crowd-calendar</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The title is "Disney World & Disneyland Crowd Calendar 2026 | Parky!" and the meta description starts "2026 crowd calendar", but the page shows the next 30 days, which already run into 2027. From 1 January the search result will read as last year's calendar.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/crowd-calendar/page.tsx
+export async function generateMetadata() {
+  const y = new Date().getFullYear();
+  return { title: `Disney World &amp; Disneyland Crowd Calendar ${y} | Parky!` };
+}
+// or drop the year: &quot;Crowd Calendar: Next 30 Days&quot;</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://parkypass.com/dining" rel="nofollow noopener">https://parkypass.com/dining</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /dining HTML is 433,838 bytes uncompressed (57,891 bytes over the wire), with 378,740 bytes of inline script holding the restaurant and menu data. That is more than twice the homepage (190,754 bytes).</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// render the first restaurants on the server, fetch the rest when the user filters or scrolls
+const first = restaurants.slice(0, 20);</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your crowd calendar search result and dining page weight, with the fixes</h2>
+  <p>I rebuilt the top of the crowd calendar page as a small mock-up in your paper and red colours, with its search result preview and the /dining page weight, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Parky's site, not affiliated with Parky, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-parky-wrap"><div class="rb-parky-hero"><h3>Crowd calendar</h3><p>Crowd levels for the next 30 days and the lightest days.</p><span class="rb-parky-btn">Get Parky</span></div><div class="rb-parky-serp"><span class="rb-parky-cap">Search result preview, /crowd-calendar</span><span class="rb-parky-st">Disney World & Disneyland Crowd Calendar <span class="rb-parky-bad">2026</span> | Parky!</span><span class="rb-parky-su">parkypass.com &rsaquo; crowd-calendar</span><span class="rb-parky-sd"><span class="rb-parky-bad">2026</span> crowd calendar for Disney World, Disneyland, Universal Orlando and Universal Hollywood: crowd levels for the next 30 days and the lightest days.</span></div><div class="rb-parky-bar"><span class="rb-parky-cap">Page weight, /dining</span><span class="rb-parky-track"><span class="rb-parky-fill" style="width:100%"></span></span><span class="rb-parky-val">433,838 bytes HTML, 378,740 of it inline script</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-parky-wrap"><div class="rb-parky-hero"><h3>Crowd calendar</h3><p>Crowd levels for the next 30 days and the lightest days.</p><span class="rb-parky-btn">Get Parky</span></div><div class="rb-parky-serp"><span class="rb-parky-cap">Search result preview, /crowd-calendar</span><span class="rb-parky-st"><span class="rb-parky-ok">Disney World & Disneyland Crowd Calendar: Next 30 Days | Parky!</span></span><span class="rb-parky-su">parkypass.com &rsaquo; crowd-calendar</span><span class="rb-parky-sd"><span class="rb-parky-ok">Crowd calendar for Disney World, Disneyland, Universal Orlando and Universal Hollywood: crowd levels for the next 30 days and the lightest days.</span></span></div><div class="rb-parky-bar"><span class="rb-parky-cap">Page weight, /dining</span><span class="rb-parky-track"><span class="rb-parky-fill" style="width:35%"></span></span><span class="rb-parky-val">target: first 20 restaurants in HTML, the rest loaded on scroll</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Crowd calendar title and description use the current year (or no year), so they stay right after 1 January.</li><li>/dining sends the first restaurants in the HTML and loads the rest on demand; the after bar is a target, not a measurement.</li><li>Plain shapes in your colours; no logo, mascot or photos copied.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Did the clever plan beat the simple one, and how often did it change for nothing?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "The Parky app plans your Disney or Universal day around live wait times and adjusts when a ride closes." This miniature tests that kind of planner on 6 simulated days in an invented park: a guest arrives at 10:00 with 6 rides to do, and every release walks the day in 5-minute steps while a simple plan rides the list in order. A plan change counts as for nothing when keeping the old target would have cost no more time. Release A forecasts from last week, ignores walking and switches for any saving: it beats the simple plan on 1 of 6 days, waits 1372 minutes against 1285, walks 34.3 km against 26.5 and changes plan 30 times, 23 of them for nothing. Release B blends last week with the live wait and counts walking, but still switches for any saving and leaves for every closure: 3 of 6 days, with 3 of its 5 changes made for nothing. Custom starts from a planner that keeps going through a short closure and only switches to save 10 minutes or more: it beats the simple plan on all 6 days, with 1241 minutes waited, 14.9 km walked and no plan changes. The back-test below it is honest about the forecast too: 20 minutes ahead, the live wait alone is closer than Custom's blend on 4 of 6 days, last week is off by 22.8 minutes in the holiday week, and removing the padding near closing cuts the blend's error on that day from 4.0 to 2.5 minutes.</p></div>
+  <div class="tool"><div class="tabs" id="pkg-tabs"></div><div class="card" id="pkg-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="pkg-stats" style="margin-bottom:10px"></div><div class="grid2" id="pkg-main"><div id="pkg-list" style="min-width:0"></div><div class="card" id="pkg-detail" style="min-width:0"></div></div><div class="card" id="pkg-bt" style="margin-top:12px;min-width:0"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The park, lands, rides, distances, crowd curve, closures and every wait are invented and generated from a seeded formula, not taken from any real park or from Parky; the guest walks in straight lines and lines move only every 5 minutes. Forecasts are three simple rules rather than a trained model, and the padding factor is assumed known. A paid-trial version would replay many real-style days with measured waits, test forecasts strictly in time order across seasons, and score every planner change on rides, minutes, distance and wasted switches before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Parky%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/parky">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Parky. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Parky.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

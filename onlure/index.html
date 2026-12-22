@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Verified walk-in attribution test set for creator campaigns · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Onlure: ten simulated visits to an invented cafe, each marked by hand with which creator should be paid for how many walk-ins and why, and a check that scores every attribution rule release for paid visits that were not earned, earned visits that were missed, and the cost to each side.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#olg-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#olg-main{grid-template-columns:1fr}}.olg-wrap{min-width:0;overflow-x:auto}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-onl-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-onl-hero{background:#faf7f2;color:#0a0a0a;border:1px solid #ece6dc;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-onl-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-onl-red{color:#e8002d}.rb-onl-hero p{margin:0;color:#3f3f3f;font-size:15px;max-width:52ch}.rb-onl-btn{display:inline-block;background:#e8002d;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-onl-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-onl-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124;display:grid;gap:2px}.rb-onl-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-onl-fill{display:block;height:100%;background:#0a0a0a}.rb-onl-fill.rb-onl-good{background:#16a34a}.rb-onl-val{font-size:13px;color:#374151;overflow-wrap:anywhere}@media (max-width:560px){.rb-onl-hero{padding:20px 16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Onlure</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Onlure</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Verified walk-in attribution test set · sample for Onlure</div>
+  <h1>Every walk-in is money for one side and <em>a cost for the other</em>.</h1>
+  <p class="lede">Ten simulated visits with hard cases planted on purpose: a regular coming anyway, a group of five on one check-in, a visitor sent by two creators, a phone in the shop next door, a friend on the pavement, a repeat check-in, a real visit whose location drifted, and plain first visits. Each release decides who gets paid in your browser, and the tool scores it against the hand-marked answer in walk-ins and dollars.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the attribution check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Two things on onlure.ca I would fix first</h2>
+  <p>I loaded public pages of onlure.ca with normal page loads only (27 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://onlure.ca/" rel="nofollow noopener">https://onlure.ca/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage HTML is 991,792 bytes (about 1 MB) uncompressed and 106,961 bytes over the wire. 361,577 bytes are inline script and 168,742 bytes are inline SVG, where the same small icons are repeated: one 496-byte icon appears 75 times and another 446-byte icon 72 times.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- define each icon once --&gt;
+&lt;svg style=&quot;display:none&quot;&gt;&lt;symbol id=&quot;i-check&quot; viewBox=&quot;0 0 24 24&quot;&gt;...&lt;/symbol&gt;&lt;/svg&gt;
+&lt;!-- then reuse it --&gt;
+&lt;svg width=&quot;24&quot; height=&quot;24&quot;&gt;&lt;use href=&quot;#i-check&quot;/&gt;&lt;/svg&gt;</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://onlure.ca/brands" rel="nofollow noopener">https://onlure.ca/brands</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /brands HTML is 708,960 bytes uncompressed (81,360 over the wire), with 210,885 bytes of inline script and 112,194 bytes of inline SVG.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// render the first creators on the server, fetch the rest on scroll
+const first = creators.slice(0, 12);
+// and reuse icons with &lt;use href=&quot;#id&quot;&gt; as above</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero and page weight, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a small mock-up in your cream, black and red, with the homepage and /brands HTML weight shown before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Onlure's site, not affiliated with Onlure, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-onl-wrap"><div class="rb-onl-hero"><h3>Performance marketing tool <span class="rb-onl-red">to lure them in.</span></h3><p>Pay per verified walk-in, not per view.</p><span class="rb-onl-btn">Book a demo</span></div><div class="rb-onl-bar"><span class="rb-onl-cap">Homepage HTML</span><span class="rb-onl-track"><span class="rb-onl-fill" style="width:100%"></span></span><span class="rb-onl-val">991,792 bytes: 361,577 inline script, 168,742 SVG markup</span></div><div class="rb-onl-bar"><span class="rb-onl-cap">/brands HTML</span><span class="rb-onl-track"><span class="rb-onl-fill" style="width:71%"></span></span><span class="rb-onl-val">708,960 bytes: 210,885 inline script, 112,194 SVG markup</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-onl-wrap"><div class="rb-onl-hero"><h3>Performance marketing tool <span class="rb-onl-red">to lure them in.</span></h3><p>Pay per verified walk-in, not per view.</p><span class="rb-onl-btn">Book a demo</span></div><div class="rb-onl-bar"><span class="rb-onl-cap">Homepage HTML</span><span class="rb-onl-track"><span class="rb-onl-fill rb-onl-good" style="width:45%"></span></span><span class="rb-onl-val">target about 450 KB: icons drawn once with &lt;use&gt;, page data trimmed</span></div><div class="rb-onl-bar"><span class="rb-onl-cap">/brands HTML</span><span class="rb-onl-track"><span class="rb-onl-fill rb-onl-good" style="width:33%"></span></span><span class="rb-onl-val">target about 330 KB with the same two changes</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Repeated icons defined once as symbols and reused, which removes most of the 168 KB of SVG markup.</li><li>Only the first rows of creator data go in the HTML; the after bars are targets, not measurements.</li><li>Hero keeps your headline and red accent; no logo or photos copied.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which walk-ins were paid but not earned, and which were earned but never paid?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Get people through your doors". When each verified walk-in pays a creator, every count is a cost to the shop or a loss to the creator, so this miniature runs 10 simulated visits to an invented cafe through a rule set in your browser and checks who gets paid, for how many walk-ins, against 11 walk-ins marked by hand, at an invented C$8.00 each. Release A gets 4 of 10 right: a 40 m radius pays for the phone in the shop next door and the friend on the pavement, it pays for a regular with 7 visits in 60 days and for the same phone twice in one morning, and it counts the party of 5 and the party of 2 as one each, so 4 walk-ins are paid but not earned (C$32.00 to the shop) and 5 are earned but not paid (C$40.00 to the creators). Release B gets 8 of 10: it credits the last post viewed, so ‘@oren.walks.example’ is paid for a visit that ‘@tavi.eats.example’ sent, and it trusts location alone, so the real visit read at 31 m with a receipt on file is refused. Pick a visit to see what the phone and the till recorded, or open Custom, which starts from the rule set that gets all 10 right.</p></div>
+  <div class="tool"><div class="tabs" id="olg-tabs"></div><div class="card" id="olg-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="olg-stats" style="margin-bottom:10px"></div><p class="note" id="olg-reg"></p><div class="grid2" id="olg-main"><div id="olg-list" style="min-width:0"></div><div class="card" id="olg-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All shops, creator handles (on .example), devices, distances, receipts, payout and visit histories are invented, and the attribution and location rules are simplified placeholders, not privacy, consumer or platform-policy advice; nothing here describes how Onlure verifies or credits a visit. Location is a single distance and accuracy reading rather than a trace. A paid-trial version would hold a few hundred hand-marked real-style visits with full location traces and till records, and run every rule or model change through the set with its cost to each side.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Onlure%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/onlure">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Onlure. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Onlure.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+ "domain": "nomosprotocol.com",
+ "rows": [
+  [
+   "Home page",
+   "200, title and meta description present"
+  ],
+  [
+   "Share image",
+   "present"
+  ],
+  [
+   "Internal links",
+   "none broken"
+  ],
+  [
+   "Page weight",
+   "normal for the page"
+  ],
+  [
+   "Blog and research pages",
+   "load fine with titles and descriptions"
+  ]
+ ],
+ "suggestions": []
+}

@@ -1,0 +1,26 @@
+{
+ "domain": "quarri.ai",
+ "rows": [
+  [
+   "Home page",
+   "200, title and meta description present"
+  ],
+  [
+   "Internal links",
+   "each page answers; links without .html redirect once, which is fine"
+  ],
+  [
+   "Scripts",
+   "one small 2.9 KB script, not a problem"
+  ],
+  [
+   "Share image and structured data",
+   "present"
+  ],
+  [
+   "robots.txt and sitemap",
+   "present and valid"
+  ]
+ ],
+ "suggestions": []
+}

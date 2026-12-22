@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scene continuity test set for storyboarded shots · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Reverie Movies: six invented storyboarded scenes with a scene sheet and synthetic shot metadata, each shot marked by hand with its breaks, and a check that scores every rule release for missed breaks, false alarms and which shot to make again.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#rvy-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#rvy-main{grid-template-columns:1fr}}.rvy-wrap{min-width:0;overflow-x:auto}.rvy-sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;border:1px solid #888}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-rv-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-rv-hero{background:#0b0b10;color:#f4f4f5;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-rv-brand{font-size:13px;font-weight:700;background:linear-gradient(90deg,#9333ea,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}.rb-rv-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-rv-tag{font-size:11px;font-family:ui-monospace,monospace;color:#a1a1aa}.rb-rv-btn{display:inline-block;background:linear-gradient(90deg,#9333ea,#2563eb);color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-rv-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-rv-card,.rb-rv-list{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-rv-img{display:grid;place-items:center;height:110px;border-radius:8px;background:linear-gradient(135deg,#9333ea,#2563eb);color:#ffffff;font-size:13px;margin-bottom:8px;text-align:center;padding:6px}.rb-rv-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-rv-bad{background:#fde8e8;border-radius:3px}.rb-rv-ok{background:#e6f4ea;border-radius:3px}.rb-rv-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-rv-hero{padding:20px 16px}}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Reverie Movies</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Reverie Movies</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Scene continuity test set · sample for Reverie Movies</div>
+  <h1>Each shot can pass on its own and <em>the scene still breaks</em>.</h1>
+  <p class="lede">Six invented scenes with a written sheet of what must stay fixed, and hard cases planted on purpose: a scar that changes cheeks, a cup that is full again after the cut, an eyeline across a table, daylight in a night scene, a navy jacket that drifts to near black and a plain shot and reverse shot. Each release is a set of continuity rules that runs in your browser on every shot and names the shot to make again.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the scenes</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 22 Dec 2026</div>
+  <h2>Three things on reveriemovies.com I would fix first</h2>
+  <p>I loaded public pages of reveriemovies.com with normal page loads only (33 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://reveriemovies.com/screenshots/scene-builder.png" rel="nofollow noopener">https://reveriemovies.com/screenshots/scene-builder.png</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage og:image is a 3420 x 2062 PNG of 2,764,936 bytes (2.8 MB). Link previews are shown at about 1200 x 630, so every share fetches roughly ten times more than it needs, and slow fetchers can give up and show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://reveriemovies.com/screenshots/scene-builder-og.jpg&quot;&gt;
+&lt;meta property=&quot;og:image:width&quot; content=&quot;1200&quot;&gt;
+&lt;meta property=&quot;og:image:height&quot; content=&quot;630&quot;&gt;
+&lt;!-- export: 1200x630 JPG or WebP, under 300 KB --&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://reveriemovies.com/" rel="nofollow noopener">https://reveriemovies.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has two H1 tags: the top bar brand text "Reverie Movies" and the hero line "Bring your song or script. Kubrick turns it into a film." The same top bar H1 appears on 12 of the 14 pages I loaded, including /showcase and /connect.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- top bar component --&gt;
+&lt;span class=&quot;text-xl sm:text-2xl font-bold ...&quot;&gt;Reverie Movies&lt;/span&gt;
+&lt;!-- keep &lt;h1&gt; only for each page&#x27;s own headline --&gt;</code></pre></div><div class="card afind"><div class="small"><b>Links</b> · <a href="https://reveriemovies.com/discord" rel="nofollow noopener">https://reveriemovies.com/discord</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage and /showcase link to /discord, which goes 307 to the discord.gg short link and then 301 to the Discord invite page: a 2-hop redirect chain.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// next.config.js
+redirects: async () =&gt; [
+  { source: &quot;/discord&quot;, destination: &quot;https://discord.com/invite/5GBSnaGQs&quot;, permanent: true },
+]</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your homepage hero, link preview and Discord link, with the fixes</h2>
+  <p>I rebuilt the homepage hero as a small mock-up in your dark theme and purple to blue gradient, with the link preview image and the footer Discord link, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Reverie Movies's site, not affiliated with Reverie Movies, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-rv-wrap"><div class="rb-rv-hero"><span class="rb-rv-brand">Reverie Movies</span><span class="rb-rv-tag"><span class="rb-rv-bad">&lt;h1&gt; number 1</span></span><h3>Bring your song or script. Kubrick turns it into a film.</h3><span class="rb-rv-tag">&lt;h1&gt; number 2</span><span class="rb-rv-btn">Start creating</span></div><div class="rb-rv-card"><span class="rb-rv-cap">Link preview image</span><div class="rb-rv-img">Preview image placeholder</div><span class="rb-rv-val"><span class="rb-rv-bad">scene-builder.png: 3420 x 2062, 2,764,936 bytes</span></span></div><div class="rb-rv-list"><span class="rb-rv-cap">Footer community link</span><ul><li><span class="rb-rv-bad">/discord: 307 to the discord.gg short link, then 301 to the Discord invite page (2 hops)</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-rv-wrap"><div class="rb-rv-hero"><span class="rb-rv-brand">Reverie Movies</span><span class="rb-rv-tag"><span class="rb-rv-ok">&lt;span&gt; logo text</span></span><h3>Bring your song or script. Kubrick turns it into a film.</h3><span class="rb-rv-tag">&lt;h1&gt; (the only one)</span><span class="rb-rv-btn">Start creating</span></div><div class="rb-rv-card"><span class="rb-rv-cap">Link preview image</span><div class="rb-rv-img">Preview image placeholder</div><span class="rb-rv-val"><span class="rb-rv-ok">scene-builder-og.jpg: 1200 x 630, under 300 KB</span></span></div><div class="rb-rv-list"><span class="rb-rv-cap">Footer community link</span><ul><li><span class="rb-rv-ok">/discord sends visitors straight to the Discord invite page (1 hop)</span></li></ul></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Top bar brand text becomes a span, so each page keeps one H1.</li><li>Link preview image exported at 1200 x 630, under 300 KB (target), instead of a 2.8 MB PNG.</li><li>/discord points straight at the final invite page: one hop instead of two.</li><li>Plain shapes in your colours; no logo or screenshots copied.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which breaks would a viewer notice, and which shot needs making again?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Kubrick plans every scene and shot with you, makes them, and hands you the finished film." This miniature checks 6 invented scenes (20 shots, described by synthetic metadata rather than footage) against each scene sheet and the shot before, and compares every flag with 5 breaks marked by hand. Release A checks 3 of 6 scenes right: it catches 4 breaks but misses the scar on the wrong cheek because it only checks that a mark is there, and raises 4 false alarms, expecting every shot to look the same way as shot 1 (which flags normal reverse shots) and flagging a jacket colour that moved by 6.8 on an RGB distance scale that tops out near 442. Release B checks 4 of 6 right with no false alarms, but stops tracking props and misses the refilled cup, and compares colour names only, so a jacket still labelled navy at 50.9 from the sheet colour gets through. Pick a scene to see every shot, its hand mark and the verdict, or open Custom, which starts from the rules that check all 6 right.</p></div>
+  <div class="tool"><div class="tabs" id="rvy-tabs"></div><div class="card" id="rvy-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="rvy-stats" style="margin-bottom:10px"></div><p class="note" id="rvy-reg"></p><div class="grid2" id="rvy-main"><div id="rvy-list" style="min-width:0"></div><div class="card" id="rvy-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All scenes, characters, colours and shot metadata are invented; there is no footage, and each shot is a short description of what a reviewer would see, so the hard part (reading these facts from rendered frames) is left out. The colour threshold of 40 in RGB distance and the rule that a prop may only change when an action shows it are simplified placeholders, and each release is a fixed rule set, so this says nothing about how Reverie Movies keeps characters consistent. A paid-trial version would use a few hundred real-style generated scenes with frames, marked shot by shot by two reviewers, and run every model or prompt change through the set before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Reverie Movies%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/reverie-movies">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Reverie Movies. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Reverie Movies.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

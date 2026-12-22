@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Timber unit and grade reconciliation test set · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Quarri: eight invented mill loads with log scales, tally lines and tickets, each paired with the true volume, grade and margin, and a check that finds the first mapping step where a release stops reconciling.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>#qmy-main{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}@media (max-width:760px){#qmy-main{grid-template-columns:1fr}}.qmy-wrap{min-width:0;overflow-x:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Quarri</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Quarri</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Timber unit and grade reconciliation test set · sample for Quarri</div>
+  <h1>The same load, measured four ways, should still give <em>one margin</em>.</h1>
+  <p class="lede">Eight invented loads from buying to sale, with hard cases planted on purpose: competing log scales, nominal sizes sold as actual, a green tally sold dry, a regrade at the planer, a board-feet tally, a split ticket, a late ticket and a plain load. Each release is a set of mapping rules, and the tool runs every load through it step by step against the true answer.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the reconciliation</a><a class="btn ghost" href="#finding">What I checked</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">What I checked · 22 Dec 2026</div>
+  <h2>Nothing broken in the checks I ran on quarri.ai.</h2>
+  <p>Before building the tool, I looked at quarri.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 22 Dec 2026</th></tr><tr><td>Home page</td><td>200, title and meta description present</td></tr><tr><td>Internal links</td><td>each page answers; links without .html redirect once, which is fine</td></tr><tr><td>Scripts</td><td>one small 2.9 KB script, not a problem</td></tr><tr><td>Share image and structured data</td><td>present</td></tr><tr><td>robots.txt and sitemap</td><td>present and valid</td></tr></table></div>
+  
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which loads do not reconcile, by how much, and at which step?</h2>
+  <div style="margin-bottom:16px"><p>Your site says "Quarri connects buying, production, sales and inventory in one place, so you capture more margin on every load." This miniature maps 8 invented loads in your browser through six steps (ticket matching, log scale, unit conversion, nominal to actual, moisture shrinkage, grade and price) and compares each step with the true answer. Release A reconciles 3 of 8: it uses the seller's scale where the contract names the buyer's ($66.50 margin gap), takes nominal volume as actual on two loads (+$3,587.50 and +$2,382.38), prices a Select line the planer dropped to No.1 (+$1,320.00) and drops a late ticket dated 4 January (-$8,036.00). Release B fixes the scale, size and grade rules and reconciles 6 of 8, but keeps only the first ticket on a split load (-$3,234.00) and still drops the late ticket. Pick a load to see its tickets and every step side by side, or open Custom, which starts from the mapping that reconciles all 8.</p></div>
+  <div class="tool"><div class="tabs" id="qmy-tabs"></div><div class="card" id="qmy-custom" style="display:none;margin-bottom:14px"></div><div class="grid2" id="qmy-stats" style="margin-bottom:10px"></div><p class="note" id="qmy-reg"></p><div class="grid2" id="qmy-main"><div id="qmy-list" style="min-width:0"></div><div class="card" id="qmy-detail" style="min-width:0"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> All loads, tickets, scales, prices and costs are invented, and the shrinkage factor (0.93), the grade prices and the rule that a ticket belongs to the month its load was sawn are simplified placeholders, not grading, scaling or accounting guidance. Board feet use the standard 0.00235974 m3 factor and nominal sizes use the usual 1.5 by 3.5 and 1.5 by 5.5 inch actual sections, but each release is a fixed set of rules, so this says nothing about how Quarri maps data. A paid-trial version would use a few hundred real-style loads with scale tickets, tallies and invoices checked by a mill accountant, and run every mapping or model change through the set before release.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this built on your real data?</h2>
+  <p>Happy to build the full version of this as a paid trial, or talk through how it would plug into your release process.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Quarri%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/quarri">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Quarri. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Quarri.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
