@@ -6433,5 +6433,20 @@
   ],
   "cta_h2": "Want this on a real catalog?",
   "cta": "Happy to build the full version on a real feed export as a paid trial, or help with forward-deployed work at Hypotenuse AI."
+ },
+ "roboticscenter": {
+  "company": "Robotics Center",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S83"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this on your real episode logs?",
+  "cta": "Happy to build the full version on real logs as a paid trial, or help with the full-stack, data and evaluation side of Robotics Center."
  }
 }

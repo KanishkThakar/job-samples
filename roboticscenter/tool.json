@@ -1,0 +1,14 @@
+{
+ "title": "Robot episode evaluation dashboard",
+ "description": "A job sample for Robotics Center: a browser dashboard that scores robot policy episodes per task with Wilson 95% intervals and flags A/B comparisons with too few episodes to call.",
+ "kicker": "Episode evaluation dashboard · sample for Robotics Center",
+ "h1": "A policy is only better if <em>the episodes can show it</em>.",
+ "lede": "Forty made-up teleoperation-style episodes across four tasks and two policies. For each task and policy the dashboard gives the success rate with a Wilson 95% interval, mean duration and interventions, and says when there are too few episodes to call a winner.",
+ "button": "Score the episodes",
+ "h2": "Which policy wins each task, and can you tell yet?",
+ "intro": "<p>Your site sells RL environments and evaluation with its robots. This miniature takes episode logs as CSV (task, policy, success, duration_s, interventions) and computes everything in the browser. A task is flagged when either policy has fewer than 10 episodes or the two intervals overlap.</p><p class=\"note\"><b>Sample data:</b> every episode below is made up. Edit the CSV or paste your own, then re-run.</p>",
+ "html": "<div id=\"rc-out\" class=\"rc-wrap\"></div><p class=\"note\" id=\"rc-msg\"></p><div class=\"card\" style=\"margin-top:12px\"><div class=\"label\">Episodes (CSV, editable)</div><textarea id=\"rc-csv\" class=\"mono\" rows=\"12\" spellcheck=\"false\"></textarea><div style=\"margin-top:8px\"><button type=\"button\" class=\"btn small\" id=\"rc-run\">Re-run with this CSV</button> <button type=\"button\" class=\"btn ghost small\" id=\"rc-reset\">Reset sample data</button></div></div>",
+ "limits": "The episodes are invented. Interval overlap is a conservative screen, not a formal significance test, and episodes are treated as independent, which real runs on one robot often are not. A paid-trial version would read logged episodes directly, add per-robot and per-operator breakdowns, and use a proper two-proportion test with a planned sample size.",
+ "assets": [],
+ "css": "#rc-csv{width:100%;box-sizing:border-box}.rc-wrap{overflow-x:auto}.rc-t{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}.rc-t th,.rc-t td{border:1px solid #e4e4e7;padding:6px;text-align:left;vertical-align:middle}.rc-ci{position:relative;height:10px;background:#f1f5f9;border-radius:5px;min-width:120px}.rc-ci span{position:absolute;top:0;height:100%;background:#0f2a54;opacity:.35;border-radius:5px}.rc-ci i{position:absolute;top:-2px;width:2px;height:14px;background:#ff253a}.rc-flag{color:#b45309;font-weight:600}.rc-win{color:#15803d;font-weight:600}"
+}
