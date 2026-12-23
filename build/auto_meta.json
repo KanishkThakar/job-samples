@@ -6583,5 +6583,20 @@
   ],
   "cta_h2": "Want this on real trade data?",
   "cta": "Happy to build the full version as a paid trial, or help with applied AI for the food economy at Solarpunk."
+ },
+ "enapi": {
+  "company": "ENAPI",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S94"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "ocr"
+  ],
+  "cta_h2": "Want this as a pre-send check?",
+  "cta": "Happy to build the full version as a paid trial, or help with OCPI integrations at ENAPI."
  }
 }

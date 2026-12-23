@@ -1,0 +1,14 @@
+{
+ "title": "OCPI 2.2.1 Session and CDR checker",
+ "description": "A job sample for ENAPI: paste an OCPI 2.2.1 Session or CDR in JSON and see which required fields, status values, timestamps and totals a roaming partner would reject.",
+ "kicker": "OCPI checker · sample for ENAPI",
+ "h1": "Catch the CDR a partner would reject, <em>before you send it</em>.",
+ "lede": "Paste an OCPI 2.2.1 Session or CDR object. The checker looks for missing required fields, unknown enum values, timestamps in the wrong order, and energy totals that do not add up, then lists what a roaming partner would reject.",
+ "button": "Check a payload",
+ "h2": "Would a roaming partner accept this record?",
+ "intro": "<p>Your site says ENAPI wants to commoditize connectivity in the EV industry. Bad records are one of the quiet costs of roaming. This miniature checks one Session or CDR at a time against a subset of the OCPI 2.2.1 rules and says which problems would block it and which are warnings.</p><p class=\"note\"><b>Sample data:</b> both payloads are made up for this demo. Nothing here comes from ENAPI, its partners or any real charge point.</p>",
+ "html": "<div class=\"card\"><div class=\"btns\" style=\"margin-bottom:6px\"><button class=\"btn ghost small\" id=\"oc-ok\">Sample CDR (valid)</button><button class=\"btn ghost small\" id=\"oc-bad\">Sample Session (broken)</button></div><textarea id=\"oc-in\" rows=\"14\" class=\"mono\" style=\"width:100%;box-sizing:border-box;font-size:12px\"></textarea><div class=\"btns\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"oc-go\">Check</button></div></div><div id=\"oc-out\" style=\"margin-top:12px\"></div>",
+ "limits": "Covers a subset of OCPI 2.2.1: top-level required fields, the main enums, timestamp order and an energy cross-check. A paid-trial version would validate every nested object against the full schema, check tariffs against charging periods to recompute cost, and run as a pre-send hook on real partner traffic.",
+ "assets": [],
+ "css": ".oc-i{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #e4e4e7;font-size:13px}.oc-b{font-weight:700;border-radius:4px;padding:1px 6px;text-align:center;font-size:12px}.oc-rej{background:#fde8e8;color:#991b1b}.oc-warn{background:#fef3c7;color:#92400e}.oc-pass{background:#e6f4ea;color:#166534}"
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OCPI 2.2.1 Session and CDR checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ENAPI: paste an OCPI 2.2.1 Session or CDR in JSON and see which required fields, status values, timestamps and totals a roaming partner would reject.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.oc-i{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #e4e4e7;font-size:13px}.oc-b{font-weight:700;border-radius:4px;padding:1px 6px;text-align:center;font-size:12px}.oc-rej{background:#fde8e8;color:#991b1b}.oc-warn{background:#fef3c7;color:#92400e}.oc-pass{background:#e6f4ea;color:#166534}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-en{display:grid;gap:10px}.rb-en-hero{background:#3221ff;color:#fff;padding:28px;display:grid;gap:14px;font-family:Formular,system-ui,sans-serif}.rb-en-hero h3{font-weight:300;font-size:30px;margin:0}.rb-en-btn{justify-self:start;background:#1a361e;color:#fff;padding:8px 16px;font-size:14px}.rb-en-serp{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:10px 14px;display:grid;gap:2px;font-family:Arial,sans-serif}.rb-en-u{color:#188038;font-size:13px}.rb-en-t{color:#1a0dab;font-size:18px}.rb-en-n{font-size:12px;font-family:ui-monospace,monospace;color:#b91c1c}.rb-en-n.ok{color:#15803d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ENAPI</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with ENAPI</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">OCPI checker · sample for ENAPI</div>
+  <h1>Catch the CDR a partner would reject, <em>before you send it</em>.</h1>
+  <p class="lede">Paste an OCPI 2.2.1 Session or CDR object. The checker looks for missing required fields, unknown enum values, timestamps in the wrong order, and energy totals that do not add up, then lists what a roaming partner would reject.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a payload</a><a class="btn ghost" href="#finding">See what the check found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>Two things on enapi.com I would fix first</h2>
+  <p>The check loaded public pages of enapi.com with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://enapi.com/" rel="nofollow noopener">https://enapi.com/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The home page title is only "ENAPI", so a search result shows the name with no hint of what ENAPI does.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;ENAPI | EV Charging Roaming and OCPI Connectivity&lt;/title&gt;   (about 483px of ~580px)</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://enapi.com/product/roaming" rel="nofollow noopener">https://enapi.com/product/roaming</a> · seen 23 Dec 2026</div><p style="margin:8px 0">/product/roaming, /product/technical and /product/financial have an empty meta description and no H1. The home page has no H1 either. Google then writes its own snippet from page text.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>Each product page: one &lt;h1&gt; (for example &quot;Roaming&quot;) and a description of 140-155 characters, e.g.
+/product/roaming  &lt;meta name=&quot;description&quot; content=&quot;ENAPI connects CPOs and eMSPs through one integration. Roaming deals stay peer-to-peer: you set the terms and own the pricing, and we make the connection work.&quot;&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your home page hero and search result, before and after</h2>
+  <p>The home page hero is rebuilt here as a mock-up in your blue look, with the search result before and after the title fix.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not ENAPI's site, not affiliated with ENAPI, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-en"><div class="rb-en-hero"><h3>Commoditizing Connectivity</h3><span class="rb-en-btn">Let’s Talk</span></div><div class="rb-en-serp"><span class="rb-en-u">enapi.com</span><span class="rb-en-t">ENAPI</span><span class="rb-en-n">Title gives no topic</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-en"><div class="rb-en-hero"><h3>Commoditizing Connectivity</h3><span class="rb-en-btn">Let’s Talk</span></div><div class="rb-en-serp"><span class="rb-en-u">enapi.com</span><span class="rb-en-t">ENAPI | EV Charging Roaming and OCPI Connectivity</span><span class="rb-en-n ok">Name plus what you do, about 483px</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page.</li><li>The suggested description is a draft; your own words will be better.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would a roaming partner accept this record?</h2>
+  <div style="margin-bottom:16px"><p>Your site says ENAPI wants to commoditize connectivity in the EV industry. Bad records are one of the quiet costs of roaming. This miniature checks one Session or CDR at a time against a subset of the OCPI 2.2.1 rules and says which problems would block it and which are warnings.</p><p class="note"><b>Sample data:</b> both payloads are made up for this demo. Nothing here comes from ENAPI, its partners or any real charge point.</p></div>
+  <div class="tool"><div class="card"><div class="btns" style="margin-bottom:6px"><button class="btn ghost small" id="oc-ok">Sample CDR (valid)</button><button class="btn ghost small" id="oc-bad">Sample Session (broken)</button></div><textarea id="oc-in" rows="14" class="mono" style="width:100%;box-sizing:border-box;font-size:12px"></textarea><div class="btns" style="margin-top:8px"><button class="btn small" id="oc-go">Check</button></div></div><div id="oc-out" style="margin-top:12px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Covers a subset of OCPI 2.2.1: top-level required fields, the main enums, timestamp order and an energy cross-check. A paid-trial version would validate every nested object against the full schema, check tariffs against charging periods to recompute cost, and run as a pre-send hook on real partner traffic.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this as a pre-send check?</h2>
+  <p>Happy to build the full version as a paid trial, or help with OCPI integrations at ENAPI.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ENAPI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/enapi">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for ENAPI, made with AI coding tools. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ENAPI.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

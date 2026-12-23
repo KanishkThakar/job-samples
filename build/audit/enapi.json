@@ -1,0 +1,29 @@
+{
+ "h2": "Two things on enapi.com I would fix first",
+ "intro": "The check loaded public pages of enapi.com with normal page loads only, and re-checked this on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://enapi.com/",
+   "seen": "The home page title is only \"ENAPI\", so a search result shows the name with no hint of what ENAPI does.",
+   "fix": "<title>ENAPI | EV Charging Roaming and OCPI Connectivity</title>   (about 483px of ~580px)"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://enapi.com/product/roaming",
+   "seen": "/product/roaming, /product/technical and /product/financial have an empty meta description and no H1. The home page has no H1 either. Google then writes its own snippet from page text.",
+   "fix": "Each product page: one <h1> (for example \"Roaming\") and a description of 140-155 characters, e.g.\n/product/roaming  <meta name=\"description\" content=\"ENAPI connects CPOs and eMSPs through one integration. Roaming deals stay peer-to-peer: you set the terms and own the pricing, and we make the connection work.\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your home page hero and search result, before and after",
+  "intro": "The home page hero is rebuilt here as a mock-up in your blue look, with the search result before and after the title fix.",
+  "before": "<div class=\"rb-en\"><div class=\"rb-en-hero\"><h3>Commoditizing Connectivity</h3><span class=\"rb-en-btn\">Let’s Talk</span></div><div class=\"rb-en-serp\"><span class=\"rb-en-u\">enapi.com</span><span class=\"rb-en-t\">ENAPI</span><span class=\"rb-en-n\">Title gives no topic</span></div></div>",
+  "after": "<div class=\"rb-en\"><div class=\"rb-en-hero\"><h3>Commoditizing Connectivity</h3><span class=\"rb-en-btn\">Let’s Talk</span></div><div class=\"rb-en-serp\"><span class=\"rb-en-u\">enapi.com</span><span class=\"rb-en-t\">ENAPI | EV Charging Roaming and OCPI Connectivity</span><span class=\"rb-en-n ok\">Name plus what you do, about 483px</span></div></div>",
+  "css": ".rb-en{display:grid;gap:10px}.rb-en-hero{background:#3221ff;color:#fff;padding:28px;display:grid;gap:14px;font-family:Formular,system-ui,sans-serif}.rb-en-hero h3{font-weight:300;font-size:30px;margin:0}.rb-en-btn{justify-self:start;background:#1a361e;color:#fff;padding:8px 16px;font-size:14px}.rb-en-serp{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:10px 14px;display:grid;gap:2px;font-family:Arial,sans-serif}.rb-en-u{color:#188038;font-size:13px}.rb-en-t{color:#1a0dab;font-size:18px}.rb-en-n{font-size:12px;font-family:ui-monospace,monospace;color:#b91c1c}.rb-en-n.ok{color:#15803d}",
+  "notes": [
+   "Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page.",
+   "The suggested description is a draft; your own words will be better."
+  ]
+ }
+}
