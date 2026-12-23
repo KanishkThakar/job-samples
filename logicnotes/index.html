@@ -16,13 +16,13 @@
   <div class="kicker">Meeting-to-CRM field accuracy test set · sample for LogicNotes</div>
   <h1>Write the field <em>the rep heard</em>, or leave it empty.</h1>
   <p class="lede">Seven invented in-person meetings: two buyers talking over each other, noise over a number, a joke about price, a budget in euros repeated in dollars, a sentence that switches language halfway, a demo booked and then taken back, and a plain meeting. Each release fills budget, start month, decision maker and tasks, and the tool compares them with the record marked by hand.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the CRM check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the CRM check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on uselogicnotes.com I would fix first</h2>
-  <p>I loaded public pages of uselogicnotes.com with normal page loads only (24 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of uselogicnotes.com with normal page loads only (24 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://uselogicnotes.com/" rel="nofollow noopener">https://uselogicnotes.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">In the HTML the homepage H1 is only "In-person meetings,". The rest of the headline is typed into an empty span by JavaScript, so crawlers that read the HTML can see a two-word H1.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;h1&gt;In-person meetings, &lt;span class=&quot;gradient-text&quot; id=&quot;hero-typed&quot;&gt;captured without a bot&lt;/span&gt;&lt;/h1&gt;
 &lt;!-- start the typing effect from this text instead of an empty span --&gt;</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://uselogicnotes.com/" rel="nofollow noopener">https://uselogicnotes.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The head loads gsap.min.js and ScrollTrigger.min.js 3.12.5 from cdnjs with no defer, so the page waits on a second domain before it draws.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>src=&quot;https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js&quot; defer
 src=&quot;https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js&quot; defer</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://uselogicnotes.com/" rel="nofollow noopener">https://uselogicnotes.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">og:image and twitter:image point to /images/LogicNotes-Logo-E1.png (25,836 bytes) and twitter:card is "summary", so shared links show a small logo instead of a 1200 x 630 preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://uselogicnotes.com/images/og-home.png&quot;&gt;
@@ -34,8 +34,8 @@ src=&quot;https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.j
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and share preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with the H1 a crawler reads and the link preview people see when they share it, before and after. The typed words in the after H1 are placeholder text.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not LogicNotes's site, not affiliated with LogicNotes, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the H1 a crawler reads and the link preview people see when they share it, before and after. The typed words in the after H1 are placeholder text.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not LogicNotes's site, not affiliated with LogicNotes, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-lgn-wrap"><div class="rb-lgn-hero"><h3>In-person meetings, captured without a bot</h3><p>Record customer meetings on iPhone and sync AI summaries to your CRM.</p><span class="rb-lgn-btn">Download on iPhone</span></div><div class="rb-lgn-card"><span class="rb-lgn-cap">Link preview</span><div class="rb-lgn-img">Small logo only</div><span class="rb-lgn-st">LogicNotes: AI Meeting Notes App for In-Person Sales</span></div><div class="rb-lgn-list"><span class="rb-lgn-cap">What a crawler reads as the H1</span><ul><li>In-person meetings,</li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-lgn-wrap"><div class="rb-lgn-hero"><h3>In-person meetings, captured without a bot</h3><p>Record customer meetings on iPhone and sync AI summaries to your CRM.</p><span class="rb-lgn-btn">Download on iPhone</span></div><div class="rb-lgn-card"><span class="rb-lgn-cap">Link preview</span><div class="rb-lgn-img rb-lgn-has">og-home.png, 1200 x 630</div><span class="rb-lgn-st">LogicNotes: AI Meeting Notes App for In-Person Sales</span><span class="rb-lgn-sd">Record customer meetings on iPhone, no meeting bot.</span></div><div class="rb-lgn-list"><span class="rb-lgn-cap">What a crawler reads as the H1</span><ul><li>In-person meetings, captured without a bot</li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>H1 carries a full headline in the HTML; the typing effect still runs on top.</li><li>GSAP scripts get defer.</li><li>Large share image and summary_large_image card; sand #EDE8DF and tan #C4956A from your stylesheet, no logo reused.</li></ul>
 </section>
@@ -61,7 +61,7 @@ src=&quot;https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.j
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=LogicNotes%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/logicnotes">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for LogicNotes. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with LogicNotes.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for LogicNotes, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with LogicNotes.</div></footer>
 <script src="tool.js"></script>
 <script>
 

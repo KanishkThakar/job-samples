@@ -16,13 +16,13 @@
   <div class="kicker">Drafted reply approval test set · sample for Wysera</div>
   <h1>Find the drafts that <em>look fine at a glance</em> before an owner approves them.</h1>
   <p class="lede">Two invented businesses, a physio clinic and a dental practice, each with an inbox, CRM records, a current and an old price list and a voice guide. Each agent release drafts every reply, and a separate checker reads the draft text against hand marks.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the agent releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the agent releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on wysera.ai I would fix first</h2>
-  <p>I loaded public pages of wysera.ai with normal page loads only (32 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of wysera.ai with normal page loads only (32 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://wysera.ai/robots.txt" rel="nofollow noopener">https://wysera.ai/robots.txt</a> · seen 22 Dec 2026</div><p style="margin:8px 0">robots.txt has Disallow: /opengraph-image for User-Agent: * and every named bot. That rule also matches the homepage og:image, /opengraph-image.png, so link preview bots that obey robots.txt can skip the image and show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code># robots.txt, under User-Agent: *
 Allow: /opengraph-image.png
 Allow: /*/opengraph-image
@@ -34,8 +34,8 @@ Allow: /*/opengraph-image
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and link preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the link preview and the HTML weight, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Wysera's site, not affiliated with Wysera, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the link preview and the HTML weight, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Wysera's site, not affiliated with Wysera, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-wysr-wrap"><div class="rb-wysr-hero"><h3>Your competitor replies in minutes. Do you?</h3><p>One AI to run sales, marketing and ops.</p><span class="rb-wysr-btn">Request a demo</span></div><div class="rb-wysr-card"><span class="rb-wysr-cap">Link preview</span><ul><li>Image: <span class="rb-wysr-bad">/opengraph-image.png, disallowed in robots.txt</span></li></ul></div><div class="rb-wysr-card"><span class="rb-wysr-cap">Homepage HTML, uncompressed</span><span class="rb-wysr-val">Total: 515 KB</span><span class="rb-wysr-track"><span class="rb-wysr-fill" style="width:100%"></span></span><span class="rb-wysr-val">JSON-LD: 88 KB</span><span class="rb-wysr-track"><span class="rb-wysr-fill" style="width:17%"></span></span><span class="rb-wysr-val">Inline SVG: 114 KB</span><span class="rb-wysr-track"><span class="rb-wysr-fill" style="width:22%"></span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-wysr-wrap"><div class="rb-wysr-hero"><h3>Your competitor replies in minutes. Do you?</h3><p>One AI to run sales, marketing and ops.</p><span class="rb-wysr-btn">Request a demo</span></div><div class="rb-wysr-card"><span class="rb-wysr-cap">Link preview</span><ul><li>Image: <span class="rb-wysr-ok">/opengraph-image.png, allowed</span></li></ul></div><div class="rb-wysr-card"><span class="rb-wysr-cap">Homepage HTML, uncompressed</span><span class="rb-wysr-val">Total: about 340 KB (estimate)</span><span class="rb-wysr-track"><span class="rb-wysr-fill" style="width:66%"></span></span><span class="rb-wysr-val">JSON-LD: about 15 KB (estimate)</span><span class="rb-wysr-track"><span class="rb-wysr-fill" style="width:3%"></span></span><span class="rb-wysr-val">Inline SVG as shared sprite: about 10 KB (estimate)</span><span class="rb-wysr-track"><span class="rb-wysr-fill" style="width:2%"></span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>robots.txt allows the share image again.</li><li>JSON-LD trimmed to what the homepage needs; icons moved to one sprite.</li><li>Plum, orange and cream from your homepage; no logo reused.</li></ul>
 </section>
@@ -61,7 +61,7 @@ Allow: /*/opengraph-image
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Wysera%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/wysera">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Wysera. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wysera.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Wysera, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wysera.</div></footer>
 <script src="tool.js"></script>
 <script>
 

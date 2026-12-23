@@ -16,13 +16,13 @@
   <div class="kicker">OKR quality check test set · sample for OKRs Tool</div>
   <h1>Catch the drafts that would make cycle two <em>look like cycle one</em>.</h1>
   <p class="lede">Nine invented OKR sets from support, product, sales, marketing, finance, engineering, growth, people and design teams, drafted for the next cycle. Each AI review release runs over every set and is compared with hand marks, so a release that misses a task list or raises a false alarm shows up before teams see it.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the review releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the review releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on okrstool.com I would fix first</h2>
-  <p>I loaded public pages of okrstool.com with normal page loads only (34 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of okrstool.com with normal page loads only (34 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.okrstool.com/" rel="nofollow noopener">https://www.okrstool.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">Three scripts load in the head with no async or defer, so the page waits for each before it renders: webfont.js from ajax.googleapis.com, Cookiebot uc.js, and okrfirsttouchcookie-1.0.0.js.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>Add the defer attribute to two of the three tags in the Webflow head code:
   src=&quot;.../webfont/1.6.26/webfont.js&quot; defer
   src=&quot;.../okrfirsttouchcookie-1.0.0.js&quot; defer
@@ -33,8 +33,8 @@ Or drop webfont.js and self-host the fonts with &lt;link rel=&quot;preload&quot;
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and nav links, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the platform links and the scripts that hold up the first paint, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not OKRs Tool's site, not affiliated with OKRs Tool, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the platform links and the scripts that hold up the first paint, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not OKRs Tool's site, not affiliated with OKRs Tool, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-okrs-wrap"><div class="rb-okrs-hero"><h3>See where every goal stands, without chasing a single update.</h3><p>OKR software for VPs and department heads.</p><span class="rb-okrs-btn">Start free trial</span></div><div class="rb-okrs-card"><span class="rb-okrs-cap">Platform links</span><ul><li><span class="rb-okrs-bad">/okrs</span> 301 to /platform/okrs</li><li><span class="rb-okrs-bad">/ai</span> 301 to /platform/ai</li></ul></div><div class="rb-okrs-card"><span class="rb-okrs-cap">Scripts the page waits for</span><ul><li><span class="rb-okrs-bad">webfont.js</span></li><li><span class="rb-okrs-bad">uc.js</span></li><li><span class="rb-okrs-bad">okrfirsttouchcookie-1.0.0.js</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-okrs-wrap"><div class="rb-okrs-hero"><h3>See where every goal stands, without chasing a single update.</h3><p>OKR software for VPs and department heads.</p><span class="rb-okrs-btn">Start free trial</span></div><div class="rb-okrs-card"><span class="rb-okrs-cap">Platform links</span><ul><li><span class="rb-okrs-ok">/platform/okrs</span> 200</li><li><span class="rb-okrs-ok">/platform/ai</span> 200</li></ul></div><div class="rb-okrs-card"><span class="rb-okrs-cap">Scripts the page waits for</span><ul><li>uc.js only, kept first for consent</li><li><span class="rb-okrs-ok">webfont.js</span> deferred</li><li><span class="rb-okrs-ok">okrfirsttouchcookie-1.0.0.js</span> deferred</li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Nav links point straight at the final /platform/ URLs.</li><li>Two of the three head scripts deferred; the consent script stays first.</li><li>Slate and teal from your homepage; no logo reused.</li></ul>
 </section>
@@ -60,7 +60,7 @@ Or drop webfont.js and self-host the fonts with &lt;link rel=&quot;preload&quot;
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=OKRs Tool%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/okrs-tool">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for OKRs Tool. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with OKRs Tool.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for OKRs Tool, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with OKRs Tool.</div></footer>
 <script src="tool.js"></script>
 <script>
 

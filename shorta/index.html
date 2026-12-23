@@ -16,13 +16,13 @@
   <div class="kicker">Shorts grading consistency test set · sample for Shorta</div>
   <h1>Same Short, same grade, and the flag on <em>the second viewers leave</em>.</h1>
   <p class="lede">Ten invented Shorts written as beat lists with timings, on-screen lines and hook text, four of them uploaded twice in versions that should grade the same. Each grader release scores hook, structure, clarity and delivery, builds a beat map, and is checked against a hand-marked drop on a synthetic retention curve.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the grader releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the grader releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on shorta.ai I would fix first</h2>
-  <p>I loaded public pages of shorta.ai with normal page loads only (20 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of shorta.ai with normal page loads only (20 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://shorta.ai/blog" rel="nofollow noopener">https://shorta.ai/blog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The blog title is "Blog - YouTube Shorts Strategy & Content Creation Tips | Shorta | Shorta": the brand is added twice, which pushes it to 72 characters, past the roughly 60 Google usually shows.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/blog/page.tsx (the layout template already adds &quot; | Shorta&quot;)
 export const metadata = { title: &quot;YouTube Shorts Strategy Blog&quot; };</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://shorta.ai/privacy" rel="nofollow noopener">https://shorta.ai/privacy</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/privacy and /terms both use the generic site title "Shorta · AI Producer for YouTube Creators" and the homepage-style description, and neither has an H1, so they can look identical to each other in search results.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;Privacy Policy | Shorta&lt;/title&gt;
 &lt;h1&gt;Privacy Policy&lt;/h1&gt;</code></pre></div></div>
@@ -31,8 +31,8 @@ export const metadata = { title: &quot;YouTube Shorts Strategy Blog&quot; };</co
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your blog and privacy page in search, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up and added the search result previews for /blog and /privacy, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Shorta's site, not affiliated with Shorta, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the search result previews for /blog and /privacy, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Shorta's site, not affiliated with Shorta, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-sh-wrap"><div class="rb-sh-hero"><h3>A producer who studies every video you publish.</h3><p>Shorta reviews your Shorts like a producer, with specific fixes.</p><span class="rb-sh-btn">Try it free</span></div><div class="rb-sh-serp"><span class="rb-sh-cap">Search result preview</span><span class="rb-sh-st">Blog - YouTube Shorts Strategy &amp; Content Creation Tips | Shorta <span class="rb-sh-bad">| Shorta</span></span><span class="rb-sh-su">shorta.ai &rsaquo; blog</span><span class="rb-sh-sd">Expert insights on YouTube Shorts creation, viral content strategies, and AI-powered analysis.</span></div><div class="rb-sh-serp"><span class="rb-sh-cap">Search result preview</span><span class="rb-sh-st"><span class="rb-sh-bad">Shorta · AI Producer for YouTube Creators</span></span><span class="rb-sh-su">shorta.ai &rsaquo; privacy</span><span class="rb-sh-sd">Shorta watches every clip and scores it beat by beat...</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-sh-wrap"><div class="rb-sh-hero"><h3>A producer who studies every video you publish.</h3><p>Shorta reviews your Shorts like a producer, with specific fixes.</p><span class="rb-sh-btn">Try it free</span></div><div class="rb-sh-serp"><span class="rb-sh-cap">Search result preview</span><span class="rb-sh-st"><span class="rb-sh-ok">YouTube Shorts Strategy Blog | Shorta</span></span><span class="rb-sh-su">shorta.ai &rsaquo; blog</span><span class="rb-sh-sd">Expert insights on YouTube Shorts creation, viral content strategies, and AI-powered analysis.</span></div><div class="rb-sh-serp"><span class="rb-sh-cap">Search result preview</span><span class="rb-sh-st"><span class="rb-sh-ok">Privacy Policy | Shorta</span></span><span class="rb-sh-su">shorta.ai &rsaquo; privacy</span><span class="rb-sh-sd"><span class="rb-sh-ok">How Shorta handles your videos, channel data and account details.</span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Blog title drops the second "| Shorta" and fits in 37 characters.</li><li>/privacy and /terms get their own titles, descriptions and an H1.</li><li>Plain dark hero, no images or logo.</li></ul>
 </section>
@@ -58,7 +58,7 @@ export const metadata = { title: &quot;YouTube Shorts Strategy Blog&quot; };</co
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Shorta%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/shorta">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Shorta. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Shorta.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Shorta, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Shorta.</div></footer>
 <script src="tool.js"></script>
 <script>
 

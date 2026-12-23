@@ -16,13 +16,13 @@
   <div class="kicker">Ideal-client lead match test set · sample for Ziplined</div>
   <h1>Check every matcher change against the leads that <em>look like a fit and are not</em>.</h1>
   <p class="lede">An invented agency sets its ideal client once and watches its competitors, its team and an industry expert. Eighteen invented signals come in, each marked by hand, and every matcher release is scored on the morning list it would send.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the matcher releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the matcher releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on ziplined.io I would fix first</h2>
-  <p>I loaded public pages of ziplined.io with normal page loads only (25 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of ziplined.io with normal page loads only (25 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://ziplined.io/" rel="nofollow noopener">https://ziplined.io/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage HTML is 670,458 bytes (about 670 KB) with 318 img tags but only 81 distinct image files; the same avatars repeat up to 17 times (female-08.jpg 17, slack.svg 17). About 288 KB of the HTML is inline Next.js page data.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// render the repeated avatar strip once and reuse it with CSS
 &lt;div className=&quot;avatars&quot; aria-hidden=&quot;true&quot; /&gt;
 .avatars{background:url(/avatars/strip.webp) repeat-x;height:32px}</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://ziplined.io/linkedin-mcp" rel="nofollow noopener">https://ziplined.io/linkedin-mcp</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /linkedin-mcp page HTML is 710,266 bytes (about 710 KB) before any image, script or font loads.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// move long example tables and transcripts below the fold into a client-loaded chunk
@@ -32,8 +32,8 @@ const Examples = dynamic(() =&gt; import(&quot;./Examples&quot;), { ssr: false }
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and page weight, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up with a weight bar for the HTML and the integrations search result, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Ziplined's site, not affiliated with Ziplined, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up with a weight bar for the HTML and the integrations search result, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Ziplined's site, not affiliated with Ziplined, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-zip-wrap"><div class="rb-zip-hero"><h3>The LinkedIn radar that finds your ideal clients for you</h3><p>Finds who engages with your team, competitors and market.</p><span class="rb-zip-btn">7 days free</span></div><div class="rb-zip-bar"><span class="rb-zip-cap">Homepage HTML weight</span><span class="rb-zip-track"><span class="rb-zip-fill" style="width:100%"></span></span><span class="rb-zip-val">670 KB, 318 img tags for 81 files</span></div><div class="rb-zip-serp"><span class="rb-zip-cap">Search result preview</span><span class="rb-zip-st">LinkedIn integrations for warm Leads | Ziplined</span><span class="rb-zip-su">ziplined.io &rsaquo; integrations</span><span class="rb-zip-sd">Ziplined sends warm LinkedIn Leads to Slack, email, CSV and AI agents on every plan, and to HeyReach, Instantly, lemlist, Waalaxy, Clay, Google Sheets<span class="rb-zip-bad">...</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-zip-wrap"><div class="rb-zip-hero"><h3>The LinkedIn radar that finds your ideal clients for you</h3><p>Finds who engages with your team, competitors and market.</p><span class="rb-zip-btn">7 days free</span></div><div class="rb-zip-bar"><span class="rb-zip-cap">Homepage HTML weight</span><span class="rb-zip-track"><span class="rb-zip-fill" style="width:60%"></span></span><span class="rb-zip-val">Lighter: each image file referenced once, repeats drawn with CSS</span></div><div class="rb-zip-serp"><span class="rb-zip-cap">Search result preview</span><span class="rb-zip-st">LinkedIn integrations for warm Leads | Ziplined</span><span class="rb-zip-su">ziplined.io &rsaquo; integrations</span><span class="rb-zip-sd"><span class="rb-zip-ok">Send warm LinkedIn leads to Slack, email, CSV, AI agents, HeyReach, Instantly, lemlist, Clay and more. Team plan from $99.</span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Repeated avatar and logo images collapse into one reusable strip instead of 318 tags.</li><li>Integrations description cut from 182 to 122 characters.</li><li>Neutral dark and white palette with Inter, as on your site; no logo or screenshots reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@ const Examples = dynamic(() =&gt; import(&quot;./Examples&quot;), { ssr: false }
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ziplined%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ziplined">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Ziplined. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ziplined.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Ziplined, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Ziplined.</div></footer>
 <script src="tool.js"></script>
 <script>
 

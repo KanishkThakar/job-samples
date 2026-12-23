@@ -16,13 +16,13 @@
   <div class="kicker">Email forwarding regression test suite · sample for ProxiedMail</div>
   <h1>Check that every forwarded message <em>arrives intact</em>.</h1>
   <p class="lede">Seven invented raw messages: a sender with a strict DMARC policy and a signed body, a calendar invite with an RSVP, an attachment with a non-Latin file name, a signed message with a nested message inside, a fourteen-message thread, a reply that quotes the forwarded headers, and plain text. Each release parses and forwards every message, and the tool re-runs the inbox checks and compares each part with the original.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the forwarding suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the forwarding suite</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on proxiedmail.com I would fix first</h2>
-  <p>I loaded public pages of proxiedmail.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of proxiedmail.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://proxiedmail.com/en/blog" rel="nofollow noopener">https://proxiedmail.com/en/blog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/en/blog and /en/faq use the homepage title "ProxiedMail | proxy-email service" (re-checked), and the first crawl showed the same on /en/answers and /en/blog/about. Pages with one shared title can look identical in search results.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;ProxiedMail Blog: Email Privacy and Proxy Email Guides&lt;/title&gt;
 &lt;!-- /en/faq --&gt;
 &lt;title&gt;ProxiedMail FAQ: Proxy Email Questions Answered&lt;/title&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://proxiedmail.com/en/pricing" rel="nofollow noopener">https://proxiedmail.com/en/pricing</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The pricing page title is the single word "Pricing", with no brand name.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;Pricing | ProxiedMail Proxy Email&lt;/title&gt;</code></pre></div></div>
@@ -31,8 +31,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and search results, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with how the blog, FAQ and pricing pages can appear in search, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not ProxiedMail's site, not affiliated with ProxiedMail, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with how the blog, FAQ and pricing pages can appear in search, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not ProxiedMail's site, not affiliated with ProxiedMail, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-pm-wrap"><div class="rb-pm-hero"><h3>Save Your Email Future</h3><p>Endless proxy email addresses that boost privacy while you keep your usual inbox.</p><span class="rb-pm-btn">Get started</span></div><div class="rb-pm-serp"><span class="rb-pm-cap">Search result preview</span><div><span class="rb-pm-st"><span class="rb-pm-bad">ProxiedMail | proxy-email service</span></span><span class="rb-pm-su">proxiedmail.com &rsaquo; en &rsaquo; blog</span></div><div><span class="rb-pm-st"><span class="rb-pm-bad">ProxiedMail | proxy-email service</span></span><span class="rb-pm-su">proxiedmail.com &rsaquo; en &rsaquo; faq</span></div><div><span class="rb-pm-st"><span class="rb-pm-bad">Pricing</span></span><span class="rb-pm-su">proxiedmail.com &rsaquo; en &rsaquo; pricing</span></div></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-pm-wrap"><div class="rb-pm-hero"><h3>Save Your Email Future</h3><p>Endless proxy email addresses that boost privacy while you keep your usual inbox.</p><span class="rb-pm-btn">Get started</span></div><div class="rb-pm-serp"><span class="rb-pm-cap">Search result preview</span><div><span class="rb-pm-st"><span class="rb-pm-ok">ProxiedMail Blog: Email Privacy and Proxy Email Guides</span></span><span class="rb-pm-su">proxiedmail.com &rsaquo; en &rsaquo; blog</span></div><div><span class="rb-pm-st"><span class="rb-pm-ok">ProxiedMail FAQ: Proxy Email Questions Answered</span></span><span class="rb-pm-su">proxiedmail.com &rsaquo; en &rsaquo; faq</span></div><div><span class="rb-pm-st"><span class="rb-pm-ok">Pricing | ProxiedMail Proxy Email</span></span><span class="rb-pm-su">proxiedmail.com &rsaquo; en &rsaquo; pricing</span></div></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Each page gets its own title, so blog, FAQ and pricing are told apart in search.</li><li>Brand name added to the pricing title.</li><li>Blue accent and greys from your homepage; no logo reused.</li></ul>
 </section>
@@ -58,7 +58,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ProxiedMail%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/proxiedmail">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ProxiedMail. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ProxiedMail.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for ProxiedMail, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ProxiedMail.</div></footer>
 <script src="tool.js"></script>
 <script>
 

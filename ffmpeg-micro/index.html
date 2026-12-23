@@ -16,13 +16,13 @@
   <div class="kicker">Transcode output regression test suite · sample for FFmpeg Micro</div>
   <h1>A success status is not a good file until <em>the output matches the source</em>.</h1>
   <p class="lede">Eight invented source clips: a phone clip with a rotation flag, a variable frame rate screen recording, twenty minutes of audio from a slow device clock, a 22050 Hz voice memo, Hebrew captions, a clip with no audio track, a night clip with an untagged colour range and a plain 1080p clip. Each release is a set of transcode defaults; the tool runs every clip through it and compares the probed output with the expected one.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the regression suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the regression suite</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on ffmpeg-micro.com I would fix first</h2>
-  <p>I loaded public pages of ffmpeg-micro.com with normal page loads only (35 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of ffmpeg-micro.com with normal page loads only (35 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.ffmpeg-micro.com/blog" rel="nofollow noopener">https://www.ffmpeg-micro.com/blog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/blog, /learn, /vs, /with, /mcp and /support set twitter:card to a large image card and set og:title, but have no og:image or twitter:image. The homepage and /about do set og-image.jpg. Shared links to these pages can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/layout.tsx: a site-wide default every page inherits
 export const metadata = {
   openGraph: { images: [&quot;/og-image.jpg&quot;] },
@@ -37,8 +37,8 @@ export const metadata = {
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and the /blog share preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with the link preview for /blog and the preview image for each page, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not FFmpeg Micro's site, not affiliated with FFmpeg Micro, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the link preview for /blog and the preview image for each page, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not FFmpeg Micro's site, not affiliated with FFmpeg Micro, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-ffmc-wrap"><div class="rb-ffmc-hero"><h3>The FFmpeg API</h3><p>Video processing at scale, no servers.</p><span class="rb-ffmc-btn">Get started</span></div><div class="rb-ffmc-card"><span class="rb-ffmc-cap">Link preview for /blog on LinkedIn or X</span><div class="rb-ffmc-img">No og:image</div><span class="rb-ffmc-st">FFmpeg Tutorials and Video Automation Guides | FFmpeg Micro</span><span class="rb-ffmc-sd">Large card requested, but no image is set.</span></div><div class="rb-ffmc-list"><span class="rb-ffmc-cap">Preview image by page</span><ul><li>/ : og-image.jpg</li><li><span class="rb-ffmc-bad">/blog, /learn, /vs, /with, /mcp, /support: none</span></li><li><span class="rb-ffmc-bad">/creators: no Open Graph or Twitter tags</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ffmc-wrap"><div class="rb-ffmc-hero"><h3>The FFmpeg API</h3><p>Video processing at scale, no servers.</p><span class="rb-ffmc-btn">Get started</span></div><div class="rb-ffmc-card"><span class="rb-ffmc-cap">Link preview for /blog on LinkedIn or X</span><div class="rb-ffmc-img rb-ffmc-has">og-image.jpg, 1200 x 630</div><span class="rb-ffmc-st">FFmpeg Tutorials and Video Automation Guides | FFmpeg Micro</span><span class="rb-ffmc-sd">FFmpeg guides and video automation recipes.</span></div><div class="rb-ffmc-list"><span class="rb-ffmc-cap">Preview image by page</span><ul><li>/ : og-image.jpg</li><li><span class="rb-ffmc-ok">/blog, /learn, /vs, /with, /mcp, /support: og-image.jpg (or a page image)</span></li><li><span class="rb-ffmc-ok">/creators: full Open Graph and Twitter tags</span></li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>One default og:image in the root layout covers every page that does not set its own.</li><li>/creators gets the same Open Graph and Twitter tags as the homepage.</li><li>Dark and green from colours used on your homepage; no logo reused.</li></ul>
 </section>
@@ -64,7 +64,7 @@ export const metadata = {
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=FFmpeg Micro%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ffmpeg-micro">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for FFmpeg Micro. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with FFmpeg Micro.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for FFmpeg Micro, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with FFmpeg Micro.</div></footer>
 <script src="tool.js"></script>
 <script>
 

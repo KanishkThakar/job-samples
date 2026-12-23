@@ -16,13 +16,13 @@
   <div class="kicker">Skill fidelity test set · sample for Skillfully</div>
   <h1>Check that every release runs the author's method, <em>not a paraphrase of it</em>.</h1>
   <p class="lede">An invented sales method written as a skill: five ordered steps, a check on each, and the rules the assistant may give as advice. Ten invented reader problems run through each release, and every run log is compared with what the author marked by hand.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>One thing on skillfully.sh I would fix first</h2>
-  <p>I loaded public pages of skillfully.sh with normal page loads only (19 requests in total). The site is in good shape; this is the one item that held up when re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of skillfully.sh with normal page loads only (19 requests in total). The site is in good shape; this is the one item that held up when re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.skillfully.sh/blog" rel="nofollow noopener">https://www.skillfully.sh/blog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /blog index HTML is 938,491 bytes (about 938 KB) once unzipped, 58 KB over the wire, against 65,939 bytes for the homepage. Phones have to parse all of it before the list is usable.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/blog/page.tsx: send only what the list needs, 12 posts per page
 const PAGE_SIZE = 12;
 const posts = allPosts
@@ -33,8 +33,8 @@ const posts = allPosts
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your blog index, with the page weight fixed</h2>
-  <p>I rebuilt the top of the blog index as a mock-up: the same heading and post list, sent as a short paged list with only titles and excerpts.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Skillfully's site, not affiliated with Skillfully, and nothing here links to a login, signup or payment.</div>
+  <p>The top of the blog index is rebuilt here as a mock-up: the same heading and post list, sent as a short paged list with only titles and excerpts.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Skillfully's site, not affiliated with Skillfully, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-skill-wrap"><div class="rb-skill-hero"><h3>Blog</h3><p>Practical writing on agent skill authoring and feedback loops.</p></div><div class="rb-skill-list"><span class="rb-skill-cap">Post list</span><ul><li>Every post, with its full data, in one page</li><li>...</li></ul></div><div class="rb-skill-bar"><span class="rb-skill-cap">HTML size of /blog (unzipped)</span><span class="rb-skill-track"><span class="rb-skill-fill" style="width:100%"></span></span><span class="rb-skill-val">938 KB measured on 22 Dec 2026</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-skill-wrap"><div class="rb-skill-hero"><h3>Blog</h3><p>Practical writing on agent skill authoring and feedback loops.</p></div><div class="rb-skill-list"><span class="rb-skill-cap">Post list, page 1</span><ul><li>12 posts: title, date, one-line excerpt</li><li>Older posts on /blog/page/2 and onward</li></ul></div><div class="rb-skill-bar"><span class="rb-skill-cap">HTML size of /blog (unzipped)</span><span class="rb-skill-track"><span class="rb-skill-fill" style="width:7%"></span></span><span class="rb-skill-val">Homepage for scale: 66 KB</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>The list only carries title, date and excerpt for each post.</li><li>Older posts move to numbered pages, which also gives search engines clean archive URLs.</li><li>Black and citron palette taken from your site; no images or logo reused.</li></ul>
 </section>
@@ -60,7 +60,7 @@ const posts = allPosts
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Skillfully%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/skillfully">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Skillfully. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Skillfully.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Skillfully, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Skillfully.</div></footer>
 <script src="tool.js"></script>
 <script>
 

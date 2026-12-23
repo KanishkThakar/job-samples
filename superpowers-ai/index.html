@@ -16,13 +16,13 @@
   <div class="kicker">Assistant task completion test set · sample for SuperPowers AI</div>
   <h1>Catch the <em>done</em> message for a task that did not happen.</h1>
   <p class="lede">Twelve invented requests across rides, orders, reports, messages, payments and a small website, sent by text or spoken into glasses. Each release runs against a scripted world, every step is recorded, and the result is checked against what done means and which questions had to come first.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on getsupers.com I would fix first</h2>
-  <p>I loaded public pages of getsupers.com with normal page loads only (35 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of getsupers.com with normal page loads only (35 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://getsupers.com/" rel="nofollow noopener">https://getsupers.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The first stylesheet in the homepage head is a third-party font file from api.fontshare.com (cabinet-grotesk, five weights: 400 to 900). Text cannot render until that extra connection to another domain finishes.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;link rel=&quot;preconnect&quot; href=&quot;https://api.fontshare.com&quot; crossorigin&gt;
 &lt;link rel=&quot;preload&quot; as=&quot;style&quot; href=&quot;https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,800&amp;display=swap&quot; onload=&quot;this.rel=&#x27;stylesheet&#x27;&quot;&gt;
 &lt;!-- or self-host the two weights you use --&gt;</code></pre></div><div class="card afind"><div class="small"><b>Links</b> · <a href="https://getsupers.com/growth" rel="nofollow noopener">https://getsupers.com/growth</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage links to /growth, which answers with a 302 (temporary) redirect to app.getsupers.com/growth. A 302 tells search engines the move is temporary, so they can keep the old URL instead of passing its signals to the app page.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code># _redirects (Cloudflare Pages)
@@ -32,8 +32,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and search preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up with the /growth link target and the search result for the cache page, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not SuperPowers AI's site, not affiliated with SuperPowers AI, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up with the /growth link target and the search result for the cache page, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not SuperPowers AI's site, not affiliated with SuperPowers AI, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-sup-wrap"><div class="rb-sup-hero"><h3>Text Super. She handles the apps.</h3><p>Order food, book rides and build websites from iMessage.</p><span class="rb-sup-btn">Get Super</span></div><div class="rb-sup-list"><span class="rb-sup-cap">Homepage link</span><ul><li>/growth <span class="rb-sup-bad">302 temporary</span> to app.getsupers.com/growth</li></ul></div><div class="rb-sup-serp"><span class="rb-sup-cap">Search result preview</span><span class="rb-sup-st">Computer-Use Cache: Zero repeat model cost | Super</span><span class="rb-sup-su">getsupers.com &rsaquo; computerusecache</span><span class="rb-sup-sd">Stop paying twice for computer use. An open-source, OpenAI-compatible cache for repeated agent workflows. Explore published benchmarks, install locally<span class="rb-sup-bad">...</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-sup-wrap"><div class="rb-sup-hero"><h3>Text Super. She handles the apps.</h3><p>Order food, book rides and build websites from iMessage.</p><span class="rb-sup-btn">Get Super</span></div><div class="rb-sup-list"><span class="rb-sup-cap">Homepage link</span><ul><li>/growth <span class="rb-sup-ok">301 permanent</span> to app.getsupers.com/growth</li></ul></div><div class="rb-sup-serp"><span class="rb-sup-cap">Search result preview</span><span class="rb-sup-st">Computer-Use Cache: Zero repeat model cost | Super</span><span class="rb-sup-su">getsupers.com &rsaquo; computerusecache</span><span class="rb-sup-sd"><span class="rb-sup-ok">An open-source, OpenAI-compatible cache for repeated agent workflows. Stop paying twice for computer use. Benchmarks and local install.</span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Font CSS preloaded or self-hosted so text is not held up by another domain.</li><li>/growth answers with a permanent 301.</li><li>Cache page description cut from 170 to 135 characters.</li><li>Ink and paper colours from your stylesheet; no logo or images reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SuperPowers AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/superpowers-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for SuperPowers AI. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SuperPowers AI.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for SuperPowers AI, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with SuperPowers AI.</div></footer>
 <script src="tool.js"></script>
 <script>
 

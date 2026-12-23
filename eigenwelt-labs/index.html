@@ -16,13 +16,13 @@
   <div class="kicker">Legal assistant answer test set · sample for Eigenwelt Labs</div>
   <h1>Check that the assistant <em>knows when it does not know</em>.</h1>
   <p class="lede">An invented sample firm wiki with five clients, two of them with almost the same name, and documents in English and German. Every release runs the same twelve hand-marked questions and is scored on matter, source version, value and refusals.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on eigenweltlabs.com I would fix first</h2>
-  <p>I loaded public pages of eigenweltlabs.com with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of eigenweltlabs.com with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://eigenweltlabs.com/" rel="nofollow noopener">https://eigenweltlabs.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has og:title and og:description but no og:image or twitter:image, and twitter:card is "summary". Links shared on LinkedIn, X or Slack can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://eigenweltlabs.com/og.png&quot;&gt;
 &lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot;&gt;
 &lt;meta name=&quot;twitter:image&quot; content=&quot;https://eigenweltlabs.com/og.png&quot;&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://eigenweltlabs.com/" rel="nofollow noopener">https://eigenweltlabs.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage title is "Legal AI, owned by your firm" with no company or product name, while every product page ends in "| Eigenwelt Labs". People searching the brand can see a result that does not name it.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;Legal AI, owned by your firm | Eigenwelt Labs&lt;/title&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://eigenweltlabs.com/" rel="nofollow noopener">https://eigenweltlabs.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">No structured data (JSON-LD) on the homepage, so search engines get no Organization or SoftwareApplication details for LegalWork.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/layout.tsx: render this object as an application/ld+json block
@@ -34,8 +34,8 @@ const org = {&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quo
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, search result and link preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the search result and the shared-link preview before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Eigenwelt Labs's site, not affiliated with Eigenwelt Labs, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the search result and the shared-link preview before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Eigenwelt Labs's site, not affiliated with Eigenwelt Labs, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-eigw-wrap"><div class="rb-eigw-hero"><h3>Legal AI, owned by your firm.</h3><p>Research cases and draft contracts from your own files.</p><span class="rb-eigw-btn">Get LegalWork</span></div><div class="rb-eigw-serp"><span class="rb-eigw-cap">Search result preview</span><span class="rb-eigw-st"><span class="rb-eigw-bad">Legal AI, owned by your firm</span></span><span class="rb-eigw-su">eigenweltlabs.com</span><span class="rb-eigw-sd">Research cases and draft contracts from your own files.</span></div><div class="rb-eigw-card"><span class="rb-eigw-cap">Link preview</span><div class="rb-eigw-img">No preview image</div><span class="rb-eigw-st">Legal AI, owned by your firm</span><span class="rb-eigw-su">eigenweltlabs.com</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-eigw-wrap"><div class="rb-eigw-hero"><h3>Legal AI, owned by your firm.</h3><p>Research cases and draft contracts from your own files.</p><span class="rb-eigw-btn">Get LegalWork</span></div><div class="rb-eigw-serp"><span class="rb-eigw-cap">Search result preview</span><span class="rb-eigw-st"><span class="rb-eigw-ok">Legal AI, owned by your firm | Eigenwelt Labs</span></span><span class="rb-eigw-su">eigenweltlabs.com</span><span class="rb-eigw-sd">Research cases and draft contracts from your own files. Organization data added.</span></div><div class="rb-eigw-card"><span class="rb-eigw-cap">Link preview</span><div class="rb-eigw-img rb-eigw-has">og.png, 1200 x 630</div><span class="rb-eigw-st">Legal AI, owned by your firm</span><span class="rb-eigw-su">eigenweltlabs.com</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Preview image and large card added for shared links.</li><li>Brand name added to the homepage title, matching the product pages.</li><li>Organization JSON-LD added.</li><li>Plain ink on paper tones; no logo or artwork reused.</li></ul>
 </section>
@@ -61,7 +61,7 @@ const org = {&quot;@context&quot;:&quot;https://schema.org&quot;,&quot;@type&quo
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Eigenwelt Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eigenwelt-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Eigenwelt Labs. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Eigenwelt Labs.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Eigenwelt Labs, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Eigenwelt Labs.</div></footer>
 <script src="tool.js"></script>
 <script>
 

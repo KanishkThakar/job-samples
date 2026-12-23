@@ -16,13 +16,13 @@
   <div class="kicker">Trade receipt reading test set · sample for Claim Mate</div>
   <h1>Catch the wrong total <em>before the accountant does</em>.</h1>
   <p class="lede">Eight invented receipts: a faded docket, a hardware receipt with a GST-free line, a fuel discount, a pen mark over the total, two receipts in one photo, a date that reads both ways and two clean ones. Each release reads the text and the photo measurements, and the tool checks every field against the receipt marked by hand.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the receipt check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the receipt check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on claimmate.com.au I would fix first</h2>
-  <p>I loaded public pages of claimmate.com.au with normal page loads only (12 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of claimmate.com.au with normal page loads only (12 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.claimmate.com.au/blog" rel="nofollow noopener">https://www.claimmate.com.au/blog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The blog title is "Blog | Claim Mate | Claim Mate" (brand twice, likely a title template adding it again), and its og:title is the homepage one, so a shared blog link reads like the homepage.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/blog/page.tsx (layout template already adds &quot;| Claim Mate&quot;)
 export const metadata = {
   title: &quot;Blog&quot;,
@@ -34,8 +34,8 @@ export const metadata = {
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and search preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up with the search results for the homepage and the blog, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Claim Mate's site, not affiliated with Claim Mate, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up with the search results for the homepage and the blog, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Claim Mate's site, not affiliated with Claim Mate, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-clm-wrap"><div class="rb-clm-hero"><h3>Track every trip. Snap every receipt. Smash your BAS.</h3><p>Built for Australian tradies and sole traders.</p><span class="rb-clm-btn">Get early access</span></div><div class="rb-clm-serp"><span class="rb-clm-cap">Search result preview</span><span class="rb-clm-st">Claim Mate - Receipt Scanner and Expense Tracker for Australian<span class="rb-clm-bad">...</span></span><span class="rb-clm-su">www.claimmate.com.au</span><span class="rb-clm-sd">Snap receipts, track business trips, and generate ATO-compliant PDF reports in one tap. Built for Australian tradies and sole traders. Free early<span class="rb-clm-bad">...</span></span></div><div class="rb-clm-serp"><span class="rb-clm-cap">Search result preview</span><span class="rb-clm-st"><span class="rb-clm-bad">Blog | Claim Mate | Claim Mate</span></span><span class="rb-clm-su">www.claimmate.com.au &rsaquo; blog</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-clm-wrap"><div class="rb-clm-hero"><h3>Track every trip. Snap every receipt. Smash your BAS.</h3><p>Built for Australian tradies and sole traders.</p><span class="rb-clm-btn">Get early access</span></div><div class="rb-clm-serp"><span class="rb-clm-cap">Search result preview</span><span class="rb-clm-st"><span class="rb-clm-ok">Claim Mate: Receipt Scanner for Australian Tradies</span></span><span class="rb-clm-su">www.claimmate.com.au</span><span class="rb-clm-sd"><span class="rb-clm-ok">Snap receipts, track trips and get ATO-ready PDF reports in one tap. Built for Australian tradies. Free early access, no bank login needed.</span></span></div><div class="rb-clm-serp"><span class="rb-clm-cap">Search result preview</span><span class="rb-clm-st"><span class="rb-clm-ok">Blog | Claim Mate</span></span><span class="rb-clm-su">www.claimmate.com.au &rsaquo; blog</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Blog title shows the brand once and has its own share title.</li><li>Bare domain redirects to www with a permanent 308.</li><li>Homepage title 50 and description 139 characters, so neither is cut.</li><li>Green #059669 (your theme colour) and slate; no logo or screenshots reused.</li></ul>
 </section>
@@ -61,7 +61,7 @@ export const metadata = {
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Claim Mate%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/claim-mate">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Claim Mate. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Claim Mate.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Claim Mate, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Claim Mate.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,13 +16,13 @@
   <div class="kicker">Regional outage detection test set · sample for RealUptime</div>
   <h1>Replay every monitor release on the incidents that are <em>hard to call</em>.</h1>
   <p class="lede">Ten recorded timelines of 30 one-minute checks from US-East, US-West, Europe and Asia-Pacific, each with a planted trap. Every release replays them and is scored for missed incidents, false alarms and status pages that name the wrong regions.</p>
-  <div class="btns"><a class="btn" href="#tool">Replay the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Replay the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on realuptime.io I would look at first</h2>
-  <p>I loaded public pages of realuptime.io with normal page loads only (27 requests in total). Each item below was re-checked on 22 Dec 2026. The rest of what I checked was in good shape.</p>
+  <p>The check loaded public pages of realuptime.io with normal page loads only (27 requests in total). Each item below was re-checked on 22 Dec 2026. The rest of what was checked was in good shape.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://realuptime.io/demo" rel="nofollow noopener">https://realuptime.io/demo</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The live demo, linked from the homepage, carries <meta name="robots" content="noindex, nofollow"> and has no canonical tag. If you want people searching for a status page demo to find it, search engines are told to drop it and not follow its links.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;robots&quot; content=&quot;index, follow&quot;&gt;
 &lt;link rel=&quot;canonical&quot; href=&quot;https://realuptime.io/demo&quot;&gt;</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://realuptime.io/demo" rel="nofollow noopener">https://realuptime.io/demo</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /demo HTML is 194,485 bytes, about 7 times the 27,939-byte homepage, before scripts load.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// Render the first region panel in HTML and fetch the example data for the rest after load
 const rest = await fetch(&quot;/demo/data.json&quot;);</code></pre></div></div>
@@ -31,8 +31,8 @@ const rest = await fetch(&quot;/demo/data.json&quot;);</code></pre></div></div>
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and the /demo search result, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with how /demo would show in search and its HTML size, before and after. The after size is an estimate.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not RealUptime's site, not affiliated with RealUptime, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with how /demo would show in search and its HTML size, before and after. The after size is an estimate.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not RealUptime's site, not affiliated with RealUptime, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-rup-wrap"><div class="rb-rup-hero"><h3>Know when your service breaks, and where.</h3><p>Checks from several regions, error tracking, and a public status page.</p><span class="rb-rup-btn">Start free</span></div><div class="rb-rup-serp"><span class="rb-rup-cap">Search result preview</span><span class="rb-rup-st"><span class="rb-rup-bad">Not shown: page is set to noindex</span></span><span class="rb-rup-su">realuptime.io › demo</span><span class="rb-rup-sd">Search engines are told to drop /demo.</span></div><div class="rb-rup-bar"><span class="rb-rup-cap">/demo HTML size</span><span class="rb-rup-track"><span class="rb-rup-fill" style="width:100%"></span></span><span class="rb-rup-val">194 KB of HTML (after: estimate)</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-rup-wrap"><div class="rb-rup-hero"><h3>Know when your service breaks, and where.</h3><p>Checks from several regions, error tracking, and a public status page.</p><span class="rb-rup-btn">Start free</span></div><div class="rb-rup-serp"><span class="rb-rup-cap">Search result preview</span><span class="rb-rup-st"><span class="rb-rup-ok">Live demo | RealUptime</span></span><span class="rb-rup-su">realuptime.io › demo</span><span class="rb-rup-sd">A read-only example status page that shows each probe region&#x27;s reading, with Monitor checks and Errors.</span></div><div class="rb-rup-bar"><span class="rb-rup-cap">/demo HTML size</span><span class="rb-rup-track"><span class="rb-rup-fill" style="width:31%"></span></span><span class="rb-rup-val">60 KB of HTML (after: estimate)</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>/demo can be indexed, with a canonical, if you want it found.</li><li>Example data for the demo loads after the first panel.</li><li>Neutral dark and green used as a stand-in; no logo or screenshots reused.</li></ul>
 </section>
@@ -58,7 +58,7 @@ const rest = await fetch(&quot;/demo/data.json&quot;);</code></pre></div></div>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RealUptime%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/realuptime">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RealUptime. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RealUptime.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for RealUptime, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RealUptime.</div></footer>
 <script src="tool.js"></script>
 <script>
 

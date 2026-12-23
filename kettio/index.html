@@ -16,13 +16,13 @@
   <div class="kicker">Ad ranking back-test calibration set · sample for Kettio</div>
   <h1>Would this model have called <em>past batches</em> right?</h1>
   <p class="lede">Seven invented batches of six ads, each with spend, purchases and the order that actually happened. Every model version ranks each batch without seeing results, cuts the bottom half, and is scored on rank agreement, keep calls, confidence calibration and its worst misses.</p>
-  <div class="btns"><a class="btn" href="#tool">Back-test the model versions</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Back-test the model versions</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Four things on kettio.com I would fix first</h2>
-  <p>I loaded public pages of kettio.com with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of kettio.com with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://kettio.com/" rel="nofollow noopener">https://kettio.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has og:title, og:description and twitter:card summary_large_image, but no og:image or twitter:image tag. Links to the homepage shared on LinkedIn, X or Slack can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://kettio.com/og.png&quot;&gt;
 &lt;meta property=&quot;og:image:width&quot; content=&quot;1200&quot;&gt;
 &lt;meta property=&quot;og:image:height&quot; content=&quot;630&quot;&gt;
@@ -36,8 +36,8 @@ const Faq = dynamic(() =&gt; import(&quot;./Faq&quot;));
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and share preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with the link preview people see when they share it, the /creative-backtest search result and the HTML weight, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Kettio's site, not affiliated with Kettio, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the link preview people see when they share it, the /creative-backtest search result and the HTML weight, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Kettio's site, not affiliated with Kettio, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-ket-wrap"><div class="rb-ket-hero"><h3>Stop paying Meta to find your losers.</h3><p>Rank new creative batches before launch, calibrated on your own Meta ad history.</p><span class="rb-ket-btn">Rank my ads</span></div><div class="rb-ket-card"><span class="rb-ket-cap">Link preview</span><div class="rb-ket-img">No og:image</div><span class="rb-ket-st">Kettio: Ad Creative Ranking &amp; Scoring Platform</span></div><div class="rb-ket-serp"><span class="rb-ket-cap">Search result preview</span><span class="rb-ket-st"><span class="rb-ket-bad">Agency Creative Calibration &amp; Blind Meta Back-Test | Kettio | Kettio</span></span><span class="rb-ket-su">kettio.com › creative-backtest</span><span class="rb-ket-sd">Brand repeated at the end of the title.</span></div><div class="rb-ket-bar"><span class="rb-ket-cap">Homepage HTML size</span><span class="rb-ket-track"><span class="rb-ket-fill" style="width:100%"></span></span><span class="rb-ket-val">514 KB of HTML (after: the /pricing size as a target)</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ket-wrap"><div class="rb-ket-hero"><h3>Stop paying Meta to find your losers.</h3><p>Rank new creative batches before launch, calibrated on your own Meta ad history.</p><span class="rb-ket-btn">Rank my ads</span></div><div class="rb-ket-card"><span class="rb-ket-cap">Link preview</span><div class="rb-ket-img rb-ket-has">og.png, 1200 x 630</div><span class="rb-ket-st">Kettio: Ad Creative Ranking &amp; Scoring Platform</span><span class="rb-ket-sd">Rank new creative batches before launch.</span></div><div class="rb-ket-serp"><span class="rb-ket-cap">Search result preview</span><span class="rb-ket-st"><span class="rb-ket-ok">Agency Creative Calibration &amp; Blind Meta Back-Test | Kettio</span></span><span class="rb-ket-su">kettio.com › creative-backtest</span><span class="rb-ket-sd">Start with a blind back-test on your Meta ad history under NDA.</span></div><div class="rb-ket-bar"><span class="rb-ket-cap">Homepage HTML size</span><span class="rb-ket-track"><span class="rb-ket-fill" style="width:33%"></span></span><span class="rb-ket-val">168 KB of HTML (after: the /pricing size as a target)</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>og:image and twitter:image added so shared links get a preview image.</li><li>Brand appears once in the /creative-backtest title.</li><li>Dark #121212 and white from your theme colours; no logo or images reused.</li></ul>
 </section>
@@ -63,7 +63,7 @@ const Faq = dynamic(() =&gt; import(&quot;./Faq&quot;));
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Kettio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kettio">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Kettio. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kettio.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Kettio, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kettio.</div></footer>
 <script src="tool.js"></script>
 <script>
 

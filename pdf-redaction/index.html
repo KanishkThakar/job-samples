@@ -16,14 +16,14 @@
   <div class="kicker">PDF redaction recall test set · sample for PDF Redaction</div>
   <h1>Score every release on the one item it <em>leaves behind</em>.</h1>
   <p class="lede">Seven invented PDFs hide fake names and account numbers in line breaks, scanned tables, stamps, white boxes, metadata and Polish, German and Spanish spellings. Each release runs its detector over the pages, and the saved file is checked item by item for what is gone, what is only covered and what was blacked out for no reason.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on pdf-redaction.com I would fix first</h2>
-  <p>I loaded public pages of pdf-redaction.com with normal page loads only (28 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
-  <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://pdf-redaction.com/pricing/" rel="nofollow noopener">https://pdf-redaction.com/pricing/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /pricing HTML is 623,150 bytes before any script file or image. About 231 KB of it is inline style blocks and about 235 KB is the inline Next.js data payload. Every page I loaded was 428 KB to 623 KB of HTML, including /contact-us/ at 446,709 bytes.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// Extract MUI styles once into a cached CSS file instead of inlining per page
+  <p>The check loaded public pages of pdf-redaction.com with normal page loads only (28 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://pdf-redaction.com/pricing/" rel="nofollow noopener">https://pdf-redaction.com/pricing/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /pricing HTML is 623,150 bytes before any script file or image. About 231 KB of it is inline style blocks and about 235 KB is the inline Next.js data payload. Every page checked was 428 KB to 623 KB of HTML, including /contact-us/ at 446,709 bytes.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// Extract MUI styles once into a cached CSS file instead of inlining per page
 // app/layout.tsx
 import { AppRouterCacheProvider } from &quot;@mui/material-nextjs/v14-appRouter&quot;;
 // and pass only the props each client component needs, so the inline payload shrinks</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://pdf-redaction.com/docs/online/how-it-works/" rel="nofollow noopener">https://pdf-redaction.com/docs/online/how-it-works/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">This docs page has its own title, but og:title and og:description are the site default: "PDF Redaction: AI and Manual Redaction for Secure Documents for Free". Shared docs links can all look identical in previews.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// docs/online/how-it-works page
@@ -33,8 +33,8 @@ export const metadata = { openGraph: { title: &quot;How PDF Redaction Online Wor
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, a docs share preview and /pricing weight, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with the link preview for the how-it-works docs page and the /pricing HTML size, before and after. The after size is an estimate.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not PDF Redaction's site, not affiliated with PDF Redaction, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the link preview for the how-it-works docs page and the /pricing HTML size, before and after. The after size is an estimate.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not PDF Redaction's site, not affiliated with PDF Redaction, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-pdfr-wrap"><div class="rb-pdfr-hero"><h3>Private AI PDF Redaction Tool</h3><p>Your PDF never leaves your browser.</p><span class="rb-pdfr-btn">Redact a PDF</span></div><div class="rb-pdfr-card"><span class="rb-pdfr-cap">Link preview</span><div class="rb-pdfr-img rb-pdfr-has">card.png</div><span class="rb-pdfr-st">PDF Redaction: AI and Manual Redaction for Secure Documents for Free</span><span class="rb-pdfr-sd">Same preview as every other page.</span></div><div class="rb-pdfr-bar"><span class="rb-pdfr-cap">/pricing HTML size</span><span class="rb-pdfr-track"><span class="rb-pdfr-fill" style="width:100%"></span></span><span class="rb-pdfr-val">623 KB of HTML (after: estimate with styles cached and a smaller payload)</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-pdfr-wrap"><div class="rb-pdfr-hero"><h3>Private AI PDF Redaction Tool</h3><p>Your PDF never leaves your browser.</p><span class="rb-pdfr-btn">Redact a PDF</span></div><div class="rb-pdfr-card"><span class="rb-pdfr-cap">Link preview</span><div class="rb-pdfr-img rb-pdfr-has">card.png</div><span class="rb-pdfr-st">How PDF Redaction Online Works</span><span class="rb-pdfr-sd">What stays in your browser and what is sent for detection, step by step.</span></div><div class="rb-pdfr-bar"><span class="rb-pdfr-cap">/pricing HTML size</span><span class="rb-pdfr-track"><span class="rb-pdfr-fill" style="width:26%"></span></span><span class="rb-pdfr-val">160 KB of HTML (after: estimate with styles cached and a smaller payload)</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Styles served once from a cached file instead of inline on every page.</li><li>Docs pages get their own share title and text.</li><li>Blues #014A80 and #0173BC with amber #F59E0B from your pages; no logo reused.</li></ul>
 </section>
@@ -60,7 +60,7 @@ export const metadata = { openGraph: { title: &quot;How PDF Redaction Online Wor
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PDF Redaction%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pdf-redaction">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for PDF Redaction. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PDF Redaction.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for PDF Redaction, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with PDF Redaction.</div></footer>
 <script src="tool.js"></script>
 <script>
 

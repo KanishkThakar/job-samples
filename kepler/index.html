@@ -16,22 +16,22 @@
   <div class="kicker">Candidate record update test set · sample for Kepler</div>
   <h1>Run every release on the messages where <em>the meaning is easy to misread</em>.</h1>
   <p class="lede">Eight invented candidate records at an invented agency and ten threads from email, WhatsApp, voice notes and call notes. Each release suggests record changes, which are checked against hand-marked answers and then fed into a small job shortlist.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>One small thing on keplercrm.com I would fix</h2>
-  <p>I loaded public pages of keplercrm.com with normal page loads only (24 requests in total). The item below was re-checked on 22 Dec 2026; the rest of what I loaded was clean.</p>
-  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://keplercrm.com/features/ai-matching/" rel="nofollow noopener">https://keplercrm.com/features/ai-matching/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">Of 13 feature pages I loaded, 10 have no brand in the title (e.g. "AI candidate matching with the evidence for every score"), while 3 end in "Kepler" (/features/screening/, /features/linkedin-extension/, /features/outreach-enrichment/). Searchers can see the result without seeing it is Kepler CRM.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// scripts/generate-seo.mjs: append the brand when the title has room
+  <p>The check loaded public pages of keplercrm.com with normal page loads only (24 requests in total). The item below was re-checked on 22 Dec 2026; the rest of what was checked was clean.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://keplercrm.com/features/ai-matching/" rel="nofollow noopener">https://keplercrm.com/features/ai-matching/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">Of 13 feature pages checked, 10 have no brand in the title (e.g. "AI candidate matching with the evidence for every score"), while 3 end in "Kepler" (/features/screening/, /features/linkedin-extension/, /features/outreach-enrichment/). Searchers can see the result without seeing it is Kepler CRM.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// scripts/generate-seo.mjs: append the brand when the title has room
 const full = title.length &lt;= 48 ? `${title} | Kepler CRM` : title;</code></pre></div></div>
 </section>
 
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your feature pages in search, with the fix</h2>
-  <p>I rebuilt the homepage hero as a small mock-up with the search result for the AI matching page, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Kepler's site, not affiliated with Kepler, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up with the search result for the AI matching page, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Kepler's site, not affiliated with Kepler, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-kep-wrap"><div class="rb-kep-hero"><h3>The AI recruitment CRM for agencies.</h3><p>Recruit like you remember every candidate.</p><span class="rb-kep-btn">Book a demo</span></div><div class="rb-kep-serp"><span class="rb-kep-cap">Search result preview</span><span class="rb-kep-st">AI candidate matching with the evidence for every score</span><span class="rb-kep-su">keplercrm.com &rsaquo; features &rsaquo; ai-matching</span><span class="rb-kep-sd"><span class="rb-kep-bad">No brand in the title</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-kep-wrap"><div class="rb-kep-hero"><h3>The AI recruitment CRM for agencies.</h3><p>Recruit like you remember every candidate.</p><span class="rb-kep-btn">Book a demo</span></div><div class="rb-kep-serp"><span class="rb-kep-cap">Search result preview</span><span class="rb-kep-st"><span class="rb-kep-ok">AI Candidate Matching with Evidence | Kepler CRM</span></span><span class="rb-kep-su">keplercrm.com &rsaquo; features &rsaquo; ai-matching</span><span class="rb-kep-sd">Brand shown on every feature page, in one format.</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Feature titles end in "| Kepler CRM" when they fit under about 60 characters.</li><li>One brand format instead of a mix.</li><li>Your #FDFDFD theme colour on dark ink; no logo or screenshots reused.</li></ul>
 </section>
@@ -57,7 +57,7 @@ const full = title.length &lt;= 48 ? `${title} | Kepler CRM` : title;</code></pr
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Kepler%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kepler">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Kepler. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kepler.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Kepler, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kepler.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,13 +16,13 @@
   <div class="kicker">On-device model quality and speed test set · sample for Outlier</div>
   <h1>Check every quantization change for <em>quality, speed and memory</em> at once.</h1>
   <p class="lede">Two invented local models answer eight prompts with planted traps, and a checker reads each answer: required words, the right language, and code that is actually run against test cases. Speed and memory for three invented test machines come from a simple formula and are labelled simulated.</p>
-  <div class="btns"><a class="btn" href="#tool">Compare the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Compare the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on outlier.host I would fix first</h2>
-  <p>I loaded public pages of outlier.host with normal page loads only (34 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of outlier.host with normal page loads only (34 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://outlier.host/" rel="nofollow noopener">https://outlier.host/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage head loads /js/tap-safety.js as a plain script tag with no defer or async, so the browser stops building the page until it downloads and runs. The other site scripts already use defer.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- in the head, add one attribute to the existing tag --&gt;
 src=&quot;/js/tap-safety.js&quot; defer</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://outlier.host/" rel="nofollow noopener">https://outlier.host/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The head of the homepage is about 83 KB before any visible content, and 66,853 bytes of that is one inline style block. The full HTML is 171,904 bytes.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- keep only above-the-fold rules inline, move the rest to a cached file --&gt;
 &lt;link rel=&quot;stylesheet&quot; href=&quot;/css/site.css?v=20261222&quot;&gt;</code></pre></div></div>
@@ -31,8 +31,8 @@ src=&quot;/js/tap-safety.js&quot; defer</code></pre></div><div class="card afind
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and page head, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with what the browser has to load before it can draw it, before and after. The after figure is an estimate for a head with only critical CSS inline.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Outlier's site, not affiliated with Outlier, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with what the browser has to load before it can draw it, before and after. The after figure is an estimate for a head with only critical CSS inline.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Outlier's site, not affiliated with Outlier, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-outl-wrap"><div class="rb-outl-hero"><h3>Fight data centers.</h3><p>Run AI on the computer you already own.</p><span class="rb-outl-btn">Download for Mac</span></div><div class="rb-outl-bar"><span class="rb-outl-cap">Bytes before the first visible content</span><span class="rb-outl-track"><span class="rb-outl-fill" style="width:100%"></span></span><span class="rb-outl-val">about 83 KB of head</span></div><div class="rb-outl-list"><span class="rb-outl-cap">Scripts in the page head</span><ul><li>/js/tap-safety.js (blocks rendering)</li><li>66.9 KB inline style block</li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-outl-wrap"><div class="rb-outl-hero"><h3>Fight data centers.</h3><p>Run AI on the computer you already own.</p><span class="rb-outl-btn">Download for Mac</span></div><div class="rb-outl-bar"><span class="rb-outl-cap">Bytes before the first visible content</span><span class="rb-outl-track"><span class="rb-outl-fill" style="width:24%"></span></span><span class="rb-outl-val">about 20 KB of head</span></div><div class="rb-outl-list"><span class="rb-outl-cap">Scripts in the page head</span><ul><li>/js/tap-safety.js defer</li><li>small inline critical CSS + /css/site.css (cached)</li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>tap-safety.js gets defer, like your other scripts.</li><li>Most of the 66.9 KB inline CSS moves to a cached stylesheet.</li><li>Dark #070510 and violet #a855f7 from your stylesheet; no logo or screenshots reused.</li></ul>
 </section>
@@ -58,7 +58,7 @@ src=&quot;/js/tap-safety.js&quot; defer</code></pre></div><div class="card afind
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Outlier%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/outlier">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Outlier. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Outlier.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Outlier, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Outlier.</div></footer>
 <script src="tool.js"></script>
 <script>
 

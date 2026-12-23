@@ -16,13 +16,13 @@
   <div class="kicker">Two-way Linear sync regression test suite · sample for pealHQ</div>
   <h1>Make sure the roadmap only says <em>what the team decided</em>.</h1>
   <p class="lede">Seven scripted sequences of webhooks and portal actions: an edit in both places within a second, an issue moved to another team, an archived issue, two requests merged after votes, a duplicate and a late webhook, a private comment and a plain update. Each release replays them against a mocked Linear API and the tool compares the end state with the one it should be.</p>
-  <div class="btns"><a class="btn" href="#tool">Replay the sync suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Replay the sync suite</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>One thing on pealhq.com I would fix first</h2>
-  <p>I loaded public pages of pealhq.com with normal page loads only (27 requests in total). The site is in good shape; the item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of pealhq.com with normal page loads only (27 requests in total). The site is in good shape; the item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://pealhq.com/signup" rel="nofollow noopener">https://pealhq.com/signup</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/signup and /login both have the bare title "pealHQ", no meta description and no noindex, and robots.txt does not exclude them, so they can show up in search with an empty snippet.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;Create your free feedback portal | pealHQ&lt;/title&gt;
 &lt;meta name=&quot;description&quot; content=&quot;Start free. Feedback portal, public roadmap and changelog, connected to Linear.&quot;&gt;
 &lt;!-- and on /login --&gt;
@@ -32,8 +32,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and the signup search result, with the fix</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with how /signup can appear in search, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not pealHQ's site, not affiliated with pealHQ, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with how /signup can appear in search, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not pealHQ's site, not affiliated with pealHQ, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-peal-wrap"><div class="rb-peal-hero"><h3>The feedback portal that moves your product forward.</h3><p>Feedback portal, public roadmap and changelog.</p><span class="rb-peal-btn">Start free</span></div><div class="rb-peal-card"><span class="rb-peal-cap">Search result preview, /signup</span><ul><li><span class="rb-peal-bad">pealHQ</span></li><li>pealhq.com &rsaquo; signup</li><li>No description.</li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-peal-wrap"><div class="rb-peal-hero"><h3>The feedback portal that moves your product forward.</h3><p>Feedback portal, public roadmap and changelog.</p><span class="rb-peal-btn">Start free</span></div><div class="rb-peal-card"><span class="rb-peal-cap">Search result preview, /signup</span><ul><li><span class="rb-peal-ok">Create your free feedback portal | pealHQ</span></li><li>pealhq.com &rsaquo; signup</li><li>Start free. Feedback portal, public roadmap and changelog, connected to Linear.</li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>/signup gets its own title and description.</li><li>/login set to noindex.</li><li>Violet accent from your homepage; no logo reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=pealHQ%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/pealhq">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for pealHQ. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with pealHQ.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for pealHQ, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with pealHQ.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,13 +16,13 @@
   <div class="kicker">Handwriting capture quality test set · sample for Write Me, Maybe</div>
   <h1>Check that every cleaned page still looks like <em>the writer's own hand</em>.</h1>
   <p class="lede">Nine invented letter pages, from a clean scan to a light pencil note and a slanted phone shot, each described by its capture measurements and the text it holds. Every capture release runs its cleaning steps over each page and is checked against what the page must keep.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the capture releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the capture releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on writememaybe.com I would fix first</h2>
-  <p>I loaded public pages of writememaybe.com with normal page loads only (12 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of writememaybe.com with normal page loads only (12 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://writememaybe.com/" rel="nofollow noopener">https://writememaybe.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage meta description reads "Write on paper. There are people online. , snap a photo...". A stray sentence and a lone comma sit in the middle, and this text can be what search results and link previews show.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;description&quot; content=&quot;Your handwriting, delivered. Write on paper, snap a photo, and send your real penmanship to anyone. Free, no ads, no algorithms.&quot;&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://writememaybe.com/sitemap.xml" rel="nofollow noopener">https://writememaybe.com/sitemap.xml</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The sitemap lists /landing, which redirects to the homepage, so the sitemap points search engines at a redirect instead of the final page.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- remove from sitemap.xml --&gt;
 &lt;url&gt;&lt;loc&gt;https://writememaybe.com/landing&lt;/loc&gt;&lt;/url&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://writememaybe.com/privacy" rel="nofollow noopener">https://writememaybe.com/privacy</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/privacy and /eula have no meta description tag, so search engines pick their own snippet from the page text.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;description&quot; content=&quot;How Write Me, Maybe handles your letters, photos and account data.&quot;&gt;</code></pre></div></div>
 </section>
@@ -30,8 +30,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and its search preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up and added the search result preview built from your homepage tags, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Write Me, Maybe's site, not affiliated with Write Me, Maybe, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the search result preview built from your homepage tags, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Write Me, Maybe's site, not affiliated with Write Me, Maybe, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-wmm-wrap"><div class="rb-wmm-hero"><h3>Write Me, Maybe</h3><p>Write on paper, snap a photo, and send your real handwriting to anyone.</p><span class="rb-wmm-btn">Get the app</span></div><div class="rb-wmm-serp"><span class="rb-wmm-cap">Search result preview</span><span class="rb-wmm-st">Write Me, Maybe: Send Your Real Handwriting</span><span class="rb-wmm-su">writememaybe.com</span><span class="rb-wmm-sd">Your handwriting delivered. Write on paper. <span class="rb-wmm-bad">There are people online. ,</span> snap a photo, and send your real penmanship to anyone. Free, no ads, no algorithms.</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-wmm-wrap"><div class="rb-wmm-hero"><h3>Write Me, Maybe</h3><p>Write on paper, snap a photo, and send your real handwriting to anyone.</p><span class="rb-wmm-btn">Get the app</span></div><div class="rb-wmm-serp"><span class="rb-wmm-cap">Search result preview</span><span class="rb-wmm-st">Write Me, Maybe: Send Your Real Handwriting</span><span class="rb-wmm-su">writememaybe.com</span><span class="rb-wmm-sd"><span class="rb-wmm-ok">Your handwriting, delivered. Write on paper, snap a photo, and send your real penmanship to anyone. Free, no ads, no algorithms.</span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Stray sentence and lone comma removed from the meta description.</li><li>/landing dropped from the sitemap; /privacy and /eula get their own descriptions.</li><li>Hero keeps your #5C6BC0 indigo; no images or logo.</li></ul>
 </section>
@@ -57,7 +57,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Write Me, Maybe%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/write-me-maybe">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Write Me, Maybe. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Write Me, Maybe.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Write Me, Maybe, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Write Me, Maybe.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,13 +16,13 @@
   <div class="kicker">Ride wait forecast and replan back-test · sample for Parky</div>
   <h1>A plan that keeps changing can <em>cost more than the line it avoids</em>.</h1>
   <p class="lede">Six simulated days in an invented four-land park with hard cases planted on purpose: a short closure, waits padded near closing, a storm that moves the crowd, a holiday week unlike last week, a closed headliner at the far end, and a plain quiet day. Each release plans the same six rides in your browser, and the tool scores it against a simple fixed-order plan and checks its forecasts in time order against last week and right now.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the back-test</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the back-test</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on parkypass.com I would fix first</h2>
-  <p>I loaded public pages of parkypass.com with normal page loads only (30 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of parkypass.com with normal page loads only (30 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://parkypass.com/crowd-calendar" rel="nofollow noopener">https://parkypass.com/crowd-calendar</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The title is "Disney World & Disneyland Crowd Calendar 2026 | Parky!" and the meta description starts "2026 crowd calendar", but the page shows the next 30 days, which already run into 2027. From 1 January the search result will read as last year's calendar.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/crowd-calendar/page.tsx
 export async function generateMetadata() {
   const y = new Date().getFullYear();
@@ -35,8 +35,8 @@ const first = restaurants.slice(0, 20);</code></pre></div></div>
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your crowd calendar search result and dining page weight, with the fixes</h2>
-  <p>I rebuilt the top of the crowd calendar page as a small mock-up in your paper and red colours, with its search result preview and the /dining page weight, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Parky's site, not affiliated with Parky, and nothing here links to a login, signup or payment.</div>
+  <p>The top of the crowd calendar page is rebuilt here as a small mock-up in your paper and red colours, with its search result preview and the /dining page weight, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Parky's site, not affiliated with Parky, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-parky-wrap"><div class="rb-parky-hero"><h3>Crowd calendar</h3><p>Crowd levels for the next 30 days and the lightest days.</p><span class="rb-parky-btn">Get Parky</span></div><div class="rb-parky-serp"><span class="rb-parky-cap">Search result preview, /crowd-calendar</span><span class="rb-parky-st">Disney World & Disneyland Crowd Calendar <span class="rb-parky-bad">2026</span> | Parky!</span><span class="rb-parky-su">parkypass.com &rsaquo; crowd-calendar</span><span class="rb-parky-sd"><span class="rb-parky-bad">2026</span> crowd calendar for Disney World, Disneyland, Universal Orlando and Universal Hollywood: crowd levels for the next 30 days and the lightest days.</span></div><div class="rb-parky-bar"><span class="rb-parky-cap">Page weight, /dining</span><span class="rb-parky-track"><span class="rb-parky-fill" style="width:100%"></span></span><span class="rb-parky-val">433,838 bytes HTML, 378,740 of it inline script</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-parky-wrap"><div class="rb-parky-hero"><h3>Crowd calendar</h3><p>Crowd levels for the next 30 days and the lightest days.</p><span class="rb-parky-btn">Get Parky</span></div><div class="rb-parky-serp"><span class="rb-parky-cap">Search result preview, /crowd-calendar</span><span class="rb-parky-st"><span class="rb-parky-ok">Disney World & Disneyland Crowd Calendar: Next 30 Days | Parky!</span></span><span class="rb-parky-su">parkypass.com &rsaquo; crowd-calendar</span><span class="rb-parky-sd"><span class="rb-parky-ok">Crowd calendar for Disney World, Disneyland, Universal Orlando and Universal Hollywood: crowd levels for the next 30 days and the lightest days.</span></span></div><div class="rb-parky-bar"><span class="rb-parky-cap">Page weight, /dining</span><span class="rb-parky-track"><span class="rb-parky-fill" style="width:35%"></span></span><span class="rb-parky-val">target: first 20 restaurants in HTML, the rest loaded on scroll</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Crowd calendar title and description use the current year (or no year), so they stay right after 1 January.</li><li>/dining sends the first restaurants in the HTML and loads the rest on demand; the after bar is a target, not a measurement.</li><li>Plain shapes in your colours; no logo, mascot or photos copied.</li></ul>
 </section>
@@ -62,7 +62,7 @@ const first = restaurants.slice(0, 20);</code></pre></div></div>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Parky%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/parky">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Parky. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Parky.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Parky, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Parky.</div></footer>
 <script src="tool.js"></script>
 <script>
 

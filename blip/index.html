@@ -16,13 +16,13 @@
   <div class="kicker">Bulk ad launch regression suite · sample for Blip</div>
   <h1>Run every release against the ads that <em>fail quietly</em> before the spend shows it.</h1>
   <p class="lede">An invented outdoor brand with three creative folders, a copy sheet and two launch templates, modelled as plain ad specs in a sandbox. One run shows, for each release, which ads launch, which are blocked with a reason, and which fail quietly or launch wrong.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the launcher releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the launcher releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on withblip.com I would fix first</h2>
-  <p>I loaded public pages of withblip.com with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of withblip.com with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://withblip.com/is-blip-safe/" rel="nofollow noopener">https://withblip.com/is-blip-safe/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The title is 73 characters and the meta description 189. Google usually shows about 60 and 155 to 160, so "What It Stores" and the end of the description can be cut off in search results.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;Is Blip Safe for Your Meta Ad Account? | Blip&lt;/title&gt;
 &lt;meta name=&quot;description&quot; content=&quot;Yes. Blip is a Meta Verified Tech Partner, connects through Meta&#x27;s official API and never stores your Meta password.&quot;&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://withblip.com/blog/" rel="nofollow noopener">https://withblip.com/blog/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The blog index meta description is only 84 characters ("Guides on launching, testing and scaling Meta and TikTok ads, plus tool comparisons."), leaving room unused to name the topics people search for.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;description&quot; content=&quot;Guides on launching, testing and scaling Meta and TikTok ads: bulk uploads, creative testing, Meta Ads MCP and honest tool comparisons.&quot;&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://withblip.com/privacy-policy/" rel="nofollow noopener">https://withblip.com/privacy-policy/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage, /blog/, /privacy-policy/ and /is-blip-safe/ all use the same Open Graph image (/images/preview.jpg, 233 KB), so shared links to different pages can look identical.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://withblip.com/images/og/is-blip-safe.jpg&quot;&gt;</code></pre></div></div>
 </section>
@@ -30,8 +30,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your safety page in search, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up and added the search result preview for /is-blip-safe/, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Blip's site, not affiliated with Blip, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the search result preview for /is-blip-safe/, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Blip's site, not affiliated with Blip, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-blip-wrap"><div class="rb-blip-hero"><h3>The simplest Bulk Ad Launcher powered up with Actionable Analytics</h3><p>Launch hundreds of Meta and TikTok ads from Google Drive or Dropbox in minutes.</p><span class="rb-blip-btn">Start free trial</span></div><div class="rb-blip-serp"><span class="rb-blip-cap">Search result preview</span><span class="rb-blip-st">Is Blip Safe for Your Meta Ad Account? How It Connects and<span class="rb-blip-bad">...</span></span><span class="rb-blip-su">withblip.com &rsaquo; is-blip-safe</span><span class="rb-blip-sd">Yes. Blip is a Meta Verified Tech Partner that connects through Meta's official API and never stores your Meta password. How it connects, what it stores and<span class="rb-blip-bad">...</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-blip-wrap"><div class="rb-blip-hero"><h3>The simplest Bulk Ad Launcher powered up with Actionable Analytics</h3><p>Launch hundreds of Meta and TikTok ads from Google Drive or Dropbox in minutes.</p><span class="rb-blip-btn">Start free trial</span></div><div class="rb-blip-serp"><span class="rb-blip-cap">Search result preview</span><span class="rb-blip-st"><span class="rb-blip-ok">Is Blip Safe for Your Meta Ad Account? | Blip</span></span><span class="rb-blip-su">withblip.com &rsaquo; is-blip-safe</span><span class="rb-blip-sd"><span class="rb-blip-ok">Yes. Blip is a Meta Verified Tech Partner, connects through Meta's official API and never stores your Meta password.</span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Safety page title cut from 73 to 45 characters, description from 189 to 116.</li><li>Blog description fills the space with real topics.</li><li>Each key page can get its own share image.</li><li>Hero keeps your dark brown and #F47200 orange; no images or logo.</li></ul>
 </section>
@@ -57,7 +57,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Blip%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/blip">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Blip. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blip.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Blip, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blip.</div></footer>
 <script src="tool.js"></script>
 <script>
 

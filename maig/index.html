@@ -16,13 +16,13 @@
   <div class="kicker">Provider fallback regression suite · sample for MAIG</div>
   <h1>Check a routing change <em>on the device</em> before every user gets it.</h1>
   <p class="lede">Six invented requests from app versions 1.4 to 2.3 against three mock providers: a fallback that answers in a different JSON shape, a stream cut off and retried, a slow first token, an old app that never sends a new prompt variable, one busy user using up the rate limit, and a plain request. Each config is simulated on a millisecond timeline and checked against what the app must receive.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the regression suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the regression suite</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on maig.dev I would fix first</h2>
-  <p>I loaded public pages of maig.dev with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of maig.dev with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://maig.dev/blog/how-to-add-ai-to-ios-app-15-minutes.html" rel="nofollow noopener">https://maig.dev/blog/how-to-add-ai-to-ios-app-15-minutes.html</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The page has two identical h1 tags, "How to Add AI to Your iOS App in 15 Minutes": one in the post intro above the description and one again as the first line of the post body, so readers see the headline twice. The same happens on /blog/add-fallback-model-ios-android-app-5-minutes.html and /blog/openai-vs-anthropic-for-mobile-apps.html (3 of 4 posts).</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- keep the h1 in the post intro, and drop the first line of the Markdown body --&gt;
 &lt;div class=&quot;post-body&quot;&gt;
   &lt;!-- removed: &lt;h1&gt;How to Add AI to Your iOS App in 15 Minutes&lt;/h1&gt; --&gt;
@@ -37,8 +37,8 @@ pngquant --quality 70-85 og-image-1200.png
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, a blog post top and its link card, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, the top of one blog post, and the link card weight, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not MAIG's site, not affiliated with MAIG, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, the top of one blog post, and the link card weight, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not MAIG's site, not affiliated with MAIG, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-maig-wrap"><div class="rb-maig-hero"><h3>Update your AI without shipping an update.</h3><p>Your prompts, providers and routing live in the dashboard, not the binary.</p><span class="rb-maig-btn">Get started</span></div><div class="rb-maig-art"><span class="rb-maig-cap">Blog post top</span><b>How to Add AI to Your iOS App in 15 Minutes</b><span class="rb-maig-sd">Step-by-step guide to integrating AI into your Swift iOS app.</span><b class="rb-maig-bad">How to Add AI to Your iOS App in 15 Minutes</b></div><div class="rb-maig-card"><span class="rb-maig-cap">Link card image weight</span><span class="rb-maig-track"><span class="rb-maig-fill" style="width:100%"></span></span><span class="rb-maig-val">og-image.png: 1.2 MB, 1536 x 1024</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-maig-wrap"><div class="rb-maig-hero"><h3>Update your AI without shipping an update.</h3><p>Your prompts, providers and routing live in the dashboard, not the binary.</p><span class="rb-maig-btn">Get started</span></div><div class="rb-maig-art"><span class="rb-maig-cap">Blog post top</span><b>How to Add AI to Your iOS App in 15 Minutes</b><span class="rb-maig-sd">Step-by-step guide to integrating AI into your Swift iOS app.</span><span class="rb-maig-sd rb-maig-ok">Body starts with the first paragraph.</span></div><div class="rb-maig-card"><span class="rb-maig-cap">Link card image weight</span><span class="rb-maig-track"><span class="rb-maig-fill" style="width:20%"></span></span><span class="rb-maig-val">og-image-1200.png: about 0.25 MB target, 1200 x 630</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Each blog post shows its headline once.</li><li>The link image is resized to 1200 x 630 and compressed; 0.25 MB is a target, not a measured result.</li><li>Hero keeps your headline and your dark and indigo colours.</li></ul>
 </section>
@@ -64,7 +64,7 @@ pngquant --quality 70-85 og-image-1200.png
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=MAIG%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/maig">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for MAIG. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MAIG.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for MAIG, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MAIG.</div></footer>
 <script src="tool.js"></script>
 <script>
 

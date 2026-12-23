@@ -16,13 +16,13 @@
   <div class="kicker">Approval gate decision test set · sample for marketinque</div>
   <h1>The risky action is the one that <em>looks like the last five safe ones</em>.</h1>
   <p class="lede">Ten invented actions with hard cases planted on purpose: a post with a new price, a reply that now agrees to a refund, approved ad copy with ten times the budget, a claim whose source changed after it was checked, a segment that gained a customer in a dispute, small email batches that add up past a cap, a forbidden blast, and plain drafts and repeats that should run. Each release decides every action in your browser and the tool scores it against the hand-marked answer.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the gate check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the gate check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on marketinque.com I would fix first</h2>
-  <p>I loaded public pages of marketinque.com with normal page loads only (22 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of marketinque.com with normal page loads only (22 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://marketinque.com/launch-plan" rel="nofollow noopener">https://marketinque.com/launch-plan</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The page HTML is about 2.9 MB uncompressed (re-measured on 23 Dec 2026; 2,739,898 bytes on 22 Dec) and 282,364 bytes over the wire on 22 Dec. 1,680,383 bytes of it are inline script (the serialized page data), so the browser must download and parse all of it before the page is interactive.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/launch-plan/page.tsx
 // send the first section in the HTML, load the rest on demand
 const Steps = dynamic(() =&gt; import(&quot;./Steps&quot;), { ssr: false });
@@ -33,8 +33,8 @@ const rows = await getDirectories({ limit: 50 });</code></pre></div><div class="
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, search preview and launch plan weight, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up in your dark theme, with the search result preview and the /launch-plan page weight shown before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not marketinque's site, not affiliated with marketinque, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up in your dark theme, with the search result preview and the /launch-plan page weight shown before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not marketinque's site, not affiliated with marketinque, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-mq-wrap"><div class="rb-mq-hero"><h3>The whole funnel, on autopilot.</h3><p>A governed AI marketing agent for B2B SaaS founders.</p><span class="rb-mq-btn">Get started</span></div><div class="rb-mq-serp"><span class="rb-mq-cap">Search result preview, homepage</span><span class="rb-mq-st">Autonomous demand generation | marketinque</span><span class="rb-mq-su">marketinque.com</span><span class="rb-mq-sd">marketinque is a governed AI marketing agent for B2B SaaS founders without a marketing team: it plans and drafts every stage of the funnel across 50 chan<span class="rb-mq-bad">...</span></span></div><div class="rb-mq-bar"><span class="rb-mq-cap">Page weight, /launch-plan</span><span class="rb-mq-track"><span class="rb-mq-fill" style="width:100%"></span></span><span class="rb-mq-val">about 2.9 MB HTML (23 Dec), about 1.7 MB of it inline script</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-mq-wrap"><div class="rb-mq-hero"><h3>The whole funnel, on autopilot.</h3><p>A governed AI marketing agent for B2B SaaS founders.</p><span class="rb-mq-btn">Get started</span></div><div class="rb-mq-serp"><span class="rb-mq-cap">Search result preview, homepage</span><span class="rb-mq-st">Autonomous demand generation | marketinque</span><span class="rb-mq-su">marketinque.com</span><span class="rb-mq-sd"><span class="rb-mq-ok">A governed AI marketing agent for B2B SaaS founders: it plans and drafts every funnel stage, and nothing goes out without your say-so.</span></span></div><div class="rb-mq-bar"><span class="rb-mq-cap">Page weight, /launch-plan</span><span class="rb-mq-track"><span class="rb-mq-fill rb-mq-good" style="width:12%"></span></span><span class="rb-mq-val">about 330 KB HTML (example target: data loaded on scroll)</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Homepage description cut from 219 to 134 characters so it shows in full.</li><li>/launch-plan sends its first section in the HTML and loads the rest on demand; the after bar is a target, not a measurement.</li><li>Hero keeps your headline, near-black background and green accent; no logo or images copied.</li></ul>
 </section>
@@ -60,7 +60,7 @@ const rows = await getDirectories({ limit: 50 });</code></pre></div><div class="
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=marketinque%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/marketinque">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for marketinque. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with marketinque.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for marketinque, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with marketinque.</div></footer>
 <script src="tool.js"></script>
 <script>
 

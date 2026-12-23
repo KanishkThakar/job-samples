@@ -16,13 +16,13 @@
   <div class="kicker">Mount regression suite · sample for KeibiSoft</div>
   <h1>A mounted folder should fail with <em>a clear error</em>, never a corrupted file.</h1>
   <p class="lede">Seven cases a program hits when it opens files from a mounted remote folder, run on three simulated platforms. Each run compares the checksum of the bytes the program received with the true bytes, and the bytes sent over the link with what the reads needed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the suite</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on keibisoft.com I would fix first</h2>
-  <p>I loaded public pages of keibisoft.com with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of keibisoft.com with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://keibisoft.com/" rel="nofollow noopener">https://keibisoft.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The og:image on the homepage and /team.html is /favicon.png, a 128 x 128 pixel, 1.6 KB icon. Link previews on LinkedIn, X and Slack are built for about 1200 x 630, so shared links can show a tiny icon or no large preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://keibisoft.com/og-keibidrop.png&quot;&gt;
 &lt;meta property=&quot;og:image:width&quot; content=&quot;1200&quot;&gt;
 &lt;meta property=&quot;og:image:height&quot; content=&quot;630&quot;&gt;</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://keibisoft.com/team.html" rel="nofollow noopener">https://keibisoft.com/team.html</a> · seen 22 Dec 2026</div><p style="margin:8px 0">Title order is mixed: /team.html is "KEIBISOFT | Our Team" and /blog.html "KEIBISOFT | Blog", while the homepage and /about.html put the brand last. In search results the brand-first titles hide the page topic.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;Our Team | KEIBISOFT&lt;/title&gt;</code></pre></div></div>
@@ -31,8 +31,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and its link preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up and added the link preview a shared homepage link would use, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not KeibiSoft's site, not affiliated with KeibiSoft, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the link preview a shared homepage link would use, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not KeibiSoft's site, not affiliated with KeibiSoft, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-kb-wrap"><div class="rb-kb-hero"><h3>KeibiSoft builds KeibiDrop</h3><p>The other computer's folder appears on yours, end-to-end encrypted. Open source, no cloud.</p><span class="rb-kb-btn">Get KeibiDrop</span></div><div class="rb-kb-card"><span class="rb-kb-cap">Link preview</span><div class="rb-kb-img ">128 x 128 favicon</div><span class="rb-kb-st">KeibiSoft builds KeibiDrop | KEIBISOFT</span><span class="rb-kb-sd">keibisoft.com</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-kb-wrap"><div class="rb-kb-hero"><h3>KeibiSoft builds KeibiDrop</h3><p>The other computer's folder appears on yours, end-to-end encrypted. Open source, no cloud.</p><span class="rb-kb-btn">Get KeibiDrop</span></div><div class="rb-kb-card"><span class="rb-kb-cap">Link preview</span><div class="rb-kb-img rb-kb-has">1200 x 630 share image</div><span class="rb-kb-st">KeibiSoft builds KeibiDrop | KEIBISOFT</span><span class="rb-kb-sd">keibisoft.com</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Share image swapped from the 128 px favicon to a 1200 x 630 card.</li><li>Team and blog titles put the topic first.</li><li>Plain dark hero, no images or logo.</li></ul>
 </section>
@@ -58,7 +58,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=KeibiSoft%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/keibisoft">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for KeibiSoft. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with KeibiSoft.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for KeibiSoft, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with KeibiSoft.</div></footer>
 <script src="tool.js"></script>
 <script>
 

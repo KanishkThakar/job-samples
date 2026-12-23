@@ -16,13 +16,13 @@
   <div class="kicker">Arabic and English retail question test set · sample for Datajar</div>
   <h1>The same question should get <em>the same number in both languages</em>.</h1>
   <p class="lede">One invented chain with three branch tills, an online store, 21 days of sales rows and a returns log, and six questions asked in English and Arabic: last week when the week starts on Sunday, a branch spelled three ways, sales with VAT and without it, an English product name inside an Arabic question, returns posted a week late and a plain unit count. Each release answers both versions with its working, and the tool checks the number and the steps against the hand-marked answer.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the question check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the question check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>One thing on datajar.co I would fix first</h2>
-  <p>I loaded public pages of datajar.co with normal page loads only (26 requests in total). The site is in good shape: titles, canonical, Open Graph image, structured data and alt text all check out. The one item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of datajar.co with normal page loads only (26 requests in total). The site is in good shape: titles, canonical, Open Graph image, structured data and alt text all check out. The one item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://datajar.co/use-cases/competitor-repricing" rel="nofollow noopener">https://datajar.co/use-cases/competitor-repricing</a> · seen 22 Dec 2026</div><p style="margin:8px 0">Three use-case pages have meta descriptions longer than the roughly 160 characters search results usually show: /use-cases/competitor-repricing (196), /use-cases/inventory-stock-actions (182) and /use-cases/meta-ad-optimisation (172). The end of each can be cut off.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/(site)/use-cases/competitor-repricing/page.tsx
 export const metadata = {
   description: &quot;Datajar tracks competitor prices on Idealo, Otto and Noon and reprices your SKUs above your margin floor. Every change is logged.&quot;
@@ -32,8 +32,8 @@ export const metadata = {
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your competitor repricing page in search, with the fix</h2>
-  <p>I rebuilt the top of the competitor repricing use case as a mock-up, with its search result preview before and after the shorter description.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Datajar's site, not affiliated with Datajar, and nothing here links to a login, signup or payment.</div>
+  <p>The top of the competitor repricing use case is rebuilt here as a mock-up, with its search result preview before and after the shorter description.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Datajar's site, not affiliated with Datajar, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-dj-wrap"><div class="rb-dj-hero"><h3>Competitor Repricing</h3><p>Answers you can check. Actions you approve.</p><span class="rb-dj-btn">Start free</span></div><div class="rb-dj-serp"><span class="rb-dj-cap">Search result preview</span><span class="rb-dj-st">Competitor Repricing | Datajar</span><span class="rb-dj-su">datajar.co &rsaquo; use-cases &rsaquo; competitor-repricing</span><span class="rb-dj-sd">Datajar tracks competitor prices across Idealo, Otto, Noon and other marketplaces, then adjusts your SKUs to stay competitive while respecting your margin <span class="rb-dj-bad">...</span></span><span class="rb-dj-val">196 characters, cut off</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-dj-wrap"><div class="rb-dj-hero"><h3>Competitor Repricing</h3><p>Answers you can check. Actions you approve.</p><span class="rb-dj-btn">Start free</span></div><div class="rb-dj-serp"><span class="rb-dj-cap">Search result preview</span><span class="rb-dj-st">Competitor Repricing | Datajar</span><span class="rb-dj-su">datajar.co &rsaquo; use-cases &rsaquo; competitor-repricing</span><span class="rb-dj-sd"><span class="rb-dj-ok">Datajar tracks competitor prices on Idealo, Otto and Noon and reprices your SKUs above your margin floor. Every change is logged.</span></span><span class="rb-dj-val">131 characters, shown in full</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Meta description cut to 131 characters so it can show in full.</li><li>The same change applies to /use-cases/inventory-stock-actions and /use-cases/meta-ad-optimisation.</li><li>Dark and orange from your theme colours; no logo or images reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@ export const metadata = {
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Datajar%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/datajar">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Datajar. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Datajar.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Datajar, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Datajar.</div></footer>
 <script src="tool.js"></script>
 <script>
 

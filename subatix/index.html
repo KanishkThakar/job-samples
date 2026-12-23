@@ -16,13 +16,13 @@
   <div class="kicker">Plant loss reconciliation test set · sample for Subatix</div>
   <h1>Check the loss Pareto <em>before</em> it goes to the plant team.</h1>
   <p class="lede">Eight invented days at an invented copper concentrator, with historian tags every 10 minutes, a maintenance log, lab assays and shift notes. Each reconciler release turns them into losses in tonnes of copper, and the result is compared day by day with the true losses and their causes.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the reconciler releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the reconciler releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on subatix.com I would fix first</h2>
-  <p>I loaded public pages of subatix.com with normal page loads only (25 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of subatix.com with normal page loads only (25 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.subatix.com/" rel="nofollow noopener">https://www.subatix.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage hero plays /subatix-hero-loop.mp4, which is 16.9 MB, with preload="auto", so the browser can start fetching the whole file on first load, plus a 432 KB poster JPG.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;video src=&quot;/subatix-hero-loop-720p.mp4&quot; poster=&quot;/subatix-hero-poster.webp&quot;
   preload=&quot;metadata&quot; autoplay muted loop playsinline&gt;&lt;/video&gt;
 &lt;!-- re-encode to about 2 MB (720p, H.264 CRF 28) and the poster to WebP --&gt;</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.subatix.com/" rel="nofollow noopener">https://www.subatix.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The CTA band image /_next/static/media/band-cta-molten.d9d932de.jpg is served at its original size, 577 KB, because it is imported as a static file and not through the Next.js image optimizer.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;Image src={molten} alt=&quot;&quot; fill sizes=&quot;100vw&quot; quality={70} /&gt;
@@ -32,8 +32,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, with the weight fixed</h2>
-  <p>I rebuilt the homepage hero as a mock-up with plain shapes, with the bytes it asks for on first load, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Subatix's site, not affiliated with Subatix, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up with plain shapes, with the bytes it asks for on first load, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Subatix's site, not affiliated with Subatix, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-subx-wrap"><div class="rb-subx-hero"><h3>Self-improving operating systems to find and capture hidden production capacity.</h3><p>For non-ferrous metals and mining operations.</p><span class="rb-subx-btn">Book an intro</span></div><div class="rb-subx-card"><span class="rb-subx-cap">Hero bytes on first load</span><span class="rb-subx-val">Video, preload auto: 16.9 MB</span><span class="rb-subx-track"><span class="rb-subx-fill" style="width:100%"></span></span><span class="rb-subx-val">Poster JPG: 432 KB</span><span class="rb-subx-track"><span class="rb-subx-fill" style="width:3%"></span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-subx-wrap"><div class="rb-subx-hero"><h3>Self-improving operating systems to find and capture hidden production capacity.</h3><p>For non-ferrous metals and mining operations.</p><span class="rb-subx-btn">Book an intro</span></div><div class="rb-subx-card"><span class="rb-subx-cap">Hero bytes on first load</span><span class="rb-subx-val">Video, preload metadata, 720p: about 2 MB, fetched after paint</span><span class="rb-subx-track"><span class="rb-subx-fill" style="width:12%"></span></span><span class="rb-subx-val">Poster WebP: about 120 KB</span><span class="rb-subx-track"><span class="rb-subx-fill" style="width:1%"></span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Hero video re-encoded and set to preload="metadata".</li><li>Poster and CTA images served through the image optimizer.</li><li>Near-black and mint colours from your homepage; no logo or photos reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Subatix%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/subatix">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Subatix. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Subatix.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Subatix, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Subatix.</div></footer>
 <script src="tool.js"></script>
 <script>
 

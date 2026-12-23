@@ -16,13 +16,13 @@
   <div class="kicker">Video resume quality and transcript test set · sample for Real Hire</div>
   <h1>Tell a candidate what to fix <em>before</em> the video goes live, and nothing else.</h1>
   <p class="lede">Eleven invented answers to one screening question, each described by measured attributes and a hand-checked transcript: fan noise, clean recordings the transcriber gets wrong, a sideways phone, a backlit room, a clipped ending, very short and very long answers, and clean recordings. Only recording quality, picture clarity and transcript quality are checked; nothing about how a person looks or sounds is scored.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the checker releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the checker releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on realhire.com I would fix first</h2>
-  <p>I loaded public pages of realhire.com with normal page loads only (23 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of realhire.com with normal page loads only (23 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Links</b> · <a href="https://www.realhire.com/contact" rel="nofollow noopener">https://www.realhire.com/contact</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage "Contact us" link (in the CompanyBenefits section) goes to /contact, which returns a 404 page titled "Real Hire - Interactive Video Hiring Platform".</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// next.config.js
 async redirects() {
   return [{ source: &quot;/contact&quot;, destination: &quot;/company/faq&quot;, permanent: true }];
@@ -36,8 +36,8 @@ async redirects() {
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and its links, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up with the two broken links and the share card, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Real Hire's site, not affiliated with Real Hire, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up with the two broken links and the share card, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Real Hire's site, not affiliated with Real Hire, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-rh-wrap"><div class="rb-rh-hero"><h3>Hiring is. Broken</h3><p>Stand out by showcasing your real self.</p><span class="rb-rh-btn">Get hired</span></div><div class="rb-rh-list"><span class="rb-rh-cap">Homepage links</span><ul><li>Contact us: /contact <span class="rb-rh-bad">404</span></li><li>App Store badge: id6470377420 <span class="rb-rh-bad">404</span></li></ul></div><div class="rb-rh-card"><span class="rb-rh-cap">Link preview</span><div class="rb-rh-img" style="height:70px;width:112px">502 x 312</div><span class="rb-rh-st">Real Hire | Video Hiring Platform for Job Seekers</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-rh-wrap"><div class="rb-rh-hero"><h3>Hiring is. Broken</h3><p>Stand out by showcasing your real self.</p><span class="rb-rh-btn">Get hired</span></div><div class="rb-rh-list"><span class="rb-rh-cap">Homepage links</span><ul><li>Contact us: a live page <span class="rb-rh-ok">200</span></li><li>App Store badge: current listing, or hidden <span class="rb-rh-ok">200</span></li></ul></div><div class="rb-rh-card"><span class="rb-rh-cap">Link preview</span><div class="rb-rh-img rb-rh-has">og.png, 1200 x 630, on realhire.com</div><span class="rb-rh-st">Real Hire | Video Hiring Platform for Job Seekers</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Contact us goes to a live page instead of a 404.</li><li>App Store badge points at a working listing or is hidden.</li><li>Share image served from your own domain at 1200 x 630.</li><li>Indigo #6B7FFF and gray-900 from your homepage; no logo or photos reused.</li></ul>
 </section>
@@ -63,7 +63,7 @@ async redirects() {
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Real Hire%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/real-hire">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Real Hire. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Real Hire.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Real Hire, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Real Hire.</div></footer>
 <script src="tool.js"></script>
 <script>
 

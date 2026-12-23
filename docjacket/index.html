@@ -16,13 +16,13 @@
   <div class="kicker">Contract date and task extraction test set · sample for DocJacket</div>
   <h1>Check every release on the contracts where <em>one date quietly moves</em>.</h1>
   <p class="lede">Six invented deals, from a clean contract to a scanned addendum and a deadline that lands on New Year's Day. Each release reads the documents, pulls the key dates and parties, builds playbook tasks, and is compared with what a careful coordinator marked by hand.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on docjacket.com I would fix first</h2>
-  <p>I loaded public pages of docjacket.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of docjacket.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.docjacket.com/" rel="nofollow noopener">https://www.docjacket.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage HTML is 1,072,934 bytes (about 1.07 MB) once unzipped, 179 KB over the wire. Other pages are close: /transaction-coordinator-software 962,597 bytes, /blog 799,200 bytes. Most of it is serialized page data inlined into the HTML.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// keep large lists out of the initial HTML
 import dynamic from &quot;next/dynamic&quot;;
 const Resources = dynamic(() =&gt; import(&quot;./ResourcesGrid&quot;), { ssr: false });
@@ -32,8 +32,8 @@ const Resources = dynamic(() =&gt; import(&quot;./ResourcesGrid&quot;), { ssr: f
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and search result, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with the search result preview and the HTML weight shown before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not DocJacket's site, not affiliated with DocJacket, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the search result preview and the HTML weight shown before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not DocJacket's site, not affiliated with DocJacket, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-docj-wrap"><div class="rb-docj-hero"><h3>Meet Sofia, your AI teammate.</h3><p>Reads the contract and prepares every deal's dates, tasks and emails for your approval.</p><span class="rb-docj-btn">Start free</span></div><div class="rb-docj-serp "><span class="rb-docj-cap">Search result preview</span><span class="rb-docj-st">DocJacket | Contract-to-Close Platform for Transaction <span class="rb-docj-bad">...</span></span><span class="rb-docj-su">www.docjacket.com</span><span class="rb-docj-sd">DocJacket reads the contract and prepares every deal's dates, tasks and emails for your approval.</span></div><div class="rb-docj-bar"><span class="rb-docj-cap">Homepage HTML (unzipped)</span><span class="rb-docj-track"><span class="rb-docj-fill" style="width:100%"></span></span><span class="rb-docj-val">1.07 MB measured on 22 Dec 2026</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-docj-wrap"><div class="rb-docj-hero"><h3>Meet Sofia, your AI teammate.</h3><p>Reads the contract and prepares every deal's dates, tasks and emails for your approval.</p><span class="rb-docj-btn">Start free</span></div><div class="rb-docj-serp "><span class="rb-docj-cap">Search result preview</span><span class="rb-docj-st"><span class="rb-docj-ok">Contract-to-Close Software for TCs | DocJacket</span></span><span class="rb-docj-su">www.docjacket.com</span><span class="rb-docj-sd">DocJacket reads the contract and prepares every deal's dates, tasks and emails for your approval.</span></div><div class="rb-docj-bar"><span class="rb-docj-cap">Homepage HTML (unzipped)</span><span class="rb-docj-track"><span class="rb-docj-fill" style="width:30%"></span></span><span class="rb-docj-val">Goal: under about 300 KB</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Title shortened to 46 characters so the full line shows in search.</li><li>Large lists load after the first paint instead of being inlined in the HTML.</li><li>Navy and blue taken from your theme colours; no logo or screenshots reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@ const Resources = dynamic(() =&gt; import(&quot;./ResourcesGrid&quot;), { ssr: f
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DocJacket%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/docjacket">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DocJacket. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DocJacket.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for DocJacket, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DocJacket.</div></footer>
 <script src="tool.js"></script>
 <script>
 

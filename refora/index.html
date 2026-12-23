@@ -16,13 +16,13 @@
   <div class="kicker">Swedish and English answer sentiment test set · sample for Refora</div>
   <h1>A mention is only good news if <em>both languages agree</em> it is.</h1>
   <p class="lede">Seven invented prompts about an invented lamp brand, Lugna, each answered once in Swedish and once in English, with hard cases planted on purpose: understatement, a brand name that is also an ordinary word, a compound, praise for the wrong use, an English review quoted in a Swedish reply and plain answers. Each release is a small lexicon and rule analyser that runs in your browser on all 14 answers.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the answers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the answers</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on refora.ai I would fix first</h2>
-  <p>I loaded public pages of refora.ai with normal page loads only (21 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of refora.ai with normal page loads only (21 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://refora.ai/demo" rel="nofollow noopener">https://refora.ai/demo</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The demo page is in Swedish (title "Boka en demo av Refora", H1 "Boka en demo", Swedish description) but its html tag declares lang="en" and og:locale is en_US, inside an English menu. Search engines and browser translators can treat it as English, and English visitors land on a Swedish page.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- Swedish version --&gt;
 &lt;html lang=&quot;sv&quot;&gt;
 &lt;meta property=&quot;og:locale&quot; content=&quot;sv_SE&quot;&gt;
@@ -33,8 +33,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your demo page and search results, with the fixes</h2>
-  <p>I rebuilt the top of the /demo page as a small mock-up in your cream and blue, with a search result preview for the homepage, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Refora's site, not affiliated with Refora, and nothing here links to a login, signup or payment.</div>
+  <p>The top of the /demo page is rebuilt here as a small mock-up in your cream and blue, with a search result preview for the homepage, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Refora's site, not affiliated with Refora, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-refora-wrap"><div class="rb-refora-hero"><span class="rb-refora-tag">/demo page</span><h3>Boka en demo</h3><p>Page declared as <span class="rb-refora-bad">&lt;html lang="en"&gt;</span></p><span class="rb-refora-btn">Book a demo</span></div><div class="rb-refora-serp"><span class="rb-refora-cap">Search result preview, homepage</span><span class="rb-refora-st">Refora - AI Visibility Platform | See What AI Says About Your Brand</span><span class="rb-refora-su">refora.ai</span><span class="rb-refora-sd">Refora is a Swedish AI visibility platform that shows brands what AI assistants say about them, and what to do about it. Track ChatGPT, Perplexity, Gemini, Claude, Google AI Overvie<span class="rb-refora-bad">...</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-refora-wrap"><div class="rb-refora-hero"><span class="rb-refora-tag">/demo page</span><h3>Boka en demo</h3><p>Page declared as <span class="rb-refora-ok">&lt;html lang="sv"&gt;</span></p><span class="rb-refora-btn">Book a demo</span></div><div class="rb-refora-serp"><span class="rb-refora-cap">Search result preview, homepage</span><span class="rb-refora-st">Refora - AI Visibility Platform | See What AI Says About Your Brand</span><span class="rb-refora-su">refora.ai</span><span class="rb-refora-sd"><span class="rb-refora-ok">Refora shows brands what ChatGPT, Perplexity, Gemini, Claude and Google AI Overviews say about them, and what to do about it.</span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>/demo declares Swedish (lang="sv", og:locale sv_SE), or gets English copy.</li><li>Homepage description cut from 196 to 125 characters so it shows in full.</li><li>Plain shapes in your colours; no logo or images copied.</li></ul>
 </section>
@@ -60,7 +60,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Refora%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/refora">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Refora. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Refora.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Refora, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Refora.</div></footer>
 <script src="tool.js"></script>
 <script>
 

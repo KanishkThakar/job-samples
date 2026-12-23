@@ -16,13 +16,13 @@
   <div class="kicker">Brand consistency test set · sample for Wireflow</div>
   <h1>Check that every ad stays <em>in brand</em> before it is scheduled.</h1>
   <p class="lede">Seven invented briefs with a logo at label size, two near-identical bottle sizes in one video, a strict brand red on a model swap, a claim the brief says not to make, a price that changed this month and two plain briefs. Each release turns the brief into an ad, and the tool checks logos letter by letter, labels per frame, colour in delta E, claims and the caption price.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the brand check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the brand check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>One thing on wireflow.ai I would fix first</h2>
-  <p>I loaded public pages of wireflow.ai with normal page loads only (30 requests in total). The item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of wireflow.ai with normal page loads only (30 requests in total). The item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.wireflow.ai/features" rel="nofollow noopener">https://www.wireflow.ai/features</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /features page HTML is 1.73 MB uncompressed (166 KB gzipped) before any image loads. It renders 368 feature cards in one go, each image with an 8-width srcSet, and 602 KB of the HTML is the Next.js data payload repeating the same list.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/features/page.tsx: render the first 24 cards, load the rest on scroll
 const first = features.slice(0, 24);
 // and pass only {slug, title, image} to the client component, not full feature objects</code></pre></div></div>
@@ -31,8 +31,8 @@ const first = features.slice(0, 24);
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your hero and /features page weight, with the fix</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the /features HTML weight before and after paging the cards.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Wireflow's site, not affiliated with Wireflow, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the /features HTML weight before and after paging the cards.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Wireflow's site, not affiliated with Wireflow, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-wflw-wrap"><div class="rb-wflw-hero"><h3>Your content team, run by Claude.</h3><p>Ads, product photos and videos with every top model.</p><span class="rb-wflw-btn">Start free</span></div><div class="rb-wflw-card"><span class="rb-wflw-cap">/features HTML, uncompressed</span><span class="rb-wflw-val">Total, 368 cards: 1.73 MB</span><span class="rb-wflw-track"><span class="rb-wflw-fill" style="width:100%"></span></span><span class="rb-wflw-val">Next.js data payload: 602 KB</span><span class="rb-wflw-track"><span class="rb-wflw-fill" style="width:35%"></span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-wflw-wrap"><div class="rb-wflw-hero"><h3>Your content team, run by Claude.</h3><p>Ads, product photos and videos with every top model.</p><span class="rb-wflw-btn">Start free</span></div><div class="rb-wflw-card"><span class="rb-wflw-cap">/features HTML, uncompressed</span><span class="rb-wflw-val">Total, first 24 cards: about 150 KB (estimate)</span><span class="rb-wflw-track"><span class="rb-wflw-fill" style="width:9%"></span></span><span class="rb-wflw-val">Next.js data payload, slim fields: about 30 KB (estimate)</span><span class="rb-wflw-track"><span class="rb-wflw-fill" style="width:2%"></span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>First 24 cards rendered, the rest loaded on scroll.</li><li>Client props trimmed to the fields the card shows.</li><li>Ink and clay accent from your homepage; no logo reused.</li></ul>
 </section>
@@ -58,7 +58,7 @@ const first = features.slice(0, 24);
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Wireflow%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/wireflow">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Wireflow. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wireflow.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Wireflow, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wireflow.</div></footer>
 <script src="tool.js"></script>
 <script>
 

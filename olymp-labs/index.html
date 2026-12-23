@@ -16,13 +16,13 @@
   <div class="kicker">Secure code generation test set · sample for Olymp Labs</div>
   <h1>Prove the flaw was <em>never written</em>, and the feature still works.</h1>
   <p class="lede">Six tiny invented repositories: a route that checks the login but not the tenant, a query made safe in one file and rebuilt by string in another, a token in the logs, a flawed fix for an old path bug, safe code that should be left alone and a plain task. Each answer is a real function here, run against a feature test and a security test.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the task set</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the task set</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on olymplabs.io I would fix first</h2>
-  <p>I loaded public pages of olymplabs.io with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of olymplabs.io with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://olymplabs.io/robots.txt" rel="nofollow noopener">https://olymplabs.io/robots.txt</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/robots.txt answers with a 302 redirect to the homepage, so crawlers get the homepage HTML instead of crawl rules, and the sitemap at /sitemap.xml (22 URLs) is not declared anywhere a crawler reads.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code># public/robots.txt (served as text/plain, status 200)
 User-agent: *
 Allow: /
@@ -32,8 +32,8 @@ Sitemap: https://olymplabs.io/sitemap.xml</code></pre></div><div class="card afi
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and how crawlers see it, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up with a search result preview and what a crawler gets for /robots.txt and /context-engine, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Olymp Labs's site, not affiliated with Olymp Labs, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up with a search result preview and what a crawler gets for /robots.txt and /context-engine, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Olymp Labs's site, not affiliated with Olymp Labs, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-olymp-wrap"><div class="rb-olymp-hero"><h3>Secure Everything You Build From Day One.</h3><p>The security engine for AI-native development.</p><span class="rb-olymp-btn">Book a demo</span></div><div class="rb-olymp-serp"><span class="rb-olymp-cap">Search result preview</span><span class="rb-olymp-st">Olymp Labs | The Security Engine for AI-Native Development</span><span class="rb-olymp-su">olymplabs.io</span><span class="rb-olymp-sd">Olymp Labs builds the security engine for AI-native development: vulne <span class="rb-olymp-bad">[265 more characters, cut off in results]</span></span></div><div class="rb-olymp-list"><span class="rb-olymp-cap">What a crawler gets</span><ul><li><code>/robots.txt</code> <span class="rb-olymp-bad">302 to / (homepage HTML)</span></li><li><code>/context-engine</code> <span class="rb-olymp-bad">0 H1 tags</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-olymp-wrap"><div class="rb-olymp-hero"><h3>Secure Everything You Build From Day One.</h3><p>The security engine for AI-native development.</p><span class="rb-olymp-btn">Book a demo</span></div><div class="rb-olymp-serp"><span class="rb-olymp-cap">Search result preview</span><span class="rb-olymp-st">Olymp Labs | The Security Engine for AI-Native Development</span><span class="rb-olymp-su">olymplabs.io</span><span class="rb-olymp-sd"><span class="rb-olymp-ok">The security engine for AI-native development: unsafe code is prevented at generation, and what slips through is found and fixed, with few false positives.</span></span></div><div class="rb-olymp-list"><span class="rb-olymp-cap">What a crawler gets</span><ul><li><code>/robots.txt</code> <span class="rb-olymp-ok">200, plain text with a Sitemap line</span></li><li><code>/context-engine</code> <span class="rb-olymp-ok">1 H1: Ship fast. Ship secure.</span></li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Meta description cut from 335 to 155 characters so the whole sentence fits in the result.</li><li>/robots.txt served as a plain text file with a Sitemap line instead of redirecting to the homepage.</li><li>The Context Engine headline becomes the page's single H1.</li><li>Hero keeps your headline, navy and lime; images are replaced by plain shapes.</li></ul>
 </section>
@@ -59,7 +59,7 @@ Sitemap: https://olymplabs.io/sitemap.xml</code></pre></div><div class="card afi
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Olymp Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/olymp-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Olymp Labs. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Olymp Labs.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Olymp Labs, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Olymp Labs.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,13 +16,13 @@
   <div class="kicker">Link opportunity fit and contact test set · sample for Mentiohunt</div>
   <h1>Check that the agent pitches <em>the right page and the right person</em>.</h1>
   <p class="lede">Two invented products and eleven saved pages with stale round-ups, guest authors, pages that already link, a site that sells every placement, a strong match in the wrong language and plain fits. Each agent release scores fit, reads the page's date, language, links and masthead, picks a contact, and the tool counts every bad pitch, wrong contact and good page skipped.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the pitch check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the pitch check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on mentiohunt.com I would fix first</h2>
-  <p>I loaded public pages of mentiohunt.com with normal page loads only (21 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of mentiohunt.com with normal page loads only (21 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://mentiohunt.com/" rel="nofollow noopener">https://mentiohunt.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage HTML document is 438,191 bytes (about 428 KB before compression), about three times /features (135,960 bytes). Every visitor downloads and parses it before the page settles.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// render below-the-fold sections on the client only when scrolled into view
 const CaseStudies = dynamic(() =&gt; import(&quot;./CaseStudies&quot;), { ssr: false });</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://mentiohunt.com/features" rel="nofollow noopener">https://mentiohunt.com/features</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /features meta description is 180 characters. Google usually shows about 155 to 160, so "Preview them free" can be cut off in search results.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;description&quot; content=&quot;Mentiohunt finds high-fit backlink opportunities, explains why each fits, and runs outreach to the first reply. Preview them free.&quot;&gt;</code></pre></div></div>
 </section>
@@ -30,8 +30,8 @@ const CaseStudies = dynamic(() =&gt; import(&quot;./CaseStudies&quot;), { ssr: f
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, its weight and the features search preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with a bar for the HTML weight and the search result preview for /features, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Mentiohunt's site, not affiliated with Mentiohunt, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with a bar for the HTML weight and the search result preview for /features, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Mentiohunt's site, not affiliated with Mentiohunt, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-mh-wrap"><div class="rb-mh-hero"><h3>The backlinks that move you up on Google and in AI answers.</h3><p>An AI link-building agent that finds opportunities and follows up until they reply.</p><span class="rb-mh-btn">Preview free</span></div><div class="rb-mh-card"><span class="rb-mh-cap">Homepage HTML size</span><span class="rb-mh-track"><span class="rb-mh-fill rb-mh-badf" style="width:100%"></span></span><span class="rb-mh-val">428 KB of HTML (measured 22 Dec 2026)</span></div><div class="rb-mh-serp"><span class="rb-mh-cap">Search result preview</span><span class="rb-mh-st">Backlink Outreach Automation Features | Mentiohunt</span><span class="rb-mh-su">mentiohunt.com &rsaquo; features</span><span class="rb-mh-sd">Mentiohunt finds high-fit backlink opportunities from your site, competitors and keywords, explains why each one fits, and runs outreach through the first r<span class="rb-mh-bad">...</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-mh-wrap"><div class="rb-mh-hero"><h3>The backlinks that move you up on Google and in AI answers.</h3><p>An AI link-building agent that finds opportunities and follows up until they reply.</p><span class="rb-mh-btn">Preview free</span></div><div class="rb-mh-card"><span class="rb-mh-cap">Homepage HTML size</span><span class="rb-mh-track"><span class="rb-mh-fill " style="width:35%"></span></span><span class="rb-mh-val">Target: about 150 KB, near /features</span></div><div class="rb-mh-serp"><span class="rb-mh-cap">Search result preview</span><span class="rb-mh-st">Backlink Outreach Automation Features | Mentiohunt</span><span class="rb-mh-su">mentiohunt.com &rsaquo; features</span><span class="rb-mh-sd"><span class="rb-mh-ok">Mentiohunt finds high-fit backlink opportunities, explains why each fits, and runs outreach to the first reply. Preview them free.</span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Below-the-fold homepage sections load later, so the first HTML is smaller.</li><li>Features description cut from 180 to 130 characters.</li><li>Hero uses your #20808D teal; no images or logo.</li></ul>
 </section>
@@ -57,7 +57,7 @@ const CaseStudies = dynamic(() =&gt; import(&quot;./CaseStudies&quot;), { ssr: f
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mentiohunt%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mentiohunt">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mentiohunt. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mentiohunt.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Mentiohunt, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mentiohunt.</div></footer>
 <script src="tool.js"></script>
 <script>
 

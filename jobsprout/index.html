@@ -16,13 +16,13 @@
   <div class="kicker">Resume tailoring faithfulness test set · sample for JobSprout</div>
   <h1>Check that every tailored line is <em>still true</em> before anyone hits apply.</h1>
   <p class="lede">Eight invented resumes, each paired with an invented job ad and a hand mark of what the rewrite may and may not claim. A checker reads the original and the tailored resume and cover letter, and lists every invented skill, invented result, inflated title, dropped fact and wrong company.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on jobsprout.ai I would fix first</h2>
-  <p>I loaded public pages of jobsprout.ai with normal page loads only (26 requests in total). Titles, canonicals, alt text and structured data were in good shape; both items below are page weight and were re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of jobsprout.ai with normal page loads only (26 requests in total). Titles, canonicals, alt text and structured data were in good shape; both items below are page weight and were re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.jobsprout.ai/companies" rel="nofollow noopener">https://www.jobsprout.ai/companies</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The page returns 707,953 bytes of HTML before compression (the homepage is 229,894), with 395 img tags in the first response and about 206 KB of inline router data in script tags.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// paginate or lazy-load the company grid
 export async function loader({ request }) {
   const page = Number(new URL(request.url).searchParams.get(&quot;page&quot;) ?? 1);
@@ -34,8 +34,8 @@ export async function loader({ request }) {
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and page weight, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up and added the HTML weight of the two heavy pages, before and after the fixes above (after figures are targets, not measurements).</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not JobSprout's site, not affiliated with JobSprout, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the HTML weight of the two heavy pages, before and after the fixes above (after figures are targets, not measurements).</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not JobSprout's site, not affiliated with JobSprout, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-js-wrap"><div class="rb-js-hero"><h3>Your resume, tailored to every job you apply for</h3><p>Upload your resume, paste a job ad, and the AI rewrites your resume. You approve every change.</p><span class="rb-js-btn">Start free</span></div><div class="rb-js-bar"><span class="rb-js-cap">HTML per page, before compression</span><span class="rb-js-val">/companies: 708 KB</span><span class="rb-js-track"><span class="rb-js-fill rb-js-big" style="width:100%"></span></span><span class="rb-js-val">/website: 665 KB</span><span class="rb-js-track"><span class="rb-js-fill rb-js-big" style="width:94%"></span></span><span class="rb-js-val">Homepage: 230 KB</span><span class="rb-js-track"><span class="rb-js-fill" style="width:32%"></span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-js-wrap"><div class="rb-js-hero"><h3>Your resume, tailored to every job you apply for</h3><p>Upload your resume, paste a job ad, and the AI rewrites your resume. You approve every change.</p><span class="rb-js-btn">Start free</span></div><div class="rb-js-bar"><span class="rb-js-cap">HTML per page, before compression</span><span class="rb-js-val">/companies, first 48 companies: 230 KB</span><span class="rb-js-track"><span class="rb-js-fill" style="width:32%"></span></span><span class="rb-js-val">/website, SVGs as files: 400 KB</span><span class="rb-js-track"><span class="rb-js-fill" style="width:56%"></span></span><span class="rb-js-val">Homepage: 230 KB</span><span class="rb-js-track"><span class="rb-js-fill" style="width:32%"></span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Company grid split into pages so the first response stays near homepage size.</li><li>Large inline SVGs moved to cacheable files.</li><li>Teal #214E54 from your theme-color; no logo reused.</li></ul>
 </section>
@@ -61,7 +61,7 @@ export async function loader({ request }) {
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=JobSprout%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/jobsprout">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for JobSprout. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with JobSprout.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for JobSprout, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with JobSprout.</div></footer>
 <script src="tool.js"></script>
 <script>
 

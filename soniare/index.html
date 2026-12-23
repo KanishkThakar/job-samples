@@ -16,13 +16,13 @@
   <div class="kicker">Command and tuning regression test suite · sample for Soniare</div>
   <h1>Find the note that <em>moved</em> before the performer does.</h1>
   <p class="lede">Seven scripted sessions in a small invented command language: a pattern typed mid-bar, a retune over a held note, a 480 BPM pattern, two typos sent in a hurry, a 64-bar session and two plain patterns. Each build renders every session and the tool lists every note that moved, in cents and in milliseconds.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the session suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the session suite</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on soniare.net I would fix first</h2>
-  <p>I loaded public pages of soniare.net with normal page loads only (31 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of soniare.net with normal page loads only (31 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.soniare.net/guide" rel="nofollow noopener">https://www.soniare.net/guide</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage, /guide, /commands, /multiplayer, /artists and /feedback all use the same title, "Soniare", so they can look identical in search results.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/guide/page.tsx
 export const metadata = { title: &quot;Auwen Guide | Soniare&quot; };
 // same for /commands, /multiplayer, /artists, /feedback</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.soniare.net/" rel="nofollow noopener">https://www.soniare.net/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has no H1 heading at all (0 found), while the inner pages each have one.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;h1&gt;Soniare: software for microtonal improvised music&lt;/h1&gt;</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.soniare.net/commands" rel="nofollow noopener">https://www.soniare.net/commands</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /commands page is 932,048 bytes (about 932 KB) of HTML, about ten times the homepage (86,905 bytes).</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// group commands by category and load each group on demand
@@ -32,8 +32,8 @@ const Group = dynamic(() =&gt; import(&quot;./CommandGroup&quot;));</code></pre>
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage intro and search results, with the fixes</h2>
-  <p>I rebuilt the homepage intro as a mock-up with a real H1, plus the search result for /guide and the /commands weight, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Soniare's site, not affiliated with Soniare, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage intro is rebuilt here as a mock-up with a real H1, plus the search result for /guide and the /commands weight, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Soniare's site, not affiliated with Soniare, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-sonr-wrap"><div class="rb-sonr-hero"><h3>Soniare = sonic + software.</h3><p>Auwen, a software tool for microtonal improvised music.</p><span class="rb-sonr-btn">Get Auwen</span></div><div class="rb-sonr-list"><span class="rb-sonr-cap">Homepage headings</span><ul><li>No H1 on the page</li></ul></div><div class="rb-sonr-serp"><span class="rb-sonr-cap">Search result preview</span><span class="rb-sonr-st"><span class="rb-sonr-bad">Soniare</span></span><span class="rb-sonr-su">www.soniare.net &rsaquo; guide</span><span class="rb-sonr-sd">Same title as five other pages.</span></div><div class="rb-sonr-bar"><span class="rb-sonr-cap">/commands HTML size</span><span class="rb-sonr-track"><span class="rb-sonr-fill" style="width:100%"></span></span><span class="rb-sonr-val">932 KB of HTML</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-sonr-wrap"><div class="rb-sonr-hero"><h3>Soniare = sonic + software.</h3><p>Auwen, a software tool for microtonal improvised music.</p><span class="rb-sonr-btn">Get Auwen</span></div><div class="rb-sonr-list"><span class="rb-sonr-cap">Homepage headings</span><ul><li>H1: Soniare: software for microtonal improvised music</li></ul></div><div class="rb-sonr-serp"><span class="rb-sonr-cap">Search result preview</span><span class="rb-sonr-st"><span class="rb-sonr-ok">Auwen Guide | Soniare</span></span><span class="rb-sonr-su">www.soniare.net &rsaquo; guide</span><span class="rb-sonr-sd">Each page gets its own title.</span></div><div class="rb-sonr-bar"><span class="rb-sonr-cap">/commands HTML size</span><span class="rb-sonr-track"><span class="rb-sonr-fill" style="width:16%"></span></span><span class="rb-sonr-val">Target about 150 KB, groups loaded on demand</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Unique titles for /guide, /commands, /multiplayer, /artists and /feedback.</li><li>One H1 added to the homepage.</li><li>/commands split into groups so the first load is light.</li><li>Black, white and your cyan accent; no logo reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@ const Group = dynamic(() =&gt; import(&quot;./CommandGroup&quot;));</code></pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Soniare%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/soniare">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Soniare. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Soniare.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Soniare, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Soniare.</div></footer>
 <script src="tool.js"></script>
 <script>
 

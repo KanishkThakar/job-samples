@@ -16,13 +16,13 @@
   <div class="kicker">Question-to-SQL answer test set · sample for AskYourDatabase</div>
   <h1>Check the <em>answer</em>, not how tidy the SQL looks.</h1>
   <p class="lede">Six invented questions over four invented tables: a plain lookup, a join that counts an invoice twice, a month boundary in the reporting time zone, a cancelled order, two columns both called status, and a question the tables cannot answer. Each release writes SQL, a small evaluator runs it in this page, and the tool compares the number with the known answer.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the answer check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the answer check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on askyourdatabase.com I would fix first</h2>
-  <p>I loaded public pages of askyourdatabase.com with normal page loads only (33 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of askyourdatabase.com with normal page loads only (33 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.askyourdatabase.com/opengraph-image-1jdwle?2312260e445f46e9" rel="nofollow noopener">https://www.askyourdatabase.com/opengraph-image-1jdwle?2312260e445f46e9</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage og:image and twitter:image both point to this URL. It answers 200 with type image/png but a body of 0 bytes (content-length: 0), and it is cached as immutable for one year. Shared links to the homepage can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/opengraph-image.tsx (Next.js App Router)
 import { ImageResponse } from &quot;next/og&quot;;
 export const size = { width: 1200, height: 630 };
@@ -41,8 +41,8 @@ export default function Image() {
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and its link preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up and added the link preview card a chat app would build from your tags, before and after the image fix.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not AskYourDatabase's site, not affiliated with AskYourDatabase, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the link preview card a chat app would build from your tags, before and after the image fix.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not AskYourDatabase's site, not affiliated with AskYourDatabase, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-ayd-wrap"><div class="rb-ayd-hero"><h3>Chat with SQL databases. Get answers with AI.</h3><p>Turn questions about your database into SQL, answers and charts.</p><span class="rb-ayd-btn">Download</span></div><div class="rb-ayd-card"><span class="rb-ayd-cap">Link preview</span><div class="rb-ayd-img"><span class="rb-ayd-bad">og:image is a 0 byte file: no preview image</span></div><span class="rb-ayd-st">AskYourDatabase - Chat with Your SQL Database Using AI</span><span class="rb-ayd-su">askyourdatabase.com</span></div><div class="rb-ayd-serp"><span class="rb-ayd-cap">Search result preview</span><span class="rb-ayd-st">Embedded AI Database Chatbot: Build vs Buy and Setup</span><span class="rb-ayd-su">askyourdatabase.com &rsaquo; blog</span><span class="rb-ayd-sd">Build or embed an AI database chatbot? Compare ownership, estimate usage and costs, then implement authenticated sessions and test tenant access with a<span class="rb-ayd-bad">...</span></span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ayd-wrap"><div class="rb-ayd-hero"><h3>Chat with SQL databases. Get answers with AI.</h3><p>Turn questions about your database into SQL, answers and charts.</p><span class="rb-ayd-btn">Download</span></div><div class="rb-ayd-card"><span class="rb-ayd-cap">Link preview</span><div class="rb-ayd-img rb-ayd-has">1200 x 630 image: Chat with SQL databases.</div><span class="rb-ayd-st">AskYourDatabase - Chat with Your SQL Database Using AI</span><span class="rb-ayd-su">askyourdatabase.com</span></div><div class="rb-ayd-serp"><span class="rb-ayd-cap">Search result preview</span><span class="rb-ayd-st">Embedded AI Database Chatbot: Build vs Buy and Setup</span><span class="rb-ayd-su">askyourdatabase.com &rsaquo; blog</span><span class="rb-ayd-sd"><span class="rb-ayd-ok">Build or embed an AI database chatbot? Compare ownership, usage and costs, then set up authenticated sessions and test tenant access.</span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>The empty og:image is replaced by a real 1200 x 630 image, so link cards can show a picture.</li><li>Blog description cut from 162 to 136 characters, so the whole sentence fits.</li><li>Hero keeps your headline and indigo; screenshots are replaced by plain shapes.</li></ul>
 </section>
@@ -68,7 +68,7 @@ export default function Image() {
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AskYourDatabase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/askyourdatabase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for AskYourDatabase. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AskYourDatabase.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for AskYourDatabase, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AskYourDatabase.</div></footer>
 <script src="tool.js"></script>
 <script>
 

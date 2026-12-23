@@ -16,25 +16,25 @@
   <div class="kicker">Pre-consent tracker detection test set · sample for Consentify</div>
   <h1>Scan every release against sites that <em>pass a quick look and still track</em>.</h1>
   <p class="lede">Eight small invented client sites, six with a tracker that fires before the visitor answers the banner and two that are clean. Each scanner release replays every site under its own crawl settings and is checked against the hand-marked list of what fires, and when.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the scanner releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the scanner releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on consentify.app I would fix first</h2>
-  <p>I loaded public pages of consentify.app with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of consentify.app with normal page loads only (26 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Links</b> · <a href="https://consentify.app" rel="nofollow noopener">https://consentify.app</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The bare domain takes two redirects to reach the homepage: consentify.app returns 308 to www.consentify.app/, which returns a temporary 307 to /en. Every visit and every link to the bare domain pays for both hops.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// next.config.js
 redirects: async () =&gt; [
   { source: &quot;/&quot;, has: [{ type: &quot;host&quot;, value: &quot;consentify.app&quot; }], destination: &quot;https://www.consentify.app/en&quot;, permanent: true },
-]</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.consentify.app/en" rel="nofollow noopener">https://www.consentify.app/en</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /en homepage HTML document is 621,023 bytes (about 606 KB before compression), the largest page I loaded; /en/pricing is 383,009 bytes.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// load below-the-fold sections only when needed
+]</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://www.consentify.app/en" rel="nofollow noopener">https://www.consentify.app/en</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The /en homepage HTML document is 621,023 bytes (about 606 KB before compression), the largest page checked; /en/pricing is 383,009 bytes.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// load below-the-fold sections only when needed
 const Faq = dynamic(() =&gt; import(&quot;./Faq&quot;));</code></pre></div></div>
 </section>
 
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, its redirect path and weight, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up, with the redirect path from the bare domain and a bar for the HTML weight, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Consentify's site, not affiliated with Consentify, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up, with the redirect path from the bare domain and a bar for the HTML weight, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Consentify's site, not affiliated with Consentify, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-cf-wrap"><div class="rb-cf-hero"><h3>The cookie banner for agencies</h3><p>A no-code cookie banner. Analytics and ad tags load only after visitors say yes.</p><span class="rb-cf-btn">Start free</span></div><div class="rb-cf-card"><span class="rb-cf-cap">Redirect path</span><ul class="rb-cf-list"><li>consentify.app <span class="rb-cf-bad">308</span></li><li>www.consentify.app/ <span class="rb-cf-bad">307 (temporary)</span></li><li>www.consentify.app/en 200</li></ul></div><div class="rb-cf-card"><span class="rb-cf-cap">Homepage HTML size</span><span class="rb-cf-track"><span class="rb-cf-fill rb-cf-badf" style="width:100%"></span></span><span class="rb-cf-val">606 KB of HTML (measured 22 Dec 2026)</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-cf-wrap"><div class="rb-cf-hero"><h3>The cookie banner for agencies</h3><p>A no-code cookie banner. Analytics and ad tags load only after visitors say yes.</p><span class="rb-cf-btn">Start free</span></div><div class="rb-cf-card"><span class="rb-cf-cap">Redirect path</span><ul class="rb-cf-list"><li>consentify.app <span class="rb-cf-ok">308</span></li><li>www.consentify.app/en 200</li></ul></div><div class="rb-cf-card"><span class="rb-cf-cap">Homepage HTML size</span><span class="rb-cf-track"><span class="rb-cf-fill " style="width:30%"></span></span><span class="rb-cf-val">Target: about 180 KB with lazy sections</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Bare domain goes straight to /en with one permanent redirect.</li><li>Below-the-fold homepage sections load later, so the first HTML is smaller.</li><li>Plain dark hero in your #0B1014; no images or logo.</li></ul>
 </section>
@@ -60,7 +60,7 @@ const Faq = dynamic(() =&gt; import(&quot;./Faq&quot;));</code></pre></div></div
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Consentify%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/consentify">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Consentify. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Consentify.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Consentify, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Consentify.</div></footer>
 <script src="tool.js"></script>
 <script>
 

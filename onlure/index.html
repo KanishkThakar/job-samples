@@ -16,13 +16,13 @@
   <div class="kicker">Verified walk-in attribution test set · sample for Onlure</div>
   <h1>Every walk-in is money for one side and <em>a cost for the other</em>.</h1>
   <p class="lede">Ten simulated visits with hard cases planted on purpose: a regular coming anyway, a group of five on one check-in, a visitor sent by two creators, a phone in the shop next door, a friend on the pavement, a repeat check-in, a real visit whose location drifted, and plain first visits. Each release decides who gets paid in your browser, and the tool scores it against the hand-marked answer in walk-ins and dollars.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the attribution check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the attribution check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on onlure.ca I would fix first</h2>
-  <p>I loaded public pages of onlure.ca with normal page loads only (27 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of onlure.ca with normal page loads only (27 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://onlure.ca/" rel="nofollow noopener">https://onlure.ca/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage HTML is 991,792 bytes (about 1 MB) uncompressed and 106,961 bytes over the wire. 361,577 bytes are inline script and 168,742 bytes are inline SVG, where the same small icons are repeated: one 496-byte icon appears 75 times and another 446-byte icon 72 times.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;!-- define each icon once --&gt;
 &lt;svg style=&quot;display:none&quot;&gt;&lt;symbol id=&quot;i-check&quot; viewBox=&quot;0 0 24 24&quot;&gt;...&lt;/symbol&gt;&lt;/svg&gt;
 &lt;!-- then reuse it --&gt;
@@ -34,8 +34,8 @@ const first = creators.slice(0, 12);
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and page weight, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a small mock-up in your cream, black and red, with the homepage and /brands HTML weight shown before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Onlure's site, not affiliated with Onlure, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a small mock-up in your cream, black and red, with the homepage and /brands HTML weight shown before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Onlure's site, not affiliated with Onlure, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-onl-wrap"><div class="rb-onl-hero"><h3>Performance marketing tool <span class="rb-onl-red">to lure them in.</span></h3><p>Pay per verified walk-in, not per view.</p><span class="rb-onl-btn">Book a demo</span></div><div class="rb-onl-bar"><span class="rb-onl-cap">Homepage HTML</span><span class="rb-onl-track"><span class="rb-onl-fill" style="width:100%"></span></span><span class="rb-onl-val">991,792 bytes: 361,577 inline script, 168,742 SVG markup</span></div><div class="rb-onl-bar"><span class="rb-onl-cap">/brands HTML</span><span class="rb-onl-track"><span class="rb-onl-fill" style="width:71%"></span></span><span class="rb-onl-val">708,960 bytes: 210,885 inline script, 112,194 SVG markup</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-onl-wrap"><div class="rb-onl-hero"><h3>Performance marketing tool <span class="rb-onl-red">to lure them in.</span></h3><p>Pay per verified walk-in, not per view.</p><span class="rb-onl-btn">Book a demo</span></div><div class="rb-onl-bar"><span class="rb-onl-cap">Homepage HTML</span><span class="rb-onl-track"><span class="rb-onl-fill rb-onl-good" style="width:45%"></span></span><span class="rb-onl-val">target about 450 KB: icons drawn once with &lt;use&gt;, page data trimmed</span></div><div class="rb-onl-bar"><span class="rb-onl-cap">/brands HTML</span><span class="rb-onl-track"><span class="rb-onl-fill rb-onl-good" style="width:33%"></span></span><span class="rb-onl-val">target about 330 KB with the same two changes</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Repeated icons defined once as symbols and reused, which removes most of the 168 KB of SVG markup.</li><li>Only the first rows of creator data go in the HTML; the after bars are targets, not measurements.</li><li>Hero keeps your headline and red accent; no logo or photos copied.</li></ul>
 </section>
@@ -61,7 +61,7 @@ const first = creators.slice(0, 12);
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Onlure%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/onlure">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Onlure. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Onlure.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Onlure, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Onlure.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,14 +16,14 @@
   <div class="kicker">Multi-agent handoff regression suite · sample for AgentGrid</div>
   <h1>Replay every release on the tasks that <em>break at the handoff</em>.</h1>
   <p class="lede">Eight invented tasks on small sample repos, split across a lead, builders and a reviewer, each with its end state marked by hand. Pick a release, replay the tasks, and read which handoffs lost a constraint, which edits collided and which cards reached Completed when the work had not.</p>
-  <div class="btns"><a class="btn" href="#tool">Replay the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Replay the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on agentgrid.sh I would fix first</h2>
-  <p>I loaded public pages of agentgrid.sh with normal page loads only (25 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
-  <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://agentgrid.sh/docs/changelog" rel="nofollow noopener">https://agentgrid.sh/docs/changelog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The changelog page is 1,804,729 bytes of HTML (about 1.8 MB) before any image or script loads, the heaviest page I loaded on the site.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// paginate the changelog: show the latest 10 releases
+  <p>The check loaded public pages of agentgrid.sh with normal page loads only (25 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://agentgrid.sh/docs/changelog" rel="nofollow noopener">https://agentgrid.sh/docs/changelog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The changelog page is 1,804,729 bytes of HTML (about 1.8 MB) before any image or script loads, the heaviest page checked on the site.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// paginate the changelog: show the latest 10 releases
 // and move older ones to /docs/changelog/archive
 const releases = all.slice(0, 10);</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://agentgrid.sh/" rel="nofollow noopener">https://agentgrid.sh/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage HTML is 773,997 bytes (about 774 KB) on its own, before scripts and images. Most pages on the site are 25 to 190 KB.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// render the long below-the-fold sections on the client
 const Gallery = dynamic(() =&gt; import(&quot;./Gallery&quot;), { ssr: false });</code></pre></div><div class="card afind"><div class="small"><b>Links</b> · <a href="https://agentgrid.sh/changelog" rel="nofollow noopener">https://agentgrid.sh/changelog</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The site links to /changelog, which answers 308 and redirects to /docs/changelog. Every click and crawl pays an extra hop.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;a href=&quot;/docs/changelog&quot;&gt;Changelog&lt;/a&gt;</code></pre></div></div>
@@ -32,8 +32,8 @@ const Gallery = dynamic(() =&gt; import(&quot;./Gallery&quot;), { ssr: false });
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and changelog link, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the page weights and the changelog link before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not AgentGrid's site, not affiliated with AgentGrid, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the page weights and the changelog link before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not AgentGrid's site, not affiliated with AgentGrid, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-agrid-wrap"><div class="rb-agrid-hero"><h3>Turn your AI subscriptions into a team.</h3><p>Manage multiple AI agents on one infinite canvas.</p><span class="rb-agrid-btn">Download</span></div><div class="rb-agrid-bar"><span class="rb-agrid-cap">Changelog HTML size</span><span class="rb-agrid-track"><span class="rb-agrid-fill" style="width:100%"></span></span><span class="rb-agrid-val">1.8 MB of HTML</span></div><div class="rb-agrid-bar"><span class="rb-agrid-cap">Homepage HTML size</span><span class="rb-agrid-track"><span class="rb-agrid-fill" style="width:43%"></span></span><span class="rb-agrid-val">774 KB of HTML</span></div><div class="rb-agrid-list"><span class="rb-agrid-cap">Footer link</span><ul><li>Changelog: /changelog (308 to /docs/changelog)</li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-agrid-wrap"><div class="rb-agrid-hero"><h3>Turn your AI subscriptions into a team.</h3><p>Manage multiple AI agents on one infinite canvas.</p><span class="rb-agrid-btn">Download</span></div><div class="rb-agrid-bar"><span class="rb-agrid-cap">Changelog HTML size</span><span class="rb-agrid-track"><span class="rb-agrid-fill" style="width:11%"></span></span><span class="rb-agrid-val">Target under 200 KB with the latest 10 releases</span></div><div class="rb-agrid-bar"><span class="rb-agrid-cap">Homepage HTML size</span><span class="rb-agrid-track"><span class="rb-agrid-fill" style="width:11%"></span></span><span class="rb-agrid-val">Target under 200 KB, rest loaded on demand</span></div><div class="rb-agrid-list"><span class="rb-agrid-cap">Footer link</span><ul><li>Changelog: /docs/changelog (200, no redirect)</li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Changelog split so the first view loads a fraction of the HTML.</li><li>Homepage sections below the fold loaded on demand.</li><li>Changelog link points straight at the final URL.</li><li>Dark ink and light text; no logo reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@ const Gallery = dynamic(() =&gt; import(&quot;./Gallery&quot;), { ssr: false });
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AgentGrid%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/agentgrid">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for AgentGrid. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AgentGrid.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for AgentGrid, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AgentGrid.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,24 +16,24 @@
   <div class="kicker">Playbook import test set · sample for Elite Hoops</div>
   <h1>Check every import change on the playbooks <em>coaches actually have</em>.</h1>
   <p class="lede">Eight invented playbook pages: a tilted hand-drawn scan, custom symbols, two plays on one page, crossing arrows, numbers off in a corner, a four-step grid and two clean pages. Each import version reads the page drawing into plays, and every play is compared with a hand-marked copy, spot by spot and move by move.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the import versions</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the import versions</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on elitehoopsapp.com I would fix first</h2>
-  <p>I loaded public pages of elitehoopsapp.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of elitehoopsapp.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://elitehoopsapp.com/" rel="nofollow noopener">https://elitehoopsapp.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage HTML is 620,310 bytes (about 620 KB) before any image or script loads. About 222 KB of that is inline page data in 82 separate self.__next_f.push blocks.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// keep the homepage a server component and load the
 // heavy play gallery only when it scrolls into view
-const PlayGallery = dynamic(() =&gt; import(&quot;./PlayGallery&quot;), { ssr: false });</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://elitehoopsapp.com/features/play-bank" rel="nofollow noopener">https://elitehoopsapp.com/features/play-bank</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The Play Bank page is 345,572 bytes (about 346 KB) of HTML, and the other feature pages I loaded are 260 to 337 KB each.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// show the first 12 plays, page the rest
+const PlayGallery = dynamic(() =&gt; import(&quot;./PlayGallery&quot;), { ssr: false });</code></pre></div><div class="card afind"><div class="small"><b>Speed</b> · <a href="https://elitehoopsapp.com/features/play-bank" rel="nofollow noopener">https://elitehoopsapp.com/features/play-bank</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The Play Bank page is 345,572 bytes (about 346 KB) of HTML, and the other feature pages checked are 260 to 337 KB each.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// show the first 12 plays, page the rest
 const plays = allPlays.slice(0, 12);</code></pre></div></div>
 </section>
 
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, with the page weight fixed</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the HTML weight before and after the fix as a bar.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Elite Hoops's site, not affiliated with Elite Hoops, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the HTML weight before and after the fix as a bar.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Elite Hoops's site, not affiliated with Elite Hoops, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-ehoop-wrap"><div class="rb-ehoop-hero"><h3>Get your plays, practices, and drills into your players' hands.</h3><p>Draw it, or grab one from the Play Bank.</p><span class="rb-ehoop-btn">Start free</span></div><div class="rb-ehoop-bar"><span class="rb-ehoop-cap">Homepage HTML size</span><span class="rb-ehoop-track"><span class="rb-ehoop-fill" style="width:100%"></span></span><span class="rb-ehoop-val">620 KB of HTML</span></div><div class="rb-ehoop-bar"><span class="rb-ehoop-cap">Play Bank HTML size</span><span class="rb-ehoop-track"><span class="rb-ehoop-fill" style="width:56%"></span></span><span class="rb-ehoop-val">346 KB of HTML</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ehoop-wrap"><div class="rb-ehoop-hero"><h3>Get your plays, practices, and drills into your players' hands.</h3><p>Draw it, or grab one from the Play Bank.</p><span class="rb-ehoop-btn">Start free</span></div><div class="rb-ehoop-bar"><span class="rb-ehoop-cap">Homepage HTML size</span><span class="rb-ehoop-track"><span class="rb-ehoop-fill" style="width:32%"></span></span><span class="rb-ehoop-val">Target under 200 KB, gallery loaded on scroll</span></div><div class="rb-ehoop-bar"><span class="rb-ehoop-cap">Play Bank HTML size</span><span class="rb-ehoop-track"><span class="rb-ehoop-fill" style="width:19%"></span></span><span class="rb-ehoop-val">Target about 120 KB with 12 plays per page</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Heavy homepage section loaded on scroll instead of inlined.</li><li>Play Bank paged so the first view stays light.</li><li>Black, cream and your red accent; no logo or play images reused.</li></ul>
 </section>
@@ -59,7 +59,7 @@ const plays = allPlays.slice(0, 12);</code></pre></div></div>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Elite Hoops%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/elite-hoops">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Elite Hoops. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Elite Hoops.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Elite Hoops, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Elite Hoops.</div></footer>
 <script src="tool.js"></script>
 <script>
 

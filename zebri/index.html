@@ -16,13 +16,13 @@
   <div class="kicker">Couple record update test set · sample for Zebri</div>
   <h1>Check that the record is <em>right on the day</em>, not just tidy.</h1>
   <p class="lede">Seven invented calls and message threads with a date corrected mid-call, a name spelled one way on the call and another on the passport, a relative's song request, a promised deposit, a postponement after a family loss, a quiet couple and a plain call. Each release reads the text, updates the couple's record and decides on a nudge, and the tool compares every field with the record marked by hand.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the record check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the record check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on zebri.com.au I would fix first</h2>
-  <p>I loaded public pages of zebri.com.au with normal page loads only (20 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of zebri.com.au with normal page loads only (20 requests in total). Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.zebri.com.au/" rel="nofollow noopener">https://www.zebri.com.au/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The canonical tag and og:url both say https://zebri.com.au, but that address answers with a 307 temporary redirect to https://www.zebri.com.au/. The page names a URL that is not the one it lives on.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://www.zebri.com.au/&quot;&gt;
 &lt;meta property=&quot;og:url&quot; content=&quot;https://www.zebri.com.au/&quot;&gt;
 // Next.js: metadataBase: new URL(&quot;https://www.zebri.com.au&quot;)</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.zebri.com.au/sitemap.xml" rel="nofollow noopener">https://www.zebri.com.au/sitemap.xml</a> · seen 22 Dec 2026</div><p style="margin:8px 0">robots.txt points to https://zebri.com.au/sitemap.xml (307 to www), and every <loc> in the sitemap uses the bare domain, so each listed page is a redirect.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code># robots.txt
@@ -36,8 +36,8 @@ Sitemap: https://www.zebri.com.au/sitemap.xml
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and the URLs behind it, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the URLs it hands to search engines and link previews, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Zebri's site, not affiliated with Zebri, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the URLs it hands to search engines and link previews, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Zebri's site, not affiliated with Zebri, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-zebr-wrap"><div class="rb-zebr-hero"><h3>You run the event. Zebri does the rest.</h3><p>For wedding MCs and Celebrants.</p><span class="rb-zebr-btn">Start free</span></div><div class="rb-zebr-card"><span class="rb-zebr-cap">Declared URLs (each one 307s)</span><ul><li>canonical: <span class="rb-zebr-bad">https://zebri.com.au/</span></li><li>sitemap loc: <span class="rb-zebr-bad">https://zebri.com.au/guides</span></li><li>og:image: <span class="rb-zebr-bad">https://zebri.com.au/site/hero-dashboard.png</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-zebr-wrap"><div class="rb-zebr-hero"><h3>You run the event. Zebri does the rest.</h3><p>For wedding MCs and Celebrants.</p><span class="rb-zebr-btn">Start free</span></div><div class="rb-zebr-card"><span class="rb-zebr-cap">Declared URLs (each one 200)</span><ul><li>canonical: <span class="rb-zebr-ok">https://www.zebri.com.au/</span></li><li>sitemap loc: <span class="rb-zebr-ok">https://www.zebri.com.au/guides</span></li><li>og:image: <span class="rb-zebr-ok">https://www.zebri.com.au/site/hero-dashboard.png</span></li></ul></div><div class="rb-zebr-card"><span class="rb-zebr-cap">Link preview image</span><span class="rb-zebr-val">Before, PNG 2560 x 1472: 571 KB</span><span class="rb-zebr-track"><span class="rb-zebr-fill" style="width:100%"></span></span><span class="rb-zebr-val">After, JPG 1200 x 630: about 90 KB (estimate)</span><span class="rb-zebr-track"><span class="rb-zebr-fill" style="width:16%"></span></span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Canonical, og:url, sitemap and robots.txt all use the www host the site serves.</li><li>Link preview image cut to 1200 x 630.</li><li>Black and white from your homepage; no logo or screenshots reused.</li></ul>
 </section>
@@ -63,7 +63,7 @@ Sitemap: https://www.zebri.com.au/sitemap.xml
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zebri%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zebri">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Zebri. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zebri.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Zebri, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Zebri.</div></footer>
 <script src="tool.js"></script>
 <script>
 
