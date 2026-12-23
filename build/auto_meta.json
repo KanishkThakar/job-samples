@@ -6673,5 +6673,35 @@
   ],
   "cta_h2": "Want this in the real app?",
   "cta": "Happy to build the full version in React Native as a paid trial, or join SuperKalam as a mobile engineer."
+ },
+ "karada": {
+  "company": "Karada.ai",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S97"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "stack",
+   "aitools"
+  ],
+  "cta_h2": "Want this in your CI?",
+  "cta": "Happy to build the full version as a paid trial, or help with MCP tooling at Karada."
+ },
+ "physicsbase": {
+  "company": "PhysicsBase",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S98"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "bench",
+   "cpsat",
+   "diploma"
+  ],
+  "cta_h2": "Want this on a real input deck?",
+  "cta": "Happy to build the full version as a paid trial, or help as an AI engineer at PhysicsBase."
  }
 }

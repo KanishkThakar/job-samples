@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MCP tool-schema linter · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Karada: paste an MCP tools/list response and see missing descriptions, vague parameter names, required-field and enum gaps, and a score for how easy each tool is for a model to call.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.kl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:linear-gradient(120deg,#fdf0c4,#f7b8c9 55%,#c77ce8);padding:16px;border-radius:16px}@media(max-width:820px){.kl{grid-template-columns:1fr}}.kl-c{background:rgba(255,255,255,.85);border-radius:12px;padding:12px;min-width:0}.kl-h{font-weight:600;color:#0b0f1a;margin-bottom:6px}#kl-in{width:100%;box-sizing:border-box;font-size:12px;border:1px solid #e5e7eb;border-radius:8px}.kl-b{background:#0b0f1a;color:#fff;border:0;padding:9px 18px;margin-top:8px;cursor:pointer}.kl-t{background:rgba(255,255,255,.9);border-radius:12px;padding:12px;margin-bottom:10px}.kl-t h4{margin:0;display:flex;justify-content:space-between;font-family:ui-monospace,monospace}.kl-s{font-weight:700;border-radius:999px;padding:1px 10px;font-family:-apple-system,sans-serif}.g{background:#dcfce7;color:#166534}.m{background:#fef3c7;color:#92400e}.p{background:#fee2e2;color:#991b1b}.kl-t ul{margin:6px 0 0;padding-left:18px;font-size:13px}.kl-t li{margin:3px 0}.kl-t code{background:#f3f4f6;padding:0 4px;border-radius:4px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ka{display:grid;gap:12px;background:linear-gradient(120deg,#fdf0c4,#f7b8c9 55%,#c77ce8);padding:20px;border-radius:16px}.rb-ka-hero h3{margin:0;font-size:26px;font-weight:600;letter-spacing:-.03em;color:#0b0f1a;line-height:1.1}.rb-ka-hero em{background:linear-gradient(90deg,#d9466f,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}.rb-ka-card{background:#fff;border-radius:10px;padding:10px 12px;display:grid;gap:3px;max-width:420px;font-family:-apple-system,sans-serif;font-size:13px}.rb-ka-img{height:110px;border-radius:6px;background:linear-gradient(120deg,#fdf0c4,#c77ce8);display:grid;place-items:center;color:#0b0f1a;font-size:12px}.rb-ka-u{color:#6b7280;font-size:12px}.rb-ka-n{font-family:ui-monospace,monospace;font-size:11px;color:#b91c1c}.rb-ka-n.ok{color:#15803d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Karada.ai</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Karada.ai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">MCP schema lint · sample for Karada.ai</div>
+  <h1>A tool a model can't read <em>is a tool it calls wrong</em>.</h1>
+  <p class="lede">Paste the JSON an MCP server returns for tools/list. The linter checks every tool and parameter for the things models trip over (no description, vague names, missing required lists, free-text fields that should be enums) and scores each tool out of 100.</p>
+  <div class="btns"><a class="btn" href="#tool">Lint the tools</a><a class="btn ghost" href="#finding">See what the check found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>One thing on karada.ai I would fix first</h2>
+  <p>The check loaded public pages of karada.ai with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Social</b> · <a href="https://karada.ai/pricing" rel="nofollow noopener">https://karada.ai/pricing</a> · seen 23 Dec 2026</div><p style="margin:8px 0">/pricing, /registry and /inspector have no <code>og:image</code>, so links to them shared in Slack, X or LinkedIn can show no preview image (the home page and /blog have one). Separately, /feedback has a 284-character meta description, which Google can cut off.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>On /pricing, /registry and /inspector:
+&lt;meta property=&quot;og:image&quot; content=&quot;https://karada.ai/og/pricing.png&quot;&gt;   (one 1200x630 image per page, or reuse the home one)
+/feedback: a description under ~155 characters.</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>A /registry link shared in chat, before and after</h2>
+  <p>The home page hero is rebuilt here as a mock-up in your gradient look, with a shared /registry link before and after the fix.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Karada.ai's site, not affiliated with Karada.ai, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-ka"><div class="rb-ka-hero"><h3>The infrastructure platform for <em>Model Context Protocol.</em></h3></div><div class="rb-ka-card"><span class="rb-ka-u">karada.ai/registry</span><b>Official MCP Registry &amp; Universal Tools Catalog | Karada.ai</b><span class="rb-ka-n">no preview image</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ka"><div class="rb-ka-hero"><h3>The infrastructure platform for <em>Model Context Protocol.</em></h3></div><div class="rb-ka-card"><div class="rb-ka-img">1200 × 630 preview</div><span class="rb-ka-u">karada.ai/registry</span><b>Official MCP Registry &amp; Universal Tools Catalog | Karada.ai</b><span class="rb-ka-n ok">og:image set</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Mock-up only: no logo, images or links from your site. The hero and page title text are quoted from your site.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How easy are these tools for a model to call?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Karada turns APIs into MCP servers that work across Cursor, Claude Code and agent fleets. Auto-generated schemas often inherit thin API docs. This miniature lints a tools/list at toy scale, with the rule and the fix for each finding.</p><p class="note"><b>Sample data:</b> the tool list below is made up for this demo, with problems planted on purpose. Nothing here comes from Karada's registry.</p></div>
+  <div class="tool"><div class="kl"><div class="kl-c"><div class="kl-h">tools/list response</div><textarea id="kl-in" rows="16" class="mono"></textarea><button class="kl-b" id="kl-go">Lint</button></div><div id="kl-out"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Rule-based checks on the JSON only; it does not call the tools or ask a model to use them. A paid-trial version would run an eval where a model picks and fills each tool from sample tasks, track wrong-tool and bad-argument rates per schema version, and fail CI when a deploy makes them worse.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>AI coding tools</h3><div class="small">I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this in your CI?</h2>
+  <p>Happy to build the full version as a paid trial, or help with MCP tooling at Karada.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Karada.ai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/karada">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Karada.ai, made with AI coding tools. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Karada.ai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

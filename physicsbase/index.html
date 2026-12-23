@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Units-consistency checker for simulation inputs · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for PhysicsBase: paste named quantities with units and the equations that use them, and see which term has mismatched dimensions or a magnitude off by a unit prefix.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;background:#050508;color:#eef1f6;padding:18px;border-radius:14px;font-family:'Open Sans',Arial,sans-serif}@media(max-width:820px){.pb{grid-template-columns:1fr}}.pb-c{min-width:0}.pb-h{font-weight:700;margin-bottom:6px}#pb-in{width:100%;box-sizing:border-box;background:#0e0f16;color:#eef1f6;border:1px solid #2a2c3a;border-radius:8px;font-size:12px}.pb-b{background:#5b5ff0;color:#fff;border:0;border-radius:8px;padding:9px 18px;margin-top:8px;cursor:pointer;font-weight:600}.pb-r{background:#0e0f16;border:1px solid #2a2c3a;border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:13px}.pb-r h4{margin:0 0 6px;font-family:ui-monospace,monospace;font-weight:600}.pb-ok{color:#4ade80}.pb-bad{color:#f87171}.pb-warn{color:#fbbf24}.pb-r code{background:#1a1c28;padding:0 4px;border-radius:4px}.pb-q{font-size:12px;color:#a1a6b8}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for PhysicsBase</b> · by Kanishk Thakar</span><span>Not made by or affiliated with PhysicsBase</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Units checker · sample for PhysicsBase</div>
+  <h1>Catch the mm that should have been m, <em>before the solver runs</em>.</h1>
+  <p class="lede">Paste quantities with units and the equations that link them. The checker reduces every term to SI base dimensions, flags the exact term that breaks dimensional consistency, and also compares stated values with computed ones to catch prefix slips like mm for m, which dimensions alone cannot see.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the units</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which term breaks the physics?</h2>
+  <div style="margin-bottom:16px"><p>Your site says AI agents now run the simulations and PhysicsBase checks the physics. This miniature is a much smaller check than formal verification: a units and magnitude checker for an input deck. It flags likely errors; it does not prove anything correct.</p><p class="small">Format: <code>name = value unit</code> per line, then equations as <code>check: q = k * dT / L</code>. Units: SI base and derived (m, kg, s, K, A, mol, N, J, W, Pa, Hz, V, C) with prefixes (mm, cm, km, kPa, MPa, kW, g, ms, h, min), <code>^</code> for powers, <code>/</code> and spaces or <code>*</code> between units.</p><p class="note"><b>Sample data:</b> the deck below is made up for this demo, with a planted mm vs m slip and a planted dimension error. Nothing here comes from PhysicsBase.</p></div>
+  <div class="tool"><div class="pb"><div class="pb-c"><div class="pb-h">Input deck excerpt</div><textarea id="pb-in" rows="13" class="mono"></textarea><button class="pb-b" id="pb-go">Check</button></div><div id="pb-out"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> A checker, not a proof: it parses a small unit grammar, treats temperature differences as kelvin, and only compares magnitudes when the left side has a stated value. A paid-trial version would read real solver input formats, carry units through every expression in the deck, and hand the checked dimensions to a formal layer like yours as obligations to prove.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Engineering background</h3><div class="small">I hold a Diploma in Electrical, Electronics and Communications Engineering (SVKM's Shri Bhagubhai Mafatlal Polytechnic, Grade A).</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on a real input deck?</h2>
+  <p>Happy to build the full version as a paid trial, or help as an AI engineer at PhysicsBase.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=PhysicsBase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/physicsbase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for PhysicsBase, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with PhysicsBase.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

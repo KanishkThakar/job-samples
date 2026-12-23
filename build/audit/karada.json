@@ -1,0 +1,22 @@
+{
+ "h2": "One thing on karada.ai I would fix first",
+ "intro": "The check loaded public pages of karada.ai with normal page loads only, and re-checked this on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Social",
+   "url": "https://karada.ai/pricing",
+   "seen": "/pricing, /registry and /inspector have no <code>og:image</code>, so links to them shared in Slack, X or LinkedIn can show no preview image (the home page and /blog have one). Separately, /feedback has a 284-character meta description, which Google can cut off.",
+   "fix": "On /pricing, /registry and /inspector:\n<meta property=\"og:image\" content=\"https://karada.ai/og/pricing.png\">   (one 1200x630 image per page, or reuse the home one)\n/feedback: a description under ~155 characters."
+  }
+ ],
+ "rebuild": {
+  "h2": "A /registry link shared in chat, before and after",
+  "intro": "The home page hero is rebuilt here as a mock-up in your gradient look, with a shared /registry link before and after the fix.",
+  "before": "<div class=\"rb-ka\"><div class=\"rb-ka-hero\"><h3>The infrastructure platform for <em>Model Context Protocol.</em></h3></div><div class=\"rb-ka-card\"><span class=\"rb-ka-u\">karada.ai/registry</span><b>Official MCP Registry &amp; Universal Tools Catalog | Karada.ai</b><span class=\"rb-ka-n\">no preview image</span></div></div>",
+  "after": "<div class=\"rb-ka\"><div class=\"rb-ka-hero\"><h3>The infrastructure platform for <em>Model Context Protocol.</em></h3></div><div class=\"rb-ka-card\"><div class=\"rb-ka-img\">1200 × 630 preview</div><span class=\"rb-ka-u\">karada.ai/registry</span><b>Official MCP Registry &amp; Universal Tools Catalog | Karada.ai</b><span class=\"rb-ka-n ok\">og:image set</span></div></div>",
+  "css": ".rb-ka{display:grid;gap:12px;background:linear-gradient(120deg,#fdf0c4,#f7b8c9 55%,#c77ce8);padding:20px;border-radius:16px}.rb-ka-hero h3{margin:0;font-size:26px;font-weight:600;letter-spacing:-.03em;color:#0b0f1a;line-height:1.1}.rb-ka-hero em{background:linear-gradient(90deg,#d9466f,#c026d3);-webkit-background-clip:text;background-clip:text;color:transparent}.rb-ka-card{background:#fff;border-radius:10px;padding:10px 12px;display:grid;gap:3px;max-width:420px;font-family:-apple-system,sans-serif;font-size:13px}.rb-ka-img{height:110px;border-radius:6px;background:linear-gradient(120deg,#fdf0c4,#c77ce8);display:grid;place-items:center;color:#0b0f1a;font-size:12px}.rb-ka-u{color:#6b7280;font-size:12px}.rb-ka-n{font-family:ui-monospace,monospace;font-size:11px;color:#b91c1c}.rb-ka-n.ok{color:#15803d}",
+  "notes": [
+   "Mock-up only: no logo, images or links from your site. The hero and page title text are quoted from your site."
+  ]
+ }
+}
