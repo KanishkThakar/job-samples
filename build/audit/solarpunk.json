@@ -1,0 +1,23 @@
+{
+ "h2": "One thing on solarpunk.technology I would fix first",
+ "intro": "The check loaded public pages of solarpunk.technology with normal page loads only, and re-checked this on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Performance",
+   "url": "https://solarpunk.technology/",
+   "seen": "The home page loads <code>art/Day.mp4</code> (3,319,838 bytes) and <code>assets/harbour-wide.webp</code> (1,352,028 bytes) up front, about 4.7 MB from these two files alone. On mobile data this can make the page slow to show.",
+   "fix": "<video preload=\"none\" poster=\"day-poster.webp\" ...>  <!-- start it when it scrolls into view -->\n<img src=\"harbour-wide-1200.webp\" loading=\"lazy\" ...>  <!-- a hero under ~300 KB -->"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your home page hero, with the weight before and after",
+  "intro": "The home page hero is rebuilt here as a mock-up in your warm paper look, with the page weight before and after the fix.",
+  "before": "<div class=\"rb-sp\"><span class=\"rb-sp-k\">Applied intelligence for the food economy</span><h3>Who decided the price of your dinner?</h3><p>We build tools for the people deciding what to buy, process &amp; sell.</p><div class=\"rb-sp-bar\"><span style=\"width:100%\">Day.mp4 + harbour-wide.webp · 4.67 MB on first load</span></div></div>",
+  "after": "<div class=\"rb-sp\"><span class=\"rb-sp-k\">Applied intelligence for the food economy</span><h3>Who decided the price of your dinner?</h3><p>We build tools for the people deciding what to buy, process &amp; sell.</p><div class=\"rb-sp-bar ok\"><span style=\"width:7%\">&nbsp;</span><em>hero under ~300 KB; video loads on scroll</em></div></div>",
+  "css": ".rb-sp{background:#fff1d9;color:#123f43;border-radius:14px;padding:28px;display:grid;gap:10px}.rb-sp h3{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:0}.rb-sp p{margin:0;font-size:14px}.rb-sp-k{font-size:12px;letter-spacing:.06em;text-transform:uppercase}.rb-sp-bar{background:#f5dcb3;border-radius:6px;font-size:12px;display:flex;align-items:center;gap:8px;overflow:hidden}.rb-sp-bar span{background:#b45309;color:#fff;padding:4px 8px;white-space:nowrap}.rb-sp-bar.ok span{background:#15803d}.rb-sp-bar em{font-style:normal}",
+  "notes": [
+   "Mock-up only: no logo, images, video or links from your site. The hero text is quoted from your home page.",
+   "Sizes are the two files' Content-Length on 23 Dec 2026; the after bar is a target, not a measurement."
+  ]
+ }
+}

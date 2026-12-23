@@ -1,0 +1,18 @@
+/* Revenue flow check planner (demo). Templates per step type; the run log is generated with invented timings. */
+(function(){const $=id=>document.getElementById(id);const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const T=[
+{k:["signup","sign up","register","create account"],n:"Signup",c:["Load the signup page; form and submit button render","Submit a fresh test email; expect a 2xx and a new user row","Welcome email or verification link arrives in the test inbox"],b:"Submit does nothing, returns 4xx/5xx, or no account is created"},
+{k:["login","log in","sign in","auth"],n:"Login",c:["Log in with the seeded test account","Session cookie set; dashboard loads","Logout clears the session"],b:"Redirect loop, blank dashboard or a 401 for a valid test user"},
+{k:["pricing","plan","upgrade"],n:"Pricing",c:["Pricing page shows every plan with a price","Each plan button links to checkout with the right plan ID"],b:"Missing price, wrong plan ID or a dead button"},
+{k:["stripe","checkout","payment","pay"],n:"Checkout",c:["Open checkout in Stripe test mode","Pay with Stripe's published test card; expect the success URL","checkout.session.completed webhook received and order marked paid"],b:"Checkout fails to open, success URL 404s, or the webhook never marks the order paid"},
+{k:["pixel","meta","purchase event","conversion","gtag","analytics"],n:"Purchase event",c:["Purchase event fires once on the success page","Event carries value and currency","No duplicate fire on refresh"],b:"Event missing, fired twice, or value is 0"},
+{k:["email","receipt","invoice"],n:"Receipt",c:["Receipt email arrives within 2 minutes","Amount matches the charge"],b:"No email, or the amount differs"},
+{k:["webhook","api","sync","crm"],n:"Webhook / sync",c:["Endpoint returns 2xx for a signed test event","Record appears downstream"],b:"Signature check fails or the record never arrives"}];
+const S="Signup with email\nPricing page\nStripe checkout\nMeta Pixel purchase event\nReceipt email";
+function match(l){const t=l.toLowerCase();return T.find(x=>x.k.some(k=>t.includes(k)))||{n:"Custom step",c:["Load the page; expect 200 and the key element visible","Do the main action; expect the next page or state"],b:"Any 4xx/5xx, console error or missing element"}}
+function run(){const steps=$("ar-in").value.split("\n").map(s=>s.trim()).filter(Boolean);const m=steps.map(s=>[s,match(s)]);
+$("ar-out").innerHTML='<table class="ar-t"><tr><th>#</th><th>Step</th><th>Matched as</th><th>Checks after each deploy</th><th>What broken looks like</th></tr>'+m.map(([s,x],i)=>`<tr><td>${i+1}</td><td>${esc(s)}</td><td>${esc(x.n)}</td><td><ul>${x.c.map(c=>`<li>${esc(c)}</li>`).join("")}</ul></td><td>${esc(x.b)}</td></tr>`).join("")+"</table>";
+const fi=$("ar-fail").checked&&m.length>1?Math.min(m.length-1,Math.floor(m.length/2)+1):-1;let t=0,log=["sample run · deploy a1b2c3d (made up) · "+m.length+" steps"];
+for(let i=0;i<m.length;i++){const [s,x]=m[i];for(let j=0;j<x.c.length;j++){t+=300+((i*7+j*13)%9)*110;const bad=i===fi&&j===x.c.length-1;log.push(`[${(t/1000).toFixed(1)}s] ${bad?"FAIL":"ok  "} ${x.n}: ${x.c[j]}`);if(bad){log.push(`       -> ${x.b}`);log.push(`stopped at step ${i+1}; ${m.length-i-1} later step(s) not run · alert sent (sample)`);$("ar-log").textContent=log.join("\n");return}}}
+log.push("all steps passed");$("ar-log").textContent=log.join("\n")}
+$("ar-in").value=S;$("ar-go").onclick=run;$("ar-fail").onchange=run;run()})();

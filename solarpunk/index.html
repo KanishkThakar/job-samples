@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cost of uncertainty calculator · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Solarpunk: enter a shipment&#x27;s lead time, price volatility and spoilage rate, and see the buffer stock a trader holds and what it adds to the shelf price.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sp-r{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.sp-r input{width:100%;box-sizing:border-box}.sp-big{font-size:28px;font-weight:700;color:#123f43}.sp-k{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px dashed #e4e4e7;padding:4px 0}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-sp{background:#fff1d9;color:#123f43;border-radius:14px;padding:28px;display:grid;gap:10px}.rb-sp h3{font-family:Georgia,serif;font-weight:400;font-size:28px;margin:0}.rb-sp p{margin:0;font-size:14px}.rb-sp-k{font-size:12px;letter-spacing:.06em;text-transform:uppercase}.rb-sp-bar{background:#f5dcb3;border-radius:6px;font-size:12px;display:flex;align-items:center;gap:8px;overflow:hidden}.rb-sp-bar span{background:#b45309;color:#fff;padding:4px 8px;white-space:nowrap}.rb-sp-bar.ok span{background:#15803d}.rb-sp-bar em{font-style:normal}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Solarpunk</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Solarpunk</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Cost of uncertainty · sample for Solarpunk</div>
+  <h1>Uncertainty has a price, and <em>the buyer of lunch pays it</em>.</h1>
+  <p class="lede">Enter a shipment's lead time, how much demand and prices swing, and how fast the goods spoil. The calculator shows the buffer stock a trader holds against that uncertainty, and how much of the shelf price it adds.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the numbers</a><a class="btn ghost" href="#finding">See what the check found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>One thing on solarpunk.technology I would fix first</h2>
+  <p>The check loaded public pages of solarpunk.technology with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Performance</b> · <a href="https://solarpunk.technology/" rel="nofollow noopener">https://solarpunk.technology/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The home page loads <code>art/Day.mp4</code> (3,319,838 bytes) and <code>assets/harbour-wide.webp</code> (1,352,028 bytes) up front, about 4.7 MB from these two files alone. On mobile data this can make the page slow to show.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;video preload=&quot;none&quot; poster=&quot;day-poster.webp&quot; ...&gt;  &lt;!-- start it when it scrolls into view --&gt;
+&lt;img src=&quot;harbour-wide-1200.webp&quot; loading=&quot;lazy&quot; ...&gt;  &lt;!-- a hero under ~300 KB --&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your home page hero, with the weight before and after</h2>
+  <p>The home page hero is rebuilt here as a mock-up in your warm paper look, with the page weight before and after the fix.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Solarpunk's site, not affiliated with Solarpunk, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-sp"><span class="rb-sp-k">Applied intelligence for the food economy</span><h3>Who decided the price of your dinner?</h3><p>We build tools for the people deciding what to buy, process &amp; sell.</p><div class="rb-sp-bar"><span style="width:100%">Day.mp4 + harbour-wide.webp · 4.67 MB on first load</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-sp"><span class="rb-sp-k">Applied intelligence for the food economy</span><h3>Who decided the price of your dinner?</h3><p>We build tools for the people deciding what to buy, process &amp; sell.</p><div class="rb-sp-bar ok"><span style="width:7%">&nbsp;</span><em>hero under ~300 KB; video loads on scroll</em></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Mock-up only: no logo, images, video or links from your site. The hero text is quoted from your home page.</li><li>Sizes are the two files' Content-Length on 23 Dec 2026; the after bar is a target, not a measurement.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>How much does not knowing add to the price?</h2>
+  <div style="margin-bottom:16px"><p>Your manifesto asks how much of the money saved reaches the person buying lunch. This miniature puts a toy number on one part of that: the buffer a trader carries because lead times, demand and prices are uncertain, and the spoilage and price-risk cost that buffer adds per kilo.</p><p class="note"><b>Sample data:</b> every input below is made up for this demo. Nothing here comes from Solarpunk or its customers.</p></div>
+  <div class="tool"><div class="grid2"><div class="card" style="min-width:0"><div class="label">Inputs (made-up onion shipment)</div><div id="sp-in"></div></div><div class="card" style="min-width:0"><div class="label">Result</div><div id="sp-out"></div></div></div><p class="note" id="sp-f"></p></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> A toy model: normal demand, square-root-of-time scaling for demand and price swings, and spoilage charged linearly on the average days in stock. A paid-trial version would fit these numbers from real mandi prices, arrivals and shrinkage records, and test them against what traders actually held.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Benchmarks with controls</h3><div class="small">In Thermal Comfort Forecasting I ran an 11-model benchmark (recurrent, attention and Transformer hybrids, statistical models and naive controls) with chronological evaluation.</div></div><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on real trade data?</h2>
+  <p>Happy to build the full version as a paid trial, or help with applied AI for the food economy at Solarpunk.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Solarpunk%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/solarpunk">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Solarpunk, made with AI coding tools. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Solarpunk.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

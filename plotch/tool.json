@@ -1,0 +1,14 @@
+{
+ "title": "Business problem triage tool",
+ "description": "A job sample for Plotch.ai: paste a business problem, get its likely problem class, the data it needs and a classical baseline to beat before any deeptech.",
+ "kicker": "Problem triage · sample for Plotch.ai",
+ "h1": "Name the problem first, <em>then pick the tech</em>.",
+ "lede": "Paste a business problem in plain words. The tool tags its likely class (optimization, risk and simulation, scheduling with constraints, or search), lists the data you would need, and names a classical baseline that any fancier method has to beat.",
+ "button": "Triage a problem",
+ "h2": "Which kind of problem is this, and what should it beat?",
+ "intro": "<p>Your site talks about bridging the gap between business problems and deeptech. This miniature does the first step of that at toy scale: it scores the text against keyword cues for each class, shows the cues it matched, and says how sure it is.</p><p class=\"note\"><b>Sample data:</b> every input below is made up for this demo. Nothing here comes from Plotch or its customers.</p>",
+ "html": "<div class=\"card\"><div class=\"label\">Pick a sample or write your own</div><div class=\"btns\" id=\"pt-samples\" style=\"margin:6px 0\"></div><textarea id=\"pt-in\" rows=\"5\" style=\"width:100%;box-sizing:border-box\"></textarea><div class=\"btns\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"pt-go\">Triage</button></div></div><div id=\"pt-out\" style=\"margin-top:12px\"></div>",
+ "limits": "Classification is keyword scoring, so it can be fooled by wording and does not read numbers or constraints. A paid-trial version would ask follow-up questions, check the data that actually exists, and run the baseline on it before anyone proposes a model.",
+ "assets": [],
+ "css": ".pt-bar{height:8px;border-radius:4px;background:#6366f1}.pt-row{display:grid;grid-template-columns:190px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.pt-cue{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:4px;padding:1px 6px;margin:2px;font-size:12px}"
+}

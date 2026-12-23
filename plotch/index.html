@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Business problem triage tool · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Plotch.ai: paste a business problem, get its likely problem class, the data it needs and a classical baseline to beat before any deeptech.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.pt-bar{height:8px;border-radius:4px;background:#6366f1}.pt-row{display:grid;grid-template-columns:190px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin:4px 0}.pt-cue{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:4px;padding:1px 6px;margin:2px;font-size:12px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-pl-hero{background:#070b18;color:#e8ecf5;border-radius:14px;padding:28px;display:grid;gap:12px;font-family:Inter,system-ui,sans-serif}.rb-pl-hero h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:26px;margin:0;line-height:1.2}.rb-pl-k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a5b4fc}.rb-pl-btn{justify-self:start;background:#6366f1;color:#fff;border-radius:10px;padding:8px 16px;font-size:14px}.rb-pl-broken{font-family:'Times New Roman',serif}.rb-pl-broken h3{font-family:'Times New Roman',serif;font-weight:400}.rb-pl-broken .rb-pl-btn{background:#ddd;color:#000;border-radius:0}.rb-pl-n{font-family:ui-monospace,monospace;font-size:12px;color:#fca5a5}.rb-pl-n.ok{color:#86efac}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Plotch.ai</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Plotch.ai</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Problem triage · sample for Plotch.ai</div>
+  <h1>Name the problem first, <em>then pick the tech</em>.</h1>
+  <p class="lede">Paste a business problem in plain words. The tool tags its likely class (optimization, risk and simulation, scheduling with constraints, or search), lists the data you would need, and names a classical baseline that any fancier method has to beat.</p>
+  <div class="btns"><a class="btn" href="#tool">Triage a problem</a><a class="btn ghost" href="#finding">See what the check found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>One thing on plotch.ai I would fix first</h2>
+  <p>The check loaded public pages of plotch.ai with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>Performance</b> · <a href="https://plotch.ai/" rel="nofollow noopener">https://plotch.ai/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The home page HTML asks for a stylesheet (<code>9663cae8c7683a17.css</code>) and a font file (<code>83afe278b6a6bb3c-s.p.3a6ba036.woff2</code>) under <code>/_next/static/</code>, and both return 404. This usually means the HTML comes from an older cached build than the static files, so some styling and one font can fail to load.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>Redeploy, then purge the CDN cache for the HTML.
+After that, every /_next/static/ file the home page asks for should return 200.</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your home page hero, before and after</h2>
+  <p>The home page hero is rebuilt here as a mock-up in your dark look, showing what a visitor gets when the stylesheet and font fail, and with both loading.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Plotch.ai's site, not affiliated with Plotch.ai, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-pl"><div class="rb-pl-hero rb-pl-broken"><span class="rb-pl-k">Problem-first Deeptech</span><h3>We bridge the translational gap between business problems and deeptech</h3><span class="rb-pl-btn">Contact Us</span><span class="rb-pl-n">404: 9663cae8c7683a17.css · 404: 83afe278…woff2</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-pl"><div class="rb-pl-hero"><span class="rb-pl-k">Problem-first Deeptech</span><h3>We bridge the translational gap between business problems and deeptech</h3><span class="rb-pl-btn">Contact Us</span><span class="rb-pl-n ok">200: every stylesheet and font from the same build</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page.</li><li>The "before" look is a guess at a page with no stylesheet; how much changes depends on what that file holds.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which kind of problem is this, and what should it beat?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about bridging the gap between business problems and deeptech. This miniature does the first step of that at toy scale: it scores the text against keyword cues for each class, shows the cues it matched, and says how sure it is.</p><p class="note"><b>Sample data:</b> every input below is made up for this demo. Nothing here comes from Plotch or its customers.</p></div>
+  <div class="tool"><div class="card"><div class="label">Pick a sample or write your own</div><div class="btns" id="pt-samples" style="margin:6px 0"></div><textarea id="pt-in" rows="5" style="width:100%;box-sizing:border-box"></textarea><div class="btns" style="margin-top:8px"><button class="btn small" id="pt-go">Triage</button></div></div><div id="pt-out" style="margin-top:12px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Classification is keyword scoring, so it can be fooled by wording and does not read numbers or constraints. A paid-trial version would ask follow-up questions, check the data that actually exists, and run the baseline on it before anyone proposes a model.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>A solver with a validator</h3><div class="small">I built the NMIMS Exam Timetable Generator on OR-Tools CP-SAT with an independent validator.</div></div><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this as a real triage step?</h2>
+  <p>Happy to build the full version as a paid trial, or help turn business problems into scoped deeptech work at Plotch.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Plotch.ai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/plotch">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Plotch.ai, made with AI coding tools. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Plotch.ai.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Revenue flow check planner · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Argus: list the steps of a revenue flow and get the post-deploy checks for each step, what broken looks like, and a sample run log.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ar-wrap{overflow-x:auto}.ar-t{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}.ar-t th,.ar-t td{border:1px solid #e4e4e7;padding:6px;text-align:left;vertical-align:top}.ar-t ul{margin:0;padding-left:16px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ar{display:grid;gap:10px}.rb-ar-hero{background:#000;color:#fcfdff;border-radius:12px;padding:24px;font-family:'Geist Mono',ui-monospace,monospace}.rb-ar-hero h3{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:24px;margin:0 0 8px}.rb-ar-hero p{margin:0;font-size:13px;color:#a1a1aa}.rb-ar-serp{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:10px 14px;display:grid;gap:2px;font-family:Arial,sans-serif}.rb-ar-u{color:#188038;font-size:13px}.rb-ar-sd{color:#4d5156;font-size:14px}.rb-ar-n{font-size:12px;font-family:ui-monospace,monospace;color:#b91c1c}.rb-ar-n.ok{color:#15803d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Argus</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Argus</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Flow-check planner · sample for Argus</div>
+  <h1>Every push gets checked <em>where the money moves</em>.</h1>
+  <p class="lede">List the steps of a revenue flow, one per line. The planner writes the checks to run after each deploy, what "broken" looks like for each step, and a sample run log with one made-up failure so you can see how it reads.</p>
+  <div class="btns"><a class="btn" href="#tool">Plan the checks</a><a class="btn ghost" href="#finding">See what the check found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>One thing on tryargus.dev I would fix first</h2>
+  <p>The check loaded public pages of tryargus.dev with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.tryargus.dev/" rel="nofollow noopener">https://www.tryargus.dev/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The home page, /about and /learn have no canonical tag, and all three use the same meta description ("Find and fix what Claude breaks in your revenue flows…"). Google can treat them as near-duplicates and show the wrong one.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>/       &lt;link rel=&quot;canonical&quot; href=&quot;https://www.tryargus.dev/&quot;&gt;
+/about  &lt;link rel=&quot;canonical&quot; href=&quot;https://www.tryargus.dev/about&quot;&gt;
+        &lt;meta name=&quot;description&quot; content=&quot;Who builds Argus, and why every revenue flow gets an on-call engineer.&quot;&gt;
+/learn  &lt;link rel=&quot;canonical&quot; href=&quot;https://www.tryargus.dev/learn&quot;&gt;
+        &lt;meta name=&quot;description&quot; content=&quot;Guides on catching broken signup, checkout and pixel flows after each deploy.&quot;&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your three pages in search results, before and after</h2>
+  <p>The home page hero is rebuilt here as a mock-up in your dark look, with the three search results before and after the fix.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Argus's site, not affiliated with Argus, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-ar"><div class="rb-ar-hero"><h3>Every Claude push is Russian Roulette</h3><p>Argus makes sure you never lose revenue from a broken flow.</p></div><div class="rb-ar-serp"><span class="rb-ar-u">tryargus.dev</span><span class="rb-ar-sd">Find and fix what Claude breaks in your revenue flows…</span></div><div class="rb-ar-serp"><span class="rb-ar-u">tryargus.dev/about</span><span class="rb-ar-sd">Find and fix what Claude breaks in your revenue flows…</span></div><div class="rb-ar-serp"><span class="rb-ar-u">tryargus.dev/learn</span><span class="rb-ar-sd">Find and fix what Claude breaks in your revenue flows…</span></div><span class="rb-ar-n">Same description three times, no canonical</span></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ar"><div class="rb-ar-hero"><h3>Every Claude push is Russian Roulette</h3><p>Argus makes sure you never lose revenue from a broken flow.</p></div><div class="rb-ar-serp"><span class="rb-ar-u">tryargus.dev</span><span class="rb-ar-sd">Find and fix what Claude breaks in your revenue flows…</span></div><div class="rb-ar-serp"><span class="rb-ar-u">tryargus.dev/about</span><span class="rb-ar-sd">Who builds Argus, and why every revenue flow gets an on-call engineer.</span></div><div class="rb-ar-serp"><span class="rb-ar-u">tryargus.dev/learn</span><span class="rb-ar-sd">Guides on catching broken signup, checkout and pixel flows after each deploy.</span></div><span class="rb-ar-n ok">One canonical and one description per page</span></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page.</li><li>The suggested descriptions are drafts; your own words will be better.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What should run after every deploy?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Argus finds what a Claude push breaks in revenue flows. This miniature plans those checks at toy scale: each step is matched to a check template, and the run log stops the flow at the first failing step.</p><p class="note"><b>Sample data:</b> every input below is made up for this demo. Nothing here comes from Argus or its customers.</p></div>
+  <div class="tool"><div class="grid2"><div class="card" style="min-width:0"><div class="label">Flow steps (one per line)</div><textarea id="ar-in" rows="7" style="width:100%;box-sizing:border-box"></textarea><div class="btns" style="margin-top:8px"><button class="btn small" id="ar-go">Plan checks</button><label class="small"><input type="checkbox" id="ar-fail" checked> include a sample failure</label></div></div><div class="card" style="min-width:0"><div class="label">Sample run log</div><pre id="ar-log" class="mono" style="white-space:pre-wrap;font-size:12px;margin:0"></pre></div></div><div class="ar-wrap" style="margin-top:12px" id="ar-out"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Steps are matched by keywords to a fixed set of templates, and the run log is generated, not run. A paid-trial version would drive the real flow in a headless browser against Stripe test mode, read the pixel and webhook events, and alert on the first broken step.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this wired to real flows?</h2>
+  <p>Happy to build the full version as a paid trial, or help as a forward-deployed engineer at Argus.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Argus%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/argus">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Argus, made with AI coding tools. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Argus.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

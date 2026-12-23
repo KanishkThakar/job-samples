@@ -1,0 +1,23 @@
+{
+ "h2": "One thing on plotch.ai I would fix first",
+ "intro": "The check loaded public pages of plotch.ai with normal page loads only, and re-checked this on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Performance",
+   "url": "https://plotch.ai/",
+   "seen": "The home page HTML asks for a stylesheet (<code>9663cae8c7683a17.css</code>) and a font file (<code>83afe278b6a6bb3c-s.p.3a6ba036.woff2</code>) under <code>/_next/static/</code>, and both return 404. This usually means the HTML comes from an older cached build than the static files, so some styling and one font can fail to load.",
+   "fix": "Redeploy, then purge the CDN cache for the HTML.\nAfter that, every /_next/static/ file the home page asks for should return 200."
+  }
+ ],
+ "rebuild": {
+  "h2": "Your home page hero, before and after",
+  "intro": "The home page hero is rebuilt here as a mock-up in your dark look, showing what a visitor gets when the stylesheet and font fail, and with both loading.",
+  "before": "<div class=\"rb-pl\"><div class=\"rb-pl-hero rb-pl-broken\"><span class=\"rb-pl-k\">Problem-first Deeptech</span><h3>We bridge the translational gap between business problems and deeptech</h3><span class=\"rb-pl-btn\">Contact Us</span><span class=\"rb-pl-n\">404: 9663cae8c7683a17.css · 404: 83afe278…woff2</span></div></div>",
+  "after": "<div class=\"rb-pl\"><div class=\"rb-pl-hero\"><span class=\"rb-pl-k\">Problem-first Deeptech</span><h3>We bridge the translational gap between business problems and deeptech</h3><span class=\"rb-pl-btn\">Contact Us</span><span class=\"rb-pl-n ok\">200: every stylesheet and font from the same build</span></div></div>",
+  "css": ".rb-pl-hero{background:#070b18;color:#e8ecf5;border-radius:14px;padding:28px;display:grid;gap:12px;font-family:Inter,system-ui,sans-serif}.rb-pl-hero h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:26px;margin:0;line-height:1.2}.rb-pl-k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#a5b4fc}.rb-pl-btn{justify-self:start;background:#6366f1;color:#fff;border-radius:10px;padding:8px 16px;font-size:14px}.rb-pl-broken{font-family:'Times New Roman',serif}.rb-pl-broken h3{font-family:'Times New Roman',serif;font-weight:400}.rb-pl-broken .rb-pl-btn{background:#ddd;color:#000;border-radius:0}.rb-pl-n{font-family:ui-monospace,monospace;font-size:12px;color:#fca5a5}.rb-pl-n.ok{color:#86efac}",
+  "notes": [
+   "Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page.",
+   "The \"before\" look is a guess at a page with no stylesheet; how much changes depends on what that file holds."
+  ]
+ }
+}

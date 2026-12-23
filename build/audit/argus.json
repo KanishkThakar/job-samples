@@ -1,0 +1,23 @@
+{
+ "h2": "One thing on tryargus.dev I would fix first",
+ "intro": "The check loaded public pages of tryargus.dev with normal page loads only, and re-checked this on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.tryargus.dev/",
+   "seen": "The home page, /about and /learn have no canonical tag, and all three use the same meta description (\"Find and fix what Claude breaks in your revenue flows…\"). Google can treat them as near-duplicates and show the wrong one.",
+   "fix": "/       <link rel=\"canonical\" href=\"https://www.tryargus.dev/\">\n/about  <link rel=\"canonical\" href=\"https://www.tryargus.dev/about\">\n        <meta name=\"description\" content=\"Who builds Argus, and why every revenue flow gets an on-call engineer.\">\n/learn  <link rel=\"canonical\" href=\"https://www.tryargus.dev/learn\">\n        <meta name=\"description\" content=\"Guides on catching broken signup, checkout and pixel flows after each deploy.\">"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your three pages in search results, before and after",
+  "intro": "The home page hero is rebuilt here as a mock-up in your dark look, with the three search results before and after the fix.",
+  "before": "<div class=\"rb-ar\"><div class=\"rb-ar-hero\"><h3>Every Claude push is Russian Roulette</h3><p>Argus makes sure you never lose revenue from a broken flow.</p></div><div class=\"rb-ar-serp\"><span class=\"rb-ar-u\">tryargus.dev</span><span class=\"rb-ar-sd\">Find and fix what Claude breaks in your revenue flows…</span></div><div class=\"rb-ar-serp\"><span class=\"rb-ar-u\">tryargus.dev/about</span><span class=\"rb-ar-sd\">Find and fix what Claude breaks in your revenue flows…</span></div><div class=\"rb-ar-serp\"><span class=\"rb-ar-u\">tryargus.dev/learn</span><span class=\"rb-ar-sd\">Find and fix what Claude breaks in your revenue flows…</span></div><span class=\"rb-ar-n\">Same description three times, no canonical</span></div>",
+  "after": "<div class=\"rb-ar\"><div class=\"rb-ar-hero\"><h3>Every Claude push is Russian Roulette</h3><p>Argus makes sure you never lose revenue from a broken flow.</p></div><div class=\"rb-ar-serp\"><span class=\"rb-ar-u\">tryargus.dev</span><span class=\"rb-ar-sd\">Find and fix what Claude breaks in your revenue flows…</span></div><div class=\"rb-ar-serp\"><span class=\"rb-ar-u\">tryargus.dev/about</span><span class=\"rb-ar-sd\">Who builds Argus, and why every revenue flow gets an on-call engineer.</span></div><div class=\"rb-ar-serp\"><span class=\"rb-ar-u\">tryargus.dev/learn</span><span class=\"rb-ar-sd\">Guides on catching broken signup, checkout and pixel flows after each deploy.</span></div><span class=\"rb-ar-n ok\">One canonical and one description per page</span></div>",
+  "css": ".rb-ar{display:grid;gap:10px}.rb-ar-hero{background:#000;color:#fcfdff;border-radius:12px;padding:24px;font-family:'Geist Mono',ui-monospace,monospace}.rb-ar-hero h3{font-family:Inter,system-ui,sans-serif;font-weight:700;font-size:24px;margin:0 0 8px}.rb-ar-hero p{margin:0;font-size:13px;color:#a1a1aa}.rb-ar-serp{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:10px 14px;display:grid;gap:2px;font-family:Arial,sans-serif}.rb-ar-u{color:#188038;font-size:13px}.rb-ar-sd{color:#4d5156;font-size:14px}.rb-ar-n{font-size:12px;font-family:ui-monospace,monospace;color:#b91c1c}.rb-ar-n.ok{color:#15803d}",
+  "notes": [
+   "Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page.",
+   "The suggested descriptions are drafts; your own words will be better."
+  ]
+ }
+}

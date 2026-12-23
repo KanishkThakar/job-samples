@@ -1,0 +1,14 @@
+{
+ "title": "Revenue flow check planner",
+ "description": "A job sample for Argus: list the steps of a revenue flow and get the post-deploy checks for each step, what broken looks like, and a sample run log.",
+ "kicker": "Flow-check planner · sample for Argus",
+ "h1": "Every push gets checked <em>where the money moves</em>.",
+ "lede": "List the steps of a revenue flow, one per line. The planner writes the checks to run after each deploy, what \"broken\" looks like for each step, and a sample run log with one made-up failure so you can see how it reads.",
+ "button": "Plan the checks",
+ "h2": "What should run after every deploy?",
+ "intro": "<p>Your site says Argus finds what a Claude push breaks in revenue flows. This miniature plans those checks at toy scale: each step is matched to a check template, and the run log stops the flow at the first failing step.</p><p class=\"note\"><b>Sample data:</b> every input below is made up for this demo. Nothing here comes from Argus or its customers.</p>",
+ "html": "<div class=\"grid2\"><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Flow steps (one per line)</div><textarea id=\"ar-in\" rows=\"7\" style=\"width:100%;box-sizing:border-box\"></textarea><div class=\"btns\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"ar-go\">Plan checks</button><label class=\"small\"><input type=\"checkbox\" id=\"ar-fail\" checked> include a sample failure</label></div></div><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Sample run log</div><pre id=\"ar-log\" class=\"mono\" style=\"white-space:pre-wrap;font-size:12px;margin:0\"></pre></div></div><div class=\"ar-wrap\" style=\"margin-top:12px\" id=\"ar-out\"></div>",
+ "limits": "Steps are matched by keywords to a fixed set of templates, and the run log is generated, not run. A paid-trial version would drive the real flow in a headless browser against Stripe test mode, read the pixel and webhook events, and alert on the first broken step.",
+ "assets": [],
+ "css": ".ar-wrap{overflow-x:auto}.ar-t{border-collapse:collapse;width:100%;min-width:720px;font-size:13px}.ar-t th,.ar-t td{border:1px solid #e4e4e7;padding:6px;text-align:left;vertical-align:top}.ar-t ul{margin:0;padding-left:16px}"
+}

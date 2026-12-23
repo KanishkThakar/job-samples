@@ -1,0 +1,14 @@
+{
+ "title": "Cost of uncertainty calculator",
+ "description": "A job sample for Solarpunk: enter a shipment's lead time, price volatility and spoilage rate, and see the buffer stock a trader holds and what it adds to the shelf price.",
+ "kicker": "Cost of uncertainty · sample for Solarpunk",
+ "h1": "Uncertainty has a price, and <em>the buyer of lunch pays it</em>.",
+ "lede": "Enter a shipment's lead time, how much demand and prices swing, and how fast the goods spoil. The calculator shows the buffer stock a trader holds against that uncertainty, and how much of the shelf price it adds.",
+ "button": "Run the numbers",
+ "h2": "How much does not knowing add to the price?",
+ "intro": "<p>Your manifesto asks how much of the money saved reaches the person buying lunch. This miniature puts a toy number on one part of that: the buffer a trader carries because lead times, demand and prices are uncertain, and the spoilage and price-risk cost that buffer adds per kilo.</p><p class=\"note\"><b>Sample data:</b> every input below is made up for this demo. Nothing here comes from Solarpunk or its customers.</p>",
+ "html": "<div class=\"grid2\"><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Inputs (made-up onion shipment)</div><div id=\"sp-in\"></div></div><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Result</div><div id=\"sp-out\"></div></div></div><p class=\"note\" id=\"sp-f\"></p>",
+ "limits": "A toy model: normal demand, square-root-of-time scaling for demand and price swings, and spoilage charged linearly on the average days in stock. A paid-trial version would fit these numbers from real mandi prices, arrivals and shrinkage records, and test them against what traders actually held.",
+ "assets": [],
+ "css": ".sp-r{display:grid;grid-template-columns:1fr 90px;gap:8px;align-items:center;font-size:13px;margin:6px 0}.sp-r input{width:100%;box-sizing:border-box}.sp-big{font-size:28px;font-weight:700;color:#123f43}.sp-k{display:flex;justify-content:space-between;font-size:13px;border-bottom:1px dashed #e4e4e7;padding:4px 0}"
+}

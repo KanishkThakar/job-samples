@@ -6538,5 +6538,50 @@
   ],
   "cta_h2": "Want this as a real policy engine?",
   "cta": "Happy to build the full version as a paid trial, or help with agent and MCP controls at CodeIntegrity."
+ },
+ "plotch": {
+  "company": "Plotch.ai",
+  "me": "",
+  "entries": [
+   "S90"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "cpsat",
+   "leafscope"
+  ],
+  "cta_h2": "Want this as a real triage step?",
+  "cta": "Happy to build the full version as a paid trial, or help turn business problems into scoped deeptech work at Plotch."
+ },
+ "argus": {
+  "company": "Argus",
+  "me": "",
+  "entries": [
+   "S91"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "taiuo",
+   "stack"
+  ],
+  "cta_h2": "Want this wired to real flows?",
+  "cta": "Happy to build the full version as a paid trial, or help as a forward-deployed engineer at Argus."
+ },
+ "solarpunk": {
+  "company": "Solarpunk",
+  "me": "",
+  "entries": [
+   "S92"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "bench",
+   "leafscope",
+   "taiuo"
+  ],
+  "cta_h2": "Want this on real trade data?",
+  "cta": "Happy to build the full version as a paid trial, or help with applied AI for the food economy at Solarpunk."
  }
 }
