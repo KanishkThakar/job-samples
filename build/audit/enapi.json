@@ -12,7 +12,7 @@
    "kind": "SEO",
    "url": "https://enapi.com/product/roaming",
    "seen": "/product/roaming, /product/technical and /product/financial have an empty meta description and no H1. The home page has no H1 either. Google then writes its own snippet from page text.",
-   "fix": "Each product page: one <h1> (for example \"Roaming\") and a description of 140-155 characters, e.g.\n/product/roaming  <meta name=\"description\" content=\"ENAPI connects CPOs and eMSPs through one integration. Roaming deals stay peer-to-peer: you set the terms and own the pricing, and we make the connection work.\">"
+   "fix": "Each product page: one <h1> (for example \"Roaming\") and a description of 140-155 characters, e.g.\n/product/roaming  <meta name=\"description\" content=\"ENAPI connects CPOs and eMSPs through one integration. Roaming deals stay peer-to-peer: you set the terms and own the pricing; we make the connection work.\">"
   }
  ],
  "rebuild": {
