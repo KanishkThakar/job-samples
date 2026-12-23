@@ -1,0 +1,22 @@
+{
+ "h2": "One thing on hopit.ai I would fix first",
+ "intro": "The check loaded public pages of hopit.ai with normal page loads only, and re-checked this on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Social",
+   "url": "https://hopit.ai/",
+   "seen": "The home page sets <code>twitter:card</code> to <code>summary_large_image</code> and has og:title and og:description, but no <code>og:image</code> or <code>twitter:image</code>. A shared hopit.ai link can show no preview image.",
+   "fix": "<meta property=\"og:image\" content=\"https://hopit.ai/og.png\">\n<meta name=\"twitter:image\" content=\"https://hopit.ai/og.png\">   (one 1200x630 image)"
+  }
+ ],
+ "rebuild": {
+  "h2": "A shared hopit.ai link, before and after",
+  "intro": "The home page hero is rebuilt here as a mock-up in your paper-and-ink look, with a shared link before and after the fix.",
+  "before": "<div class=\"rb-hp\"><div class=\"rb-hp-k\">A continual-learning lab</div><h3>AI that gets better at its job by doing it.</h3><div class=\"rb-hp-card\"><span class=\"rb-hp-u\">hopit.ai</span><b>Hopit — a continual-learning lab</b><span class=\"rb-hp-n\">no preview image</span></div></div>",
+  "after": "<div class=\"rb-hp\"><div class=\"rb-hp-k\">A continual-learning lab</div><h3>AI that gets better at its job by doing it.</h3><div class=\"rb-hp-card\"><div class=\"rb-hp-img\">1200 × 630 preview</div><span class=\"rb-hp-u\">hopit.ai</span><b>Hopit — a continual-learning lab</b><span class=\"rb-hp-n ok\">og:image and twitter:image set</span></div></div>",
+  "css": ".rb-hp{background:#f6f5f1;color:#1b1a17;padding:26px;border:1px solid #dfddd6;display:grid;gap:10px}.rb-hp-k{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;color:#76746e;text-transform:uppercase;letter-spacing:.06em}.rb-hp h3{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:28px;margin:0;line-height:1.15}.rb-hp-card{background:#fff;border:1px solid #dfddd6;padding:10px 12px;display:grid;gap:3px;max-width:400px;font-family:-apple-system,sans-serif;font-size:13px}.rb-hp-img{height:100px;background:#1b1a17;color:#f6f5f1;display:grid;place-items:center;font-family:'IBM Plex Mono',monospace;font-size:12px}.rb-hp-u{color:#76746e;font-size:12px}.rb-hp-n{font-family:ui-monospace,monospace;font-size:11px;color:#b42318}.rb-hp-n.ok{color:#2b3bd6}",
+  "notes": [
+   "Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page."
+  ]
+ }
+}
