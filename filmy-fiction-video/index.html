@@ -1,26 +1,101 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Video edit plan for Filmy Fiction · a sample by Kanishk Thakar</title>
-<link rel="stylesheet" href="../assets/style.css">
-<style>blockquote.callout{margin:12px 0;font-style:normal}ol,ul{padding-left:22px}hr{border:0;border-top:1px solid #ddd;margin:24px 0}body{background:#111214;color:#e9e6df;font-family:Helvetica,Arial,sans-serif}.topbar{background:#000;color:#e9b872;border-bottom:1px solid #2a2a2a}.hero h1,h2,h3{color:#fff;font-weight:700;font-family:Helvetica,Arial,sans-serif}.kicker{color:#e9b872;letter-spacing:.12em}h2{border-bottom:1px solid #2e2b25;padding-bottom:6px}a{color:#e9b872}.btn{background:#e9b872;color:#111;border-color:#e9b872}.btn.ghost{background:transparent;color:#e9b872;border:1px solid #e9b872}table{color:#e9e6df}th{background:#1c1d20;color:#e9b872}td,th{border-color:#2e2b25!important}.tablewrap{background:#16171a}section{background:transparent}hr{border-top-color:#2e2b25}
-.topbar b,.topbar span{color:#e9b872!important}
-</style>
-</head><body>
-<div class="topbar"><div class="wrap"><span><b>Unofficial sample - not made by or for Filmy Fiction</b></span><span>by Kanishk Thakar</span></div></div>
-<div class="wrap"><header class="hero"><div class="kicker">Video edit plan · text and timeline only</div><h1>Unofficial sample - not made by or for Filmy Fiction</h1></header>
-<section><p>Versioning plan by Kanishk Thakar for one ad film. Text only: no footage was downloaded, re-uploaded or re-edited. Made with AI coding tools.</p>
-<p>What this plan is based on (read 23 Dec 2026):</p>
-<ul><li>Filmy Fiction&#x27;s &quot;Editor (Motion Graphics)&quot; job post (Andheri West): edit ad films, brand films and reels from raw footage; motion titles, lower thirds, logo animations, transitions and end cards; export versions for 16:9, 9:16 and 1:1; AI-generated video content is a plus.</li><li>filmyfiction.com: Commercials, Narratives and Music Videos sections; the studio was set up in 2017 by Prasun Jindal and Vedd V Rawtaani.</li></ul>
-<p>I have not seen any of the studio&#x27;s raw footage, so shot choices below are placeholders to fill in from the actual timeline.</p>
-<h2>One master, three deliverables</h2>
-<div class="tablewrap"><table><tr><th>Deliverable</th><th>Length</th><th>Frame</th><th>What changes from the master</th></tr><tr><td>Hero film</td><td>as cut (e.g. 60 s)</td><td>16:9</td><td>Full story, end card with logo animation</td></tr><tr><td>Reel</td><td>15-30 s</td><td>9:16</td><td>Product or payoff moment in the first 2 s, subject reframed to centre, captions burned in</td></tr><tr><td>Feed post</td><td>15 s</td><td>1:1</td><td>Tighter crop, title safe area moved in, end card shortened to 2 s</td></tr></table></div>
-<h2>Build order inside the edit</h2>
-<ol><li>Lock the 16:9 story cut first.</li><li>Duplicate the sequence for 9:16 and 1:1; reframe each shot with keyframed position, never a blind centre crop.</li><li>Keep titles, lower thirds and end card as one After Effects template, so a text change updates all three versions.</li><li>Colour once on the master in DaVinci Resolve, then reuse the grade on each version.</li><li>Name exports as brand_campaign_ratio_length_v01 so producers can find versions fast.</li></ol>
-<h2>Hook options for the 9:16 cut</h2>
-<ol><li>Open on the product in use, sound on.</li><li>Open on the reaction or payoff shot, then cut back to the setup.</li><li>Open on a bold on-screen line taken from the script&#x27;s key claim.</li></ol>
-<h2>Where AI-generated shots fit</h2>
-<p>Generated inserts (backgrounds, product-in-context frames) are cut in like any other b-roll: matched for grade and grain, and kept to short holds so they sit with the live footage.</p></section>
-<section id="next"><p>An unofficial sample from Kanishk Thakar, made with AI coding tools. Not affiliated with Filmy Fiction. No footage is hosted or embedded here.</p>
-<div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://kanishkthakar.github.io/portfolio/">Portfolio</a></div></section></div>
+<title>One template, three sizes: a motion demo for Filmy Fiction · sample by Kanishk Thakar</title>
+<style>
+:root{--y:#FFCD4F;--k:#080808;--w:#fff;--dur:6s}
+*{box-sizing:border-box}
+body{margin:0;background:var(--k);color:#e8e8e8;font-family:Helvetica,Arial,sans-serif;line-height:1.5}
+.top{background:#000;color:var(--y);font-size:13px;padding:8px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #222}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px}
+.kick{color:var(--y);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{color:var(--w);font-size:clamp(28px,4vw,44px);margin:6px 0 10px;line-height:1.1}
+.lede{max-width:760px;color:#bdbdbd}
+.ctl{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin:22px 0}
+.ctl label{font-size:12px;color:#9a9a9a;display:grid;gap:4px}
+.ctl input{background:#141414;border:1px solid #333;color:#fff;padding:10px 12px;font-size:15px;border-radius:6px;width:100%}
+.ctl input:focus{outline:2px solid var(--y);border-color:transparent}
+.tg{display:flex;gap:8px;align-items:center;font-size:13px;color:#bdbdbd;white-space:nowrap}
+.stage{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.cell{display:grid;gap:6px}
+.cap{font-size:12px;color:#9a9a9a;display:flex;justify-content:space-between}
+.cap b{color:var(--y)}
+.fr{position:relative;overflow:hidden;background:var(--k);border:1px solid #2a2a2a;container-type:size}
+.r169{width:480px;aspect-ratio:16/9}.r916{width:200px;aspect-ratio:9/16}.r11{width:300px;aspect-ratio:1/1}
+@media(max-width:1100px){.r169{width:min(480px,92vw)}}
+/* safe areas: title safe 10% in from each edge; 9:16 also keeps clear of platform UI at top and bottom */
+.safe{position:absolute;inset:10%;border:1px dashed rgba(255,205,79,.45);pointer-events:none;display:none}
+.r916 .safe{inset:14% 8% 20% 8%}
+.guides .safe{display:block}
+/* the template */
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 12%}
+.r916 .sc{padding:0 8%;justify-content:center;align-items:center;text-align:center}
+.r11 .sc{align-items:center;text-align:center;padding:0 12%}
+.bar{height:max(3px,1.2cqmin);width:0;background:var(--y);margin-bottom:3cqmin;animation:bar var(--dur) infinite}
+.r916 .bar,.r11 .bar{align-self:center}
+.ttl{color:var(--w);font-weight:700;line-height:1.05;font-size:9cqw;overflow-wrap:anywhere;animation:ttl var(--dur) infinite}
+.r916 .ttl{font-size:12cqw}.r11 .ttl{font-size:10cqw}
+.ttl span{display:inline-block}
+.sub{color:var(--y);font-size:3.2cqw;letter-spacing:.2em;text-transform:uppercase;margin-top:2.5cqmin;animation:sub var(--dur) infinite}
+.r916 .sub{font-size:5cqw}.r11 .sub{font-size:4cqw}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqmin;opacity:0;animation:end var(--dur) infinite}
+.mk{width:22cqmin;height:22cqmin}
+.mk .ring{fill:none;stroke:var(--y);stroke-width:5;stroke-dasharray:252;stroke-dashoffset:252;animation:ring var(--dur) infinite}
+.mk .play{fill:var(--y);transform-origin:50px 50px;transform:scale(0);animation:play var(--dur) infinite}
+.cta{color:var(--w);font-size:4.4cqmin;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:0 8%}
+.cta::after{content:"";display:block;height:2px;background:var(--y);margin:1.6cqmin auto 0;width:0;animation:ul var(--dur) infinite}
+.r169 .end{flex-direction:row;gap:5cqw}.r169 .cta{text-align:left;padding:0}.r169 .cta::after{margin-left:0}
+.paused *{animation-play-state:paused!important}
+/* timeline (6 s loop): title in 0-0.6 s, hold to 2.6 s, out by 3.1 s; end card 3.3-5.7 s */
+@keyframes bar{0%{width:0}8%{width:12cqw}43%{width:12cqw}50%{width:0}100%{width:0}}
+@keyframes ttl{0%{opacity:0;transform:translateY(40%);clip-path:inset(0 0 100% 0)}10%{opacity:1;transform:none;clip-path:inset(0 0 0 0)}43%{opacity:1;transform:none;clip-path:inset(0)}52%{opacity:0;transform:translateY(-30%);clip-path:inset(0 0 0 0)}100%{opacity:0}}
+@keyframes sub{0%,6%{opacity:0;letter-spacing:.5em}14%{opacity:1;letter-spacing:.2em}42%{opacity:1}50%,100%{opacity:0}}
+@keyframes end{0%,54%{opacity:0}58%{opacity:1}92%{opacity:1}97%,100%{opacity:0}}
+@keyframes ring{0%,55%{stroke-dashoffset:252}70%,100%{stroke-dashoffset:0}}
+@keyframes play{0%,64%{transform:scale(0)}72%{transform:scale(1.15)}76%,100%{transform:scale(1)}}
+@keyframes ul{0%,66%{width:0}78%,100%{width:40%}}
+.note{margin-top:26px;border-left:3px solid var(--y);padding:10px 14px;background:#111;max-width:820px}
+.note b{color:var(--w)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:9px 16px;border-radius:6px;background:var(--y);color:#080808;text-decoration:none;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.btn.g{background:transparent;color:var(--y);border:1px solid var(--y)}
+footer{border-top:1px solid #222;color:#8a8a8a;font-size:13px;padding:18px 20px;text-align:center}
+@media(prefers-reduced-motion:reduce){.fr *{animation-duration:0s!important}}
+</style></head><body>
+<div class="top"><b>Unofficial sample - not made by or for Filmy Fiction</b><span>Demo made with AI coding tools · Kanishk Thakar</span></div>
+<div class="wrap">
+<div class="kick">Motion template · 16:9 · 9:16 · 1:1</div>
+<h1>One title, three deliverables, one template.</h1>
+<p class="lede">An animated ad title (in, hold, out) followed by an end card with a drawn mark and a "watch the film" line, on a 6-second loop. Type below and all three frames update at once. Each ratio keeps its own layout and safe area.</p>
+<div class="ctl">
+<label>Title<input id="t" maxlength="60" value="From brief to brilliance"></label>
+<label>End-card line (optional)<input id="c" maxlength="40" placeholder="Watch the film" value="Watch the film"></label>
+<div style="display:grid;gap:6px"><label class="tg"><input type="checkbox" id="g"> Show safe areas</label><button class="btn g" id="p" type="button">Pause</button></div>
+</div>
+<div class="stage" id="stage">
+<div class="cell"><div class="cap"><span><b>16:9</b> hero film</span><span>title left, mark beside line</span></div><div class="fr r169" data-r="169"></div></div>
+<div class="cell"><div class="cap"><span><b>9:16</b> reel</span></div><div class="fr r916" data-r="916"></div></div>
+<div class="cell"><div class="cap"><span><b>1:1</b> feed post</span><span>centred</span></div><div class="fr r11" data-r="11"></div></div>
+</div>
+<div class="note"><b>One template drives all three sizes,</b> the way an After Effects master comp feeds its 16:9, 9:16 and 1:1 versions. The text and the timing live in one place; each size only changes its layout rules: type size, alignment, and a safe area (the 9:16 one stays clear of reel buttons at the top and bottom). Change the line once and every version updates.</div>
+<p style="color:#8a8a8a;font-size:13px;margin-top:14px">Everything here is drawn with HTML and CSS: no logo, no footage, nothing from Filmy Fiction's films. Colours are taken from filmyfiction.com.</p>
+<div class="row"><a class="btn" href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a><a class="btn g" href="https://kanishkthakar.github.io/portfolio/">Portfolio</a></div>
+</div>
+<footer>An unofficial sample from Kanishk Thakar for Filmy Fiction. Demo made with AI coding tools. Not affiliated with Filmy Fiction.</footer>
+<script>
+(function(){
+const TPL='<div class="safe"></div><div class="sc"><div class="bar"></div><div class="ttl"></div><div class="sub">Unofficial sample</div></div>'+
+'<div class="end"><svg class="mk" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="40"/><path class="play" d="M42 34 L68 50 L42 66 Z"/></svg><div class="cta"></div></div>';
+const F=[...document.querySelectorAll('.fr')];F.forEach(f=>f.innerHTML=TPL);
+const t=document.getElementById('t'),c=document.getElementById('c');
+function render(){const tv=t.value.trim()||'Your title here',cv=c.value.trim()||'Watch the film';
+F.forEach(f=>{f.querySelector('.ttl').textContent=tv;f.querySelector('.cta').textContent=cv;
+ // long titles shrink so they stay inside each frame's safe area
+ const n=tv.length,base={169:9,916:12,11:10}[f.dataset.r];const k=n>18?Math.max(.55,18/n):1;f.querySelector('.ttl').style.fontSize=(base*k).toFixed(2)+'cqw';});}
+t.addEventListener('input',render);c.addEventListener('input',render);
+document.getElementById('g').addEventListener('change',e=>document.getElementById('stage').classList.toggle('guides',e.target.checked));
+const pb=document.getElementById('p');pb.addEventListener('click',()=>{const s=document.getElementById('stage');s.classList.toggle('paused');pb.textContent=s.classList.contains('paused')?'Play':'Pause'});
+render();
+})();
+</script>
 </body></html>
