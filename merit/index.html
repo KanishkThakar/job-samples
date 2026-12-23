@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>x402 payment flow checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Merit Systems: paste an HTTP 402 payment requirements body and the client&#x27;s X-PAYMENT header, and see whether they agree and why a facilitator would reject the payment.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.x4-i{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #e4e4e7;font-size:13px}.x4-b{font-weight:700;border-radius:4px;padding:1px 6px;text-align:center;font-size:12px}.x4-rej{background:#fde8e8;color:#991b1b}.x4-warn{background:#fef3c7;color:#92400e}.x4-ok{background:#e6f4ea;color:#166534}.x4-i code{overflow-wrap:anywhere}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Merit Systems</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Merit Systems</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">x402 checker · sample for Merit Systems</div>
+  <h1>A 402 is a contract. <em>Check both sides agree</em>.</h1>
+  <p class="lede">Paste the payment requirements a server returned with HTTP 402 and the X-PAYMENT header a client sent back (base64 or plain JSON). The checker matches the payment to an accepted option and checks scheme, network, payee, amount, asset, time window, nonce and signature shape, then lists why a facilitator would reject it.</p>
+  <div class="btns"><a class="btn" href="#tool">Check a payment</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Would a facilitator accept this payment?</h2>
+  <div style="margin-bottom:16px"><p>Merit Systems works on x402, payments over plain HTTP. This miniature does the matching step at toy scale for the <code>exact</code> scheme on EVM networks: it finds the accepted option that fits the payment and runs the same kind of checks a facilitator's verify step runs, without touching a chain.</p><p class="note"><b>Sample data:</b> addresses, nonces and signatures below are made up for this demo and are not real wallets. Time windows are set relative to when you open the page.</p></div>
+  <div class="tool"><div class="btns" style="margin-bottom:8px"><button class="btn ghost small" id="x4-ok">Valid sample</button><button class="btn ghost small" id="x4-bad">Broken sample</button></div><div class="grid2"><div class="card" style="min-width:0"><div class="label">402 response body (payment requirements)</div><textarea id="x4-req" rows="16" class="mono" style="width:100%;box-sizing:border-box;font-size:12px"></textarea></div><div class="card" style="min-width:0"><div class="label">X-PAYMENT header (base64 or JSON)</div><textarea id="x4-pay" rows="16" class="mono" style="width:100%;box-sizing:border-box;font-size:12px"></textarea></div></div><div class="btns" style="margin-top:8px"><button class="btn small" id="x4-go">Check</button></div><div id="x4-out" style="margin-top:12px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Shape checks only: it does not recover the EIP-712 signer, read the payer's balance, check the nonce on chain or settle anything. A paid-trial version would verify the signature against the token contract's domain, simulate the transfer, and log each verify and settle result per resource.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this as a real verify step?</h2>
+  <p>Happy to build the full version as a paid trial, or help with x402 and agent payments at Merit Systems.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Merit Systems%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/merit">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Merit Systems, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Merit Systems.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

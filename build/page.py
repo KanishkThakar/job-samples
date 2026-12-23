@@ -32,6 +32,8 @@ def render(s):
   <h2>{s['fix']['h2']}</h2>
   <div>{s['fix']['body']}</div>
 </section>"""
+    elif not (s.get("checks") or {}).get("rows"):
+        finding_html = ""  # tool-first page: no site-check section
     else:
         c = s["checks"]
         crow = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in c["rows"])
@@ -75,6 +77,7 @@ def render(s):
   <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> {s['tool']['limits']}</div>
 </section>"""
     btn2 = '<a class="btn ghost" href="#finding">See what the check found</a>' if (s.get("finding") or A) else '<a class="btn ghost" href="#finding">What was checked</a>'
+    if not finding_html: btn2 = ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,7 +116,7 @@ def render(s):
   <div class="btns"><a class="btn" href="mailto:{EMAIL}?subject={E(s['company'])}%20job%20sample">{EMAIL}</a><a class="btn ghost" href="{REPO}/tree/main/{E(s['slug'])}">This page's code</a><a class="btn ghost" href="{PORTFOLIO}">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">A job sample from Kanishk Thakar for {E(s['company'])}, made with AI coding tools. Site checks were run on {E(checked)}; the sites may have changed since. {s.get('footer', '')} All test data on this page is synthetic. Not affiliated with {E(s['company'])}.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for {E(s['company'])}, made with AI coding tools. {('Site checks were run on ' + E(checked) + '; the sites may have changed since. ') if finding_html else ''}{s.get('footer', '')} All test data on this page is synthetic. Not affiliated with {E(s['company'])}.</div></footer>
 {scripts}
 <script>
 {(s.get('tool') or {}).get('js','')}

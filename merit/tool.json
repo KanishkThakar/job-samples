@@ -1,0 +1,14 @@
+{
+ "title": "x402 payment flow checker",
+ "description": "A job sample for Merit Systems: paste an HTTP 402 payment requirements body and the client's X-PAYMENT header, and see whether they agree and why a facilitator would reject the payment.",
+ "kicker": "x402 checker · sample for Merit Systems",
+ "h1": "A 402 is a contract. <em>Check both sides agree</em>.",
+ "lede": "Paste the payment requirements a server returned with HTTP 402 and the X-PAYMENT header a client sent back (base64 or plain JSON). The checker matches the payment to an accepted option and checks scheme, network, payee, amount, asset, time window, nonce and signature shape, then lists why a facilitator would reject it.",
+ "button": "Check a payment",
+ "h2": "Would a facilitator accept this payment?",
+ "intro": "<p>Merit Systems works on x402, payments over plain HTTP. This miniature does the matching step at toy scale for the <code>exact</code> scheme on EVM networks: it finds the accepted option that fits the payment and runs the same kind of checks a facilitator's verify step runs, without touching a chain.</p><p class=\"note\"><b>Sample data:</b> addresses, nonces and signatures below are made up for this demo and are not real wallets. Time windows are set relative to when you open the page.</p>",
+ "html": "<div class=\"btns\" style=\"margin-bottom:8px\"><button class=\"btn ghost small\" id=\"x4-ok\">Valid sample</button><button class=\"btn ghost small\" id=\"x4-bad\">Broken sample</button></div><div class=\"grid2\"><div class=\"card\" style=\"min-width:0\"><div class=\"label\">402 response body (payment requirements)</div><textarea id=\"x4-req\" rows=\"16\" class=\"mono\" style=\"width:100%;box-sizing:border-box;font-size:12px\"></textarea></div><div class=\"card\" style=\"min-width:0\"><div class=\"label\">X-PAYMENT header (base64 or JSON)</div><textarea id=\"x4-pay\" rows=\"16\" class=\"mono\" style=\"width:100%;box-sizing:border-box;font-size:12px\"></textarea></div></div><div class=\"btns\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"x4-go\">Check</button></div><div id=\"x4-out\" style=\"margin-top:12px\"></div>",
+ "limits": "Shape checks only: it does not recover the EIP-712 signer, read the payer's balance, check the nonce on chain or settle anything. A paid-trial version would verify the signature against the token contract's domain, simulate the transfer, and log each verify and settle result per resource.",
+ "assets": [],
+ "css": ".x4-i{display:grid;grid-template-columns:70px 1fr;gap:8px;padding:6px 0;border-bottom:1px solid #e4e4e7;font-size:13px}.x4-b{font-weight:700;border-radius:4px;padding:1px 6px;text-align:center;font-size:12px}.x4-rej{background:#fde8e8;color:#991b1b}.x4-warn{background:#fef3c7;color:#92400e}.x4-ok{background:#e6f4ea;color:#166534}.x4-i code{overflow-wrap:anywhere}"
+}
