@@ -1,0 +1,20 @@
+{
+ "h2": "One thing on confident-ai.com I would fix first",
+ "intro": "I loaded public pages of confident-ai.com with normal page loads only, and re-checked this on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.confident-ai.com/",
+   "seen": "The home page meta description is 189 characters, about 1,160px wide in the checker above against about 920px, so Google can cut it off mid-sentence. The title (63 characters, about 550px) fits.",
+   "fix": "<meta name=\"description\" content=\"The AI quality platform for enterprise teams: one standard for AI evals and observability across every team.\">\n// Next.js: export const metadata = { description: 'The AI quality platform for enterprise teams: one standard for AI evals and observability across every team.' }\n// keep og:description and twitter:description in step"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your home page hero and search result, with the fix",
+  "intro": "I rebuilt the home page hero as a mock-up in your dark theme, with the search result before and after.",
+  "before": "<div class=\"rb-ca-wrap\"><div class=\"rb-ca-hero\"><h3>Where AI quality is standardized.<br><span>Not improvised.</span></h3><p>Monitor in production, review traces, and turn expert feedback into repeatable evals—all in one workspace for engineering, product, QA, and domain experts.</p><span class=\"rb-ca-btn\">Contact sales</span></div><div class=\"rb-ca-serp\"><span class=\"rb-ca-cap\">Search result preview</span><span class=\"rb-ca-st\">Confident AI: Enterprise AI Evaluation &amp; Observability Platform</span><span class=\"rb-ca-su\">www.confident-ai.com</span><span class=\"rb-ca-sd\"><span class=\"rb-ca-bad\">Confident AI is the AI quality platform for enterprise teams to standardize AI evals and observability across the org — one consistent bar for how every team measures …</span></span><span class=\"rb-ca-n\">189 characters, cut off</span></div></div>",
+  "after": "<div class=\"rb-ca-wrap\"><div class=\"rb-ca-hero\"><h3>Where AI quality is standardized.<br><span>Not improvised.</span></h3><p>Monitor in production, review traces, and turn expert feedback into repeatable evals—all in one workspace for engineering, product, QA, and domain experts.</p><span class=\"rb-ca-btn\">Contact sales</span></div><div class=\"rb-ca-serp\"><span class=\"rb-ca-cap\">Search result preview</span><span class=\"rb-ca-st\">Confident AI: Enterprise AI Evaluation &amp; Observability Platform</span><span class=\"rb-ca-su\">www.confident-ai.com</span><span class=\"rb-ca-sd\"><span class=\"rb-ca-ok\">The AI quality platform for enterprise teams: one standard for AI evals and observability across every team.</span></span><span class=\"rb-ca-n\">108 characters, shown whole</span></div></div>",
+  "css": ".rb-ca-wrap{display:grid;gap:14px;font-family:Aeonik,Inter,system-ui,-apple-system,Segoe UI,sans-serif}.rb-ca-hero{background:#161616;color:#fff;border-radius:14px;padding:26px 22px;display:grid;gap:12px;border:1px solid #2a2a2a}.rb-ca-hero h3{margin:0;font-size:clamp(22px,4.5vw,34px);line-height:1.1;font-weight:500;letter-spacing:-.02em}.rb-ca-hero h3 span{color:#ffd84a}.rb-ca-hero p{margin:0;color:#d6dbe1;font-size:15px;line-height:1.6;max-width:52ch}.rb-ca-btn{justify-self:start;background:#5b3bd6;color:#fff;padding:9px 18px;border-radius:8px;font-weight:600;font-size:14px}.rb-ca-serp{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;display:grid;gap:2px}.rb-ca-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}.rb-ca-st{color:#1a0dab;font-size:18px;overflow-wrap:anywhere}.rb-ca-su{color:#188038;font-size:13px}.rb-ca-sd{color:#4d5156;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.rb-ca-bad{background:#fde8e8}.rb-ca-ok{background:#e6f4ea}.rb-ca-n{font-size:12px;color:#6b7280}",
+  "notes": "Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page."
+ }
+}

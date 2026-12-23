@@ -1,0 +1,14 @@
+{
+ "title": "Search snippet checker",
+ "description": "A job sample for Confident AI: a browser tool that estimates the pixel width of a page title and meta description, shows where Google can cut them off, and previews the result.",
+ "kicker": "Search snippet checker · sample for Confident AI",
+ "h1": "A snippet only works if <em>people can read all of it</em>.",
+ "lede": "Paste a title and a meta description. The checker measures their width in pixels in the browser, marks the part past Google's usual limits in red, and previews the result. It loads with your current home page values and a fixed set.",
+ "button": "Check a snippet",
+ "h2": "Where does Google cut your snippet?",
+ "intro": "<p>Google shortens titles and descriptions by pixel width, not by character count. This checker measures each line in Arial with the canvas API (20px titles, 14px descriptions) against about 580px and 920px.</p>",
+ "html": "<div class=\"card\"><div class=\"label\">Title</div><input id=\"sc-t\" class=\"sc-in\" spellcheck=\"false\"><div class=\"label\" style=\"margin-top:10px\">Meta description</div><textarea id=\"sc-d\" rows=\"4\" spellcheck=\"false\"></textarea><div style=\"margin-top:8px\"><button type=\"button\" class=\"btn small\" id=\"sc-cur\">Load current values</button> <button type=\"button\" class=\"btn ghost small\" id=\"sc-fix\">Load fixed values</button></div></div><div id=\"sc-out\" style=\"margin-top:14px;display:grid;gap:12px\"></div>",
+ "limits": "The widths are estimates: Google's real font, size, device and query bolding change where it cuts, and Google sometimes rewrites snippets. A paid-trial version would batch-check every URL from the sitemap and flag pages by template.",
+ "assets": [],
+ "css": ".sc-in{width:100%;box-sizing:border-box;padding:8px;font:inherit}#sc-d{width:100%;box-sizing:border-box}.sc-bar{height:8px;background:#e5e7eb;border-radius:4px;overflow:hidden;margin:6px 0}.sc-bar span{display:block;height:100%}.sc-bar .ok{background:#16a34a}.sc-bar .bad{background:#dc2626}.sc-cut{background:#fde8e8;color:#b91c1c}.sc-txt{overflow-wrap:anywhere;margin:4px 0 0}.sc-serp span{display:block;overflow-wrap:anywhere}.sc-u{color:#188038;font-size:13px}.sc-st{color:#1a0dab;font:20px Arial,sans-serif;margin:2px 0}.sc-sd{color:#4d5156;font:14px Arial,sans-serif;line-height:1.5}"
+}

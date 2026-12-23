@@ -1,0 +1,14 @@
+{
+ "title": "Catalog completeness checker",
+ "description": "A job sample for Hypotenuse AI: a browser tool that checks sample product rows against a channel's required attributes and marks each gap as fillable by AI or needing a human.",
+ "kicker": "Catalog completeness checker · sample for Hypotenuse AI",
+ "h1": "A product is only listed if <em>every required field is there</em>.",
+ "lede": "Five invented product rows, labelled as sample data, checked against simplified required-attribute lists for Google Shopping, Amazon and Shopify. Each gap is marked: AI can fill it from the description or image, or it needs a human.",
+ "button": "Check the catalog",
+ "h2": "Which fields is each product missing?",
+ "intro": "<p>Pick a channel, edit any cell, and the checker recomputes. A colour or material counts as AI-fillable only when the word is in the description; image alt text and descriptions are drafts a person checks; brand and size need a human.</p><p class=\"note\"><b>Sample data:</b> every product, brand and value below is made up.</p>",
+ "html": "<div class=\"card\" style=\"margin-bottom:12px\"><label class=\"label\" for=\"cc-ch\">Channel</label> <select id=\"cc-ch\"></select> <button type=\"button\" class=\"btn ghost small\" id=\"cc-reset\">Reset sample rows</button></div><div class=\"grid2\" id=\"cc-stats\" style=\"margin-bottom:12px\"></div><div class=\"cc-wrap\" id=\"cc-out\"></div><p class=\"note\">* required for the chosen channel · green: AI can fill · red: needs a human</p>",
+ "limits": "The attribute lists are simplified placeholders, not the channels' full specs, and the AI-fill rule is a keyword match, not a model. A paid-trial version would load a real feed export, use each channel's current spec, and run an extraction model with a review queue.",
+ "assets": [],
+ "css": ".cc-wrap{overflow-x:auto}.cc-t{border-collapse:collapse;font-size:13px;min-width:820px;width:100%}.cc-t th,.cc-t td{border:1px solid #e4e4e7;padding:4px;vertical-align:top;text-align:left}.cc-t input{width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit;padding:2px}.cc-t td.ai{background:#e6f4ea}.cc-t td.hu{background:#fde8e8}.cc-tip{display:block;font-size:11px;color:#3f3f46}.cc-big{font-size:28px}"
+}

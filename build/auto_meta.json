@@ -6403,5 +6403,35 @@
   },
   "cta_h2": "Want more of this?",
   "cta": "Happy to make these changes, or help with the frontend side of OpenWrench, as a paid trial."
+ },
+ "confident-ai": {
+  "company": "Confident AI",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S81"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this across every page?",
+  "cta": "Happy to build the sitemap-wide version as a paid trial, or help with the growth engineering side of Confident AI."
+ },
+ "hypotenuse": {
+  "company": "Hypotenuse AI",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S82"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this on a real catalog?",
+  "cta": "Happy to build the full version on a real feed export as a paid trial, or help with forward-deployed work at Hypotenuse AI."
  }
 }
