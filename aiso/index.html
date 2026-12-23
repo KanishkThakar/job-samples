@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI answer claim comparer · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Aiso: paste two AI search answers about the same brand, pull out the factual claims (founded, HQ, pricing, founder, features), line them up side by side and flag what differs or is missing.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ai{font-family:'Spline Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#0f0b1e;display:grid;gap:16px}.ai-in{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.ai-in{grid-template-columns:1fr}}.ai-in label{font-size:13px;font-weight:600;color:rgba(39,33,66,.78);display:grid;gap:6px}.ai-in textarea{border:1px solid #ddd7ff;border-radius:12px;padding:10px;font:inherit;font-weight:400;font-size:13px;line-height:1.45;background:#faf9ff;color:#0f0b1e;resize:vertical}.ai-in textarea:focus{outline:2px solid #6d5ae8;border-color:transparent}.ai-eng{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;color:#fff;margin-right:4px}.ai-eng.a{background:#5f4cde}.ai-eng.b{background:#181234}.ai-card{background:#fff;border:1px solid #ddd7ff;border-radius:18px;box-shadow:0 10px 30px rgba(95,76,222,.08);padding:18px}.ai-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.ai-t{font-weight:700;font-size:17px}.ai-s{font-size:12px;color:rgba(15,11,30,.55)}.ai-kpis{display:flex;gap:8px}.ai-k{background:#faf9ff;border:1px solid #efebff;border-radius:12px;padding:6px 12px;text-align:center;min-width:64px}.ai-k b{display:block;font-size:20px}.ai-k span{font-size:11px;color:rgba(15,11,30,.55)}.ai-k.ok b{color:#15803d}.ai-k.diff b{color:#c2410c}.ai-k.miss b{color:#5f4cde}.ai-wrap{overflow-x:auto}.ai-tb{width:100%;border-collapse:collapse;font-size:13px}.ai-tb th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(15,11,30,.55);padding:6px 8px;border-bottom:1px solid #efebff}.ai-tb td{padding:8px;border-bottom:1px solid #f7f6ff;vertical-align:top}.ai-tb td.no{color:rgba(15,11,30,.4);font-style:italic}.ai-pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap}.ai-pill.ok{background:#dcfce7;color:#166534}.ai-pill.diff{background:#ffedd5;color:#9a3412}.ai-pill.miss{background:#efebff;color:#4a38c4}.ai-feat{margin-top:12px;font-size:13px}.ai-feat h6{margin:8px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:rgba(15,11,30,.55)}.ai-chip{display:inline-block;border-radius:8px;padding:3px 8px;margin:0 4px 4px 0;font-size:12px;border:1px solid #ddd7ff}.ai-chip.both{background:#efebff;border-color:#efebff}.ai-chip.a{border-color:#5f4cde}.ai-chip.b{border-color:#181234}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Aiso</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Aiso</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Answer consistency · sample for Aiso</div>
+  <h1>Two AI engines describe the same brand. <em>Do they agree on the facts?</em></h1>
+  <p class="lede">Paste two AI search answers about one brand. The tool pulls out the factual claims (founding year, headquarters, pricing, founder, features), lines them up side by side, and flags each one as matching, different, or missing from one answer. Everything shows as a dashboard card.</p>
+  <div class="btns"><a class="btn" href="#tool">Try the comparer</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Same question, two engines: which facts drift?</h2>
+  <div style="margin-bottom:16px"><p>Aiso's site says it helps brands get recommended across ChatGPT, Gemini, Claude, Grok and other AI search platforms. Being recommended is one part. The other is whether each engine states the brand's facts correctly and consistently. This miniature checks two answers against each other at toy scale.</p><p class="note"><b>Sample data:</b> the brand “Lumora Bikes” and both answers below are made up for this demo. They are not real outputs from any AI engine, and nothing here comes from Aiso or its clients.</p></div>
+  <div class="tool"><div class="ai"><div class="ai-in"><label><span class="ai-eng a">Engine A</span> answer<textarea id="ai-a" rows="8"></textarea></label><label><span class="ai-eng b">Engine B</span> answer<textarea id="ai-b" rows="8"></textarea></label></div><div class="ai-card"><div class="ai-head"><div><div class="ai-t">Brand facts · <span id="ai-brand"></span></div><div class="ai-s">Claims pulled from both answers (sample)</div></div><div class="ai-kpis" id="ai-kpis"></div></div><div class="ai-wrap"><table class="ai-tb"><thead><tr><th>Claim</th><th>Engine A</th><th>Engine B</th><th>Status</th></tr></thead><tbody id="ai-rows"></tbody></table></div><div class="ai-feat" id="ai-feat"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Claim extraction here is a set of patterns for five fields. A paid-trial version would run the same prompts across engines on a schedule, extract claims with a structured-output model checked against the brand's own fact sheet, store every answer with its date in Postgres, and show drift over time in a Next.js dashboard with alerts when a fact changes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this across real engines?</h2>
+  <p>Happy to build the full version as a paid trial, or join Aiso as a full stack software engineer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Aiso%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/aiso">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Aiso, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Aiso.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
