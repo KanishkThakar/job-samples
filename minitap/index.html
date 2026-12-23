@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QA agent run failure triage · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Minitap: paste a QA agent&#x27;s run transcript and see whether the failure is an app bug, a flaky locator, an agent mistake or an environment issue, the step where it went wrong, and the tokens spent after it.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;font-family:'Inter Tight',Inter,system-ui,sans-serif;color:#07061f}@media(max-width:860px){.mt{grid-template-columns:1fr}}.mt-c{min-width:0}.mt-h{font-weight:600;margin-bottom:6px}#mt-in{width:100%;box-sizing:border-box;font-size:12px;border:1px solid #e6e6ef;border-radius:12px;padding:8px}.mt-b{background:#07061f;color:#fff;border:0;border-radius:999px;padding:9px 20px;margin-top:8px;cursor:pointer;font-weight:600}.mt-r{border:1px solid #e6e6ef;border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fff}.mt-l{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:600;font-size:13px}.l-agent{background:#ede9fe;color:#5b21b6}.l-app{background:#fee2e2;color:#991b1b}.l-flaky{background:#fef3c7;color:#92400e}.l-env{background:#e0f2fe;color:#075985}.l-pass{background:#dcfce7;color:#166534}.mt-s{display:grid;grid-template-columns:28px 1fr 64px;gap:8px;font-size:12px;padding:5px 0;border-bottom:1px solid #f1f1f6}.mt-s.root{background:#f5f3ff;border-radius:8px}.mt-s.after{color:#8a8aa3}.mt-big{font-size:24px;font-weight:600}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Minitap</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Minitap</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Run triage · sample for Minitap</div>
+  <h1>The test failed at step 9. <em>It went wrong at step 5</em>.</h1>
+  <p class="lede">Paste a QA agent's run, one step per line: action, the screen it saw (with its visible elements in brackets), the verdict and the tokens used. The tool finds the first step that went wrong, labels the failure as an app bug, flaky locator, agent mistake or environment issue, and adds up the tokens spent after that point.</p>
+  <div class="btns"><a class="btn" href="#tool">Triage a run</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Whose fault was this failure?</h2>
+  <div style="margin-bottom:16px"><p>Your site says Mini tests iOS, Android and web apps on real devices, even the tricky flows. When an agent-run test fails, the first question is whether the app, the device, the locator or the agent is to blame. This miniature answers that at toy scale, with the evidence for each label.</p><p class="small">Line format: <code>step | action "target" | screen [visible, elements] | verdict | tokens</code></p><p class="note"><b>Sample data:</b> the checkout run below is made up for this demo, with an agent mistake planted on purpose. Nothing here comes from Minitap or its customers.</p></div>
+  <div class="tool"><div class="mt"><div class="mt-c"><div class="mt-h">Run transcript</div><textarea id="mt-in" rows="13" class="mono"></textarea><button class="mt-b" id="mt-go">Triage</button></div><div id="mt-out"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Heuristic labels from the transcript text only: it trusts the screen descriptions and does not look at screenshots or the view hierarchy. A paid-trial version would read real run logs with screenshots and UI trees, replay the failing step on a device to separate flaky from broken, and track the labels across nightly suites.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>AI coding tools</h3><div class="small">I use Claude Code, Cursor, GitHub Copilot and ChatGPT / Codex every day.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on real runs?</h2>
+  <p>Happy to build the full version as a paid trial, or help as an AI engineer at Minitap.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Minitap%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/minitap">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Minitap, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Minitap.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
