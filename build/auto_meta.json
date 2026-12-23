@@ -6643,5 +6643,35 @@
   ],
   "cta_h2": "Want this on a real agent's memory?",
   "cta": "Happy to build the full version as a paid trial, or help with agent memory at Airy Digital."
+ },
+ "apollo": {
+  "company": "Apollo",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J3"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "aitools"
+  ],
+  "cta_h2": "Want this on a real payments stack?",
+  "cta": "Happy to build the full version as a paid trial, or join Apollo as a JS full stack engineer."
+ },
+ "superkalam": {
+  "company": "SuperKalam",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J5"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "voice"
+  ],
+  "cta_h2": "Want this in the real app?",
+  "cta": "Happy to build the full version in React Native as a paid trial, or join SuperKalam as a mobile engineer."
  }
 }

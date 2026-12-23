@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Offline-first daily practice and answer sync · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for SuperKalam: a phone-sized daily practice screen that keeps working offline, queues answers with idempotency keys, syncs with backoff on a weak network, and schedules revision.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.sk{display:grid;grid-template-columns:320px 1fr;gap:18px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif}@media(max-width:760px){.sk{grid-template-columns:1fr}}.sk-phone{background:#fff;border:10px solid #111;border-radius:34px;min-height:540px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(43,123,242,.15)}.sk-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(#dbeafe,#fff);font-weight:600}.sk-pill{font-size:11px;border-radius:999px;padding:3px 9px;background:#dcfce7;color:#166534}.sk-pill.off{background:#fee2e2;color:#991b1b}.sk-pill.flaky{background:#fef3c7;color:#92400e}.sk-q{flex:1;padding:16px}.sk-q h4{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:20px;line-height:1.3;margin:6px 0 14px}.sk-tag{font-size:11px;color:#2b7bf2;text-transform:uppercase;letter-spacing:.06em}.sk-o{display:block;width:100%;text-align:left;border:1px solid #e5e7eb;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff;font-size:14px;cursor:pointer}.sk-o:hover{border-color:#2b7bf2}.sk-o.r{border-color:#16a34a;background:#f0fdf4}.sk-o.w{border-color:#dc2626;background:#fef2f2}.sk-nx{background:#2b7bf2;color:#fff;border:0;border-radius:20px;padding:10px 18px;font-weight:600;margin-top:8px;cursor:pointer;width:100%}.sk-foot{display:flex;justify-content:space-between;font-size:12px;color:#6b7280;padding:10px 16px;border-top:1px solid #f3f4f6}.sk-h{font-weight:700;margin:12px 0 6px}.sk-seg button{border:1px solid #d1d5db;background:#fff;padding:7px 12px;border-radius:20px;margin-right:6px;cursor:pointer}.sk-seg button.on{background:#2b7bf2;color:#fff;border-color:#2b7bf2}.sk-log{font-family:ui-monospace,monospace;font-size:12px;max-height:200px;overflow:auto;background:#f9fafb;border-radius:10px;padding:8px}.sk-srv{font-size:13px;background:#f9fafb;border-radius:10px;padding:8px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for SuperKalam</b> · by Kanishk Thakar</span><span>Not made by or affiliated with SuperKalam</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Offline-first practice · sample for SuperKalam</div>
+  <h1>Practice on the train, <em>sync when the signal returns</em>.</h1>
+  <p class="lede">A daily practice screen as a React Native app would run it: answers are saved on the phone first, sent from an outbox with an idempotency key, retried with backoff when the network drops, and wrong answers come back in a revision queue.</p>
+  <div class="btns"><a class="btn" href="#tool">Try it offline</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Switch the network off, answer, and watch the outbox drain</h2>
+  <div style="margin-bottom:16px"><p>Many UPSC aspirants study on patchy mobile data. This miniature shows the sync rules a student app needs at toy scale: the student never waits for the network, no answer is lost, and the server never counts one twice.</p><p class="note"><b>Sample data:</b> the five questions are written for this demo and the "server" runs in the page. Nothing here comes from SuperKalam's app or question bank.</p></div>
+  <div class="tool"><div class="sk"><div class="sk-phone"><div class="sk-bar"><span>Daily practice</span><span id="sk-net" class="sk-pill">Online</span></div><div id="sk-q" class="sk-q"></div><div class="sk-foot"><span id="sk-prog"></span><span id="sk-ob"></span></div></div><div class="sk-side"><div class="sk-h">Network</div><div class="sk-seg" id="sk-seg"><button data-n="online" class="on">Online</button><button data-n="flaky">Weak (60% drop)</button><button data-n="offline">Offline</button></div><div class="sk-h">Outbox and sync log</div><div id="sk-log" class="sk-log"></div><div class="sk-h">Server view</div><div id="sk-srv" class="sk-srv"></div><div class="sk-h">Revision queue (Leitner boxes)</div><div id="sk-rev" class="sk-srv"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Storage and the server are simulated in memory, and the backoff runs in seconds instead of minutes. A paid-trial version would use SQLite or MMKV on the device, NetInfo for connectivity, a background sync task, a server endpoint that upserts on the idempotency key, and tests that kill the app mid-sync.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Voice prototypes</h3><div class="small">At Soul Yatri I built local voice prototypes: streaming Whisper, Qwen and Kokoro, multilingual speech-to-speech, interruption handling, turn detection and memory.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this in the real app?</h2>
+  <p>Happy to build the full version in React Native as a paid trial, or join SuperKalam as a mobile engineer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=SuperKalam%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/superkalam">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for SuperKalam, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with SuperKalam.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
