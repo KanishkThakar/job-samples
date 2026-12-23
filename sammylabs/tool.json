@@ -1,0 +1,14 @@
+{
+ "title": "Compliance rule trace",
+ "description": "A job sample for SAMMY Labs: three made-up compliance rules written as plain decision logic, run on five made-up accounts, with the exact rule and facts behind every outcome.",
+ "kicker": "Rule trace · sample for SAMMY Labs",
+ "h1": "A compliance call is only defensible if <em>you can trace every step</em>.",
+ "lede": "Three made-up rules (a KYC refresh due date, a cash threshold report and a dormant-account rule) run on five made-up accounts as of 23 Dec 2026. Every outcome shows which rule fired and the exact facts that made it fire or not.",
+ "button": "Run the rules",
+ "h2": "Which accounts need action, and why?",
+ "intro": "<p>Your site says SAMMY compiles statutes and procedures into deterministic, interpretable legal engines. This miniature shows the same idea at toy scale: rules as plain conditions, the same input always giving the same result, and a trace for every outcome. Edit any account value and the trace updates.</p><p class=\"note\"><b>Sample data:</b> the rules, limits and accounts are made up, not real regulation.</p>",
+ "html": "<div class=\"grid2\" id=\"rt-rules\" style=\"margin-bottom:12px\"></div><div class=\"rt-grid\" id=\"rt-out\"></div><div class=\"card\" style=\"margin-top:12px\"><div class=\"label\">Accounts (editable)</div><div class=\"rt-wrap\" id=\"rt-edit\"></div><div style=\"margin-top:8px\"><button type=\"button\" class=\"btn ghost small\" id=\"rt-reset\">Reset sample accounts</button></div></div>",
+ "limits": "The rules and thresholds are placeholders and are not legal advice or any regulator's text. A paid-trial version would compile real rule text into versioned logic with citations to the source clause, test each rule on hand-marked accounts, and keep an audit log of every evaluation.",
+ "assets": [],
+ "css": ".rt-code{display:block;font-size:12.5px;white-space:pre-wrap;line-height:1.5}.rt-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.rt-head{display:flex;justify-content:space-between;margin-bottom:6px}.rt-act{color:#c2410c;font-weight:600}.rt-ok{color:#15803d;font-weight:600}.rt-line{font-size:13px;padding:6px 8px;border-left:3px solid #e4e4e7;margin:4px 0}.rt-line.hit{border-color:#ff4400;background:#fff4ee}.rt-line span{color:#52525b}.rt-wrap{overflow-x:auto}.rt-t{border-collapse:collapse;font-size:13px;min-width:560px;width:100%}.rt-t th,.rt-t td{border:1px solid #e4e4e7;padding:4px;text-align:left}.rt-t input{width:100%;box-sizing:border-box;border:0;background:transparent;font:inherit}"
+}

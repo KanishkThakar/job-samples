@@ -1,0 +1,32 @@
+{
+ "h2": "Three things on sammylabs.com I would fix first",
+ "intro": "I loaded public pages of sammylabs.com with normal page loads only, and re-checked each item on 23 Dec 2026, including the page after its scripts ran.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.sammylabs.com/",
+   "seen": "The home page has no <h1>, in the served HTML or after the scripts run, so search engines get no main heading.",
+   "fix": "<h1>Deterministic, interpretable legal &amp; compliance AI</h1>\n// make the hero headline the page's single h1; keep the current styling"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://www.sammylabs.com/",
+   "seen": "The title is 63 characters, about 588px in Arial 20px, just over Google's usual ~580px, and the meta description is 219 characters (about 1,360px against ~920px), so Google can cut both off.",
+   "fix": "<title>SAMMY Labs: Interpretable Legal and Compliance AI</title>\n<meta name=\"description\" content=\"SAMMY compiles statutes and your procedures into deterministic legal engines that audit accounts and file regulator-ready reports.\">"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://sammylabs.com/",
+   "seen": "https://sammylabs.com/ answers 307 (temporary) to www.",
+   "fix": "Vercel → Project → Settings → Domains → sammylabs.com → Redirect to www.sammylabs.com, status 308 (Permanent)"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your home page heading and search result, with the fixes",
+  "intro": "I rebuilt the home page heading as a mock-up in your colours and type, with the search result and redirect before and after.",
+  "before": "<div class=\"rb-sa-wrap\"><div class=\"rb-sa-hero\"><span class=\"rb-sa-tag\">&lt;div&gt; · no h1 on the page</span><h3>Deterministic, interpretable legal &amp; compliance AI</h3><p>SAMMY compiles regulatory statutes and your operating procedures into legal engines that audit accounts, file regulator-ready reports, and keep your systems compliant.</p></div><div class=\"rb-sa-serp\"><span class=\"rb-sa-cap\">Search result preview</span><span class=\"rb-sa-st\"><span class=\"rb-sa-bad\">SAMMY Labs — Deterministic, interpretable legal &amp; compliance A…</span></span><span class=\"rb-sa-su\">www.sammylabs.com</span><span class=\"rb-sa-sd\"><span class=\"rb-sa-bad\">Deterministic, interpretable legal &amp; compliance AI. SAMMY compiles regulatory statutes and your operating procedures into legal engines that audit accounts, file …</span></span><span class=\"rb-sa-n\">title ~588px, description 219 characters: both can be cut</span></div><div class=\"rb-sa-serp\"><span class=\"rb-sa-cap\">Redirect</span><span class=\"rb-sa-st\"><span class=\"rb-sa-bad\">https://sammylabs.com/ → 307 (temporary) → www</span></span><span class=\"rb-sa-su\"></span><span class=\"rb-sa-n\">a temporary redirect</span></div></div>",
+  "after": "<div class=\"rb-sa-wrap\"><div class=\"rb-sa-hero\"><span class=\"rb-sa-tag\">&lt;h1&gt;</span><h3>Deterministic, interpretable legal &amp; compliance AI</h3><p>SAMMY compiles regulatory statutes and your operating procedures into legal engines that audit accounts, file regulator-ready reports, and keep your systems compliant.</p></div><div class=\"rb-sa-serp\"><span class=\"rb-sa-cap\">Search result preview</span><span class=\"rb-sa-st\"><span class=\"rb-sa-ok\">SAMMY Labs: Interpretable Legal and Compliance AI</span></span><span class=\"rb-sa-su\">www.sammylabs.com</span><span class=\"rb-sa-sd\"><span class=\"rb-sa-ok\">SAMMY compiles statutes and your procedures into deterministic legal engines that audit accounts and file regulator-ready reports.</span></span><span class=\"rb-sa-n\">title ~473px, description 130 characters: shown whole</span></div><div class=\"rb-sa-serp\"><span class=\"rb-sa-cap\">Redirect</span><span class=\"rb-sa-st\"><span class=\"rb-sa-ok\">https://sammylabs.com/ → 308 (permanent) → www</span></span><span class=\"rb-sa-su\"></span><span class=\"rb-sa-n\">one permanent hop</span></div></div>",
+  "css": ".rb-sa-wrap{display:grid;gap:14px}.rb-sa-serp{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:14px 16px;display:grid;gap:2px;font-family:Arial,sans-serif}.rb-sa-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a}.rb-sa-st{color:#1a0dab;font-size:18px;overflow-wrap:anywhere}.rb-sa-su{color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-sa-sd{color:#4d5156;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.rb-sa-bad{background:#fde8e8}.rb-sa-ok{background:#e6f4ea}.rb-sa-n{font-size:12px;color:#71717a}.rb-sa-wrap{font-family:Satoshi,system-ui,-apple-system,Segoe UI,sans-serif}.rb-sa-hero{background:#fffbf5;color:#020817;border:1px solid #f1e7da;border-radius:14px;padding:26px 22px;display:grid;gap:12px}.rb-sa-tag{justify-self:start;font:12px ui-monospace,Menlo,monospace;background:rgba(255,68,0,.12);color:#c2410c;padding:3px 8px;border-radius:5px}.rb-sa-hero h3{margin:0;font-size:clamp(22px,4.5vw,34px);line-height:1.12;font-weight:700;letter-spacing:-.02em;max-width:22ch}.rb-sa-hero p{margin:0;color:#334155;font-size:15px;line-height:1.6;max-width:54ch}",
+  "notes": "Mock-up only: no logo, images or links from your site. The heading and text are quoted from your page title and meta description."
+ }
+}

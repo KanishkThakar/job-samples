@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Invoice field checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ElectroNeek: paste OCR text from an invoice and a browser tool pulls vendor, date, line items and total, checks the arithmetic and sends doubtful fields to a human review list.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.iv-f{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}#iv-main{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}@media (max-width:860px){#iv-main{grid-template-columns:1fr}}#iv-txt{width:100%;box-sizing:border-box}.iv-wrap{overflow-x:auto}.iv-t{border-collapse:collapse;width:100%;min-width:420px;font-size:13px}.iv-t th,.iv-t td{border:1px solid #e4e4e7;padding:5px;text-align:left}.iv-ok{color:#15803d;font-weight:600}.iv-bad{color:#b45309;font-weight:600}#iv-review ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-el-wrap{display:grid;gap:14px}.rb-el-serp{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:14px 16px;display:grid;gap:2px;font-family:Arial,sans-serif}.rb-el-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a}.rb-el-st{color:#1a0dab;font-size:18px;overflow-wrap:anywhere}.rb-el-su{color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-el-sd{color:#4d5156;font-size:14px;line-height:1.5;overflow-wrap:anywhere}.rb-el-bad{background:#fde8e8}.rb-el-ok{background:#e6f4ea}.rb-el-n{font-size:12px;color:#71717a}.rb-el-wrap{font-family:Onest,system-ui,-apple-system,Segoe UI,sans-serif}.rb-el-hero{background:#fff;color:#0a0e1f;border:1px solid #e4e4e7;border-radius:14px;padding:26px 22px;display:grid;gap:12px}.rb-el-hero h3{margin:0;font-size:clamp(22px,4.5vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.02em;max-width:22ch}.rb-el-hero h3 span{color:#ff8d27}.rb-el-hero p{margin:0;color:#4b4b63;font-size:15px;line-height:1.6;max-width:54ch}.rb-el-btns{display:flex;gap:10px;flex-wrap:wrap}.rb-el-b1{background:#101527;color:#fff;padding:9px 18px;border-radius:8px;font-size:14px;font-weight:600}.rb-el-b2{border:1px solid #d4d4d8;color:#101527;padding:9px 18px;border-radius:8px;font-size:14px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ElectroNeek</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with ElectroNeek</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Invoice field checker · sample for ElectroNeek</div>
+  <h1>An extracted invoice is only useful if <em>the numbers add up</em>.</h1>
+  <p class="lede">A made-up OCR invoice, labelled as sample data, with traps planted on purpose: a letter O read in place of a zero, a subtotal line that a naive “total” match grabs, and a date whose day and month order is unclear. The checker extracts the fields, checks line items plus tax against the total, and lists what a person should review.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the invoice</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>One thing on electroneek.com I would fix first</h2>
+  <p>I loaded public pages of electroneek.com with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://electroneek.com/" rel="nofollow noopener">https://electroneek.com/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The home page title is 89 characters (about 823px in Arial 20px against Google's usual ~580px) and its meta description is 246 characters, and the /blog title is 99 characters (about 906px). Google can cut off all three.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>/      &lt;title&gt;ElectroNeek: AI Workflows, Document AI and RPA Bots&lt;/title&gt;
+/      &lt;meta name=&quot;description&quot; content=&quot;AI workflows, document intelligence by the page, and RPA bots for SAP GUI, AS/400, Citrix and desktop apps. No per-bot fee; hosted or on-prem.&quot;&gt;
+/blog  &lt;title&gt;Automation business playbooks | ElectroNeek&lt;/title&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your home page hero and search results, with the fix</h2>
+  <p>I rebuilt the home page hero as a mock-up in your colours and type, with the home and blog search results before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not ElectroNeek's site, not affiliated with ElectroNeek, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-el-wrap"><div class="rb-el-hero"><h3>Automation that reaches where AI agents alone <span>can’t.</span></h3><p>AI workflows and agents in the cloud, document intelligence by the page, and RPA bots for every system without an API — SAP GUI, AS/400, Citrix, desktop apps, portals.</p><div class="rb-el-btns"><span class="rb-el-b1">Book a demo</span><span class="rb-el-b2">Request a sandbox</span></div></div><div class="rb-el-serp"><span class="rb-el-cap">Search result: home</span><span class="rb-el-st"><span class="rb-el-bad">ElectroNeek — AI workflows, document intelligence and RPA bots for sy…</span></span><span class="rb-el-su">electroneek.com</span><span class="rb-el-sd"><span class="rb-el-bad">AI workflows and agents in the cloud, document intelligence by the page, and RPA bots for SAP GUI, AS/400, Citrix and desktop apps. No per-bot fee, …</span></span><span class="rb-el-n">title 89 characters (~823px), description 246: both cut</span></div><div class="rb-el-serp"><span class="rb-el-cap">Search result: /blog</span><span class="rb-el-st"><span class="rb-el-bad">Aspiring Automation — Insights and best practices for building an a…</span></span><span class="rb-el-su">electroneek.com › blog</span><span class="rb-el-n">title 99 characters (~906px), cut</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-el-wrap"><div class="rb-el-hero"><h3>Automation that reaches where AI agents alone <span>can’t.</span></h3><p>AI workflows and agents in the cloud, document intelligence by the page, and RPA bots for every system without an API — SAP GUI, AS/400, Citrix, desktop apps, portals.</p><div class="rb-el-btns"><span class="rb-el-b1">Book a demo</span><span class="rb-el-b2">Request a sandbox</span></div></div><div class="rb-el-serp"><span class="rb-el-cap">Search result: home</span><span class="rb-el-st"><span class="rb-el-ok">ElectroNeek: AI Workflows, Document AI and RPA Bots</span></span><span class="rb-el-su">electroneek.com</span><span class="rb-el-sd"><span class="rb-el-ok">AI workflows, document intelligence by the page, and RPA bots for SAP GUI, AS/400, Citrix and desktop apps. No per-bot fee; hosted or on-prem.</span></span><span class="rb-el-n">title ~490px, description 142 characters: shown whole</span></div><div class="rb-el-serp"><span class="rb-el-cap">Search result: /blog</span><span class="rb-el-st"><span class="rb-el-ok">Automation business playbooks | ElectroNeek</span></span><span class="rb-el-su">electroneek.com › blog</span><span class="rb-el-n">title ~407px, shown whole</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>M</li><li>o</li><li>c</li><li>k</li><li>-</li><li>u</li><li>p</li><li> </li><li>o</li><li>n</li><li>l</li><li>y</li><li>:</li><li> </li><li>n</li><li>o</li><li> </li><li>l</li><li>o</li><li>g</li><li>o</li><li>,</li><li> </li><li>i</li><li>m</li><li>a</li><li>g</li><li>e</li><li>s</li><li> </li><li>o</li><li>r</li><li> </li><li>l</li><li>i</li><li>n</li><li>k</li><li>s</li><li> </li><li>f</li><li>r</li><li>o</li><li>m</li><li> </li><li>y</li><li>o</li><li>u</li><li>r</li><li> </li><li>s</li><li>i</li><li>t</li><li>e</li><li>.</li><li> </li><li>T</li><li>h</li><li>e</li><li> </li><li>h</li><li>e</li><li>r</li><li>o</li><li> </li><li>t</li><li>e</li><li>x</li><li>t</li><li> </li><li>i</li><li>s</li><li> </li><li>q</li><li>u</li><li>o</li><li>t</li><li>e</li><li>d</li><li> </li><li>f</li><li>r</li><li>o</li><li>m</li><li> </li><li>y</li><li>o</li><li>u</li><li>r</li><li> </li><li>h</li><li>o</li><li>m</li><li>e</li><li> </li><li>p</li><li>a</li><li>g</li><li>e</li><li>.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which fields can go straight through, and which need a person?</h2>
+  <div style="margin-bottom:16px"><p>Your site sells document intelligence by the page alongside RPA bots. This miniature shows the human-in-the-loop step at toy scale with regex and simple heuristics: it extracts fields, checks the arithmetic, and routes doubtful values to review instead of passing them on.</p><p class="note"><b>Sample data:</b> the invoice, vendor and customer are made up.</p></div>
+  <div class="tool"><div class="grid2 iv-f" id="iv-fields" style="margin-bottom:12px"></div><div class="grid2" id="iv-main"><div class="card" style="min-width:0"><div class="label">Line items</div><div class="iv-wrap" id="iv-items"></div></div><div class="card" style="min-width:0"><div class="label">Human review list</div><div id="iv-review"></div></div></div><div class="card" style="margin-top:12px"><div class="label">OCR text (editable, paste your own)</div><textarea id="iv-txt" class="mono" rows="14" spellcheck="false"></textarea><div style="margin-top:8px"><button type="button" class="btn small" id="iv-run">Re-run with this text</button> <button type="button" class="btn ghost small" id="iv-reset">Reset sample invoice</button></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The invoice is invented and the extraction is regex and simple heuristics, not a model, so it expects one line item per row with quantity, unit price and amount. A paid-trial version would use a layout-aware model, score every field's confidence, learn per-vendor templates and measure straight-through rate on a hand-checked set.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on real invoices?</h2>
+  <p>Happy to build the full version as a paid trial, or help with AI workflow engineering at ElectroNeek.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ElectroNeek%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/electroneek">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ElectroNeek. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ElectroNeek.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

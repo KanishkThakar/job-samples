@@ -1,0 +1,14 @@
+{
+ "title": "Invoice field checker",
+ "description": "A job sample for ElectroNeek: paste OCR text from an invoice and a browser tool pulls vendor, date, line items and total, checks the arithmetic and sends doubtful fields to a human review list.",
+ "kicker": "Invoice field checker · sample for ElectroNeek",
+ "h1": "An extracted invoice is only useful if <em>the numbers add up</em>.",
+ "lede": "A made-up OCR invoice, labelled as sample data, with traps planted on purpose: a letter O read in place of a zero, a subtotal line that a naive “total” match grabs, and a date whose day and month order is unclear. The checker extracts the fields, checks line items plus tax against the total, and lists what a person should review.",
+ "button": "Check the invoice",
+ "h2": "Which fields can go straight through, and which need a person?",
+ "intro": "<p>Your site sells document intelligence by the page alongside RPA bots. This miniature shows the human-in-the-loop step at toy scale with regex and simple heuristics: it extracts fields, checks the arithmetic, and routes doubtful values to review instead of passing them on.</p><p class=\"note\"><b>Sample data:</b> the invoice, vendor and customer are made up.</p>",
+ "html": "<div class=\"grid2 iv-f\" id=\"iv-fields\" style=\"margin-bottom:12px\"></div><div class=\"grid2\" id=\"iv-main\"><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Line items</div><div class=\"iv-wrap\" id=\"iv-items\"></div></div><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Human review list</div><div id=\"iv-review\"></div></div></div><div class=\"card\" style=\"margin-top:12px\"><div class=\"label\">OCR text (editable, paste your own)</div><textarea id=\"iv-txt\" class=\"mono\" rows=\"14\" spellcheck=\"false\"></textarea><div style=\"margin-top:8px\"><button type=\"button\" class=\"btn small\" id=\"iv-run\">Re-run with this text</button> <button type=\"button\" class=\"btn ghost small\" id=\"iv-reset\">Reset sample invoice</button></div></div>",
+ "limits": "The invoice is invented and the extraction is regex and simple heuristics, not a model, so it expects one line item per row with quantity, unit price and amount. A paid-trial version would use a layout-aware model, score every field's confidence, learn per-vendor templates and measure straight-through rate on a hand-checked set.",
+ "assets": [],
+ "css": ".iv-f{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}#iv-main{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}@media (max-width:860px){#iv-main{grid-template-columns:1fr}}#iv-txt{width:100%;box-sizing:border-box}.iv-wrap{overflow-x:auto}.iv-t{border-collapse:collapse;width:100%;min-width:420px;font-size:13px}.iv-t th,.iv-t td{border:1px solid #e4e4e7;padding:5px;text-align:left}.iv-ok{color:#15803d;font-weight:600}.iv-bad{color:#b45309;font-weight:600}#iv-review ol{margin:0;padding-left:20px;font-size:14px;line-height:1.6}"
+}

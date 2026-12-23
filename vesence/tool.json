@@ -1,0 +1,14 @@
+{
+ "title": "Sign-up funnel A/B calculator",
+ "description": "A job sample for Vesence: a browser calculator for an onboarding A/B test that shows step drop-off, lift and a two-proportion z-test per step, and says when a result is not significant yet.",
+ "kicker": "Funnel A/B calculator · sample for Vesence",
+ "h1": "A variant only wins if <em>the numbers can tell</em>.",
+ "lede": "Made-up visitors and conversions for five onboarding steps in variants A and B, labelled as sample data. For each step the calculator shows conversion, drop-off, relative lift and a two-sided p-value, and says “not significant yet” until the data can tell.",
+ "button": "Run the calculator",
+ "h2": "Did B improve onboarding, and at which step?",
+ "intro": "<p>For a growth engineer the hard part of an onboarding test is not the lift, it is knowing when the lift is real. Edit any count and everything recomputes in the browser, with a pooled two-proportion z-test per step and end to end.</p><p class=\"note\"><b>Sample data:</b> every count below is made up.</p>",
+ "html": "<div class=\"card\" style=\"margin-bottom:12px\"><label class=\"label\" for=\"fz-a\">Significance level</label> <select id=\"fz-a\"><option>0.05</option><option>0.01</option><option>0.10</option></select> <button type=\"button\" class=\"btn ghost small\" id=\"fz-reset\">Reset sample counts</button></div><div class=\"grid2\" id=\"fz-sum\" style=\"margin-bottom:12px\"></div><div class=\"fz-wrap\" id=\"fz-out\"></div>",
+ "limits": "The counts are invented. Step tests use the users who reached the step before as the base, are not corrected for testing five steps at once, and assume a fixed sample size decided in advance (peeking inflates false positives). A paid-trial version would read events from your analytics, plan sample sizes up front and use sequential testing.",
+ "assets": [],
+ "css": ".fz-wrap{overflow-x:auto}.fz-t{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}.fz-t th,.fz-t td{border:1px solid #e4e4e7;padding:6px;text-align:left}.fz-t input{width:80px;font:inherit}.fz-yes{color:#15803d;font-weight:600}.fz-no{color:#b45309;font-weight:600}.fz-big{font-size:22px}"
+}

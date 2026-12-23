@@ -6448,5 +6448,65 @@
   ],
   "cta_h2": "Want this on your real episode logs?",
   "cta": "Happy to build the full version on real logs as a paid trial, or help with the full-stack, data and evaluation side of Robotics Center."
+ },
+ "feather": {
+  "company": "Feather",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S84"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this on your real calls?",
+  "cta": "Happy to build the full version on real call logs as a paid trial, or help with voice AI engineering at Feather."
+ },
+ "sammylabs": {
+  "company": "SAMMY Labs",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S85"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this on real rule text?",
+  "cta": "Happy to build the full version as a paid trial, or help with forward-deployed engineering at SAMMY Labs."
+ },
+ "vesence": {
+  "company": "Vesence",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S86"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this wired to your analytics?",
+  "cta": "Happy to build the full version on your real events as a paid trial, or help with growth engineering at Vesence."
+ },
+ "electroneek": {
+  "company": "ElectroNeek",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S87"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this on real invoices?",
+  "cta": "Happy to build the full version as a paid trial, or help with AI workflow engineering at ElectroNeek."
  }
 }
