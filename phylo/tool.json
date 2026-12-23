@@ -1,0 +1,14 @@
+{
+ "title": "Agent run comparer",
+ "description": "A job sample for Phylo: a browser tool that compares two agent versions on the same analysis tasks, with Wilson intervals, a paired exact McNemar test and a plain verdict.",
+ "kicker": "Agent run comparer · sample for Phylo",
+ "h1": "A new agent is only better if <em>the same tasks say so</em>.",
+ "lede": "Made-up traces for agent versions A and B on the same 12 biology analysis tasks, labelled as sample data. The comparer gives each version's success rate with a Wilson 95% interval, pairs the runs task by task, tests the difference with an exact McNemar test, and says whether B is better, worse, or not clearly different yet.",
+ "button": "Compare the runs",
+ "h2": "Is version B actually better?",
+ "intro": "<p>An agent harness needs evals that can tell a real improvement from luck. Because A and B ran on the same tasks, the fair test is paired: only the tasks where they disagree count. Edit the CSV (task, version, success, tool_errors, steps) and everything recomputes in the browser.</p><p class=\"note\"><b>Sample data:</b> every task result below is made up.</p>",
+ "html": "<div class=\"grid2\" id=\"ph-stats\" style=\"margin-bottom:12px\"></div><div id=\"ph-verdict\" style=\"margin-bottom:12px\"></div><div class=\"ph-wrap\" id=\"ph-out\"></div><p class=\"note\" id=\"ph-msg\"></p><div class=\"card\" style=\"margin-top:12px\"><div class=\"label\">Traces (CSV, editable)</div><textarea id=\"ph-csv\" class=\"mono\" rows=\"12\" spellcheck=\"false\"></textarea><div style=\"margin-top:8px\"><button type=\"button\" class=\"btn small\" id=\"ph-run\">Re-run with this CSV</button> <button type=\"button\" class=\"btn ghost small\" id=\"ph-reset\">Reset sample traces</button></div></div>",
+ "limits": "The traces are invented and each task ran once per version, so run-to-run variance is ignored. A paid-trial version would run each task several times per version, score partial credit with graded rubrics, and track cost and latency next to success.",
+ "assets": [],
+ "css": "#ph-csv{width:100%;box-sizing:border-box}.ph-big{font-size:26px}.ph-v.good{border-color:#16a34a}.ph-v.badv{border-color:#dc2626}.ph-wrap{overflow-x:auto}.ph-t{border-collapse:collapse;width:100%;min-width:600px;font-size:13px}.ph-t th,.ph-t td{border:1px solid #e4e4e7;padding:6px;text-align:left}.ph-w{color:#15803d;font-weight:600}.ph-l{color:#b91c1c;font-weight:600}"
+}

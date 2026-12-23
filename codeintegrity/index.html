@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MCP tool-call policy checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CodeIntegrity: a browser tool that checks made-up MCP tool calls against a JSON policy and records allow, deny or needs-approval with the rule that decided each one.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ci-s{grid-template-columns:repeat(3,minmax(0,1fr))}#ci-pol,#ci-calls{width:100%;box-sizing:border-box}.ci-wrap{overflow-x:auto}.ci-t{border-collapse:collapse;width:100%;min-width:780px;font-size:13px}.ci-t th,.ci-t td{border:1px solid #e4e4e7;padding:6px;text-align:left;vertical-align:top}.ci-t code{font-size:12px;overflow-wrap:anywhere}.ci-d{font-weight:700;padding:2px 6px;border-radius:4px;white-space:nowrap}.ci-allow{background:#e6f4ea;color:#166534}.ci-deny{background:#fde8e8;color:#991b1b}.ci-approve{background:#fef3c7;color:#92400e}.ci-big{font-size:26px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ci-wrap{display:grid;gap:14px}.rb-ci-serp{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:14px 16px;display:grid;gap:2px;font-family:Arial,sans-serif;color:#202124}.rb-ci-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a}.rb-ci-st{color:#1a0dab;font-size:18px;overflow-wrap:anywhere}.rb-ci-su{color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ci-sd{color:#4d5156;font-size:14px;line-height:1.5;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace}.rb-ci-bad{background:#fde8e8}.rb-ci-ok{background:#e6f4ea}.rb-ci-n{font-size:12px;color:#71717a}.rb-ci-hero{background:#0d0d0d;color:#fff;border-radius:14px;padding:28px 22px;display:grid;gap:12px;font-family:aeonik,Inter,system-ui,-apple-system,Segoe UI,sans-serif}.rb-ci-hero h3{margin:0;font-size:clamp(24px,5vw,40px);line-height:1.08;font-weight:500;letter-spacing:-.02em;max-width:20ch}.rb-ci-hero p{margin:0;color:#d4d4d8;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6;max-width:50ch}.rb-ci-btn{justify-self:start;background:#fff;color:#151617;padding:9px 16px;border-radius:4px;font-size:14px;font-weight:500}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CodeIntegrity</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with CodeIntegrity</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Tool-call policy checker · sample for CodeIntegrity</div>
+  <h1>An agent action is only safe if <em>a rule decided it first</em>.</h1>
+  <p class="lede">A made-up policy in JSON (allowed tools, path and URL rules, recipient domains, data scopes and an approval list) checked against ten made-up tool calls. Each call gets allow, deny or needs approval, with the exact rule that decided it, in an execution record.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the calls</a><a class="btn ghost" href="#finding">See what I found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>One thing on codeintegrity.ai I would fix first</h2>
+  <p>I loaded public pages of codeintegrity.ai with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.codeintegrity.ai/blog/derail" rel="nofollow noopener">https://www.codeintegrity.ai/blog/derail</a> · seen 23 Dec 2026</div><p style="margin:8px 0">Two blog titles are 81 and 84 characters (about 758px and 766px in Arial 20px, against Google's usual ~580px), so Google can cut both off before the brand.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>/blog/derail   &lt;title&gt;DERAIL: Prompt Injection vs LLM-as-a-Judge | CodeIntegrity&lt;/title&gt;
+/blog/shopify  &lt;title&gt;Shopify MCP Prompt Injection Exploit | CodeIntegrity&lt;/title&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your home page hero and two blog results, with the fix</h2>
+  <p>I rebuilt the home page hero as a mock-up in your dark look, with the two blog search results before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not CodeIntegrity's site, not affiliated with CodeIntegrity, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-ci-wrap"><div class="rb-ci-hero"><h3>Endpoint security inside the agent harness.</h3><p>CodeIntegrity sits inside the agent and stops the wrong action before it runs. All on the device.</p><span class="rb-ci-btn">Get a Demo</span></div><div class="rb-ci-serp"><span class="rb-ci-cap">Search result: /blog/derail</span><span class="rb-ci-st"><span class="rb-ci-bad">DERAIL: Adaptive Prompt Injection Against LLM-as-a-Judge Defe…</span></span><span class="rb-ci-n">81 characters, about 758px of ~580px</span></div><div class="rb-ci-serp"><span class="rb-ci-cap">Search result: /blog/shopify</span><span class="rb-ci-st"><span class="rb-ci-bad">Shopify MCP Prompt Injection Exploit Manipulating AI Shopping A…</span></span><span class="rb-ci-n">84 characters, about 766px of ~580px</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ci-wrap"><div class="rb-ci-hero"><h3>Endpoint security inside the agent harness.</h3><p>CodeIntegrity sits inside the agent and stops the wrong action before it runs. All on the device.</p><span class="rb-ci-btn">Get a Demo</span></div><div class="rb-ci-serp"><span class="rb-ci-cap">Search result: /blog/derail</span><span class="rb-ci-st"><span class="rb-ci-ok">DERAIL: Prompt Injection vs LLM-as-a-Judge | CodeIntegrity</span></span><span class="rb-ci-n">58 characters, about 540px: shown whole</span></div><div class="rb-ci-serp"><span class="rb-ci-cap">Search result: /blog/shopify</span><span class="rb-ci-st"><span class="rb-ci-ok">Shopify MCP Prompt Injection Exploit | CodeIntegrity</span></span><span class="rb-ci-n">52 characters, about 467px: shown whole</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>M</li><li>o</li><li>c</li><li>k</li><li>-</li><li>u</li><li>p</li><li> </li><li>o</li><li>n</li><li>l</li><li>y</li><li>:</li><li> </li><li>n</li><li>o</li><li> </li><li>l</li><li>o</li><li>g</li><li>o</li><li>,</li><li> </li><li>i</li><li>m</li><li>a</li><li>g</li><li>e</li><li>s</li><li> </li><li>o</li><li>r</li><li> </li><li>l</li><li>i</li><li>n</li><li>k</li><li>s</li><li> </li><li>f</li><li>r</li><li>o</li><li>m</li><li> </li><li>y</li><li>o</li><li>u</li><li>r</li><li> </li><li>s</li><li>i</li><li>t</li><li>e</li><li>.</li><li> </li><li>T</li><li>h</li><li>e</li><li> </li><li>h</li><li>e</li><li>r</li><li>o</li><li> </li><li>t</li><li>e</li><li>x</li><li>t</li><li> </li><li>i</li><li>s</li><li> </li><li>q</li><li>u</li><li>o</li><li>t</li><li>e</li><li>d</li><li> </li><li>f</li><li>r</li><li>o</li><li>m</li><li> </li><li>y</li><li>o</li><li>u</li><li>r</li><li> </li><li>h</li><li>o</li><li>m</li><li>e</li><li> </li><li>p</li><li>a</li><li>g</li><li>e</li><li>.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Which calls run, which wait, and which are stopped?</h2>
+  <div style="margin-bottom:16px"><p>Your site says CodeIntegrity stops the wrong action before it runs. This miniature shows the idea at toy scale: rules are checked in a fixed order, the first rule that decides wins, and every decision is recorded with its reason. Edit the policy or the calls and re-run.</p><p class="note"><b>Sample data:</b> every tool name, path, host, address and account below is made up.</p></div>
+  <div class="tool"><div class="grid2 ci-s" id="ci-stats" style="margin-bottom:12px"></div><div class="ci-wrap" id="ci-out"></div><p class="note" id="ci-msg"></p><div class="grid2" style="margin-top:12px"><div class="card" style="min-width:0"><div class="label">Policy (JSON, editable)</div><textarea id="ci-pol" class="mono" rows="16" spellcheck="false"></textarea></div><div class="card" style="min-width:0"><div class="label">Tool calls (JSON, editable)</div><textarea id="ci-calls" class="mono" rows="16" spellcheck="false"></textarea></div></div><div style="margin-top:8px"><button type="button" class="btn small" id="ci-run">Re-run</button> <button type="button" class="btn ghost small" id="ci-reset">Reset samples</button></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The policy language is a toy: string prefixes, host lists and scope lists, checked in one fixed order. A paid-trial version would resolve real paths, follow redirects before matching hosts, carry approvals through to execution, and sign the execution record.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this as a real policy engine?</h2>
+  <p>Happy to build the full version as a paid trial, or help with agent and MCP controls at CodeIntegrity.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CodeIntegrity%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/codeintegrity">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">Made by Kanishk Thakar as a job sample for CodeIntegrity. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CodeIntegrity.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

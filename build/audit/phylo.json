@@ -1,0 +1,32 @@
+{
+ "h2": "Three things on phylo.bio I would fix first",
+ "intro": "I loaded public pages of phylo.bio with normal page loads only, and re-checked each item on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "Speed",
+   "url": "https://phylo.bio/",
+   "seen": "The home page loads \"/hero bg.png\", a 2.5 MB PNG (2,544,256 bytes), with a space in its file name.",
+   "fix": "// rename to hero-bg, export AVIF/WebP at about 150-250 KB\nimport Image from 'next/image'\n<Image src=\"/hero-bg.avif\" alt=\"\" fill priority sizes=\"100vw\" />"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://phylo.bio/about",
+   "seen": "/, /about and /blog have no canonical tag, so search engines are not told which URL is the preferred one.",
+   "fix": "// app/about/page.tsx (same pattern for / and /blog)\nexport const metadata = { alternates: { canonical: 'https://phylo.bio/about' } }"
+  },
+  {
+   "kind": "SEO",
+   "url": "https://phylo.bio/blog",
+   "seen": "/blog has no <h1>, in the served HTML or after the scripts run.",
+   "fix": "<h1>Blog</h1>  // or make the existing page heading an h1"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your home page hero and the three fixes, before and after",
+  "intro": "I rebuilt the home page hero as a mock-up in your colours and type, with each fix shown before and after.",
+  "before": "<div class=\"rb-ph-wrap\"><div class=\"rb-ph-hero\"><h3>The New Way Biologists Work</h3><p>Collaborative agents designed for biologists to make more discoveries, faster.</p></div><div class=\"rb-ph-serp\"><span class=\"rb-ph-cap\">Hero image</span><span class=\"rb-ph-st\"><span class=\"rb-ph-bad\">/hero bg.png · PNG</span></span><span class=\"rb-ph-sd\">about 2.5 MB (2,544,256 bytes)</span><span class=\"rb-ph-n\">the largest image on the home page</span></div><div class=\"rb-ph-serp\"><span class=\"rb-ph-cap\">Canonical tags</span><span class=\"rb-ph-st\"><span class=\"rb-ph-bad\">/, /about, /blog: none</span></span><span class=\"rb-ph-n\">no preferred URL declared</span></div><div class=\"rb-ph-serp\"><span class=\"rb-ph-cap\">/blog heading</span><span class=\"rb-ph-st\"><span class=\"rb-ph-bad\">no &lt;h1&gt; on the page</span></span><span class=\"rb-ph-n\">checked after scripts ran</span></div></div>",
+  "after": "<div class=\"rb-ph-wrap\"><div class=\"rb-ph-hero\"><h3>The New Way Biologists Work</h3><p>Collaborative agents designed for biologists to make more discoveries, faster.</p></div><div class=\"rb-ph-serp\"><span class=\"rb-ph-cap\">Hero image</span><span class=\"rb-ph-st\"><span class=\"rb-ph-ok\">/hero-bg.avif · AVIF via next/image</span></span><span class=\"rb-ph-sd\">target about 150 to 250 KB, sized per screen</span><span class=\"rb-ph-n\">roughly a tenth of the bytes</span></div><div class=\"rb-ph-serp\"><span class=\"rb-ph-cap\">Canonical tags</span><span class=\"rb-ph-st\"><span class=\"rb-ph-ok\">/, /about, /blog: one each</span></span><span class=\"rb-ph-sd\">&lt;link rel=\"canonical\" href=\"https://phylo.bio/blog\"&gt;</span><span class=\"rb-ph-n\">one preferred URL per page</span></div><div class=\"rb-ph-serp\"><span class=\"rb-ph-cap\">/blog heading</span><span class=\"rb-ph-st\"><span class=\"rb-ph-ok\">&lt;h1&gt;Blog&lt;/h1&gt;</span></span><span class=\"rb-ph-n\">one main heading</span></div></div>",
+  "css": ".rb-ph-wrap{display:grid;gap:14px}.rb-ph-serp{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:14px 16px;display:grid;gap:2px;font-family:Arial,sans-serif;color:#202124}.rb-ph-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a}.rb-ph-st{color:#1a0dab;font-size:18px;overflow-wrap:anywhere}.rb-ph-su{color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ph-sd{color:#4d5156;font-size:14px;line-height:1.5;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace}.rb-ph-bad{background:#fde8e8}.rb-ph-ok{background:#e6f4ea}.rb-ph-n{font-size:12px;color:#71717a}.rb-ph-hero{background:#faf9f3;color:#171717;border:1px solid #ece9dc;border-radius:14px;padding:30px 22px;display:grid;gap:12px}.rb-ph-hero h3{margin:0;font-family:Signifier,'Times New Roman',Georgia,serif;font-weight:500;font-size:clamp(26px,5vw,44px);line-height:1.05;letter-spacing:-.02em;max-width:16ch}.rb-ph-hero p{margin:0;font-family:Arial,Helvetica,sans-serif;color:#404040;font-size:16px;line-height:1.6}",
+  "notes": "Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page."
+ }
+}

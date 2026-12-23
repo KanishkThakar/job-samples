@@ -1,0 +1,20 @@
+{
+ "h2": "One thing on codeintegrity.ai I would fix first",
+ "intro": "I loaded public pages of codeintegrity.ai with normal page loads only, and re-checked this on 23 Dec 2026.",
+ "findings": [
+  {
+   "kind": "SEO",
+   "url": "https://www.codeintegrity.ai/blog/derail",
+   "seen": "Two blog titles are 81 and 84 characters (about 758px and 766px in Arial 20px, against Google's usual ~580px), so Google can cut both off before the brand.",
+   "fix": "/blog/derail   <title>DERAIL: Prompt Injection vs LLM-as-a-Judge | CodeIntegrity</title>\n/blog/shopify  <title>Shopify MCP Prompt Injection Exploit | CodeIntegrity</title>"
+  }
+ ],
+ "rebuild": {
+  "h2": "Your home page hero and two blog results, with the fix",
+  "intro": "I rebuilt the home page hero as a mock-up in your dark look, with the two blog search results before and after.",
+  "before": "<div class=\"rb-ci-wrap\"><div class=\"rb-ci-hero\"><h3>Endpoint security inside the agent harness.</h3><p>CodeIntegrity sits inside the agent and stops the wrong action before it runs. All on the device.</p><span class=\"rb-ci-btn\">Get a Demo</span></div><div class=\"rb-ci-serp\"><span class=\"rb-ci-cap\">Search result: /blog/derail</span><span class=\"rb-ci-st\"><span class=\"rb-ci-bad\">DERAIL: Adaptive Prompt Injection Against LLM-as-a-Judge Defe…</span></span><span class=\"rb-ci-n\">81 characters, about 758px of ~580px</span></div><div class=\"rb-ci-serp\"><span class=\"rb-ci-cap\">Search result: /blog/shopify</span><span class=\"rb-ci-st\"><span class=\"rb-ci-bad\">Shopify MCP Prompt Injection Exploit Manipulating AI Shopping A…</span></span><span class=\"rb-ci-n\">84 characters, about 766px of ~580px</span></div></div>",
+  "after": "<div class=\"rb-ci-wrap\"><div class=\"rb-ci-hero\"><h3>Endpoint security inside the agent harness.</h3><p>CodeIntegrity sits inside the agent and stops the wrong action before it runs. All on the device.</p><span class=\"rb-ci-btn\">Get a Demo</span></div><div class=\"rb-ci-serp\"><span class=\"rb-ci-cap\">Search result: /blog/derail</span><span class=\"rb-ci-st\"><span class=\"rb-ci-ok\">DERAIL: Prompt Injection vs LLM-as-a-Judge | CodeIntegrity</span></span><span class=\"rb-ci-n\">58 characters, about 540px: shown whole</span></div><div class=\"rb-ci-serp\"><span class=\"rb-ci-cap\">Search result: /blog/shopify</span><span class=\"rb-ci-st\"><span class=\"rb-ci-ok\">Shopify MCP Prompt Injection Exploit | CodeIntegrity</span></span><span class=\"rb-ci-n\">52 characters, about 467px: shown whole</span></div></div>",
+  "css": ".rb-ci-wrap{display:grid;gap:14px}.rb-ci-serp{background:#fff;border:1px solid #e4e4e7;border-radius:12px;padding:14px 16px;display:grid;gap:2px;font-family:Arial,sans-serif;color:#202124}.rb-ci-cap{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#71717a}.rb-ci-st{color:#1a0dab;font-size:18px;overflow-wrap:anywhere}.rb-ci-su{color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ci-sd{color:#4d5156;font-size:14px;line-height:1.5;overflow-wrap:anywhere;font-family:ui-monospace,Menlo,monospace}.rb-ci-bad{background:#fde8e8}.rb-ci-ok{background:#e6f4ea}.rb-ci-n{font-size:12px;color:#71717a}.rb-ci-hero{background:#0d0d0d;color:#fff;border-radius:14px;padding:28px 22px;display:grid;gap:12px;font-family:aeonik,Inter,system-ui,-apple-system,Segoe UI,sans-serif}.rb-ci-hero h3{margin:0;font-size:clamp(24px,5vw,40px);line-height:1.08;font-weight:500;letter-spacing:-.02em;max-width:20ch}.rb-ci-hero p{margin:0;color:#d4d4d8;font-family:Inter,system-ui,sans-serif;font-size:15px;line-height:1.6;max-width:50ch}.rb-ci-btn{justify-self:start;background:#fff;color:#151617;padding:9px 16px;border-radius:4px;font-size:14px;font-weight:500}",
+  "notes": "Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page."
+ }
+}
