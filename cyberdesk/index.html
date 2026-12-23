@@ -28,11 +28,11 @@
   <div class="kicker">Popup and UI drift test suite · sample for Cyberdesk</div>
   <h1>Your sitemap sends crawlers to a <em>one-off vercel.app build</em>, not cyberdesk.io.</h1>
   <p class="lede">The robots.txt on cyberdesk.io names a sitemap on <code>cyberdesk-ima9kz3v2-cyberdesk.vercel.app</code>, and all 13 URLs inside it are on that host, which answers with <code>noindex</code>. The fix is likely one line. Below it is the test suite my email proposed: a small fake legacy app with injected popups, moved buttons, slow loads and swapped fields, two replay bots, and a report of which runs finished and which saved wrong data.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the drift suite</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the drift suite</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 11 Dec 2026</div>
+  <div class="label">What the check found · checked 11 Dec 2026</div>
   <h2>Zero of the 13 sitemap URLs are on your domain.</h2>
   <div><p>I fetched <code>https://www.cyberdesk.io/robots.txt</code>. Its last line is
 <code>Sitemap: https://cyberdesk-ima9kz3v2-cyberdesk.vercel.app/sitemap.xml</code>. That sitemap lists your home page, /security, /changelog, /blog and every blog post, all on the same <code>vercel.app</code> host.
@@ -103,7 +103,7 @@ and drive your API with the same drift list, plus the cases your customers hit m
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Cyberdesk%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/cyberdesk">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Cyberdesk. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cyberdesk.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Cyberdesk, made with AI coding tools. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Cyberdesk.</div></footer>
 <script src="drift.js"></script>
 <script>
 

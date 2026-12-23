@@ -16,11 +16,11 @@
   <div class="kicker">Vessel daily report validation test set · sample for OceanPass</div>
   <h1>Links to oceanpass.com shared on LinkedIn show <em>no preview image</em>.</h1>
   <p class="lede">The home page and the blog index set their share image (<code>og:image</code> and <code>twitter:image</code>) to <code>op.hatkom.dk/image/thumbnail_preview.png</code>. That host has no DNS record, so LinkedIn, Slack and X find no image to show. Your two articles set no share image at all. Below it is the vessel daily report validation test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a validation version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a validation version</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>The preview image lives on a host that is gone.</h2>
   <div><p>On 19 Dec 2026 I read the meta tags on oceanpass.com, /blog and the two articles linked from it. The home page and /blog name an image on op.hatkom.dk; a DNS lookup for that host returns NXDOMAIN on 1.1.1.1 and 8.8.8.8, so the image cannot load anywhere. The articles “Financing the Transition” and “The CII Illusion” have no <code>og:image</code> tag, so a shared article falls back to whatever the platform guesses. For articles written to be shared, the preview is the first thing a reader sees in the feed.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Share image</th><th>Result</th></tr><tr><td>oceanpass.com</td><td>op.hatkom.dk/image/thumbnail_preview.png</td><td><span class="pill bad">host does not resolve</span></td></tr><tr><td>/blog</td><td>same</td><td><span class="pill bad">host does not resolve</span></td></tr><tr><td>/blog/financing-the-transition-…</td><td>none set</td><td><span class="pill bad">no image</span></td></tr><tr><td>/blog/the-cii-illusion-…</td><td>none set</td><td><span class="pill bad">no image</span></td></tr></table></div>
@@ -56,7 +56,7 @@ dig +short op.hatkom.dk</pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=OceanPass%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/oceanpass">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for OceanPass. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with OceanPass.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for OceanPass, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with OceanPass.</div></footer>
 <script src="tool.js"></script>
 <script>
 

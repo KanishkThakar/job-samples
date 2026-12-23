@@ -16,11 +16,11 @@
   <div class="kicker">Cross-model regression set · sample for Brainbase</div>
   <h1>Every language link on brainbaselabs.com leads to a <em>404 page</em>.</h1>
   <p class="lede">The switcher's Deutsch, 日本語 and العربية links point to <code>/de/en</code>, <code>/ja/en</code> and <code>/ar/en</code>, which return 404, while <code>/de</code>, <code>/ja</code> and <code>/ar</code> work. Below it is the cross-model regression set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Compare the runs</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Compare the runs</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 12 Dec 2026</div>
+  <div class="label">What the check found · checked 12 Dec 2026</div>
   <h2>The switcher keeps the <code>/en</code> segment after the new locale.</h2>
   <div><p>On 12 Dec 2026 I clicked “Deutsch” in the language switcher on brainbaselabs.com in a browser and landed on “404: This page could not be found.” The links in the server HTML are <code>/de/en</code>, <code>/ja/en</code> and <code>/ar/en</code>. The same happens on inner pages: on /pricing the switcher links to <code>/de/en/pricing</code> (404), while <code>/de/pricing</code> answers 200. So the translated pages exist; only the switcher's links are wrong.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Goes to</th><th>Status</th><th>Working address</th></tr><tr><td>Deutsch</td><td>/de/en</td><td><span class="pill bad">404</span></td><td>/de (200)</td></tr><tr><td>日本語</td><td>/ja/en</td><td><span class="pill bad">404</span></td><td>/ja (200)</td></tr><tr><td>العربية</td><td>/ar/en</td><td><span class="pill bad">404</span></td><td>/ar (200)</td></tr><tr><td>Deutsch on /pricing</td><td>/de/en/pricing</td><td><span class="pill bad">404</span></td><td>/de/pricing (200)</td></tr></table></div>
@@ -58,7 +58,7 @@ const href = `/${target}${rest || ""}`;                           <span class="c
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Brainbase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/brainbase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Brainbase. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Brainbase.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Brainbase, made with AI coding tools. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Brainbase.</div></footer>
 <script src="tool.js"></script>
 <script>
 

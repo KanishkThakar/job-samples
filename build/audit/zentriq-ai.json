@@ -1,6 +1,6 @@
 {
  "h2": "Two things on zentriqai.com I would fix first",
- "intro": "I loaded public pages of zentriqai.com with normal page loads only (16 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded public pages of zentriqai.com with normal page loads only (16 requests in total). Each item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "SEO",
@@ -17,7 +17,7 @@
  ],
  "rebuild": {
   "h2": "Your English homepage hero and its search preview, with the fixes",
-  "intro": "I rebuilt the /en hero as a small mock-up and added the search result preview built from its tags, before and after.",
+  "intro": "The /en hero is rebuilt here as a small mock-up, with the search result preview built from its tags, before and after.",
   "before": "<div class=\"rb-zq-wrap\"><div class=\"rb-zq-hero\"><h3>Every customer order becomes a clean work order.</h3><p>Zentriq reads the order and writes the follow-up. You approve.</p><span class=\"rb-zq-btn\">Book a demo</span></div><div class=\"rb-zq-serp\"><span class=\"rb-zq-cap\">Search result preview</span><span class=\"rb-zq-st\">Every customer order becomes a clean work order | Zentriq AI</span><span class=\"rb-zq-su\">zentriqai.com &rsaquo; en</span><span class=\"rb-zq-sd\">Zentriq reads the order, shows what is missing or contradictory, and writes the follow-up to your customer. You approve. For businesses that receive orders <span class=\"rb-zq-bad\">...</span></span></div></div>",
   "after": "<div class=\"rb-zq-wrap\"><div class=\"rb-zq-hero\"><h3>Every customer order becomes a clean work order.</h3><p>Zentriq reads the order and writes the follow-up. You approve.</p><span class=\"rb-zq-btn\">Book a demo</span></div><div class=\"rb-zq-serp\"><span class=\"rb-zq-cap\">Search result preview</span><span class=\"rb-zq-st\">Every customer order becomes a clean work order | Zentriq AI</span><span class=\"rb-zq-su\">zentriqai.com &rsaquo; en</span><span class=\"rb-zq-sd\"><span class=\"rb-zq-ok\">Zentriq reads every order from phone, WhatsApp, email, PDF or Excel, flags what is missing and drafts the follow-up. You approve.</span></span></div></div>",
   "css": ".rb-zq-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-zq-hero{background:#1f2a24;color:#faf8f2;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-zq-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-zq-hero p{margin:0;color:#f3e4b0;font-size:15px;max-width:52ch}.rb-zq-btn{display:inline-block;background:#8ad5ab;color:#1f2a24;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-zq-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-zq-serp,.rb-zq-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-zq-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-zq-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-zq-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rb-zq-bad{background:#fde8e8;border-radius:3px}.rb-zq-ok{background:#e6f4ea;border-radius:3px}@media (max-width:560px){.rb-zq-hero{padding:20px 16px}.rb-zq-st{font-size:16px}}",

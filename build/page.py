@@ -20,7 +20,7 @@ def render(s):
     scripts += "".join(f'<script src="{x}"></script>' for x in s.get("local_js", []))
     if s.get("finding"):
         finding_html = f"""<section id="finding">
-  <div class="label">What I found · checked {E(checked)}</div>
+  <div class="label">What the check found · checked {E(checked)}</div>
   <h2>{s['finding']['h2']}</h2>
   <div>{s['finding']['body']}</div>
   {table}
@@ -37,7 +37,7 @@ def render(s):
         crow = "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in c["rows"])
         sug = "".join(f'<div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> {x}</div>' for x in c.get("suggestions", []))
         finding_html = f"""<section id="finding">
-  <div class="label">What I checked · {E(checked)}</div>
+  <div class="label">What was checked · {E(checked)}</div>
   <h2>{c['h2']}</h2>
   <p>{c['intro']}</p>
   <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on {E(checked)}</th></tr>{crow}</table></div>
@@ -62,7 +62,7 @@ def render(s):
   <div class="label">Your page, with the fixes</div>
   <h2>{rb['h2']}</h2>
   <p>{rb['intro']}</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not {E(s['company'])}'s site, not affiliated with {E(s['company'])}, and nothing here links to a login, signup or payment.</div>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not {E(s['company'])}'s site, not affiliated with {E(s['company'])}, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen {E(checked)})</div><div class="aframe">{rb['before']}</div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe">{rb['after']}</div></div></div>
   <ul class="small" style="margin-top:12px">{notes}</ul>
 </section>"""
@@ -74,7 +74,7 @@ def render(s):
   <div class="tool">{s['tool']['html']}</div>
   <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> {s['tool']['limits']}</div>
 </section>"""
-    btn2 = '<a class="btn ghost" href="#finding">See what I found</a>' if (s.get("finding") or A) else '<a class="btn ghost" href="#finding">What I checked</a>'
+    btn2 = '<a class="btn ghost" href="#finding">See what the check found</a>' if (s.get("finding") or A) else '<a class="btn ghost" href="#finding">What was checked</a>'
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -113,7 +113,7 @@ def render(s):
   <div class="btns"><a class="btn" href="mailto:{EMAIL}?subject={E(s['company'])}%20job%20sample">{EMAIL}</a><a class="btn ghost" href="{REPO}/tree/main/{E(s['slug'])}">This page's code</a><a class="btn ghost" href="{PORTFOLIO}">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for {E(s['company'])}. Site checks were run on {E(checked)}; the sites may have changed since. {s.get('footer', '')} All test data on this page is synthetic. Not affiliated with {E(s['company'])}.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for {E(s['company'])}, made with AI coding tools. Site checks were run on {E(checked)}; the sites may have changed since. {s.get('footer', '')} All test data on this page is synthetic. Not affiliated with {E(s['company'])}.</div></footer>
 {scripts}
 <script>
 {(s.get('tool') or {}).get('js','')}

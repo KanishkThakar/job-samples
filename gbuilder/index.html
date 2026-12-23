@@ -16,11 +16,11 @@
   <div class="kicker">Choices and extras consistency checks · sample for GBuilder</div>
   <h1>Your sitemap tells search engines to index <em>“Deleted Sections from task”</em>.</h1>
   <p class="lede">gbuilder.com/sitemap.xml lists <code>/internal/deleted-sections-from-task</code> and <code>/internal/save-page</code>. Both load publicly, neither has a noindex tag, and robots.txt doesn't block them, so a page titled “Deleted Sections from task” can show up in search next to your product pages. Below it is the choices and extras consistency checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the exports</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the exports</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>Working pages from the site build are public and in the sitemap.</h2>
   <div><p>On 19 Dec 2026 I read gbuilder.com's sitemap. Among the product and resource pages it lists two URLs under <code>/internal/</code>. In a browser, <code>/internal/deleted-sections-from-task</code> loads with the title “Deleted Sections from task” and contains copies of old marketing sections (customer portal, interactive 3D, personalisation). <code>/internal/save-page</code> loads with the title “Save page”. Neither page has a robots meta tag or an X-Robots-Tag header, and robots.txt only declares the sitemap, so nothing stops search engines from indexing them as duplicate, half-finished content.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL (in sitemap)</th><th>Title</th><th>Indexable</th></tr><tr><td>/internal/deleted-sections-from-task</td><td>Deleted Sections from task</td><td><span class="pill bad">yes, no noindex</span></td></tr><tr><td>/internal/save-page</td><td>Save page</td><td><span class="pill bad">yes, no noindex</span></td></tr><tr><td>robots.txt</td><td></td><td><span class="pill warn">declares sitemap only</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s https://gbuilder.com/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*internal[
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=GBuilder%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/gbuilder">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for GBuilder. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with GBuilder.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for GBuilder, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with GBuilder.</div></footer>
 <script src="tool.js"></script>
 <script>
 

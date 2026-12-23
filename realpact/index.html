@@ -16,11 +16,11 @@
   <div class="kicker">Contract fill test set · sample for RealPact</div>
   <h1><em>https://www.realpact.ai</em> hangs until the browser gives up.</h1>
   <p class="lede">The www name points at Namecheap's URL-forwarding server, which only listens on plain HTTP. Over HTTPS the connection is never answered, so a link or bookmark with www times out. Below that is the test set my email proposed: deals with property records, the correctly filled contract fields and deadlines, and a script that scores every release per field and flags date errors.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a filler release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a filler release</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 11 Dec 2026</div>
+  <div class="label">What the check found · checked 11 Dec 2026</div>
   <h2>Port 80 forwards. Port 443 is closed.</h2>
   <div><p>On 11 Dec 2026, <code>realpact.ai</code> answered 200 from Google's hosting. <code>www.realpact.ai</code> resolves to <code>192.64.119.249</code>, an address in Namecheap's network used for its URL-redirect records.
 Plain HTTP there returns a 301 to <code>https://realpact.ai/</code>, so <code>http://www.realpact.ai</code> works. HTTPS does not: port 443 does not accept connections, and my request got no answer in 40 seconds.</p></div>
@@ -72,7 +72,7 @@ Those are this test set's rules, not any state's law; a real one would follow ea
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RealPact%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/realpact">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RealPact. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RealPact.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for RealPact, made with AI coding tools. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RealPact.</div></footer>
 <script src="../assets/scorer.js"></script><script src="contract.js"></script>
 <script>
 

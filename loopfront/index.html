@@ -16,11 +16,11 @@
   <div class="kicker">Listing completeness checks · sample for Loopfront</div>
   <h1>The <em>watch the recording</em> link for your newest webinar goes to a 404.</h1>
   <p class="lede">On loopfront.com/webinars, “14.10.2026 - Move smart: Operate Circular” links “Read more and watch the recording of the webinar” to <code>/move-smart-operate-circular</code> on www.loopfront.com, which returns 404. The page exists on product.loopfront.com, where every other webinar link points. Below it is the listing completeness checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>One relative link where the other thirteen are absolute.</h2>
   <div><p>On 18 Dec 2026 I opened each webinar on www.loopfront.com/webinars. Thirteen of the fourteen recording or sign-up links go to pages on <code>product.loopfront.com</code>. The newest one, Move smart: Operate Circular (14.10.2026), uses the relative path <code>/move-smart-operate-circular</code>, so it resolves on www.loopfront.com and returns 404, in curl and in a browser. The same path on <code>product.loopfront.com</code> returns 200.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Resolves to</th><th>Result</th></tr><tr><td>“Read more and watch the recording of the webinar” (14.10.2026)</td><td>www.loopfront.com/move-smart-operate-circular</td><td><span class="pill bad">404</span></td></tr><tr><td>same path on the product host</td><td>product.loopfront.com/move-smart-operate-circular</td><td><span class="pill good">200</span></td></tr><tr><td>the 13 older webinar links</td><td>product.loopfront.com/…</td><td><span class="pill good">working</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://product.loopfront.com/move-smar
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Loopfront%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/loopfront">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Loopfront. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Loopfront.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Loopfront, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Loopfront.</div></footer>
 <script src="tool.js"></script>
 <script>
 

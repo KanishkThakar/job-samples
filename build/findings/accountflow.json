@@ -4,7 +4,7 @@
  "lede": "Every page on accountflow.no, in Norwegian and English, has a footer link “Hjelpesenter” to <code>intercom.help/accountflow/nb</code>. That help centre returns 404 at every address I tried, so a customer looking for help during month-end gets a blank “Not found” page. Below it is the {TOOL} my email proposed.",
  "finding": {
   "h2": "The only help link on the site leads nowhere.",
-  "body": "<p>On 19 Dec 2026 I checked the footer on the home page, /en, /om-oss and /en/about-us. All four link “Hjelpesenter” to <code>https://intercom.help/accountflow/nb</code>. In a browser it shows a blank page reading “Not found”, served with status 404. The help centre root and the /en version return 404 too, and none of help., hjelp., support. or docs.accountflow.no exist, so it doesn't look like the help centre moved to another address.</p>",
+  "body": "<p>On 19 Dec 2026 the check checked the footer on the home page, /en, /om-oss and /en/about-us. All four link “Hjelpesenter” to <code>https://intercom.help/accountflow/nb</code>. In a browser it shows a blank page reading “Not found”, served with status 404. The help centre root and the /en version return 404 too, and none of help., hjelp., support. or docs.accountflow.no exist, so it doesn't look like the help centre moved to another address.</p>",
   "heads": [
    "URL",
    "Where",

@@ -4,7 +4,7 @@
  "lede": "The “Download the white paper” button on one post and the recording links on two others end on 404 pages, on posts that are still in your sitemap. Below it is the {TOOL} my email proposed.",
  "finding": {
   "h2": "The calls to action at the end of three posts hit 404.",
-  "body": "<p>On 13 Dec 2026 I checked the links on the pages in mentorcollective.org/sitemap.xml. Three calls to action in blog posts fail. “Download the white paper” redirects (301) to <code>/resources/white-papers/mentorship2c-engagement2c-and-fall-to-spring-retention</code>, which returns 404; that white paper isn't among the four in the sitemap. The two webinar links return 404 directly. A link to another post on the old <code>blog.mentorcollective.org</code> host redirects correctly, so the old host itself still works; these three targets are missing.</p>",
+  "body": "<p>On 13 Dec 2026 the check checked the links on the pages in mentorcollective.org/sitemap.xml. Three calls to action in blog posts fail. “Download the white paper” redirects (301) to <code>/resources/white-papers/mentorship2c-engagement2c-and-fall-to-spring-retention</code>, which returns 404; that white paper isn't among the four in the sitemap. The two webinar links return 404 directly. A link to another post on the old <code>blog.mentorcollective.org</code> host redirects correctly, so the old host itself still works; these three targets are missing.</p>",
   "heads": [
    "Post (published)",
    "Link",

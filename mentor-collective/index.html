@@ -16,13 +16,13 @@
   <div class="kicker">Mentor match and risk signal test set · sample for Mentor Collective</div>
   <h1>Three of your blog posts send readers to <em>a white paper and webinar recordings that are gone</em>.</h1>
   <p class="lede">The “Download the white paper” button on one post and the recording links on two others end on 404 pages, on posts that are still in your sitemap. Below it is the mentor match and risk signal test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The calls to action at the end of three posts hit 404.</h2>
-  <div><p>On 13 Dec 2026 I checked the links on the pages in mentorcollective.org/sitemap.xml. Three calls to action in blog posts fail. “Download the white paper” redirects (301) to <code>/resources/white-papers/mentorship2c-engagement2c-and-fall-to-spring-retention</code>, which returns 404; that white paper isn't among the four in the sitemap. The two webinar links return 404 directly. A link to another post on the old <code>blog.mentorcollective.org</code> host redirects correctly, so the old host itself still works; these three targets are missing.</p></div>
+  <div><p>On 13 Dec 2026 the check checked the links on the pages in mentorcollective.org/sitemap.xml. Three calls to action in blog posts fail. “Download the white paper” redirects (301) to <code>/resources/white-papers/mentorship2c-engagement2c-and-fall-to-spring-retention</code>, which returns 404; that white paper isn't among the four in the sitemap. The two webinar links return 404 directly. A link to another post on the old <code>blog.mentorcollective.org</code> host redirects correctly, so the old host itself still works; these three targets are missing.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Post (published)</th><th>Link</th><th>Result</th></tr><tr><td>Making an Impact on Persistence, Retention and the First-Year Experience (2021)</td><td>“Download the white paper”</td><td><span class="pill bad">301 → 404</span></td></tr><tr><td>Creating a Transfer-Receptive Culture to Drive Enrollment &amp; Student Success (2022)</td><td>“watching the full recording of the webinar” → blog.mentorcollective.org/transfer-student-success</td><td><span class="pill bad">404</span></td></tr><tr><td>Fostering Connection for Online Student Retention (2023)</td><td>“full conversation” → /fostering-connection-for-sustainable-online-webinar-recording</td><td><span class="pill bad">404</span></td></tr></table></div>
   <pre><span class="c"># reproduce</span>
 curl -sL -o /dev/null -w '%{http_code} %{url_effective}\n' \
@@ -56,7 +56,7 @@ curl -sL -o /dev/null -w '%{http_code} %{url_effective}\n' \
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Mentor Collective%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mentor-collective">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Mentor Collective. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mentor Collective.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Mentor Collective, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Mentor Collective.</div></footer>
 <script src="tool.js"></script>
 <script>
 

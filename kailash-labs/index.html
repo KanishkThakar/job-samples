@@ -15,14 +15,14 @@
 <header class="hero">
   <div class="kicker">Site check · kailashlabs.com</div>
   <h1>Three small fixes for kailashlabs.com</h1>
-  <p class="lede">I checked kailashlabs.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied.</p>
-  <div class="btns"><a class="btn" href="#rebuild">See the fixed version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <p class="lede">kailashlabs.com was checked with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied.</p>
+  <div class="btns"><a class="btn" href="#rebuild">See the fixed version</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on kailashlabs.com I would fix first</h2>
-  <p>I loaded public pages of kailashlabs.com with normal page loads only. Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of kailashlabs.com with normal page loads only. Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.kailashlabs.com/" rel="nofollow noopener">https://www.kailashlabs.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has og:title and og:description but no og:image, so links shared on LinkedIn, Slack or X can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://www.kailashlabs.com/og.png&quot;/&gt;  &lt;!-- 1200x630 --&gt;
 // or Next.js: export const metadata = { openGraph: { images: [&#x27;/og.png&#x27;] } }</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.kailashlabs.com/" rel="nofollow noopener">https://www.kailashlabs.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">No canonical tag, and og:url says https://kailashlabs.com, which 308-redirects to https://www.kailashlabs.com/.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://www.kailashlabs.com/&quot;/&gt;
 &lt;meta property=&quot;og:url&quot; content=&quot;https://www.kailashlabs.com/&quot;/&gt;
@@ -32,8 +32,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, share and search preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the link preview people see when they share it and the search result, before and after.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Kailash Labs's site, not affiliated with Kailash Labs, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the link preview people see when they share it and the search result, before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Kailash Labs's site, not affiliated with Kailash Labs, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-kail-wrap"><div class="rb-kail-hero"><h3>Robot workforce, deployed on <em>your lines.</em></h3><p>Robots on the stations you can't staff: assembly, inspection, packing, kitting.</p><span class="rb-kail-btn">Book a call</span></div><div class="rb-kail-card"><span class="rb-kail-cap">Link preview on LinkedIn</span><div class="rb-kail-img">No og:image</div><span class="rb-kail-st">Kailash Labs</span><span class="rb-kail-sd">og:url: https://kailashlabs.com (308 to www)</span></div><div class="rb-kail-serp"><span class="rb-kail-cap">Search result preview</span><span class="rb-kail-st"><span class="rb-kail-bad">Kailash Labs</span></span><span class="rb-kail-su">www.kailashlabs.com</span><span class="rb-kail-sd">No canonical tag. Title has no words people search for.</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-kail-wrap"><div class="rb-kail-hero"><h3>Robot workforce, deployed on <em>your lines.</em></h3><p>Robots on the stations you can't staff: assembly, inspection, packing, kitting.</p><span class="rb-kail-btn">Book a call</span></div><div class="rb-kail-card"><span class="rb-kail-cap">Link preview on LinkedIn</span><div class="rb-kail-img rb-kail-has">og.png, 1200 x 630</div><span class="rb-kail-st">Kailash Labs</span><span class="rb-kail-sd">og:url: https://www.kailashlabs.com/</span></div><div class="rb-kail-serp"><span class="rb-kail-cap">Search result preview</span><span class="rb-kail-st"><span class="rb-kail-ok">Kailash Labs | Robot cells for assembly, inspection and packing</span></span><span class="rb-kail-su">www.kailashlabs.com</span><span class="rb-kail-sd">Canonical: https://www.kailashlabs.com/</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>og:image added so shared links can show a picture.</li><li>Canonical and og:url both point at https://www.kailashlabs.com/.</li><li>Title names what you build; navy, cobalt and orange from your stylesheet; no logo reused.</li></ul>
 </section>
@@ -53,7 +53,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Kailash Labs%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kailash-labs">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Kailash Labs. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kailash Labs.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Kailash Labs, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Kailash Labs.</div></footer>
 
 <script>
 

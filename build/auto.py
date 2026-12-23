@@ -1,4 +1,4 @@
-"""Render a tool-first page: <slug>/tool.json (tool text) + build/checks/<slug>.json ('what I checked') +
+"""Render a tool-first page: <slug>/tool.json (tool text) + build/checks/<slug>.json ('what was checked') +
 build/auto_meta.json (company name, domain, which facts to show). Usage: python3 build/auto.py <slug> [...]"""
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -53,12 +53,12 @@ def build(slug, meta):
     cp = os.path.join(ROOT, "build", "checks", f"{slug}.json")
     c = json.load(open(cp)) if (not F and os.path.exists(cp)) else {"domain": "", "rows": [], "suggestions": []}
     host = c["domain"]
-    intro = (f"Before building the tool, I looked at {host} the way a crawler and a first-time visitor would. Everything in this table passed; "
+    intro = (f"Before the tool was built, {host} was checked the way a crawler and a first-time visitor would see it. Everything in this table passed; "
              "I list it so you know what was covered." + ({0: "", 1: " One thing I'd consider changing is below, as a suggestion."}.get(len(c["suggestions"]), " Two things I'd consider changing are below, as suggestions.")))
     S = dict(
         slug=slug, company=meta["company"], checked=meta.get("checked", "11 Dec 2026"), title=(F or {}).get("title", t["title"]), description=t["description"], kicker=t["kicker"],
         h1=(F or {}).get("h1", t["h1"]), lede=(F or {}).get("lede", t["lede"]),
-        checks=None if F else dict(h2=f"Nothing broken in the checks I ran on {host}.", intro=intro, rows=c["rows"], suggestions=c["suggestions"]),
+        checks=None if F else dict(h2=f"Nothing broken in the checks run on {host}.", intro=intro, rows=c["rows"], suggestions=c["suggestions"]),
         finding=F["finding"] if F else None, fix=F["fix"] if F else None,
         tool=None if t.get("none") else dict(button=t["button"], h2=t["h2"], intro=t["intro"], html=t["html"], js="", limits=t["limits"]),
         why_lede="I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.",

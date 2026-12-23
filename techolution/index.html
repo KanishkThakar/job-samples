@@ -16,11 +16,11 @@
   <div class="kicker">Agent tool-call guard · sample for Techolution</div>
   <h1>Your job links reach link previews and search engines as <em>a 404 page with no title</em>.</h1>
   <p class="lede">Each job page on techolution.com renders only after JavaScript runs. The HTML the server sends for a job URL is a 404 response with no <code>&lt;title&gt;</code>, no og:title and the text “The page you are looking for is temporarily unavailable.” That is what X, LinkedIn and Slack read when a recruiter shares the link. Below it is the agent tool-call guard built for the AI Intern role.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the guard</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the guard</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>The job exists only in the browser; the server sends the 404 page.</h2>
   <div><p>On 18 Dec 2026 I requested a live job URL, <code>/careers/d1fc13f2-31ec-4a43-a1be-5fd0530a6781/</code>, from a browser on your site and read the raw response. Status 404; no <code>&lt;title&gt;</code> element; no og:title; no JobPosting JSON-LD; the only content text is “404 The page you are looking for is temporarily unavailable.” The job itself appears after the JavaScript loads. The static HTML of <code>/careers/</code> also names none of the open roles (AI Intern, AI Engineer, Business Analyst, AWS Data Engineer).</p><p>A second, separate cost: the home page HTML is 1.33 MB, of which 1.23 MB (93%) is inline <code>&lt;style&gt;</code>, and the same block ships with the job page's 404 response (1.27 MB).</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>What I requested</th><th>What the server sent</th><th>Result</th></tr><tr><td>a live job URL</td><td>HTTP 404, no &lt;title&gt;, no og:title</td><td><span class="pill bad">preview shows unavailable</span></td></tr><tr><td>/careers/ HTML</td><td>none of the four open roles</td><td><span class="pill warn">roles only after JS</span></td></tr><tr><td>home page</td><td>1.33 MB, 1.23 MB inline CSS</td><td><span class="pill warn">93% CSS</span></td></tr></table></div>
@@ -56,7 +56,7 @@ const r = await fetch('/careers/d1fc13f2-31ec-4a43-a1be-5fd0530a6781/'); r.statu
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Techolution%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/techolution">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Techolution. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Techolution.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Techolution, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Techolution.</div></footer>
 <script src="tool.js"></script>
 <script>
 

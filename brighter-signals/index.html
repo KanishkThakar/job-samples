@@ -16,13 +16,13 @@
   <div class="kicker">Seat occupancy test set · sample for Brighter Signals</div>
   <h1>Every page's header shows “www.brighersignals.com”, missing a “t”, and the link goes nowhere.</h1>
   <p class="lede">Next to info@brightersignals.com, the header on all 30 pages in your sitemap shows www.brighersignals.com, linked to <code>http://www.brighersignals.com</code>. That domain has no DNS record, so a click ends in a browser error. Separately, the three fact-sheet thumbnails on your About us page link to Google Drive files that return 404. Below it is the seat occupancy test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a classifier version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a classifier version</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 21 Dec 2026</div>
+  <div class="label">What the check found · checked 21 Dec 2026</div>
   <h2>One missing letter in a shared header, and three expired Drive links.</h2>
-  <div><p>On 21 Dec 2026 I loaded brightersignals.com, /industries and /blog in a headless browser. Each header shows the text “www.brighersignals.com”, a visible link 189 px wide, pointing at http://www.brighersignals.com. A DNS lookup for that host returns nothing, so the browser cannot reach it. I then fetched all 30 URLs in your sitemap.xml, and every one carries the same link. The same pages also show the address spelled correctly, as www.brightersignals.com, so only the header copy is wrong.</p><p>On /about-us, the Single Sensor, OCS and Glove Sensor fact-sheet images each link to a file on drive.google.com. All three links return 404, so a visitor who clicks a fact sheet gets Google's “file does not exist” page.</p></div>
+  <div><p>On 21 Dec 2026 the check loaded brightersignals.com, /industries and /blog in a headless browser. Each header shows the text “www.brighersignals.com”, a visible link 189 px wide, pointing at http://www.brighersignals.com. A DNS lookup for that host returns nothing, so the browser cannot reach it. I then fetched all 30 URLs in your sitemap.xml, and every one carries the same link. The same pages also show the address spelled correctly, as www.brightersignals.com, so only the header copy is wrong.</p><p>On /about-us, the Single Sensor, OCS and Glove Sensor fact-sheet images each link to a file on drive.google.com. All three links return 404, so a visitor who clicks a fact sheet gets Google's “file does not exist” page.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Goes to</th><th>Result</th></tr><tr><td>Header website link, all 30 pages</td><td>http://www.brighersignals.com</td><td><span class="pill bad">no DNS</span></td></tr><tr><td>Correct spelling, also on all 30 pages</td><td>www.brightersignals.com</td><td><span class="pill ok">works</span></td></tr><tr><td>Single Sensor fact sheet, /about-us</td><td>drive.google.com/file/d/14bC…</td><td><span class="pill bad">404</span></td></tr><tr><td>OCS fact sheet, /about-us</td><td>drive.google.com/file/d/1CLk…</td><td><span class="pill bad">404</span></td></tr><tr><td>Glove Sensor fact sheet, /about-us</td><td>drive.google.com/file/d/1ZnwS…</td><td><span class="pill bad">404</span></td></tr></table></div>
   <pre><span class="c"># reproduce</span>
 dig +short www.brighersignals.com      <span class="c"># empty: no such host</span>
@@ -56,7 +56,7 @@ curl -s https://www.brightersignals.com/ | grep -o 'href="http://www.brighersign
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Brighter Signals%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/brighter-signals">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Brighter Signals. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Brighter Signals.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Brighter Signals, made with AI coding tools. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Brighter Signals.</div></footer>
 <script src="tool.js"></script>
 <script>
 

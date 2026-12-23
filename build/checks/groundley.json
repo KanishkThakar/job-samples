@@ -11,7 +11,7 @@
   ],
   [
    "Automated requests",
-   "plain HTTP clients get the bot check (status 454), so I checked only these pages, by hand in a browser"
+   "plain HTTP clients get the bot check (status 454), so only these pages were checked, by hand in a browser"
   ]
  ],
  "suggestions": []

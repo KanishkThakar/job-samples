@@ -16,11 +16,11 @@
   <div class="kicker">Listing data check · sample for Omnidock</div>
   <h1>The link your privacy policy gives for <em>exercising data rights</em> doesn't reach a sign-in.</h1>
   <p class="lede">The privacy policy tells readers to visit <code>https://www.omni-dock.com/signin</code> to review, update or delete their data. That address redirects to a 404 on omnidock.com, which then sends the visitor to the home page. Below it is the listing data check my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the feeds</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the feeds</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The route for data-subject requests is broken.</h2>
   <div><p>On 13 Dec 2026, in three places in <code>/privacy_policy</code> (including “To request to review, update, or delete your personal information, please visit:”), the link is <code>https://www.omni-dock.com/signin</code>. It answers 302 to <code>https://www.omnidock.com//signin</code>, which answers 404; that 404 page runs a script that sends the browser to <code>/</code>. In a browser, the visitor simply lands on the home page. The header's “Log in” link goes to <code>dashboard.omni-dock.com</code> instead.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Step</th><th>Address</th><th>Result</th></tr><tr><td>Link in privacy policy</td><td>www.omni-dock.com/signin</td><td><span class="pill warn">302</span></td></tr><tr><td>Redirect target</td><td>www.omnidock.com//signin</td><td><span class="pill bad">404</span></td></tr><tr><td>What the visitor sees</td><td>home page</td><td><span class="pill bad">no sign-in</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sIL https://www.omni-dock.com/signin | grep -iE '^(HTTP|location)'</pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Omnidock%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/omnidock">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Omnidock. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Omnidock.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Omnidock, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Omnidock.</div></footer>
 <script src="tool.js"></script>
 <script>
 

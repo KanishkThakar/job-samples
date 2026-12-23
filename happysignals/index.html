@@ -16,11 +16,11 @@
   <div class="kicker">Repeat ticket detection test set · sample for HappySignals</div>
   <h1>On your XLA Institute page, the <em>Experience Level Agreements</em> link goes to a 404.</h1>
   <p class="lede">In the quote “As a Founding Member of the XLA Institute, we are proud to support the continued development of Experience Level Agreements worldwide” on happysignals.com/xla-institute, the linked words go to <code>/moving-from-slas-to-xlas-in-itsm</code>, which redirects twice and ends on a 404 page. Below it is the repeat ticket detection test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the matchers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the matchers</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>Two internal links point at pages that are gone.</h2>
   <div><p>On 19 Dec 2026 I followed the links on www.happysignals.com/xla-institute in a browser. The visible link “Experience Level Agreements” in the partnerships quote points to <code>/moving-from-slas-to-xlas-in-itsm</code>. That redirects (301) to <code>/challenges/…</code> and then to <code>/use-cases/moving-from-slas-to-xlas-in-itsm</code>, which returns 404; none of the three addresses is in your sitemap. Your sitemap has several XLA guides it could point to instead, for example <code>/xla-experience-level-agreement-how-to-guide</code> and <code>/why-you-need-xlas-and-how-to-get-started</code>. A second link of the same kind is in the blog post “It’s Time for Your IT Service Desk Strategies to Refocus from Cost to Business Value”, where “please check out this blog” goes to <code>/blog/how-to-create-the-business-case-for-it-experience-management-thirdera</code>, also 404.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Link</th><th>Result</th></tr><tr><td>/xla-institute</td><td>“Experience Level Agreements” → /moving-from-slas-to-xlas-in-itsm → /challenges/… → /use-cases/…</td><td><span class="pill bad">301 → 404</span></td></tr><tr><td>/blog/refocus-from-cost-to-business-value</td><td>“please check out this blog” → /blog/how-to-create-the-business-case-…-thirdera</td><td><span class="pill bad">404</span></td></tr><tr><td>/xla-experience-level-agreement-how-to-guide</td><td>(in sitemap)</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sL -o /dev/null -w '%{http_code} %{url_effective}\n' https://www.happysign
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=HappySignals%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/happysignals">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for HappySignals. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with HappySignals.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for HappySignals, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with HappySignals.</div></footer>
 <script src="tool.js"></script>
 <script>
 

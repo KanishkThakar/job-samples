@@ -1,6 +1,6 @@
 {
  "h2": "Two things on kustiq.com I would fix first",
- "intro": "I loaded public pages of kustiq.com with normal page loads only (21 requests in total). Titles, canonicals, sitemap and structured data were in good shape; both items below are page weight and were re-checked on 22 Dec 2026.",
+ "intro": "The check loaded public pages of kustiq.com with normal page loads only (21 requests in total). Titles, canonicals, sitemap and structured data were in good shape; both items below are page weight and were re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "Speed",
@@ -17,7 +17,7 @@
  ],
  "rebuild": {
   "h2": "Your homepage hero and page weight, with the fixes",
-  "intro": "I rebuilt the homepage hero as a mock-up and added the HTML weight of the two heaviest pages, before and after (after figures are targets, not measurements).",
+  "intro": "The homepage hero is rebuilt here as a mock-up, with the HTML weight of the two heaviest pages, before and after (after figures are targets, not measurements).",
   "before": "<div class=\"rb-ku-wrap\"><div class=\"rb-ku-hero\"><h3>Paste a domain. Get the sales call sheet.</h3><p>One domain in. Twenty verified fields and one verified contact out.</p><span class=\"rb-ku-btn\">Try it</span></div><div class=\"rb-ku-bar\"><span class=\"rb-ku-cap\">HTML per page, before compression</span><span class=\"rb-ku-val\">/directory: 548 KB</span><span class=\"rb-ku-track\"><span class=\"rb-ku-fill rb-ku-big\" style=\"width:100%\"></span></span><span class=\"rb-ku-val\">Homepage: 303 KB</span><span class=\"rb-ku-track\"><span class=\"rb-ku-fill rb-ku-big\" style=\"width:55%\"></span></span></div></div>",
   "after": "<div class=\"rb-ku-wrap\"><div class=\"rb-ku-hero\"><h3>Paste a domain. Get the sales call sheet.</h3><p>One domain in. Twenty verified fields and one verified contact out.</p><span class=\"rb-ku-btn\">Try it</span></div><div class=\"rb-ku-bar\"><span class=\"rb-ku-cap\">HTML per page, before compression</span><span class=\"rb-ku-val\">/directory, first 60 companies: 200 KB</span><span class=\"rb-ku-track\"><span class=\"rb-ku-fill\" style=\"width:36%\"></span></span><span class=\"rb-ku-val\">Homepage, trimmed payload: 120 KB</span><span class=\"rb-ku-track\"><span class=\"rb-ku-fill\" style=\"width:22%\"></span></span></div></div>",
   "css": ".rb-ku-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ku-hero{background:#0b0f14;color:#f8fafc;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-ku-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-ku-hero p{margin:0;color:#cbd5e1;font-size:15px;max-width:52ch}.rb-ku-btn{display:inline-block;background:#10b981;color:#0b0f14;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-ku-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ku-bar{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124;display:grid;gap:6px}.rb-ku-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden}.rb-ku-fill{display:block;height:100%;background:#10b981}.rb-ku-fill.rb-ku-big{background:#facc15}.rb-ku-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-ku-hero{padding:20px 16px}}",

@@ -16,11 +16,11 @@
   <div class="kicker">A1Framework scenarios and a StudyArena answer check · sample for A1Base</div>
   <h1>Every page on a1base.com loads a script from a <em>dev</em> endpoint that answers 404.</h1>
   <p class="lede">The <code>&lt;head&gt;</code> of the site includes <code>&lt;script async src="https://…/dev/collect-data?userId=…"&gt;</code> on an AWS API Gateway <code>dev</code> stage. That URL returns 404, so whatever it was meant to collect isn't being collected. Below that are the two things my emails proposed: group-coordination scenarios with a checker that names the broken constraint, and an answer check for StudyArena.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the agent runs</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the agent runs</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 11 Dec 2026</div>
+  <div class="label">What the check found · checked 11 Dec 2026</div>
   <h2>A script tag in the layout, pointing at a route that doesn't exist.</h2>
   <div><p>On 11 Dec 2026 the server HTML of <code>a1base.com/</code> and <code>a1base.com/about</code> both contained, in <code>&lt;head&gt;</code>:</p>
 <pre>&lt;script async src="https://k3604p7013.execute-api.us-east-1.amazonaws.com/dev/collect-data?userId=67b41da7bcc196feb13c1557"&gt;&lt;/script&gt;</pre>
@@ -73,7 +73,7 @@ The answer check evaluates simple expressions only (no symbolic algebra) and tre
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=A1Base%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/a1base">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for A1Base. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with A1Base.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for A1Base, made with AI coding tools. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with A1Base.</div></footer>
 <script src="a1.js"></script>
 <script>
 

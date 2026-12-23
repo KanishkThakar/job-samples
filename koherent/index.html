@@ -16,11 +16,11 @@
   <div class="kicker">Movement alert checks · sample for Koherent</div>
   <h1>The <em>Current &amp; future possibilities</em> link on your technology page goes to a 404.</h1>
   <p class="lede">On koherent.io/tech, the link “Current &amp; future possibilities” goes to <code>/applications</code>, which returns 404 and isn't in your sitemap. Below it is the movement alert checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>The technology page links to an applications page that doesn't exist.</h2>
   <div><p>On 18 Dec 2026 I followed the links on koherent.io/tech/. The visible link “Current &amp; future possibilities” points to <code>https://koherent.io/applications</code>, which returns 404 in curl and in a browser. The sitemap has no applications page; the applications themselves are at <code>/shm/</code>, <code>/worksites/</code> and <code>/machine-automation/</code>, which all load. A reader who has just read how the positioning works and wants to see where it is used hits an error page.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on /tech/</th><th>Target</th><th>Result</th></tr><tr><td>“Current &amp; future possibilities”</td><td>/applications</td><td><span class="pill bad">404</span></td></tr><tr><td>structural health monitoring</td><td>/shm/</td><td><span class="pill good">200</span></td></tr><tr><td>worksites</td><td>/worksites/</td><td><span class="pill good">200</span></td></tr><tr><td>machine automation</td><td>/machine-automation/</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://koherent.io/applications   <spa
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Koherent%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/koherent">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Koherent. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Koherent.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Koherent, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Koherent.</div></footer>
 <script src="tool.js"></script>
 <script>
 

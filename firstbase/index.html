@@ -16,13 +16,13 @@
   <div class="kicker">Compliance answer test set · sample for Firstbase</div>
   <h1><em>Careers</em>, <em>VC Database</em>, <em>Sales Tax</em> and five more links on your home page go nowhere.</h1>
   <p class="lede">Six items in the firstbase.io header menus and two visible footer links land on the “Oops.” 404 page, or on <code>tools.firstbase.io</code>, which has no address record. Below it is the compliance answer test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>Seven 404s and one host that doesn't resolve.</h2>
-  <div><p>On 13 Dec 2026 I loaded www.firstbase.io and followed every link in its header menus and visible footer. These eight answered with HTTP 404 (the “The page you were looking for doesn't exist” page) or failed DNS. Several are the free founder tools that bring in search traffic, so a visitor who clicks “VC Database” or “Business Name Search” leaves on an error page. Five more footer links to the same paths are hidden with a <code>hide</code> class, so they don't show, but they are still in the HTML that search engines crawl.</p></div>
+  <div><p>On 13 Dec 2026 the check loaded www.firstbase.io and followed every link in its header menus and visible footer. These eight answered with HTTP 404 (the “The page you were looking for doesn't exist” page) or failed DNS. Several are the free founder tools that bring in search traffic, so a visitor who clicks “VC Database” or “Business Name Search” leaves on an error page. Five more footer links to the same paths are hidden with a <code>hide</code> class, so they don't show, but they are still in the HTML that search engines crawl.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on firstbase.io</th><th>Goes to</th><th>Result</th></tr><tr><td>Sales Tax (menu)</td><td>/sales-tax</td><td><span class="pill bad">404</span></td></tr><tr><td>Calculators (menu)</td><td>tools.firstbase.io</td><td><span class="pill bad">no A/AAAA/CNAME</span></td></tr><tr><td>VC Database (menu)</td><td>/vc-database</td><td><span class="pill bad">404</span></td></tr><tr><td>Business Name Search (menu)</td><td>/business-name-search</td><td><span class="pill bad">404</span></td></tr><tr><td>Business Name Generator (menu)</td><td>/business-name-generator</td><td><span class="pill bad">404</span></td></tr><tr><td>Careers (menu)</td><td>/careers</td><td><span class="pill bad">404</span></td></tr><tr><td>Firstbase Sales Tax (footer)</td><td>/sales-tax</td><td><span class="pill bad">404</span></td></tr><tr><td>Incorporation API (footer)</td><td>/api</td><td><span class="pill bad">404</span></td></tr></table></div>
   <pre><span class="c"># reproduce</span>
 curl -s -o /dev/null -w '%{http_code}\n' https://www.firstbase.io/careers      <span class="c"># 404</span>
@@ -57,7 +57,7 @@ dig +short tools.firstbase.io                                                   
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Firstbase%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/firstbase">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Firstbase. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Firstbase.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Firstbase, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Firstbase.</div></footer>
 <script src="../assets/scorer.js"></script><script src="tool.js"></script>
 <script>
 

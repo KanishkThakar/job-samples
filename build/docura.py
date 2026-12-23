@@ -11,7 +11,7 @@ S = dict(
     kicker="Record review test set · sample for Docura Health",
     h1="Three links inside your blog posts lead to <em>404 pages</em>.",
     lede="Each one points at <code>blog-&lt;slug&gt;.html</code>, an older file-style address, while the articles now live at <code>/blog/&lt;slug&gt;</code>. "
-         "I checked every page in your sitemap and these are the only three. Below that is the test set my email proposed: a records bundle, the correct chronology with page cites, and a script that scores every release.",
+         "Every page in your sitemap was checked and these are the only three. Below that is the test set my email proposed: a records bundle, the correct chronology with page cites, and a script that scores every release.",
     finding=dict(
         h2="Relative .html links that resolve under /blog/blog-…",
         body="""<p>On 11 Dec 2026 I fetched all 22 URLs in <code>docurahealth.com/sitemap.xml</code> and followed every internal link on them (25 distinct). Three return 404.

@@ -16,11 +16,11 @@
   <div class="kicker">Compliance flag test set · sample for Blee</div>
   <h1>The Google Analytics opt-out link in your privacy policy opens a 404.</h1>
   <p class="lede">In the cookies section of blee.com/legal/privacy-policy, the opt-out link ends in <code>.][Google</code>, leftover Markdown, so it opens Google's 404 page. Below it is the compliance flag test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the reviewers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the reviewers</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>Two sentences got fused into one link.</h2>
   <div><p>On 13 Dec 2026 I read the privacy policy on www.blee.com. The sentence about Google Analytics ends “To learn more or to opt out, visit” and then a link whose address is <code>https://policies.google.com/privacy/google-partners.][Google</code>. The text after it reads “Google advertising features…”, so the next sentence's first word ended up inside the link. Clicked, it opens Google's “404. That's an error.” The intended address, <code>https://policies.google.com/privacy/google-partners</code>, loads normally.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Result</th></tr><tr><td>policies.google.com/privacy/google-partners.][Google (as on the page)</td><td><span class="pill bad">404</span></td></tr><tr><td>policies.google.com/privacy/google-partners</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w '%{http_code}\n' 'https://policies.google.com/privacy/go
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Blee%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/blee">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Blee. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blee.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Blee, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blee.</div></footer>
 <script src="tool.js"></script>
 <script>
 

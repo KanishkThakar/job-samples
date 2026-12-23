@@ -15,14 +15,14 @@
 <header class="hero">
   <div class="kicker">Site check · arcimus.com</div>
   <h1>Three small fixes for arcimus.com</h1>
-  <p class="lede">I checked arcimus.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied.</p>
-  <div class="btns"><a class="btn" href="#rebuild">See the fixed version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <p class="lede">arcimus.com was checked with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied.</p>
+  <div class="btns"><a class="btn" href="#rebuild">See the fixed version</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Three things on arcimus.com I would fix first</h2>
-  <p>I loaded public pages of arcimus.com with normal page loads only. Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of arcimus.com with normal page loads only. Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.arcimus.com/" rel="nofollow noopener">https://www.arcimus.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage has no Open Graph tags at all (no og:title, og:description or og:image), so links shared on LinkedIn, Slack or X can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>// app/layout.tsx metadata
 openGraph: {
   title: &#x27;Arcimus&#x27;,
@@ -36,8 +36,8 @@ alternates: { canonical: &#x27;/&#x27; }</code></pre></div><div class="card afin
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and link preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the link preview card and the head tags, before and after the three fixes.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not Arcimus's site, not affiliated with Arcimus, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the link preview card and the head tags, before and after the three fixes.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Arcimus's site, not affiliated with Arcimus, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-arci-wrap"><div class="rb-arci-hero"><h3>A stream of engineering candidates who <em class="rb-arci-cu">ship</em>.</h3><p>Sourced and filtered by a technical founder. Real engineering judgment, not resumes or keyword filters.</p><span class="rb-arci-btn">Talk to us</span></div><div class="rb-arci-card"><span class="rb-arci-cap">Link preview</span><span class="rb-arci-ogimg rb-arci-bad">no og:image</span><span class="rb-arci-st">Arcimus - Engineering Intuition for Recruiters</span><span class="rb-arci-sd">Give your recruiters engineering intuition. A technical founder helping recruiting teams surface better engineers.</span><span class="rb-arci-note rb-arci-bad">No Open Graph tags, so shared links can show no preview image.</span></div><div class="rb-arci-list"><span class="rb-arci-cap">Homepage head</span><ul><li><span class="rb-arci-bad">no canonical tag</span></li><li><span class="rb-arci-bad">no structured data</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-arci-wrap"><div class="rb-arci-hero"><h3>A stream of engineering candidates who <em class="rb-arci-cu">ship</em>.</h3><p>Sourced and filtered by a technical founder. Real engineering judgment, not resumes or keyword filters.</p><span class="rb-arci-btn">Talk to us</span></div><div class="rb-arci-card"><span class="rb-arci-cap">Link preview</span><span class="rb-arci-ogimg rb-arci-ok">og.png, 1200 x 630</span><span class="rb-arci-st">Arcimus - Engineering Intuition for Recruiters</span><span class="rb-arci-sd">Give your recruiters engineering intuition. A technical founder helping recruiting teams surface better engineers.</span><span class="rb-arci-note rb-arci-ok">og:title, og:description, og:image and og:url set.</span></div><div class="rb-arci-list"><span class="rb-arci-cap">Homepage head</span><ul><li><span class="rb-arci-ok">&lt;link rel="canonical" href="https://www.arcimus.com/"/&gt;</span></li><li><span class="rb-arci-ok">Organization JSON-LD: name, url, email</span></li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Open Graph title, description, URL and a 1200 x 630 image added, so shares get a preview image.</li><li>Canonical tag set to https://www.arcimus.com/.</li><li>Organization JSON-LD added to the layout.</li><li>Off-white, near-black and the copper accent from your homepage styles; no logo reused.</li></ul>
 </section>
@@ -57,7 +57,7 @@ alternates: { canonical: &#x27;/&#x27; }</code></pre></div><div class="card afin
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arcimus%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arcimus">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arcimus. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arcimus.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Arcimus, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arcimus.</div></footer>
 
 <script>
 

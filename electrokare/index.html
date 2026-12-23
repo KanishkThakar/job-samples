@@ -16,11 +16,11 @@
   <div class="kicker">ECG external validation report · sample for Electrokare</div>
   <h1><em>ECG Interpretation</em> in your Clinical menu doesn't open its page.</h1>
   <p class="lede">Its link is written <code>#https://electrokare-clinical.webflow.io/products/kalia</code>, so a click only adds a fragment to the URL and the visitor stays on the home page. Below it is the ECG external validation report my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Open the report</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Open the report</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>A stray # in one menu link.</h2>
   <div><p>On 13 Dec 2026 I opened the Clinical menu on electrokare.com and clicked each item. Overview, Cardiac Screening and Acute Care open their pages. ECG Interpretation changes the address to <code>electrokare.com/#https://…/products/kalia</code> and nothing else happens. The page it should open exists: without the leading <code>#</code> it returns 200.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Clinical menu item</th><th>href</th><th>Result</th></tr><tr><td>Overview</td><td>electrokare-clinical.webflow.io/</td><td><span class="pill good">opens</span></td></tr><tr><td>Cardiac Screening</td><td>…/products/systole</td><td><span class="pill good">opens</span></td></tr><tr><td>Acute Care</td><td>…/products/frame</td><td><span class="pill good">opens</span></td></tr><tr><td>ECG Interpretation</td><td>#https://…/products/kalia</td><td><span class="pill bad">stays on home</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://electrokare-clinical.webflow.io
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Electrokare%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/electrokare">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Electrokare. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Electrokare.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Electrokare, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Electrokare.</div></footer>
 <script src="tool.js"></script>
 <script>
 

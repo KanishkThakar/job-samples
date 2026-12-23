@@ -16,11 +16,11 @@
   <div class="kicker">Freight document test set · sample for Send AI</div>
   <h1>Most of the pages your <em>sitemap</em> lists return 404.</h1>
   <p class="lede"><code>sitemap-0.xml</code> lists paths like <code>/pricing</code> and <code>/industry/finance</code>, which now return 404 because the live pages mostly sit under <code>/en/</code>. Below it is the freight document test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The sitemap predates the /en/ prefix.</h2>
   <div><p>On 13 Dec 2026 I requested every URL in send.ai's sitemap. 10 answered 200 (the home page, company, contact and legal pages). The other 18 returned 404. For 13 of them the same path under <code>/en/</code> returns 200; the five news posts return 404 under <code>/en/</code> as well. The home page's canonical is also <code>https://www.send.ai/</code>, which answers 307 to <code>/en</code>.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Sitemap URL</th><th>Result</th><th>Same path under /en/</th></tr><tr><td>/pricing</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>/mission</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>/industry/finance (and 5 more industries)</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>/platform/ai-inbox</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>/resources/news</td><td><span class="pill bad">404</span></td><td><span class="pill good">200</span></td></tr><tr><td>5 news posts (e.g. the Gradient Ventures funding post)</td><td><span class="pill bad">404</span></td><td><span class="pill bad">404</span></td></tr></table></div>
@@ -57,7 +57,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://www.send.ai/en/pricing   <span 
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Send AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/send-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Send AI. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Send AI.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Send AI, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Send AI.</div></footer>
 <script src="../assets/scorer.js"></script><script src="tool.js"></script>
 <script>
 

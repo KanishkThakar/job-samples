@@ -1,6 +1,6 @@
 {
  "h2": "One thing on boathousecloud.com I would fix first",
- "intro": "I loaded only public pages with normal page loads (24 requests in total). The site is in good shape; the one item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded only public pages with normal page loads (24 requests in total). The site is in good shape; the one item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "SEO",

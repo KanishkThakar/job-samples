@@ -16,13 +16,13 @@
   <div class="kicker">Multi-entity tax deadline test set · sample for Keeyns</div>
   <h1>On your platform pages, one <em>Try Keeyns</em> button leads to a sandbox “Page not found”.</h1>
   <p class="lede">On /platform/workspaces, /platform/user-management and /platform/workflows, the header's “Try Keeyns” goes to keeyns.com/demo, but the “Try Keeyns” button in the page body links to <code>keeyns-com.sandbox.hs-sites-eu1.com/contact</code>, a HubSpot sandbox address that shows “PAGE NOT FOUND”. A prospect reading about the product clicks the call to action and lands on an error on a sandbox domain. Below it is the multi-entity tax deadline test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a calendar</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a calendar</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>A sandbox URL leaked into the live pages.</h2>
-  <div><p>On 19 Dec 2026 I checked every page in keeyns.com's sitemap (151 URLs) for links to the sandbox host. Four pages have them: the three platform pages above, where the visible body button “Try Keeyns” points there, and /tax-governance. In a browser the sandbox URL returns 404 with “PAGE NOT FOUND. The page you were looking for at this URL could not be found.” The same button text in the site header goes to keeyns.com/demo and works.</p></div>
+  <div><p>On 19 Dec 2026 the check checked every page in keeyns.com's sitemap (151 URLs) for links to the sandbox host. Four pages have them: the three platform pages above, where the visible body button “Try Keeyns” points there, and /tax-governance. In a browser the sandbox URL returns 404 with “PAGE NOT FOUND. The page you were looking for at this URL could not be found.” The same button text in the site header goes to keeyns.com/demo and works.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>“Try Keeyns” target</th><th>Result</th></tr><tr><td>/platform/workspaces (body)</td><td>keeyns-com.sandbox.hs-sites-eu1.com/contact</td><td><span class="pill bad">404</span></td></tr><tr><td>/platform/user-management (body)</td><td>same</td><td><span class="pill bad">404</span></td></tr><tr><td>/platform/workflows (body)</td><td>same</td><td><span class="pill bad">404</span></td></tr><tr><td>/tax-governance</td><td>links the same sandbox host</td><td><span class="pill bad">404</span></td></tr><tr><td>Site header, every page</td><td>keeyns.com/demo</td><td><span class="pill ok">works</span></td></tr></table></div>
   <pre><span class="c"># reproduce</span>
 curl -sI https://keeyns-com.sandbox.hs-sites-eu1.com/contact | head -1</pre>
@@ -55,7 +55,7 @@ curl -sI https://keeyns-com.sandbox.hs-sites-eu1.com/contact | head -1</pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Keeyns%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/keeyns">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Keeyns. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Keeyns.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Keeyns, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Keeyns.</div></footer>
 <script src="tool.js"></script>
 <script>
 

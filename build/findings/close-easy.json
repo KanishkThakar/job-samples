@@ -4,7 +4,7 @@
  "lede": "On closeeasy.co.uk, the bespoke-pricing “Let's talk →” button and the mobile menu's “Talk to Sales →” link to <code>https://https://calendar.app.google/…</code>, so the browser looks for a host called “https” and the booking page never opens. Below it is the {TOOL} my email proposed.",
  "finding": {
   "h2": "Two of six booking links carry the scheme twice.",
-  "body": "<p>On 13 Dec 2026 I checked the booking links on www.closeeasy.co.uk. Four “Talk to Sales” links go to <code>https://calendar.app.google/sGqYVpWjgchJCfbY7</code>, which redirects to your Google Calendar booking page. Two go to <code>https://https://calendar.app.google/sGqYVpWjgchJCfbY7</code>: “Let's talk →” under “Bespoke pricing for 300+ cases” in the pricing section, and “Talk to Sales →” in the mobile menu. A browser reads that address as host <code>https</code>, which doesn't exist (NXDOMAIN), so the largest prospects and phone visitors get an error instead of the calendar.</p>",
+  "body": "<p>On 13 Dec 2026 the check checked the booking links on www.closeeasy.co.uk. Four “Talk to Sales” links go to <code>https://calendar.app.google/sGqYVpWjgchJCfbY7</code>, which redirects to your Google Calendar booking page. Two go to <code>https://https://calendar.app.google/sGqYVpWjgchJCfbY7</code>: “Let's talk →” under “Bespoke pricing for 300+ cases” in the pricing section, and “Talk to Sales →” in the mobile menu. A browser reads that address as host <code>https</code>, which doesn't exist (NXDOMAIN), so the largest prospects and phone visitors get an error instead of the calendar.</p>",
   "heads": [
    "Link",
    "href",

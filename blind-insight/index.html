@@ -16,11 +16,11 @@
   <div class="kicker">Query parity test set · sample for Blind Insight</div>
   <h1><em>Docs</em> in your header and footer leads to a name that doesn't resolve.</h1>
   <p class="lede">Both “Docs” links on blindinsight.com go to <code>docs.blindinsight.io</code>. The name servers that <code>blindinsight.io</code> is delegated to refuse to answer for it, so every lookup fails. Below it is the query parity test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the parity check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the parity check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>A delegation to name servers with no zone.</h2>
   <div><p>On 13 Dec 2026 the .io registry listed four Amazon Route 53 name servers for <code>blindinsight.io</code>. Asked directly, they answered REFUSED, which is what Route 53 does when it holds no hosted zone for a name. Public resolvers (1.1.1.1, 8.8.8.8, 9.9.9.9) therefore return SERVFAIL for <code>docs.blindinsight.io</code>, and a browser shows “site can't be reached”. A developer who clicks “Docs” to evaluate the product gets nothing.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on blindinsight.com</th><th>Goes to</th><th>Result</th></tr><tr><td>Docs (header)</td><td>docs.blindinsight.io</td><td><span class="pill bad">SERVFAIL</span></td></tr><tr><td>Docs (footer)</td><td>docs.blindinsight.io</td><td><span class="pill bad">SERVFAIL</span></td></tr></table></div>
@@ -57,7 +57,7 @@ dig docs.blindinsight.io @8.8.8.8 | grep status              <span class="c"># S
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Blind Insight%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/blind-insight">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Blind Insight. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blind Insight.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Blind Insight, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Blind Insight.</div></footer>
 <script src="tool.js"></script>
 <script>
 

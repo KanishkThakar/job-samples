@@ -16,11 +16,11 @@
   <div class="kicker">Checkout skimming detection test set · sample for RapidSpike</div>
   <h1>On 22 of your blog posts, the <em>Magecart Detection</em> link leads to “Page not found”.</h1>
   <p class="lede">Posts such as the JM Bullion and FabFitFun breach write-ups link “Magecart Detection”, “Attack Detection” and similar text to <code>/security-magecart-detection/</code>, which returns 404. Your live product page is <code>/magecart-attack-detection/</code> (CartShark). The reader most ready to buy, the one who just read about a breach, hits an error. Below it is the checkout skimming detection test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a detection version</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a detection version</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>Old product URLs were retired without redirects.</h2>
   <div><p>On 19 Dec 2026 I read every blog post in your sitemap (574) and checked each link inside the article body that points back to rapidspike.com. 60 posts carry at least one internal link that returns 404, across 25 dead addresses. The biggest is /security-magecart-detection/, linked from 22 posts; in a browser the “Attack Detection” link on the JM Bullion post is visible and lands on “Page not found - RapidSpike”, while /magecart-attack-detection/ loads the current CartShark page. Other retired paths include /uptime-monitoring/ (6 posts) and /synthetic-website-monitoring/ (3 posts). None of these old URLs redirects.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Dead address</th><th>Blog posts linking it</th><th>Result</th></tr><tr><td>/security-magecart-detection/</td><td>22</td><td><span class="pill bad">404</span></td></tr><tr><td>/uptime-monitoring/</td><td>6</td><td><span class="pill bad">404</span></td></tr><tr><td>/synthetic-website-monitoring/</td><td>3</td><td><span class="pill bad">404</span></td></tr><tr><td>/performance-intelligent-page-monitoring/</td><td>3</td><td><span class="pill bad">404</span></td></tr><tr><td>/kb/webhook-notifications/</td><td>3</td><td><span class="pill bad">404</span></td></tr><tr><td>20 more addresses</td><td>1 to 2 each</td><td><span class="pill bad">404</span></td></tr><tr><td>/magecart-attack-detection/ (current page)</td><td></td><td><span class="pill ok">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://www.rapidspike.com/security-mag
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RapidSpike%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/rapidspike">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RapidSpike. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RapidSpike.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for RapidSpike, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RapidSpike.</div></footer>
 <script src="tool.js"></script>
 <script>
 

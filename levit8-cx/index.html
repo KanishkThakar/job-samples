@@ -16,11 +16,11 @@
   <div class="kicker">Support answer test set · sample for Levit8 CX</div>
   <h1>Links to getlevit8.com share <em>without a preview image</em>.</h1>
   <p class="lede">The og:image and twitter:image on getlevit8.com point to <code>/assets/levit8-og.png</code>, which returns 404, so Slack, LinkedIn and X show a bare link. Below it is the support answer test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The image the share card asks for isn't there.</h2>
   <div><p>On 13 Dec 2026 I read the head of www.getlevit8.com. Both <code>og:image</code> and <code>twitter:image</code> are <code>https://getlevit8.com/assets/levit8-og.png</code>; that request redirects to www and returns 404 on both hosts. Separately, the canonical tag and every URL in your sitemap use <code>https://getlevit8.com/…</code>, which answers 307 to <code>www.getlevit8.com</code>, so search engines are pointed at addresses that redirect.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Tag</th><th>Value</th><th>Result</th></tr><tr><td>og:image, twitter:image</td><td>getlevit8.com/assets/levit8-og.png</td><td><span class="pill bad">404</span></td></tr><tr><td>canonical, sitemap URLs</td><td>https://getlevit8.com/…</td><td><span class="pill warn">307 → www</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -sI https://getlevit8.com/ | grep -i location   <span class="c"># https://w
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Levit8 CX%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/levit8-cx">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Levit8 CX. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Levit8 CX.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Levit8 CX, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Levit8 CX.</div></footer>
 <script src="tool.js"></script>
 <script>
 

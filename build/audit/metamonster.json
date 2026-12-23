@@ -1,6 +1,6 @@
 {
  "h2": "One thing on metamonster.ai I would fix first",
- "intro": "I loaded public pages of metamonster.ai with normal page loads only (30 requests in total). The site is in good shape: titles, descriptions, canonicals, alt text and structured data all checked out. The item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded public pages of metamonster.ai with normal page loads only (30 requests in total). The site is in good shape: titles, descriptions, canonicals, alt text and structured data all checked out. The item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "Speed",
@@ -11,7 +11,7 @@
  ],
  "rebuild": {
   "h2": "Your homepage hero, with a lighter font load",
-  "intro": "I rebuilt the homepage hero as a mock-up and listed the font families it asks for, before and after.",
+  "intro": "The homepage hero is rebuilt here as a mock-up, with the font families it asks for, before and after.",
   "before": "<div class=\"rb-mm-wrap\"><div class=\"rb-mm-hero\"><h3>Create SEO content you&#39;re proud to publish</h3><p>Plan, write and optimize SEO content. Sourced facts, your voice, checks before it ships.</p><span class=\"rb-mm-btn\">Start free</span></div><div class=\"rb-mm-box\"><span class=\"rb-mm-cap\">Font families requested in the head</span><ul><li>Sora</li><li>Geist Mono</li><li><span class=\"rb-mm-bad\">Fraunces (unused)</span></li><li><span class=\"rb-mm-bad\">Dancing Script (unused)</span></li></ul></div></div>",
   "after": "<div class=\"rb-mm-wrap\"><div class=\"rb-mm-hero\"><h3>Create SEO content you&#39;re proud to publish</h3><p>Plan, write and optimize SEO content. Sourced facts, your voice, checks before it ships.</p><span class=\"rb-mm-btn\">Start free</span></div><div class=\"rb-mm-box\"><span class=\"rb-mm-cap\">Font families requested in the head</span><ul><li><span class=\"rb-mm-ok\">Sora</span></li><li><span class=\"rb-mm-ok\">Geist Mono</span></li></ul><span class=\"rb-mm-val\">Two families instead of four, so fewer font files can block the first paint.</span></div></div>",
   "css": ".rb-mm-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-mm-hero{background:#fdf4ff;color:#18181b;border:2px solid #18181b;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-mm-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-mm-hero p{margin:0;color:#52525b;font-size:15px;max-width:52ch}.rb-mm-btn{display:inline-block;background:#a21caf;color:#fff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-mm-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-mm-box{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-mm-box ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6}.rb-mm-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-mm-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-mm-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-mm-hero{padding:20px 16px}}",

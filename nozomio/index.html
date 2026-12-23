@@ -16,11 +16,11 @@
   <div class="kicker">External docs retrieval eval · sample for Nozomio (Nia)</div>
   <h1>Every share of nozomio.com asks for a <em>large image that isn't there</em>.</h1>
   <p class="lede">The page declares a 1200×630 <code>og:image</code> and <code>twitter:image</code> at <code>nozomio.com/og-image.png</code>. That URL redirects to www and returns 404, so X, Slack and LinkedIn previews render without it. Below that is the eval my email proposed: questions about library APIs that changed, the current doc passage for each, a retrieval baseline that runs here, and a check on the code an agent writes.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a retrieval release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a retrieval release</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 11 Dec 2026</div>
+  <div class="label">What the check found · checked 11 Dec 2026</div>
   <h2>The image, and the canonical, point at a URL that redirects.</h2>
   <div><p>On 11 Dec 2026 the home page's <code>&lt;head&gt;</code> had <code>twitter:card</code> set to <code>summary_large_image</code> and both image tags set to <code>https://nozomio.com/og-image.png</code>.
 Requesting it gives a 308 to <code>https://www.nozomio.com/og-image.png</code>, which is a 404 HTML page. Some preview crawlers follow the redirect and get the 404; either way there is no image to show.</p>
@@ -78,7 +78,7 @@ The real version would pin each library version in a sandbox, run every snippet 
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nozomio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nozomio">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nozomio. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nozomio.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Nozomio, made with AI coding tools. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nozomio.</div></footer>
 <script src="docs_eval.js"></script>
 <script>
 

@@ -16,11 +16,11 @@
   <div class="kicker">Cycle-count reconciler · sample for Gather AI</div>
   <h1>Anyone who types your name as one word lands on <em>a GoDaddy “for sale” page</em>.</h1>
   <p class="lede">gatherai.com redirects to forsale.godaddy.com, and its DNS publishes a null MX, so mail to an @gatherai.com address is refused. Your Greenhouse board uses the same one-word slug, “gatherai”. Below it is the cycle-count reconciler built for the software role.</p>
-  <div class="btns"><a class="btn" href="#tool">Reconcile the scan</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Reconcile the scan</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>The one-word domain belongs to someone else's sale listing.</h2>
   <div><p>On 18 Dec 2026 <code>https://gatherai.com/</code> returned a one-line page whose script sends the browser to <code>/lander</code>, which ends on <code>forsale.godaddy.com/forsale/gatherai.com</code> titled “gatherai.com is for sale”. Its MX record is <code>0 .</code>, the null MX that tells mail servers the domain accepts no email. Your site is <code>gather.ai</code> (200), and your Greenhouse board is <code>job-boards.greenhouse.io/gatherai</code>, so candidates and customers who guess the .com end up on a sale page, and the name is open to a lookalike.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Name</th><th>What it does</th><th>Result</th></tr><tr><td>gatherai.com</td><td>JS redirect to /lander, then GoDaddy for-sale page</td><td><span class="pill bad">for sale</span></td></tr><tr><td>gatherai.com MX</td><td>0 . (null MX)</td><td><span class="pill bad">mail refused</span></td></tr><tr><td>gather.ai</td><td>your site</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -56,7 +56,7 @@ dig MX gatherai.com +short   <span class="c"># 0 .</span></pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Gather AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/gather-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Gather AI. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Gather AI.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Gather AI, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Gather AI.</div></footer>
 <script src="tool.js"></script>
 <script>
 

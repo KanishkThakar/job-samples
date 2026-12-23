@@ -16,13 +16,13 @@
   <div class="kicker">Auto-update decision test set · sample for ToDesktop</div>
   <h1>An update is only right if <em>the right clients get it</em>.</h1>
   <p class="lede">One invented Electron app with a release feed across stable, beta and alpha, four platform targets and eight installed clients. Hard cases are planted on purpose: 1.10.0 against 1.9.0, 2.0.0-beta.10 against 2.0.0-beta.2, a beta user who should take a newer stable, a staged rollout edge, a pulled release, a minimum OS and a missing platform artifact.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the update check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the update check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 23 Dec 2026</div>
   <h2>Three things on todesktop.com I would fix first</h2>
-  <p>I loaded public pages of todesktop.com with normal page loads only. Each item below was re-checked on 23 Dec 2026.</p>
+  <p>The check loaded public pages of todesktop.com with normal page loads only. Each item below was re-checked on 23 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.todesktop.com/" rel="nofollow noopener">https://www.todesktop.com/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The Open Graph tags use name="og:image" and name="og:title" instead of property=, so crawlers that read only property= (Facebook's does) can show no preview image.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta property=&quot;og:image&quot; content=&quot;https://www.todesktop.com/electron/images/og-1200x630.png&quot;/&gt;
 // Qwik head: { property: &#x27;og:image&#x27;, content: &#x27;https://www.todesktop.com/electron/images/og-1200x630.png&#x27; }</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="http://www.todesktop.com/" rel="nofollow noopener">http://www.todesktop.com/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The http version returns 200 with the full page and does not redirect to https, so a second copy of the homepage can be indexed.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>Cloudflare: turn &quot;Always Use HTTPS&quot; on (301 from http to https)</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.todesktop.com/" rel="nofollow noopener">https://www.todesktop.com/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The homepage title is just "ToDesktop", with no words people search for.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;ToDesktop | Build, ship and auto-update Electron apps&lt;/title&gt;</code></pre></div></div>
 </section>
@@ -30,8 +30,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero, link preview and search result, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the link preview and search result before and after the three fixes.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not ToDesktop's site, not affiliated with ToDesktop, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the link preview and search result before and after the three fixes.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not ToDesktop's site, not affiliated with ToDesktop, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-tdk-wrap"><div class="rb-tdk-hero"><h3>Release, Secure and Scale your <em>Electron App</em></h3><p>Effortless deployment, robust security and seamless auto-updates.</p><div class="rb-tdk-btns"><span class="rb-tdk-btn">Start free trial</span><span class="rb-tdk-btn rb-tdk-ghost">Read docs</span></div><div class="rb-tdk-shape"></div></div><div class="rb-tdk-card"><span class="rb-tdk-cap">Link preview</span><div class="rb-tdk-img">Preview image can be skipped</div><span class="rb-tdk-st">ToDesktop</span><span class="rb-tdk-sd">&lt;meta name="og:image" ...&gt;</span></div><div class="rb-tdk-serp"><span class="rb-tdk-cap">Search result preview</span><span class="rb-tdk-st"><span class="rb-tdk-bad">ToDesktop</span></span><span class="rb-tdk-su">www.todesktop.com</span><span class="rb-tdk-sd">http://www.todesktop.com also serves the full page (200), a second copy that can be indexed.</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-tdk-wrap"><div class="rb-tdk-hero"><h3>Release, Secure and Scale your <em>Electron App</em></h3><p>Effortless deployment, robust security and seamless auto-updates.</p><div class="rb-tdk-btns"><span class="rb-tdk-btn">Start free trial</span><span class="rb-tdk-btn rb-tdk-ghost">Read docs</span></div><div class="rb-tdk-shape"></div></div><div class="rb-tdk-card"><span class="rb-tdk-cap">Link preview</span><div class="rb-tdk-img  rb-tdk-has">og-1200x630.png</div><span class="rb-tdk-st">ToDesktop</span><span class="rb-tdk-sd">&lt;meta property="og:image" ...&gt;</span></div><div class="rb-tdk-serp"><span class="rb-tdk-cap">Search result preview</span><span class="rb-tdk-st"><span class="rb-tdk-ok">ToDesktop | Build, ship and auto-update Electron apps</span></span><span class="rb-tdk-su">www.todesktop.com</span><span class="rb-tdk-sd">http://www.todesktop.com redirects to https://www.todesktop.com/, so one copy is indexed.</span></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>og: tags switched from name= to property=, so the preview image can be picked up.</li><li>http version redirects to https, so only one copy of the homepage is indexed.</li><li>Title names what ToDesktop does; dark navy, purple and green from your homepage styles; no logo reused.</li></ul>
 </section>
@@ -57,7 +57,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ToDesktop%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/todesktop">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ToDesktop. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ToDesktop.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for ToDesktop, made with AI coding tools. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ToDesktop.</div></footer>
 <script src="tool.js"></script>
 <script>
 

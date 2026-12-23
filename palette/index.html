@@ -16,11 +16,11 @@
   <div class="kicker">Commission calculation tests · sample for Palette</div>
   <h1>The <em>Login</em> link in your site footer goes to an address browsers can't find.</h1>
   <p class="lede">The footer “Login” on palettehq.com links to <code>app.palettehq.com</code>, which has no reachable address, so browsers show “site can't be reached.” Three resource cards on the home page also open 404 pages. Below it is the commission calculation tests my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Recompute the payouts</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Recompute the payouts</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>Customers who log in from your site hit a DNS error.</h2>
   <div><p>On 13 Dec 2026 I followed the links on www.palettehq.com. The footer “Login” goes to <code>https://app.palettehq.com/#/login</code>. That name is a CNAME to a CloudFront hostname that returns no address on 1.1.1.1 or 8.8.8.8, so neither curl nor a browser can connect (“could not be found: its name does not resolve”). Separately, the three resource cards “Navigating Sales Compensation in the Usage-Based Pricing Era”, “Getting Finance and Sales in Sync” and “Managing Comp Plans Through Life Events” link to <code>8841140.hs-sites.com</code> pages that return 404.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on palettehq.com</th><th>Target</th><th>Result</th></tr><tr><td>Footer “Login”</td><td>app.palettehq.com/#/login</td><td><span class="pill bad">no address</span></td></tr><tr><td>Resource card</td><td>8841140.hs-sites.com/sales-comp-ubp-era</td><td><span class="pill bad">404</span></td></tr><tr><td>Resource card</td><td>8841140.hs-sites.com/finance-sales</td><td><span class="pill bad">404</span></td></tr><tr><td>Resource card</td><td>8841140.hs-sites.com/life-events</td><td><span class="pill bad">404</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://8841140.hs-sites.com/finance-sa
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Palette%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/palette">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Palette. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Palette.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Palette, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Palette.</div></footer>
 <script src="tool.js"></script>
 <script>
 

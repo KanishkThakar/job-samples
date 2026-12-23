@@ -16,11 +16,11 @@
   <div class="kicker">Dependency change checks · sample for KareInn</div>
   <h1>Anyone who types <em>www.kareinn.com</em> gets a timeout.</h1>
   <p class="lede">kareinn.com loads, but www.kareinn.com resolves to a different server that never answers, over https or http, so visitors who add “www” see the browser give up. Below it is the dependency change checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The www record points at an old server.</h2>
   <div><p>On 13 Dec 2026 three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) gave the same answers: <code>kareinn.com</code> → 51.104.28.83 and <code>www.kareinn.com</code> → 109.73.127.86. The apex returns 200 in about two seconds. The www address timed out after 30 seconds on every try, four with curl (two https, two http) and one in a browser, which reported that the site didn't answer in time.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Address</th><th>Resolves to</th><th>Result</th></tr><tr><td>https://kareinn.com/</td><td>51.104.28.83</td><td><span class="pill good">200</span></td></tr><tr><td>https://www.kareinn.com/</td><td>109.73.127.86</td><td><span class="pill bad">timeout</span></td></tr><tr><td>http://www.kareinn.com/</td><td>109.73.127.86</td><td><span class="pill bad">timeout</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s -o /dev/null -m 30 -w '%{http_code}\n' https://www.kareinn.com/   <span 
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=KareInn%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kareinn">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for KareInn. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with KareInn.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for KareInn, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with KareInn.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,13 +16,13 @@
   <div class="kicker">Pentest finding benchmark · sample for Fleuret</div>
   <h1>A finding counts when its proof <em>replays</em>, and a fix counts when the retest covers every route.</h1>
   <p class="lede">Four small test apps carry 18 planted issues across nine vulnerability classes, and each app has a patched twin where some fixes are complete and some are not. Pick a build's run log and see what it caught, which classes it never tried, which proofs replay 3 of 3, and which retest verdicts are wrong.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a build</a><a class="btn ghost" href="#finding">What I checked</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a build</a><a class="btn ghost" href="#finding">What was checked</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I checked · 18 Dec 2026</div>
-  <h2>Nothing broken in the checks I ran on fleuret.ai.</h2>
-  <p>Before building the tool, I looked at fleuret.ai the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="label">What was checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks run on fleuret.ai.</h2>
+  <p>Before the tool was built, fleuret.ai was checked the way a crawler and a first-time visitor would see it. Everything in this table passed; I list it so you know what was covered.</p>
   <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://fleuret.ai/, title “Fleuret | AI-powered automated pentesting”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>147 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>15 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
   
 </section>
@@ -48,7 +48,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fleuret%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fleuret">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Fleuret. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fleuret.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Fleuret, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Fleuret.</div></footer>
 <script src="tool.js"></script>
 <script>
 

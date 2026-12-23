@@ -16,13 +16,13 @@
   <div class="kicker">Pre-appointment information checks · sample for Close Easy</div>
   <h1>The <em>Let's talk</em> button on your pricing section opens a broken address.</h1>
   <p class="lede">On closeeasy.co.uk, the bespoke-pricing “Let's talk →” button and the mobile menu's “Talk to Sales →” link to <code>https://https://calendar.app.google/…</code>, so the browser looks for a host called “https” and the booking page never opens. Below it is the pre-appointment information checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check a case</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check a case</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>Two of six booking links carry the scheme twice.</h2>
-  <div><p>On 13 Dec 2026 I checked the booking links on www.closeeasy.co.uk. Four “Talk to Sales” links go to <code>https://calendar.app.google/sGqYVpWjgchJCfbY7</code>, which redirects to your Google Calendar booking page. Two go to <code>https://https://calendar.app.google/sGqYVpWjgchJCfbY7</code>: “Let's talk →” under “Bespoke pricing for 300+ cases” in the pricing section, and “Talk to Sales →” in the mobile menu. A browser reads that address as host <code>https</code>, which doesn't exist (NXDOMAIN), so the largest prospects and phone visitors get an error instead of the calendar.</p></div>
+  <div><p>On 13 Dec 2026 the check checked the booking links on www.closeeasy.co.uk. Four “Talk to Sales” links go to <code>https://calendar.app.google/sGqYVpWjgchJCfbY7</code>, which redirects to your Google Calendar booking page. Two go to <code>https://https://calendar.app.google/sGqYVpWjgchJCfbY7</code>: “Let's talk →” under “Bespoke pricing for 300+ cases” in the pricing section, and “Talk to Sales →” in the mobile menu. A browser reads that address as host <code>https</code>, which doesn't exist (NXDOMAIN), so the largest prospects and phone visitors get an error instead of the calendar.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>href</th><th>Result</th></tr><tr><td>“Let's talk →” (pricing, 300+ cases)</td><td>https://https://calendar.app.google/…</td><td><span class="pill bad">host “https”, no DNS</span></td></tr><tr><td>“Talk to Sales →” (mobile menu)</td><td>https://https://calendar.app.google/…</td><td><span class="pill bad">host “https”, no DNS</span></td></tr><tr><td>“Talk to Sales” (4 other links)</td><td>https://calendar.app.google/…</td><td><span class="pill good">302 to booking page</span></td></tr></table></div>
   <pre><span class="c"># reproduce (in the browser console on closeeasy.co.uk)</span>
 new URL(document.querySelector('a.pg-ent-cta').href).hostname   <span class="c"># "https"</span></pre>
@@ -55,7 +55,7 @@ new URL(document.querySelector('a.pg-ent-cta').href).hostname   <span class="c">
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Close Easy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/close-easy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Close Easy. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Close Easy.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Close Easy, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Close Easy.</div></footer>
 <script src="tool.js"></script>
 <script>
 

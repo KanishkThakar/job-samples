@@ -4,7 +4,7 @@
  "lede": "The scrolling testimonials on newsblur.com cite their sources, and seven of those links now return 404 or 410, including one thread on your own forum. Below it is the {TOOL} my email proposed.",
  "finding": {
   "h2": "The quotes are still there; some sources aren't.",
-  "body": "<p>On 13 Dec 2026 I checked every link in the testimonial rows on newsblur.com and opened each failure in a browser. I counted only pages that returned 404 or 410 there; sites that block scripted requests (403) and x.com were left out.</p>",
+  "body": "<p>On 13 Dec 2026 the check checked every link in the testimonial rows on newsblur.com and opened each failure in a browser. I counted only pages that returned 404 or 410 there; sites that block scripted requests (403) and x.com were left out.</p>",
   "heads": [
    "Card",
    "Link",

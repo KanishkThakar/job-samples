@@ -16,11 +16,11 @@
   <div class="kicker">Verification agent test set · sample for Isometric</div>
   <h1>The <em>Open APIs</em> link on your products page goes to a 404.</h1>
   <p class="lede">Under “Open API” on isometric.com/products, the “Open APIs” link goes to <code>docs.isometric.com/introduction</code>, which returns 404; the docs now start at <code>/getting-started</code>, which the “Documentation” link on the same page already uses. Below it is the verification agent test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the agents</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the agents</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>One docs link uses an old path.</h2>
   <div><p>On 18 Dec 2026 I followed the links on isometric.com/products in a browser. The “Open APIs” link in the Open API section points to <code>https://docs.isometric.com/introduction</code>, which returns 404. The docs root redirects (308) to <code>/getting-started</code>, and the page's other docs link, “Documentation”, already goes there. A developer who clicks through to the API from the product page lands on an error.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on /products</th><th>Target</th><th>Result</th></tr><tr><td>“Open APIs” (Open API section)</td><td>docs.isometric.com/introduction</td><td><span class="pill bad">404</span></td></tr><tr><td>“Documentation”</td><td>docs.isometric.com/getting-started</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://docs.isometric.com/introduction
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Isometric%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/isometric">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Isometric. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Isometric.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Isometric, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Isometric.</div></footer>
 <script src="tool.js"></script>
 <script>
 

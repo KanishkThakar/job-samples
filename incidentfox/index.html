@@ -16,11 +16,11 @@
   <div class="kicker">Incident replay benchmark · sample for IncidentFox</div>
   <h1>Both <em>Install to Your Workspace</em> buttons lead to a host that doesn't exist.</h1>
   <p class="lede">On incidentfox.ai, the two install buttons link to <code>slack.incidentfox.ai</code>. That name is a CNAME to an AWS load balancer that no longer resolves, so the browser shows “site can't be reached”. It looks like the incident type your product is built for: a load balancer was replaced and the DNS record kept the old name. Below that is the replay benchmark my email proposed, scoring two synthetic agent releases on six planted incidents.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the replay benchmark</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the replay benchmark</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 11 Dec 2026</div>
+  <div class="label">What the check found · checked 11 Dec 2026</div>
   <h2>The CNAME chain ends in NXDOMAIN.</h2>
   <div><p>The page has two buttons labelled <b>Install to Your Workspace</b>, both linking to <code>https://slack.incidentfox.ai/slack/install</code>.
 The three <b>Try Free (No Setup)</b> buttons go to a Slack invite on <code>join.slack.com</code> and are not affected.</p>
@@ -83,7 +83,7 @@ and would be replaced by structured answers or a reviewed LLM judge. The paid-tr
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=IncidentFox%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/incidentfox">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for IncidentFox. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with IncidentFox.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for IncidentFox, made with AI coding tools. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with IncidentFox.</div></footer>
 <script src="../assets/scorer.js"></script><script src="replay.js"></script>
 <script>
 

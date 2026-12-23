@@ -16,11 +16,11 @@
   <div class="kicker">Label artwork preflight · sample for Wisby</div>
   <h1>The “Contact the Wisby <em>sales team</em>” link in your PP Silver post opens a 404.</h1>
   <p class="lede">In the post “How to “premium” up the label”, the sentence inviting readers to ask about PP Silver links “sales team” to <code>sales@wisby.eu</code> without <code>mailto:</code>. Browsers treat that as a page address, so the click lands on <code>/how-to-premium-up-the-label/sales@wisby.eu</code>, which returns 404, right at the point a brewery is ready to ask. Below it is the label artwork preflight my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Preflight the files</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Preflight the files</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>One missing “mailto:” on the post's call to action.</h2>
   <div><p>On 19 Dec 2026 I opened the post in a browser. The sentence “Contact the Wisby sales team to get more information about PP Silver…” links the words “sales team”. Its href is the bare text <code>sales@wisby.eu</code>, which resolves to a path under the post and returns 404. The “Order FREE samples” button and the footer address on the same page use <code>mailto:</code> and work.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on the post</th><th>href</th><th>Result</th></tr><tr><td>“sales team” (article body)</td><td>sales@wisby.eu</td><td><span class="pill bad">404 page</span></td></tr><tr><td>“Order FREE samples”</td><td>mailto: sales@wisby.eu?subject=…</td><td><span class="pill ok">opens email</span></td></tr><tr><td>Footer sales@wisby.eu</td><td>mailto:sales@wisby.eu</td><td><span class="pill ok">opens email</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sI https://wisby.eu/how-to-premium-up-the-label/sales@wisby.eu | head -1</
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Wisby%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/wisby">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Wisby. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wisby.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Wisby, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Wisby.</div></footer>
 <script src="tool.js"></script>
 <script>
 

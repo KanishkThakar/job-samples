@@ -16,11 +16,11 @@
   <div class="kicker">Drug information answer test set · sample for InpharmD</div>
   <h1>Links to inpharmd.com shared on X show <em>no image</em>.</h1>
   <p class="lede">The home page's <code>twitter:image</code>, and the second of its two <code>og:image</code> tags, point to a logo under <code>www.inpharmd.com/assets/</code> that returns 404. Below it is the drug information answer test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the drafts</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the drafts</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>One working image tag, one broken one, and X uses the broken one.</h2>
   <div><p>On 13 Dec 2026 <code>https://inpharmd.com/</code> (which redirects to <code>/our_story</code>) carried two <code>og:image</code> tags: the first, on <code>inpharmd-public-assets.s3…/Inpharmd_Logo_New.png</code>, loads (200); the second, <code>www.inpharmd.com/assets/logo-no-tagline-dd7b2de6….png</code>, returns 404 on both www and the bare domain. <code>twitter:image</code> uses the 404 file. Which <code>og:image</code> a crawler picks when there are two varies by platform.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Tag</th><th>File</th><th>Result</th></tr><tr><td>og:image (1st)</td><td>S3 Inpharmd_Logo_New.png</td><td><span class="pill good">200</span></td></tr><tr><td>og:image (2nd)</td><td>/assets/logo-no-tagline-dd7b2de6….png</td><td><span class="pill bad">404</span></td></tr><tr><td>twitter:image</td><td>/assets/logo-no-tagline-dd7b2de6….png</td><td><span class="pill bad">404</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sL https://inpharmd.com/ | grep -oiE '&lt;meta[^&gt;]*(og:image"|twitter:i
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=InpharmD%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/inpharmd">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for InpharmD. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with InpharmD.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for InpharmD, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with InpharmD.</div></footer>
 <script src="tool.js"></script>
 <script>
 

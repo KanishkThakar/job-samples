@@ -4,9 +4,9 @@
  "lede": "Right after the header on proximi.io, a block of 157 links to online casino and betting sites is hidden from visitors with CSS tricks. Search engines that read the HTML see them; that pattern is typical of SEO spam injected into a site. Below it is the {TOOL} my email proposed.",
  "finding": {
   "h2": "Hidden spam links sit between the header and the page content.",
-  "body": "<p>On 19 Dec 2026 I loaded proximi.io in a browser and read the page. Immediately after the closing <code>&lt;/header&gt;</code> there is a <code>&lt;div&gt;</code> holding 157 links to casino and betting domains, for example <code>crore-bets.org</code>. None of them is visible: each is pushed off-screen (<code>text-indent: -3036px</code>, <code>left: 9225px</code>), sized to zero, or set to transparent zero-size text. The same block is in the HTML returned to a plain request with a browser user-agent. I found it on the home page only; /about-us/ and /contact/ don't have it, and a request with Googlebot's user-agent got a version without it, so Search Console may not show the problem.</p><p>Hidden outbound links like these are what search engines penalise as link spam, and on a WordPress site they usually mean a theme file, plugin or database entry has been modified by someone other than your team.</p>",
+  "body": "<p>On 19 Dec 2026 the check loaded proximi.io in a browser and read the page. Immediately after the closing <code>&lt;/header&gt;</code> there is a <code>&lt;div&gt;</code> holding 157 links to casino and betting domains, for example <code>crore-bets.org</code>. None of them is visible: each is pushed off-screen (<code>text-indent: -3036px</code>, <code>left: 9225px</code>), sized to zero, or set to transparent zero-size text. The same block is in the HTML returned to a plain request with a browser user-agent. It is on the home page only; /about-us/ and /contact/ don't have it, and a request with Googlebot's user-agent got a version without it, so Search Console may not show the problem.</p><p>Hidden outbound links like these are what search engines penalise as link spam, and on a WordPress site they usually mean a theme file, plugin or database entry has been modified by someone other than your team.</p>",
   "heads": [
-   "What I checked",
+   "What was checked",
    "Result"
   ],
   "rows": [

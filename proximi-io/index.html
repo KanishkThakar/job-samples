@@ -16,14 +16,14 @@
   <div class="kicker">Indoor route and search test set · sample for Proximi.io</div>
   <h1>Your home page HTML contains <em>157 hidden links to casino and betting sites</em>.</h1>
   <p class="lede">Right after the header on proximi.io, a block of 157 links to online casino and betting sites is hidden from visitors with CSS tricks. Search engines that read the HTML see them; that pattern is typical of SEO spam injected into a site. Below it is the indoor route and search test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the route checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the route checks</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>Hidden spam links sit between the header and the page content.</h2>
-  <div><p>On 19 Dec 2026 I loaded proximi.io in a browser and read the page. Immediately after the closing <code>&lt;/header&gt;</code> there is a <code>&lt;div&gt;</code> holding 157 links to casino and betting domains, for example <code>crore-bets.org</code>. None of them is visible: each is pushed off-screen (<code>text-indent: -3036px</code>, <code>left: 9225px</code>), sized to zero, or set to transparent zero-size text. The same block is in the HTML returned to a plain request with a browser user-agent. I found it on the home page only; /about-us/ and /contact/ don't have it, and a request with Googlebot's user-agent got a version without it, so Search Console may not show the problem.</p><p>Hidden outbound links like these are what search engines penalise as link spam, and on a WordPress site they usually mean a theme file, plugin or database entry has been modified by someone other than your team.</p></div>
-  <div class="tablewrap" style="margin-top:16px"><table><tr><th>What I checked</th><th>Result</th></tr><tr><td>Home page HTML (browser and browser user-agent)</td><td><span class="pill bad">157 hidden casino/betting links</span></td></tr><tr><td>Visible on screen</td><td>0 of 157</td></tr><tr><td>/about-us/, /contact/</td><td><span class="pill good">none</span></td></tr><tr><td>Home page with Googlebot user-agent</td><td><span class="pill warn">none (served differently)</span></td></tr></table></div>
+  <div><p>On 19 Dec 2026 the check loaded proximi.io in a browser and read the page. Immediately after the closing <code>&lt;/header&gt;</code> there is a <code>&lt;div&gt;</code> holding 157 links to casino and betting domains, for example <code>crore-bets.org</code>. None of them is visible: each is pushed off-screen (<code>text-indent: -3036px</code>, <code>left: 9225px</code>), sized to zero, or set to transparent zero-size text. The same block is in the HTML returned to a plain request with a browser user-agent. It is on the home page only; /about-us/ and /contact/ don't have it, and a request with Googlebot's user-agent got a version without it, so Search Console may not show the problem.</p><p>Hidden outbound links like these are what search engines penalise as link spam, and on a WordPress site they usually mean a theme file, plugin or database entry has been modified by someone other than your team.</p></div>
+  <div class="tablewrap" style="margin-top:16px"><table><tr><th>What was checked</th><th>Result</th></tr><tr><td>Home page HTML (browser and browser user-agent)</td><td><span class="pill bad">157 hidden casino/betting links</span></td></tr><tr><td>Visible on screen</td><td>0 of 157</td></tr><tr><td>/about-us/, /contact/</td><td><span class="pill good">none</span></td></tr><tr><td>Home page with Googlebot user-agent</td><td><span class="pill warn">none (served differently)</span></td></tr></table></div>
   <pre><span class="c"># reproduce (count hidden casino/betting links on the home page)</span>
 curl -sL -A 'Mozilla/5.0 Chrome/131' https://proximi.io/ | grep -oiE 'href="https?://[^"]*(casino|bet|slot|spin)[^"]*"' | grep -v proximi | wc -l   <span class="c"># 157</span></pre>
 </section>
@@ -55,7 +55,7 @@ curl -sL -A 'Mozilla/5.0 Chrome/131' https://proximi.io/ | grep -oiE 'href="http
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Proximi.io%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/proximi-io">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Proximi.io. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Proximi.io.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Proximi.io, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Proximi.io.</div></footer>
 <script src="tool.js"></script>
 <script>
 

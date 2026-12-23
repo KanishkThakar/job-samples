@@ -16,11 +16,11 @@
   <div class="kicker">Muster and positioning data checks · sample for Dimeq</div>
   <h1>The <em>News</em> link in your menu ends on an Application Error page.</h1>
   <p class="lede">www.dimeq.no/news hangs for about 30 seconds and then returns a 503 “Application Error”, on every try I made on 13 Dec 2026, while the home and About pages load. Below it is the muster and positioning data checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the drills</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the drills</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The news route doesn't answer in time, so the host cuts it off.</h2>
   <div><p>Both NEWS links in the site menu go to <code>https://www.dimeq.no/news</code>. On 13 Dec 2026 I requested it five times with curl over about an hour, and once in a browser: each request ran about 30 seconds and ended in HTTP 503 with the “Application Error” page. The response headers show the site runs on Heroku, whose router ends any request that takes longer than 30 seconds. The home page and <code>/about</code> return 200 within about three seconds, so the problem is limited to the news route.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Result</th><th>Time</th></tr><tr><td>/news (menu link “NEWS”)</td><td><span class="pill bad">503 Application Error</span></td><td>about 30 s</td></tr><tr><td>/</td><td><span class="pill good">200</span></td><td>about 1 s</td></tr><tr><td>/about</td><td><span class="pill good">200</span></td><td>about 3 s</td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w '%{http_code} %{time_total}s\n' https://www.dimeq.no/new
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Dimeq%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/dimeq">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Dimeq. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Dimeq.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Dimeq, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Dimeq.</div></footer>
 <script src="tool.js"></script>
 <script>
 

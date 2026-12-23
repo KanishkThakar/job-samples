@@ -1,17 +1,17 @@
 {
  "h2": "One thing on tryglim.ai I would fix first",
- "intro": "I loaded public pages of tryglim.ai with normal page loads only (25 requests in total). The item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded public pages of tryglim.ai with normal page loads only (25 requests in total). The item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "SEO",
    "url": "https://tryglim.ai/pricing/",
-   "seen": "Two pricing pages leave the brand out of the title: /pricing/ is \"Pricing | Get Your Brand Cited by AI\" and /pricing/agency/ is \"Per-client Pricing | AI visibility for Agencies\". Every other page I loaded ends in \"| Glim AI\", so these two can show in search results with no Glim name.",
+   "seen": "Two pricing pages leave the brand out of the title: /pricing/ is \"Pricing | Get Your Brand Cited by AI\" and /pricing/agency/ is \"Per-client Pricing | AI visibility for Agencies\". Every other page checked ends in \"| Glim AI\", so these two can show in search results with no Glim name.",
    "fix": "<title>Pricing: Get Your Brand Cited by AI | Glim AI</title>\n<title>Per-client Agency Pricing | Glim AI</title>"
   }
  ],
  "rebuild": {
   "h2": "Your pricing page in search, with the fix",
-  "intro": "I rebuilt the homepage hero as a small mock-up and added the search result preview for /pricing/, before and after.",
+  "intro": "The homepage hero is rebuilt here as a small mock-up, with the search result preview for /pricing/, before and after.",
   "before": "<div class=\"rb-glim-wrap\"><div class=\"rb-glim-hero\"><h3>Turn AI Answers Into Customers</h3><p>Track AI search visibility, audit your site and grow your brand.</p><span class=\"rb-glim-btn\">Start free</span></div><div class=\"rb-glim-serp\"><span class=\"rb-glim-cap\">Search result preview</span><span class=\"rb-glim-st\"><span class=\"rb-glim-bad\">Pricing | Get Your Brand Cited by AI</span></span><span class=\"rb-glim-su\">tryglim.ai &rsaquo; pricing</span><span class=\"rb-glim-sd\">Pricing scales with how fast you want AI models to recommend your brand. Test your AI visibility for free. Generate citable content, publish to blog.</span></div></div>",
   "after": "<div class=\"rb-glim-wrap\"><div class=\"rb-glim-hero\"><h3>Turn AI Answers Into Customers</h3><p>Track AI search visibility, audit your site and grow your brand.</p><span class=\"rb-glim-btn\">Start free</span></div><div class=\"rb-glim-serp\"><span class=\"rb-glim-cap\">Search result preview</span><span class=\"rb-glim-st\"><span class=\"rb-glim-ok\">Pricing: Get Your Brand Cited by AI | Glim AI</span></span><span class=\"rb-glim-su\">tryglim.ai &rsaquo; pricing</span><span class=\"rb-glim-sd\">Pricing scales with how fast you want AI models to recommend your brand. Test your AI visibility for free. Generate citable content, publish to blog.</span></div></div>",
   "css": ".rb-glim-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-glim-hero{background:#0a0a0a;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-glim-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-glim-hero p{margin:0;color:#e9ecef;font-size:15px;max-width:52ch}.rb-glim-btn{display:inline-block;background:#059669;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-glim-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-glim-serp,.rb-glim-card{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-glim-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-glim-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-glim-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45;overflow-wrap:anywhere}.rb-glim-bad{background:#fde8e8;border-radius:3px}.rb-glim-ok{background:#e6f4ea;border-radius:3px}@media (max-width:560px){.rb-glim-hero{padding:20px 16px}.rb-glim-st{font-size:16px}}",

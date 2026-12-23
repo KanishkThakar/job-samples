@@ -16,13 +16,13 @@
   <div class="kicker">Material Declaration screening test set · sample for Metizoft</div>
   <h1>On your Korean pages, the menu item “화학물질 관리 (Chemicals)” lands on “Page not found”.</h1>
   <p class="lede">metizoft.com/ko/chemicals returns 404, and 15 of the 19 Korean pages in your sitemap link to it from the solutions menu, including /ko and /ko/about-us/our-people. The English /chemicals already redirects to the Chemical Management System page. Separately, on all six language versions of “Our global partners”, one office phone number is linked as a page path instead of a <code>tel:</code> link, so tapping it opens a 404. Below it is the material Declaration screening test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a screener</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a screener</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 20 Dec 2026</div>
+  <div class="label">What the check found · checked 20 Dec 2026</div>
   <h2>The Korean menu kept an old path that the English site redirects.</h2>
-  <div><p>On 20 Dec 2026 I loaded metizoft.com/ko/about-us/our-people in a headless browser. The solutions menu shows “화학물질 관리 (Chemicals)”, linked to <code>/ko/chemicals?hsLang=ko</code>, which returns 404. I then fetched the 19 Korean URLs in your sitemap.xml (254 URLs in all): 15 carry that link. The Korean page it should reach, /ko/solutions/chemical-management-system, exists and returns 200, and the English /chemicals already redirects to /solutions/chemical-management-system.</p><p>On /our-global-partners and its /no, /ko, /ja, /zh-cn and /pt-br versions, the Hamburg partner's “+49-40-55 007 318 (Office)” has <code>href="+49-40-55%20007%20318"</code>. Without <code>tel:</code> the browser treats it as a relative page, so a tap on a phone opens metizoft.com/+49-40-55%20007%20318, which is a 404. The partner's mobile number on the same card is linked correctly with <code>tel:</code>.</p></div>
+  <div><p>On 20 Dec 2026 the check loaded metizoft.com/ko/about-us/our-people in a headless browser. The solutions menu shows “화학물질 관리 (Chemicals)”, linked to <code>/ko/chemicals?hsLang=ko</code>, which returns 404. I then fetched the 19 Korean URLs in your sitemap.xml (254 URLs in all): 15 carry that link. The Korean page it should reach, /ko/solutions/chemical-management-system, exists and returns 200, and the English /chemicals already redirects to /solutions/chemical-management-system.</p><p>On /our-global-partners and its /no, /ko, /ja, /zh-cn and /pt-br versions, the Hamburg partner's “+49-40-55 007 318 (Office)” has <code>href="+49-40-55%20007%20318"</code>. Without <code>tel:</code> the browser treats it as a relative page, so a tap on a phone opens metizoft.com/+49-40-55%20007%20318, which is a 404. The partner's mobile number on the same card is linked correctly with <code>tel:</code>.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Goes to</th><th>Result</th></tr><tr><td>화학물질 관리 (Chemicals), Korean menu</td><td>/ko/chemicals?hsLang=ko</td><td><span class="pill bad">404</span></td></tr><tr><td>Chemicals, English</td><td>/chemicals → /solutions/chemical-management-system</td><td><span class="pill ok">works</span></td></tr><tr><td>Korean Chemical Management System page</td><td>/ko/solutions/chemical-management-system</td><td><span class="pill ok">200</span></td></tr><tr><td>+49-40-55 007 318 (Office), 6 partner pages</td><td>/+49-40-55%20007%20318</td><td><span class="pill bad">404</span></td></tr><tr><td>+49-177-4 55 33 06 (Mobile), same card</td><td>tel:+49-177-4553306</td><td><span class="pill ok">works</span></td></tr></table></div>
   <pre><span class="c"># reproduce</span>
 curl -s -o /dev/null -w '%{http_code}\n' https://metizoft.com/ko/chemicals
@@ -56,7 +56,7 @@ curl -s https://metizoft.com/our-global-partners | grep -o 'href="+49[^"]*"'</pr
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Metizoft%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/metizoft">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Metizoft. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Metizoft.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Metizoft, made with AI coding tools. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Metizoft.</div></footer>
 <script src="tool.js"></script>
 <script>
 

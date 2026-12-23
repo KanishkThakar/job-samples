@@ -5245,7 +5245,7 @@
  },
  "lector": {
   "company": "Lector",
-  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 500 optimizer steps.",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 200 optimizer steps.",
   "entries": [
    "M1070"
   ],
@@ -5325,7 +5325,7 @@
  },
  "clipflux-vilgot": {
   "company": "ClipFlux",
-  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 500 optimizer steps.",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 200 optimizer steps.",
   "entries": [
    "M1080"
   ],
@@ -5605,7 +5605,7 @@
  },
  "real-hire": {
   "company": "Real Hire",
-  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 500 optimizer steps.",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 200 optimizer steps.",
   "entries": [
    "M1126"
   ],
@@ -5621,7 +5621,7 @@
  },
  "shorta": {
   "company": "Shorta",
-  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 500 optimizer steps.",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 200 optimizer steps.",
   "entries": [
    "M1128"
   ],
@@ -5853,7 +5853,7 @@
  },
  "akropolys": {
   "company": "Akropolys",
-  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 500 optimizer steps.",
+  "me": "I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Soul Yatri Voice, on-device speech-to-speech on MLX in English, Hindi and Gujarati, and the Expressive Multilingual Voice Lab, where I trained a rank-8 LoRA / PEFT adapter for 200 optimizer steps.",
   "entries": [
    "M1163"
   ],
@@ -6300,7 +6300,7 @@
    "description": "A short site check of taskhorse.ai with three verified fixes, by Kanishk Thakar.",
    "kicker": "Site check · taskhorse.ai",
    "h1": "Two small fixes for taskhorse.ai",
-   "lede": "I checked taskhorse.ai with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
+   "lede": "taskhorse.ai was checked with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
   },
   "cta_h2": "Want more of this?",
   "cta": "Happy to make these changes, or help with the Python and AI agent work behind Taskhorse, as a paid trial."
@@ -6323,7 +6323,7 @@
    "description": "A short site check of kailashlabs.com with three verified fixes, by Kanishk Thakar.",
    "kicker": "Site check · kailashlabs.com",
    "h1": "Three small fixes for kailashlabs.com",
-   "lede": "I checked kailashlabs.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
+   "lede": "kailashlabs.com was checked with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
   },
   "cta_h2": "Want more of this?",
   "cta": "Happy to make these changes, or help with the software side of Kailash Labs, as a paid trial."
@@ -6361,7 +6361,7 @@
    "description": "A short site check of arcimus.com with three verified fixes, by Kanishk Thakar.",
    "kicker": "Site check · arcimus.com",
    "h1": "Three small fixes for arcimus.com",
-   "lede": "I checked arcimus.com with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
+   "lede": "arcimus.com was checked with normal page loads only, re-checked each finding by hand on 22 Dec 2026, and rebuilt one section with the fixes applied."
   },
   "cta_h2": "Want more of this?",
   "cta": "Happy to make these changes, or help with the engineering behind Arcimus, as a paid trial."
@@ -6399,7 +6399,7 @@
    "description": "A short site check of useopenwrench.com with two verified fixes, by Kanishk Thakar.",
    "kicker": "Site check · useopenwrench.com",
    "h1": "Two small fixes for useopenwrench.com",
-   "lede": "I checked useopenwrench.com with normal page loads only, re-checked each finding by hand on 23 Dec 2026, and rebuilt one section with the fixes applied."
+   "lede": "useopenwrench.com was checked with normal page loads only, re-checked each finding by hand on 23 Dec 2026, and rebuilt one section with the fixes applied."
   },
   "cta_h2": "Want more of this?",
   "cta": "Happy to make these changes, or help with the frontend side of OpenWrench, as a paid trial."

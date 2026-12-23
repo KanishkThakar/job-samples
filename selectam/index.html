@@ -16,11 +16,11 @@
   <div class="kicker">Part cost estimate backtest · sample for Selectam</div>
   <h1>A first-time visitor to <em>selectam.io</em> gets an empty response.</h1>
   <p class="lede">Every request to <code>https://selectam.io/</code> I made on 13 Dec 2026 came back as a cached <code>304 Not Modified</code> with no body, even from a browser with nothing cached, so the home page doesn't load. Other pages return 200. Below it is the part cost estimate backtest my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Replay the estimators</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Replay the estimators</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>A 304 got cached at the edge.</h2>
   <div><p>A 304 only makes sense as an answer to a browser that already has the page. Plain requests to <code>https://selectam.io/</code> (with no <code>If-None-Match</code> header) got <code>HTTP/2 304</code>, <code>x-vercel-cache: HIT</code>, <code>cache-control: s-maxage=31536000</code> and a <code>date</code> of 8 Dec 2026, served from Vercel's Mumbai edge. In a fresh browser, navigating to selectam.io failed, and a <code>fetch</code> with <code>cache: 'no-store'</code> got 304 with an empty body. <code>/home</code>, <code>/about-us</code>, <code>/faq</code>, <code>/news</code> and the other sitemap pages I tried return 200. I could only test from India, so other edges may be serving the page normally.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL</th><th>Response</th><th>Result</th></tr><tr><td>https://selectam.io/</td><td>304, empty body, x-vercel-cache: HIT</td><td><span class="pill bad">304</span></td></tr><tr><td>https://www.selectam.io/</td><td>307 → https://selectam.io/</td><td><span class="pill warn">307</span></td></tr><tr><td>https://selectam.io/about-us (and 10 others)</td><td>page</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sI https://selectam.io/ | head -1   <span class="c"># HTTP/2 304</span></p
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Selectam%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/selectam">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Selectam. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Selectam.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Selectam, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Selectam.</div></footer>
 <script src="tool.js"></script>
 <script>
 

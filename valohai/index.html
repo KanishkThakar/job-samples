@@ -16,11 +16,11 @@
   <div class="kicker">Regression testing example project · sample for Valohai</div>
   <h1>The <em>Read the docs →</em> link on your home page goes to a 404.</h1>
   <p class="lede">In the “One platform. Every model.” section of valohai.com, the LLM evaluations card ends with “Read the docs →”, which links to <code>/llm/evaluations/</code>, and that page returns 404. Below it is the regression testing example project my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the gate</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the gate</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The evaluations card points at a page that isn't there.</h2>
   <div><p>On 13 Dec 2026 I followed the links on valohai.com. The card that describes multi-model comparison, <code>pip install valohai-llm</code> and tracing with Langfuse ends in “Read the docs →”, linking to <code>https://valohai.com/llm/evaluations/</code>. The server answers 404 for that address, in curl and in a browser, so a reader who wants the evaluation docs right after reading the pitch lands on an error page.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Target</th><th>Result</th></tr><tr><td>“Read the docs →” (home, LLM evaluations card)</td><td>/llm/evaluations/</td><td><span class="pill bad">404</span></td></tr><tr><td>home page</td><td>/</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://valohai.com/llm/evaluations/   
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Valohai%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/valohai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Valohai. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Valohai.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Valohai, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Valohai.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -4,7 +4,7 @@
  "lede": "Six items in the firstbase.io header menus and two visible footer links land on the “Oops.” 404 page, or on <code>tools.firstbase.io</code>, which has no address record. Below it is the {TOOL} my email proposed.",
  "finding": {
   "h2": "Seven 404s and one host that doesn't resolve.",
-  "body": "<p>On 13 Dec 2026 I loaded www.firstbase.io and followed every link in its header menus and visible footer. These eight answered with HTTP 404 (the “The page you were looking for doesn't exist” page) or failed DNS. Several are the free founder tools that bring in search traffic, so a visitor who clicks “VC Database” or “Business Name Search” leaves on an error page. Five more footer links to the same paths are hidden with a <code>hide</code> class, so they don't show, but they are still in the HTML that search engines crawl.</p>",
+  "body": "<p>On 13 Dec 2026 the check loaded www.firstbase.io and followed every link in its header menus and visible footer. These eight answered with HTTP 404 (the “The page you were looking for doesn't exist” page) or failed DNS. Several are the free founder tools that bring in search traffic, so a visitor who clicks “VC Database” or “Business Name Search” leaves on an error page. Five more footer links to the same paths are hidden with a <code>hide</code> class, so they don't show, but they are still in the HTML that search engines crawl.</p>",
   "heads": [
    "Link on firstbase.io",
    "Goes to",

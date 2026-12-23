@@ -1,6 +1,6 @@
 {
  "h2": "One thing on simplecommenter.com I would fix first",
- "intro": "I loaded public pages of simplecommenter.com with normal page loads only (26 requests in total). The site is in good shape; the item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded public pages of simplecommenter.com with normal page loads only (26 requests in total). The site is in good shape; the item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "Speed",
@@ -11,7 +11,7 @@
  ],
  "rebuild": {
   "h2": "Your homepage hero, with lighter HTML",
-  "intro": "I rebuilt the homepage hero as a mock-up, with the HTML weight before and after reusing the repeated icons.",
+  "intro": "The homepage hero is rebuilt here as a mock-up, with the HTML weight before and after reusing the repeated icons.",
   "before": "<div class=\"rb-smpc-wrap\"><div class=\"rb-smpc-hero\"><h3>Website commenting tool your clients actually use</h3><p>They click on the page and say what is wrong.</p><span class=\"rb-smpc-btn\">Start free trial</span></div><div class=\"rb-smpc-card\"><span class=\"rb-smpc-cap\">Homepage HTML, uncompressed</span><span class=\"rb-smpc-val\">Total: 466 KB</span><span class=\"rb-smpc-track\"><span class=\"rb-smpc-fill\" style=\"width:100%\"></span></span><span class=\"rb-smpc-val\">Inline SVG: 110 KB</span><span class=\"rb-smpc-track\"><span class=\"rb-smpc-fill\" style=\"width:24%\"></span></span></div></div>",
   "after": "<div class=\"rb-smpc-wrap\"><div class=\"rb-smpc-hero\"><h3>Website commenting tool your clients actually use</h3><p>They click on the page and say what is wrong.</p><span class=\"rb-smpc-btn\">Start free trial</span></div><div class=\"rb-smpc-card\"><span class=\"rb-smpc-cap\">Homepage HTML, uncompressed</span><span class=\"rb-smpc-val\">Total: about 370 KB (estimate)</span><span class=\"rb-smpc-track\"><span class=\"rb-smpc-fill\" style=\"width:79%\"></span></span><span class=\"rb-smpc-val\">Inline SVG as shared symbols: about 15 KB (estimate)</span><span class=\"rb-smpc-track\"><span class=\"rb-smpc-fill\" style=\"width:3%\"></span></span></div></div>",
   "css": ".rb-smpc-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-smpc-hero{background:#12304A;color:#ffffff;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-smpc-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-smpc-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-smpc-btn{display:inline-block;background:#3EBD93;color:#12304A;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-smpc-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-smpc-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-smpc-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-smpc-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-smpc-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-smpc-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-smpc-fill{display:block;height:100%;background:#3EBD93}.rb-smpc-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-smpc-hero{padding:20px 16px}}",

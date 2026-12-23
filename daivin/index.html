@@ -16,13 +16,13 @@
   <div class="kicker">Bench test log checks · sample for DAIVIN!</div>
   <h1>Every bench run should be read <em>the same way</em>, including the seconds the logger missed.</h1>
   <p class="lede">Twelve synthetic test rig logs from three tests on two hardware revisions. The checker flags gaps, two O2 sensors that stop agreeing and readings outside the limits set for each test, then compares the revisions and writes a report with sign-off lines.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the logs</a><a class="btn ghost" href="#finding">What I checked</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the logs</a><a class="btn ghost" href="#finding">What was checked</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I checked · 13 Dec 2026</div>
-  <h2>Nothing broken in the checks I ran on daivin.tech.</h2>
-  <p>Before building the tool, I looked at daivin.tech the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="label">What was checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks run on daivin.tech.</h2>
+  <p>Before the tool was built, daivin.tech was checked the way a crawler and a first-time visitor would see it. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
   <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.daivin.tech/, title “DAIVIN! | Tankless Dive Gear - Breath Autonomy at Sea, Land &amp; Space”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>6 URLs listed; the 6 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>5 of 5 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr></table></div>
   <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.daivin.tech shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no meta description, so search results show whatever text the engine picks. One sentence on what the product does would control that.</div>
 </section>
@@ -48,7 +48,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=DAIVIN!%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/daivin">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for DAIVIN!. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DAIVIN!.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for DAIVIN!, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with DAIVIN!.</div></footer>
 <script src="tool.js"></script>
 <script>
 

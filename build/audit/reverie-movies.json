@@ -1,6 +1,6 @@
 {
  "h2": "Three things on reveriemovies.com I would fix first",
- "intro": "I loaded public pages of reveriemovies.com with normal page loads only (33 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded public pages of reveriemovies.com with normal page loads only (33 requests in total). Each item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "Speed",
@@ -11,7 +11,7 @@
   {
    "kind": "SEO",
    "url": "https://reveriemovies.com/",
-   "seen": "The homepage has two H1 tags: the top bar brand text \"Reverie Movies\" and the hero line \"Bring your song or script. Kubrick turns it into a film.\" The same top bar H1 appears on 12 of the 14 pages I loaded, including /showcase and /connect.",
+   "seen": "The homepage has two H1 tags: the top bar brand text \"Reverie Movies\" and the hero line \"Bring your song or script. Kubrick turns it into a film.\" The same top bar H1 appears on 12 of the 14 pages checked, including /showcase and /connect.",
    "fix": "<!-- top bar component -->\n<span class=\"text-xl sm:text-2xl font-bold ...\">Reverie Movies</span>\n<!-- keep <h1> only for each page's own headline -->"
   },
   {
@@ -23,7 +23,7 @@
  ],
  "rebuild": {
   "h2": "Your homepage hero, link preview and Discord link, with the fixes",
-  "intro": "I rebuilt the homepage hero as a small mock-up in your dark theme and purple to blue gradient, with the link preview image and the footer Discord link, before and after.",
+  "intro": "The homepage hero is rebuilt here as a small mock-up in your dark theme and purple to blue gradient, with the link preview image and the footer Discord link, before and after.",
   "before": "<div class=\"rb-rv-wrap\"><div class=\"rb-rv-hero\"><span class=\"rb-rv-brand\">Reverie Movies</span><span class=\"rb-rv-tag\"><span class=\"rb-rv-bad\">&lt;h1&gt; number 1</span></span><h3>Bring your song or script. Kubrick turns it into a film.</h3><span class=\"rb-rv-tag\">&lt;h1&gt; number 2</span><span class=\"rb-rv-btn\">Start creating</span></div><div class=\"rb-rv-card\"><span class=\"rb-rv-cap\">Link preview image</span><div class=\"rb-rv-img\">Preview image placeholder</div><span class=\"rb-rv-val\"><span class=\"rb-rv-bad\">scene-builder.png: 3420 x 2062, 2,764,936 bytes</span></span></div><div class=\"rb-rv-list\"><span class=\"rb-rv-cap\">Footer community link</span><ul><li><span class=\"rb-rv-bad\">/discord: 307 to the discord.gg short link, then 301 to the Discord invite page (2 hops)</span></li></ul></div></div>",
   "after": "<div class=\"rb-rv-wrap\"><div class=\"rb-rv-hero\"><span class=\"rb-rv-brand\">Reverie Movies</span><span class=\"rb-rv-tag\"><span class=\"rb-rv-ok\">&lt;span&gt; logo text</span></span><h3>Bring your song or script. Kubrick turns it into a film.</h3><span class=\"rb-rv-tag\">&lt;h1&gt; (the only one)</span><span class=\"rb-rv-btn\">Start creating</span></div><div class=\"rb-rv-card\"><span class=\"rb-rv-cap\">Link preview image</span><div class=\"rb-rv-img\">Preview image placeholder</div><span class=\"rb-rv-val\"><span class=\"rb-rv-ok\">scene-builder-og.jpg: 1200 x 630, under 300 KB</span></span></div><div class=\"rb-rv-list\"><span class=\"rb-rv-cap\">Footer community link</span><ul><li><span class=\"rb-rv-ok\">/discord sends visitors straight to the Discord invite page (1 hop)</span></li></ul></div></div>",
   "css": ".rb-rv-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-rv-hero{background:#0b0b10;color:#f4f4f5;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-rv-brand{font-size:13px;font-weight:700;background:linear-gradient(90deg,#9333ea,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}.rb-rv-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-rv-tag{font-size:11px;font-family:ui-monospace,monospace;color:#a1a1aa}.rb-rv-btn{display:inline-block;background:linear-gradient(90deg,#9333ea,#2563eb);color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-rv-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-rv-card,.rb-rv-list{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-rv-img{display:grid;place-items:center;height:110px;border-radius:8px;background:linear-gradient(135deg,#9333ea,#2563eb);color:#ffffff;font-size:13px;margin-bottom:8px;text-align:center;padding:6px}.rb-rv-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-rv-bad{background:#fde8e8;border-radius:3px}.rb-rv-ok{background:#e6f4ea;border-radius:3px}.rb-rv-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-rv-hero{padding:20px 16px}}",

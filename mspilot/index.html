@@ -16,11 +16,11 @@
   <div class="kicker">Tenant isolation tests · sample for MSPilot</div>
   <h1>On your pricing page, <em>How it works</em>, <em>Pricing</em> and <em>FAQ</em> don't go anywhere.</h1>
   <p class="lede">A nav block on mspilot.io/pricing links to <code>#how-it-works</code>, <code>#pricing</code> and <code>#faq</code>, and no element on the page has those ids, so a click changes the URL and nothing else. Below it is the tenant isolation tests my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the tests</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the tests</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 12 Dec 2026</div>
+  <div class="label">What the check found · checked 12 Dec 2026</div>
   <h2>In-page links with nothing to land on.</h2>
   <div><p>On 12 Dec 2026 I opened mspilot.io/pricing in a browser and clicked each of the three links. None scrolled the page; each only added its hash to the URL. The rendered page has no element with the id <code>how-it-works</code>, <code>pricing</code> or <code>faq</code>, and the home page doesn't have those sections either, so pointing them at <code>/#faq</code> would not help as things stand.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link on /pricing</th><th>Goes to</th><th>Target on the page</th><th>On click</th></tr><tr><td>How it works</td><td>#how-it-works</td><td><span class="pill bad">none</span></td><td>no movement</td></tr><tr><td>Pricing</td><td>#pricing</td><td><span class="pill bad">none</span></td><td>no movement</td></tr><tr><td>FAQ</td><td>#faq</td><td><span class="pill bad">none</span></td><td>no movement</td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s https://www.mspilot.io/pricing | grep -c 'id="faq"'     <span class="c">
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=MSPilot%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/mspilot">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for MSPilot. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MSPilot.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for MSPilot, made with AI coding tools. Site checks were run on 12 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with MSPilot.</div></footer>
 <script src="tool.js"></script>
 <script>
 

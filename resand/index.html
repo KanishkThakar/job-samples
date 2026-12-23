@@ -16,13 +16,13 @@
   <div class="kicker">Reclaimed sand quality test set · sample for Resand</div>
   <h1>A sand check tuned at one foundry can <em>hold every good day</em> at the next.</h1>
   <p class="lede">Fifty invented working days of reclaimer and lab records from three foundries, each day marked by hand with the right quality call, release or hold, and the reason. Pick a quality check version, or build your own, and see which bad sand it lets back into the moulds, which good sand it holds, and what happens at a foundry it was never tuned on.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a quality check</a><a class="btn ghost" href="#finding">What I checked</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a quality check</a><a class="btn ghost" href="#finding">What was checked</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I checked · 21 Dec 2026</div>
-  <h2>Nothing broken in the checks I ran on resand.eu.</h2>
-  <p>Before building the tool, I looked at resand.eu the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
+  <div class="label">What was checked · 21 Dec 2026</div>
+  <h2>Nothing broken in the checks run on resand.eu.</h2>
+  <p>Before the tool was built, resand.eu was checked the way a crawler and a first-time visitor would see it. Everything in this table passed; I list it so you know what was covered. Two things I'd consider changing are below, as suggestions.</p>
   <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 21 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://resand.eu/, title “homepage”</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>71 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Images and scripts on the home page</td><td>21 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr><tr><td>Footer logo link</td><td>the large Resand logo in the footer links to /fi, which returns 404</td></tr></table></div>
   <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to resand.eu shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div><div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the large Resand logo in the footer (on the home page and /contacts, at least) links to <code>/fi</code>, which returns 404; pointing it at <code>/</code> would fix it.</div>
 </section>
@@ -48,7 +48,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Resand%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/resand">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Resand. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Resand.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Resand, made with AI coding tools. Site checks were run on 21 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Resand.</div></footer>
 <script src="tool.js"></script>
 <script>
 

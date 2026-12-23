@@ -16,11 +16,11 @@
   <div class="kicker">Offline sync test set · sample for Touch and Pay</div>
   <h1>Links to touchandpay.me share <em>without a preview image</em>, and <em>Become a Partner</em> doesn't scroll.</h1>
   <p class="lede">The page's og:image and twitter:image, <code>/og-home.png</code>, return 404, and the “Become a Partner” button links to <code>#partner</code>, which isn't on the page. Below it is the offline sync test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check a sync release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check a sync release</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>A missing image file and a missing section id.</h2>
   <div><p>On 13 Dec 2026, the home page declared <code>https://touchandpay.me/og-home.png</code> as its share image; that URL answers 404, so WhatsApp, LinkedIn and X previews show no image. In a browser, clicking “Become a Partner” only added <code>#partner</code> to the URL: no element has that id. “Learn more about Cowry” links to <code>#cowry</code>, which is also missing.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 13 Dec 2026</th><th>Result</th></tr><tr><td>og:image / twitter:image /og-home.png</td><td><span class="pill bad">404</span></td></tr><tr><td>“Become a Partner” → #partner</td><td><span class="pill bad">no target, no scroll</span></td></tr><tr><td>“Learn more about Cowry” → #cowry</td><td><span class="pill bad">no target</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w "%{http_code}\n" https://touchandpay.me/og-home.png     
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Touch and Pay%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/touch-and-pay">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Touch and Pay. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Touch and Pay.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Touch and Pay, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Touch and Pay.</div></footer>
 <script src="tool.js"></script>
 <script>
 

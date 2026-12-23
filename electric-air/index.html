@@ -16,11 +16,11 @@
   <div class="kicker">Install crew scheduler · sample for Electric Air</div>
   <h1>On your repairs page, <em>Schedule Service</em> doesn't do anything.</h1>
   <p class="lede">Every “Schedule Service” button on electricair.io/repairs links to <code>#booking</code>, and that page has no element with that id, so a click changes the URL and nothing else. Two buttons on /ac-install have the same problem. The fix is one attribute per page. Below it is the scheduler my email proposed: crews, skills, permits and equipment dates in, a weekly plan out, and a validator that rejects any plan that breaks a rule.</p>
-  <div class="btns"><a class="btn" href="#tool">Build this week&#x27;s schedule</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Build this week&#x27;s schedule</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 11 Dec 2026</div>
+  <div class="label">What the check found · checked 11 Dec 2026</div>
   <h2>Anchor links with nothing to land on.</h2>
   <div><p>On 11 Dec 2026 I clicked each button in a browser and recorded what moved. On <code>/repairs</code> the booking form is on the page twice, inside sections with ids <code>hero</code> and <code>cta</code>,
 but the buttons point at <code>#booking</code>. On <code>/ac-install</code>, “Get Started” works because that page does have an element with id <code>booking</code>, which is why this looks like a copy-paste between templates.</p></div>
@@ -69,7 +69,7 @@ for real volumes, adds drive times between addresses, inspection slots, two-crew
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Electric Air%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/electric-air">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Electric Air. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Electric Air.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Electric Air, made with AI coding tools. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Electric Air.</div></footer>
 <script src="sched.js"></script>
 <script>
 

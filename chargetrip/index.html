@@ -16,11 +16,11 @@
   <div class="kicker">EV route plan validation test set · sample for Chargetrip</div>
   <h1>Your Hertz case-study card opens a <em>“404 Not Found · NoSuchKey”</em> page.</h1>
   <p class="lede">On chargetrip.com/rental, the card “Powering the EV customer journey across 6 countries for Hertz” links to <code>hertz-production.discover.chargetrip.com</code>. That host now serves a bare storage-bucket error (“Code: NoSuchKey … Key: index.html”) with status 404, so the reference a rental prospect is most likely to click shows an error instead of the demo. Below it is the EV route plan validation test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Replay the plans</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Replay the plans</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>The flagship customer demo was taken down but the card still links to it.</h2>
   <div><p>On 19 Dec 2026 I opened the rental page in a browser and followed both case-study cards. The Porsche card's demo loads. The Hertz card's target returns 404 and shows the raw error XML from the storage bucket behind it, including a request ID. Separately, chargetrip.com/sitemap.xml lists <code>https://www.chargetrip.com/404</code> itself as a page to index.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Where</th><th>Result</th></tr><tr><td>hertz-production.discover.chargetrip.com</td><td>/rental, Hertz case-study card</td><td><span class="pill bad">404, NoSuchKey</span></td></tr><tr><td>porsche-production.discover.chargetrip.com/plan-route</td><td>/rental, Porsche card</td><td><span class="pill ok">loads</span></td></tr><tr><td>www.chargetrip.com/404</td><td>sitemap.xml</td><td><span class="pill warn">error page listed for indexing</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sI https://hertz-production.discover.chargetrip.com/ | head -1</pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Chargetrip%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/chargetrip">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Chargetrip. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Chargetrip.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Chargetrip, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Chargetrip.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,11 +16,11 @@
   <div class="kicker">Workflow test set for Noto · sample for Orikata Bio</div>
   <h1><em>www.</em> doesn't work on any of your three domains.</h1>
   <p class="lede">orikata.ai, megure.ai and orikata.bio all work. Their www names don't: two have no DNS record at all, and the third still points at the registrar's forwarding service, which fails on HTTPS. Below that is the test set my email proposed for Noto: research questions with a known-good tool chain, gold answers computed from the data, and a check of an agent's chain and result.</p>
-  <div class="btns"><a class="btn" href="#tool">Score an agent run</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score an agent run</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 11 Dec 2026</div>
+  <div class="label">What the check found · checked 11 Dec 2026</div>
   <h2>Two NXDOMAINs and a parked forwarder.</h2>
   <div><p>All three apex domains are on Cloudflare and answer 200. On 11 Dec 2026, asking 1.1.1.1 and 8.8.8.8 for the www names gave:</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Checked 11 Dec 2026</th><th>DNS</th><th>Opening https://www.…</th></tr><tr><td>www.orikata.ai</td><td><span class="pill bad">NXDOMAIN</span></td><td>site can't be reached</td></tr><tr><td>www.megure.ai</td><td><span class="pill bad">NXDOMAIN</span></td><td>site can't be reached</td></tr><tr><td>www.orikata.bio</td><td>CNAME → pixie.porkbun.com (registrar forwarding)</td><td><span class="pill bad">TLS handshake failure</span>; plain http gets a 301 to http://orikata.bio</td></tr><tr><td>orikata.ai, megure.ai, orikata.bio</td><td>Cloudflare</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -71,7 +71,7 @@ and add questions where the right move is to stop and say the data can't answer 
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Orikata Bio%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/orikata">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Orikata Bio. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Orikata Bio.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Orikata Bio, made with AI coding tools. Site checks were run on 11 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Orikata Bio.</div></footer>
 <script src="../assets/scorer.js"></script><script src="workflow.js"></script>
 <script>
 

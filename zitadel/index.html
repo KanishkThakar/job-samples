@@ -15,12 +15,12 @@
 <header class="hero">
   <div class="kicker">User migration test set · sample for ZITADEL</div>
   <h1>Links to zitadel.com shared on LinkedIn or Slack show <em>no preview image</em>.</h1>
-  <p class="lede">Every docs page I checked sets <code>og:image</code> and <code>twitter:image</code> to <code>http://localhost:3000/docs/og/…/image.png</code>, an address that only exists on a developer's machine. The home page, /pricing and /blog point to <code>zitadel.com/og-image.png</code>, which returns 404. The docs images themselves are live on zitadel.com; only the base URL is wrong. Below it is the user migration test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the migration checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <p class="lede">Every docs page checked sets <code>og:image</code> and <code>twitter:image</code> to <code>http://localhost:3000/docs/og/…/image.png</code>, an address that only exists on a developer's machine. The home page, /pricing and /blog point to <code>zitadel.com/og-image.png</code>, which returns 404. The docs images themselves are live on zitadel.com; only the base URL is wrong. Below it is the user migration test set my email proposed.</p>
+  <div class="btns"><a class="btn" href="#tool">Run the migration checks</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>A build-time base URL leaked into the docs, and the site image is missing.</h2>
   <div><p>On 19 Dec 2026 I read the meta tags on zitadel.com, /pricing, /blog, /docs, /docs/guides/start/quickstart and /docs/apis/introduction. Each docs page names its own image under <code>http://localhost:3000/docs/og/</code>; the same path on zitadel.com (for example /docs/og/docs/image.png) answers 200, so the images were generated but the tag was built with a local base URL. The marketing pages name /og-image.png, which answers 404 although the tags declare it as 1200×630. Separately, your sitemap lists 6 /admin/ pages (invoices, domains, settings/delete and others) that redirect to /login; search engines do not need those.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Page</th><th>Share image in the tag</th><th>Result</th></tr><tr><td>/docs</td><td>http://localhost:3000/docs/og/docs/image.png</td><td><span class="pill bad">localhost</span></td></tr><tr><td>/docs/guides/start/quickstart</td><td>http://localhost:3000/docs/og/…/quickstart/image.png</td><td><span class="pill bad">localhost</span></td></tr><tr><td>/docs/apis/introduction</td><td>http://localhost:3000/docs/og/…/introduction/image.png</td><td><span class="pill bad">localhost</span></td></tr><tr><td>zitadel.com, /pricing, /blog</td><td>https://zitadel.com/og-image.png</td><td><span class="pill bad">404</span></td></tr><tr><td>Same docs image on zitadel.com</td><td>https://zitadel.com/docs/og/docs/image.png</td><td><span class="pill ok">200</span></td></tr><tr><td>sitemap-0.xml</td><td>6 of 39 URLs under /admin/</td><td><span class="pill bad">redirect to login</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://zitadel.com/og-image.png</pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ZITADEL%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zitadel">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for ZITADEL. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ZITADEL.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for ZITADEL, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with ZITADEL.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,11 +16,11 @@
   <div class="kicker">Denial root cause test set · sample for Arrow</div>
   <h1>“Try it out at <em>arrowhq.com/roi</em>” leads to a 404.</h1>
   <p class="lede">The denial-prevention savings calculator post ends by sending readers to <code>arrowhq.com/roi</code>, which returns 404, and a denials post cites the AMA with a one-slash link that resolves to a page on your own site. Below it is the denial root cause test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>Two blog links that 404.</h2>
   <div><p>On 13 Dec 2026 I followed the links in arrowhq.com's blog posts. Most worked. These two did not: the first is the call to action of a post about the calculator itself, and the second is written <code>https:/www.ama-assn.org/</code> (one slash), so the browser treats it as a path on arrowhq.com.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Post</th><th>Link</th><th>Result</th></tr><tr><td>Denial prevention savings calculator</td><td>“arrowhq.com/roi” → http://arrowhq.com/roi</td><td><span class="pill bad">404</span></td></tr><tr><td>Combatting automated health insurance denials with AI</td><td>“A 2023 report by the AMA” → https:/www.ama-assn.org/</td><td><span class="pill bad">404 (arrowhq.com/www.ama-assn.org/)</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://arrowhq.com/www.ama-assn.org/  
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arrow%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arrow">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arrow. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arrow.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Arrow, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arrow.</div></footer>
 <script src="../assets/scorer.js"></script><script src="tool.js"></script>
 <script>
 

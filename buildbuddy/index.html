@@ -16,13 +16,13 @@
   <div class="kicker">Rebuild cause benchmark · sample for BuildBuddy</div>
   <h1>A cache-miss explanation is only useful if it <em>blames the right change</em>.</h1>
   <p class="lede">A small model of a build with nine actions whose cache keys hash their inputs, tools, flags and environment. Eight pairs of invocations each differ in one change that matters and some that do not; the benchmark finds the true cause by replaying every difference on its own, then scores any explanation for its cause and its rebuilt targets.</p>
-  <div class="btns"><a class="btn" href="#tool">Score an explainer</a><a class="btn ghost" href="#finding">What I checked</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score an explainer</a><a class="btn ghost" href="#finding">What was checked</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I checked · 13 Dec 2026</div>
-  <h2>Nothing broken in the checks I ran on buildbuddy.io.</h2>
-  <p>Before building the tool, I looked at buildbuddy.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered.</p>
+  <div class="label">What was checked · 13 Dec 2026</div>
+  <h2>Nothing broken in the checks run on buildbuddy.io.</h2>
+  <p>Before the tool was built, buildbuddy.io was checked the way a crawler and a first-time visitor would see it. Everything in this table passed; I list it so you know what was covered.</p>
   <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 13 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.buildbuddy.io/, title “Bazel at Enterprise Scale | BuildBuddy”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>216 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>40 of 40 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr></table></div>
   
 </section>
@@ -48,7 +48,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=BuildBuddy%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/buildbuddy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for BuildBuddy. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with BuildBuddy.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for BuildBuddy, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with BuildBuddy.</div></footer>
 <script src="tool.js"></script>
 <script>
 

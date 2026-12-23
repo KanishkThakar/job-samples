@@ -16,13 +16,13 @@
   <div class="kicker">Charging session log classifier · sample for EcoG</div>
   <h1>The breadcrumbs on your blog and product pages lead to <em>404 pages</em>.</h1>
   <p class="lede">On every EcoG blog post, the “Resources” and “Blogs” breadcrumbs go to <code>/resources</code> and <code>/resources/blogs</code>, and both return 404; two product pages have the same problem with “EcoG Products”. Below it is the charging session log classifier my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Classify the sessions</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Classify the sessions</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The breadcrumbs point at index pages that don't exist; the real index is /resources/blog.</h2>
-  <div><p>On 13 Dec 2026 I checked the pages in ecog.io/sitemap.xml. All three blog posts carry the breadcrumb “Resources › Blogs”; <code>https://ecog.io/resources</code> and <code>https://ecog.io/resources/blogs</code> both return 404, while the blog index at <code>/resources/blog</code> loads. On the EcoG SEIC 3500 and EcoG SEOC pages, the breadcrumb “EcoG Products” goes to <code>/product-detail?hsLang=en</code>, which also returns 404. I confirmed in a browser that the blog breadcrumbs are visible and their targets return 404.</p></div>
+  <div><p>On 13 Dec 2026 the check checked the pages in ecog.io/sitemap.xml. All three blog posts carry the breadcrumb “Resources › Blogs”; <code>https://ecog.io/resources</code> and <code>https://ecog.io/resources/blogs</code> both return 404, while the blog index at <code>/resources/blog</code> loads. On the EcoG SEIC 3500 and EcoG SEOC pages, the breadcrumb “EcoG Products” goes to <code>/product-detail?hsLang=en</code>, which also returns 404. I confirmed in a browser that the blog breadcrumbs are visible and their targets return 404.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Breadcrumb</th><th>Target</th><th>Result</th></tr><tr><td>“Resources” (3 blog posts)</td><td>/resources</td><td><span class="pill bad">404</span></td></tr><tr><td>“Blogs” (3 blog posts)</td><td>/resources/blogs</td><td><span class="pill bad">404</span></td></tr><tr><td>“EcoG Products” (SEIC 3500, SEOC)</td><td>/product-detail?hsLang=en</td><td><span class="pill bad">404</span></td></tr><tr><td>blog index</td><td>/resources/blog</td><td><span class="pill good">200</span></td></tr></table></div>
   <pre><span class="c"># reproduce</span>
 for p in resources resources/blogs resources/blog; do curl -s -o /dev/null -w "%{http_code} $p\n" https://ecog.io/$p; done</pre>
@@ -55,7 +55,7 @@ for p in resources resources/blogs resources/blog; do curl -s -o /dev/null -w "%
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=EcoG%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/ecog">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for EcoG. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with EcoG.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for EcoG, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with EcoG.</div></footer>
 <script src="tool.js"></script>
 <script>
 

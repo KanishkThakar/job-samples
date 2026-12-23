@@ -16,13 +16,13 @@
   <div class="kicker">OTA update failure test rig · sample for Qbee</div>
   <h1>An update pipeline earns trust when it <em>survives the bad day</em>.</h1>
   <p class="lede">Pick an update client build and the rig runs 10 fault scenarios on two emulated devices. Each run is judged on four checks: a working version at the end, the right version, still reachable, and reporting the state it is really in.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the fault matrix</a><a class="btn ghost" href="#finding">What I checked</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the fault matrix</a><a class="btn ghost" href="#finding">What was checked</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I checked · 18 Dec 2026</div>
-  <h2>Nothing broken in the checks I ran on qbee.io.</h2>
-  <p>Before building the tool, I looked at qbee.io the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="label">What was checked · 18 Dec 2026</div>
+  <h2>Nothing broken in the checks run on qbee.io.</h2>
+  <p>Before the tool was built, qbee.io was checked the way a crawler and a first-time visitor would see it. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
   <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 18 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://www.qbee.io/, title “IoT Device Management Platform | Qbee”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>359 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>26 of 26 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>37 checked; none returned 404</td></tr></table></div>
   <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> the home page's HTML has no <code>og:image</code> (or <code>twitter:image</code>), so links to www.qbee.io shared in Slack, LinkedIn or X show no preview image. A 1200×630 image and two meta tags would fix that.</div>
 </section>
@@ -48,7 +48,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Qbee%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/qbee">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Qbee. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Qbee.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Qbee, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Qbee.</div></footer>
 <script src="tool.js"></script>
 <script>
 

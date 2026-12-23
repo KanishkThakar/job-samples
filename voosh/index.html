@@ -16,11 +16,11 @@
   <div class="kicker">Payout reconciliation test set · sample for Voosh</div>
   <h1>Links to voosh.ai shared in Slack, LinkedIn or X show <em>no preview image</em>.</h1>
   <p class="lede">The home page's <code>og:image</code> and <code>twitter:image</code> both point to <code>/_next/static/media/VooshLogo.b79fdc37.webp</code>, which returns 404. Below it is the payout reconciliation test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the releases</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The image the page declares for link previews is missing.</h2>
   <div><p>On 13 Dec 2026 the home page at <code>https://www.voosh.ai/</code> declared a 1200×630 share image at <code>https://www.voosh.ai/_next/static/media/VooshLogo.b79fdc37.webp</code> for both Open Graph and X. That URL returns 404, so previews fall back to no image. Hashed <code>_next/static</code> filenames change on each build, which is a likely cause.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Tag</th><th>URL</th><th>Result</th></tr><tr><td>og:image</td><td>/_next/static/media/VooshLogo.b79fdc37.webp</td><td><span class="pill bad">404</span></td></tr><tr><td>twitter:image</td><td>same file</td><td><span class="pill bad">404</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://www.voosh.ai/_next/static/media
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Voosh%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/voosh">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Voosh. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Voosh.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Voosh, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Voosh.</div></footer>
 <script src="tool.js"></script>
 <script>
 

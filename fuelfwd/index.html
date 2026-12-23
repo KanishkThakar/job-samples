@@ -16,11 +16,11 @@
   <div class="kicker">Mass balance test set · sample for FuelFWD</div>
   <h1>The <em>Just Transition Fund</em> link in your EU funding notice goes nowhere.</h1>
   <p class="lede">On fuelfwd.io/en/about, the funding notice “FuelFWD is partially financed by the European Union through the Just Transition Fund (JTF)” links “Just Transition Fund” to <code>just-transition.ec.europa.eu</code>, a name with no DNS record. The German and French pages have the same link. Below it is the mass balance test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a validation release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a validation release</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>The link uses an EU hostname that was never set up.</h2>
   <div><p>On 18 Dec 2026 I clicked “Just Transition Fund” in the funding notice on the English About page; it opens <code>https://just-transition.ec.europa.eu</code> in a new tab, and three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answer NXDOMAIN for that name. The same link is on <code>/de/about</code> and <code>/fr/about</code>. The Commission's page for the fund is at <code>commission.europa.eu/…/just-transition-fund_en</code>, which loads. For a notice that tells readers where the money comes from, a dead link is the one thing a reviewer will click.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Link</th><th>Target</th><th>Result</th></tr><tr><td>“Just Transition Fund” (/en, /de, /fr about)</td><td>just-transition.ec.europa.eu</td><td><span class="pill bad">no DNS</span></td></tr><tr><td>the fund's Commission page</td><td>commission.europa.eu/funding-and-tenders/…/just-transition-fund_en</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ dig just-transition.ec.europa.eu @1.1.1.1 | grep status   <span class="c"># NXDO
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=FuelFWD%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fuelfwd">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for FuelFWD. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with FuelFWD.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for FuelFWD, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with FuelFWD.</div></footer>
 <script src="tool.js"></script>
 <script>
 

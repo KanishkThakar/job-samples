@@ -16,11 +16,11 @@
   <div class="kicker">Fluid sensor alert backtest · sample for Digiclean</div>
   <h1>Anyone who types <em>www.digiclean.se</em> gets a connection error.</h1>
   <p class="lede">digiclean.se loads, but www.digiclean.se points at Webflow without a certificate for that name, so the secure connection fails. Even http://www.digiclean.se redirects to that broken https address. Below it is the fluid sensor alert backtest my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Replay the rules</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Replay the rules</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>The www name is pointed at Webflow but not set up there.</h2>
   <div><p>On 18 Dec 2026 three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) return <code>www.digiclean.se</code> as a CNAME to <code>cdn.webflow.com</code>. A TLS connection to that name ends in a handshake failure (alert 40), so curl and the browser both refuse to load it. <code>http://www.digiclean.se/</code> answers with a 301 to <code>https://www.digiclean.se/</code>, so it ends in the same error. <code>https://digiclean.se/</code> returns 200. People typing “www”, and links or signatures that include it, reach an error instead of the site.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Address</th><th>Result</th></tr><tr><td>https://digiclean.se/</td><td><span class="pill good">200</span></td></tr><tr><td>http://www.digiclean.se/</td><td><span class="pill warn">301 → https://www</span></td></tr><tr><td>https://www.digiclean.se/</td><td><span class="pill bad">TLS handshake failure</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sv https://www.digiclean.se/ -o /dev/null 2>&amp;1 | grep -i 'handshake fa
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Digiclean%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/digiclean">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Digiclean. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Digiclean.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Digiclean, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Digiclean.</div></footer>
 <script src="tool.js"></script>
 <script>
 

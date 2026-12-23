@@ -4,7 +4,7 @@
  "lede": "On every EcoG blog post, the “Resources” and “Blogs” breadcrumbs go to <code>/resources</code> and <code>/resources/blogs</code>, and both return 404; two product pages have the same problem with “EcoG Products”. Below it is the {TOOL} my email proposed.",
  "finding": {
   "h2": "The breadcrumbs point at index pages that don't exist; the real index is /resources/blog.",
-  "body": "<p>On 13 Dec 2026 I checked the pages in ecog.io/sitemap.xml. All three blog posts carry the breadcrumb “Resources › Blogs”; <code>https://ecog.io/resources</code> and <code>https://ecog.io/resources/blogs</code> both return 404, while the blog index at <code>/resources/blog</code> loads. On the EcoG SEIC 3500 and EcoG SEOC pages, the breadcrumb “EcoG Products” goes to <code>/product-detail?hsLang=en</code>, which also returns 404. I confirmed in a browser that the blog breadcrumbs are visible and their targets return 404.</p>",
+  "body": "<p>On 13 Dec 2026 the check checked the pages in ecog.io/sitemap.xml. All three blog posts carry the breadcrumb “Resources › Blogs”; <code>https://ecog.io/resources</code> and <code>https://ecog.io/resources/blogs</code> both return 404, while the blog index at <code>/resources/blog</code> loads. On the EcoG SEIC 3500 and EcoG SEOC pages, the breadcrumb “EcoG Products” goes to <code>/product-detail?hsLang=en</code>, which also returns 404. I confirmed in a browser that the blog breadcrumbs are visible and their targets return 404.</p>",
   "heads": [
    "Breadcrumb",
    "Target",

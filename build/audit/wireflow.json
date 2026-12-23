@@ -1,6 +1,6 @@
 {
  "h2": "One thing on wireflow.ai I would fix first",
- "intro": "I loaded public pages of wireflow.ai with normal page loads only (30 requests in total). The item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded public pages of wireflow.ai with normal page loads only (30 requests in total). The item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "Speed",
@@ -11,7 +11,7 @@
  ],
  "rebuild": {
   "h2": "Your hero and /features page weight, with the fix",
-  "intro": "I rebuilt the homepage hero as a mock-up, with the /features HTML weight before and after paging the cards.",
+  "intro": "The homepage hero is rebuilt here as a mock-up, with the /features HTML weight before and after paging the cards.",
   "before": "<div class=\"rb-wflw-wrap\"><div class=\"rb-wflw-hero\"><h3>Your content team, run by Claude.</h3><p>Ads, product photos and videos with every top model.</p><span class=\"rb-wflw-btn\">Start free</span></div><div class=\"rb-wflw-card\"><span class=\"rb-wflw-cap\">/features HTML, uncompressed</span><span class=\"rb-wflw-val\">Total, 368 cards: 1.73 MB</span><span class=\"rb-wflw-track\"><span class=\"rb-wflw-fill\" style=\"width:100%\"></span></span><span class=\"rb-wflw-val\">Next.js data payload: 602 KB</span><span class=\"rb-wflw-track\"><span class=\"rb-wflw-fill\" style=\"width:35%\"></span></span></div></div>",
   "after": "<div class=\"rb-wflw-wrap\"><div class=\"rb-wflw-hero\"><h3>Your content team, run by Claude.</h3><p>Ads, product photos and videos with every top model.</p><span class=\"rb-wflw-btn\">Start free</span></div><div class=\"rb-wflw-card\"><span class=\"rb-wflw-cap\">/features HTML, uncompressed</span><span class=\"rb-wflw-val\">Total, first 24 cards: about 150 KB (estimate)</span><span class=\"rb-wflw-track\"><span class=\"rb-wflw-fill\" style=\"width:9%\"></span></span><span class=\"rb-wflw-val\">Next.js data payload, slim fields: about 30 KB (estimate)</span><span class=\"rb-wflw-track\"><span class=\"rb-wflw-fill\" style=\"width:2%\"></span></span></div></div>",
   "css": ".rb-wflw-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-wflw-hero{background:#1A1A1A;color:#FEFEFE;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-wflw-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-wflw-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-wflw-btn{display:inline-block;background:#d97757;color:#FEFEFE;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-wflw-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-wflw-card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-wflw-card ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-wflw-bad{background:#fde8e8;border-radius:3px;padding:0 3px}.rb-wflw-ok{background:#e6f4ea;border-radius:3px;padding:0 3px}.rb-wflw-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-wflw-fill{display:block;height:100%;background:#d97757}.rb-wflw-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-wflw-hero{padding:20px 16px}}",

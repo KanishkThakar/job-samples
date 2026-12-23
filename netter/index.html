@@ -16,11 +16,11 @@
   <div class="kicker">Forecast backtest benchmark · sample for Netter</div>
   <h1>Your pages tell search engines their address is one that <em>redirects</em>.</h1>
   <p class="lede">On www.netter.ai the canonical and hreflang tags use <code>https://netter.ai/…</code>, and every one of those addresses answers 307 to www. Below it is the forecast backtest benchmark my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the backtest</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>Canonical, hreflang and redirect disagree.</h2>
   <div><p>On 13 Dec 2026 <code>https://www.netter.ai/</code> carried <code>canonical</code> <code>https://netter.ai/en/</code> plus hreflang alternates <code>netter.ai/en/</code>, <code>netter.ai/fr/</code> and an x-default of <code>netter.ai/</code>. The bare domain answers 307 (a temporary redirect) to the same path on www, and <code>/fr/</code> canonicalises to <code>netter.ai/fr/</code> the same way. Search engines usually resolve this, but every signal points away from the URL that actually serves the page.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Tag / URL</th><th>Value</th><th>Result</th></tr><tr><td>canonical on www.netter.ai</td><td>https://netter.ai/en/</td><td><span class="pill bad">redirects</span></td></tr><tr><td>hreflang fr</td><td>https://netter.ai/fr/</td><td><span class="pill bad">redirects</span></td></tr><tr><td>https://netter.ai/</td><td>307 → https://www.netter.ai/</td><td><span class="pill warn">mixed signal</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -sI https://netter.ai/fr/ | grep -iE '^(HTTP|location)'   <span class="c">#
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Netter%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/netter">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Netter. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Netter.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Netter, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Netter.</div></footer>
 <script src="tool.js"></script>
 <script>
 

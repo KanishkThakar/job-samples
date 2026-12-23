@@ -16,13 +16,13 @@
   <div class="kicker">Training filter regression tests · sample for NewsBlur</div>
   <h1>Seven of the quote cards on your home page link to pages that <em>no longer exist</em>.</h1>
   <p class="lede">The scrolling testimonials on newsblur.com cite their sources, and seven of those links now return 404 or 410, including one thread on your own forum. Below it is the training filter regression tests my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the tests</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the tests</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>The quotes are still there; some sources aren't.</h2>
-  <div><p>On 13 Dec 2026 I checked every link in the testimonial rows on newsblur.com and opened each failure in a browser. I counted only pages that returned 404 or 410 there; sites that block scripted requests (403) and x.com were left out.</p></div>
+  <div><p>On 13 Dec 2026 the check checked every link in the testimonial rows on newsblur.com and opened each failure in a browser. I counted only pages that returned 404 or 410 there; sites that block scripted requests (403) and x.com were left out.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Card</th><th>Link</th><th>Result</th></tr><tr><td>NewsBlur Forum</td><td>forum.newsblur.com/t/intelligence-trainer-tips/7892</td><td><span class="pill bad">404</span></td></tr><tr><td>WebFX</td><td>webfx.com/blog/web-design/free-rss-readers/</td><td><span class="pill bad">410</span></td></tr><tr><td>Appmus</td><td>appmus.com/app/newsblur</td><td><span class="pill bad">404</span></td></tr><tr><td>How-To Geek</td><td>howtogeek.com/282547/how-to-get-started-with-rss-feeds/</td><td><span class="pill bad">404</span></td></tr><tr><td>FeedSpot</td><td>blog.feedspot.com/rss_reader/</td><td><span class="pill bad">404</span></td></tr><tr><td>VPN Tier Lists</td><td>vpntierlists.com/best-rss-readers/</td><td><span class="pill bad">404</span></td></tr><tr><td>Diego Elio Pettenò</td><td>flameeyes.blog/2024/12/01/ten-years-of-newsblur/</td><td><span class="pill bad">404</span></td></tr></table></div>
   <pre><span class="c"># reproduce</span>
 curl -s -o /dev/null -w '%{http_code}\n' https://forum.newsblur.com/t/intelligence-trainer-tips/7892   <span class="c"># 404</span></pre>
@@ -55,7 +55,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://forum.newsblur.com/t/intelligen
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=NewsBlur%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/newsblur">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for NewsBlur. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with NewsBlur.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for NewsBlur, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with NewsBlur.</div></footer>
 <script src="../assets/scorer.js"></script><script src="tool.js"></script>
 <script>
 

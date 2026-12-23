@@ -1,6 +1,6 @@
 {
  "h2": "Two things on elitehoopsapp.com I would fix first",
- "intro": "I loaded public pages of elitehoopsapp.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded public pages of elitehoopsapp.com with normal page loads only (29 requests in total). Each item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "Speed",
@@ -11,13 +11,13 @@
   {
    "kind": "Speed",
    "url": "https://elitehoopsapp.com/features/play-bank",
-   "seen": "The Play Bank page is 345,572 bytes (about 346 KB) of HTML, and the other feature pages I loaded are 260 to 337 KB each.",
+   "seen": "The Play Bank page is 345,572 bytes (about 346 KB) of HTML, and the other feature pages checked are 260 to 337 KB each.",
    "fix": "// show the first 12 plays, page the rest\nconst plays = allPlays.slice(0, 12);"
   }
  ],
  "rebuild": {
   "h2": "Your homepage hero, with the page weight fixed",
-  "intro": "I rebuilt the homepage hero as a mock-up, with the HTML weight before and after the fix as a bar.",
+  "intro": "The homepage hero is rebuilt here as a mock-up, with the HTML weight before and after the fix as a bar.",
   "before": "<div class=\"rb-ehoop-wrap\"><div class=\"rb-ehoop-hero\"><h3>Get your plays, practices, and drills into your players' hands.</h3><p>Draw it, or grab one from the Play Bank.</p><span class=\"rb-ehoop-btn\">Start free</span></div><div class=\"rb-ehoop-bar\"><span class=\"rb-ehoop-cap\">Homepage HTML size</span><span class=\"rb-ehoop-track\"><span class=\"rb-ehoop-fill\" style=\"width:100%\"></span></span><span class=\"rb-ehoop-val\">620 KB of HTML</span></div><div class=\"rb-ehoop-bar\"><span class=\"rb-ehoop-cap\">Play Bank HTML size</span><span class=\"rb-ehoop-track\"><span class=\"rb-ehoop-fill\" style=\"width:56%\"></span></span><span class=\"rb-ehoop-val\">346 KB of HTML</span></div></div>",
   "after": "<div class=\"rb-ehoop-wrap\"><div class=\"rb-ehoop-hero\"><h3>Get your plays, practices, and drills into your players' hands.</h3><p>Draw it, or grab one from the Play Bank.</p><span class=\"rb-ehoop-btn\">Start free</span></div><div class=\"rb-ehoop-bar\"><span class=\"rb-ehoop-cap\">Homepage HTML size</span><span class=\"rb-ehoop-track\"><span class=\"rb-ehoop-fill\" style=\"width:32%\"></span></span><span class=\"rb-ehoop-val\">Target under 200 KB, gallery loaded on scroll</span></div><div class=\"rb-ehoop-bar\"><span class=\"rb-ehoop-cap\">Play Bank HTML size</span><span class=\"rb-ehoop-track\"><span class=\"rb-ehoop-fill\" style=\"width:19%\"></span></span><span class=\"rb-ehoop-val\">Target about 120 KB with 12 plays per page</span></div></div>",
   "css": ".rb-ehoop-wrap{display:grid;gap:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.rb-ehoop-hero{background:#050505;color:#fff7ef;border-radius:14px;padding:28px 22px;display:grid;gap:10px}.rb-ehoop-hero h3{margin:0;font-size:clamp(20px,4.5vw,30px);line-height:1.15}.rb-ehoop-hero p{margin:0;opacity:.85;font-size:15px;max-width:52ch}.rb-ehoop-btn{display:inline-block;background:#d11a2a;color:#ffffff;padding:9px 16px;border-radius:8px;font-weight:600;font-size:14px;width:max-content}.rb-ehoop-cap{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin-bottom:4px}.rb-ehoop-serp,.rb-ehoop-card,.rb-ehoop-list,.rb-ehoop-bar{background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:14px 16px;color:#202124}.rb-ehoop-st{display:block;color:#1a0dab;font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rb-ehoop-su{display:block;color:#188038;font-size:13px;overflow-wrap:anywhere}.rb-ehoop-sd{display:block;color:#4d5156;font-size:14px;line-height:1.45}.rb-ehoop-bad{background:#fde8e8;border-radius:3px}.rb-ehoop-ok{background:#e6f4ea;border-radius:3px}.rb-ehoop-img{display:grid;place-items:center;height:120px;border-radius:8px;background:repeating-linear-gradient(45deg,#e5e7eb 0 10px,#f3f4f6 10px 20px);color:#6b7280;font-size:13px;margin-bottom:8px}.rb-ehoop-img.rb-ehoop-has{background:#050505;color:#fff7ef}.rb-ehoop-list ul{margin:0;padding-left:18px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.rb-ehoop-track{display:block;height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;margin:4px 0}.rb-ehoop-fill{display:block;height:100%;background:#d11a2a}.rb-ehoop-val{font-size:13px;color:#374151}@media (max-width:560px){.rb-ehoop-hero{padding:20px 16px}.rb-ehoop-st{font-size:16px}}",

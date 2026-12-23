@@ -16,11 +16,11 @@
   <div class="kicker">Race listing data checks · sample for RunAgain</div>
   <h1>Your news sitemap sends search engines to <em>74 missing pages</em>.</h1>
   <p class="lede">runagain.com/runagain_sitemap_news.xml lists 172 article URLs; on 13 Dec 2026, 74 of them answered 404 “This page could not be found.” Below it is the race listing data checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check the listings</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check the listings</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 13 Dec 2026</div>
+  <div class="label">What the check found · checked 13 Dec 2026</div>
   <h2>Almost half of the news sitemap points at pages that no longer exist.</h2>
   <div><p>robots.txt names <code>runagain_sitemap.xml</code>, which lists <code>runagain_sitemap_news.xml</code>. On 13 Dec 2026 I requested every URL in that news sitemap: 97 returned 200 and 74 returned 404 (one timed out). 17 of the 404s are bare numbers such as <code>/news/0</code> and <code>/news/12</code>; the other 57 are named articles with <code>lastmod</code> dates from July 2020 to January 2025. I opened one in a browser and got the same 404 page. The same slugs under <code>/en/news/</code> and <code>/no/news/</code> also return 404, while working articles such as <code>/news/wizz-air-venicemarathon</code> load under both.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Sitemap URL</th><th>lastmod</th><th>Result</th></tr><tr><td>/news/0 … /news/24 (17 numeric ids)</td><td>2019 to 2020</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/hvor-langt-er-et-maraton</td><td>2025-01-28</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/lopeprogram-for-nybegynnere</td><td>2025-01-20</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/experience-the-magic-of-fila-lake-garda-42-the-marathon-with-a-view</td><td>2024-11-29</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/worlds-largest-half-marathon</td><td>2023-04-18</td><td><span class="pill bad">404</span></td></tr><tr><td>/news/wizz-air-venicemarathon</td><td></td><td><span class="pill good">200</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s https://runagain.com/runagain_sitemap_news.xml | grep -o '&lt;loc&gt;[^&
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=RunAgain%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/runagain">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for RunAgain. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RunAgain.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for RunAgain, made with AI coding tools. Site checks were run on 13 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with RunAgain.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,13 +16,13 @@
   <div class="kicker">Receivables follow-up planner test set · sample for AgentCollect</div>
   <h1>The next contact is only right if <em>it lands at the right hour, on the right channel</em>.</h1>
   <p class="lede">Eight invented accounts with hard cases planted on purpose: a promise to pay on a date, a disputed invoice, a partial payment, a contact who only answers email, quiet hours in a far time zone, a promise date just before a weekend, a weekly contact cap and a plain overdue invoice. Each release drafts the next contact for every account, and the tool checks it against the hand-marked answer.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the planner check</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the planner check</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
   <div class="label">Site check · 22 Dec 2026</div>
   <h2>Two things on agentcollect.com I would fix first</h2>
-  <p>I loaded public pages of agentcollect.com with normal page loads only. Each item below was re-checked on 22 Dec 2026.</p>
+  <p>The check loaded public pages of agentcollect.com with normal page loads only. Each item below was re-checked on 22 Dec 2026.</p>
   <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.agentcollect.com/" rel="nofollow noopener">https://www.agentcollect.com/</a> · seen 22 Dec 2026</div><p style="margin:8px 0">The homepage meta description is 214 characters. Google usually shows about 155, so search results can cut off the end ("We quote after reviewing your receivables").</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;description&quot; content=&quot;Get paid sooner with an AI billing concierge on every customer account: one AI agent per account, under your brand, across voice, email and SMS.&quot;/&gt;
 (147 characters)</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://www.agentcollect.com/docs/mcp" rel="nofollow noopener">https://www.agentcollect.com/docs/mcp</a> · seen 22 Dec 2026</div><p style="margin:8px 0">/docs/mcp has no canonical tag, while your other pages have one.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://www.agentcollect.com/docs/mcp&quot;/&gt;
 (Next.js: alternates: { canonical: &#x27;/docs/mcp&#x27; } in that page&#x27;s metadata)</code></pre></div></div>
@@ -31,8 +31,8 @@
 <section id="rebuild">
   <div class="label">Your page, with the fixes</div>
   <h2>Your homepage hero and search preview, with the fixes</h2>
-  <p>I rebuilt the homepage hero as a mock-up, with the search result and the /docs/mcp head tag, before and after the two fixes.</p>
-  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> by Kanishk Thakar, written in my own code. Not AgentCollect's site, not affiliated with AgentCollect, and nothing here links to a login, signup or payment.</div>
+  <p>The homepage hero is rebuilt here as a mock-up, with the search result and the /docs/mcp head tag, before and after the two fixes.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not AgentCollect's site, not affiliated with AgentCollect, and nothing here links to a login, signup or payment.</div>
   <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 22 Dec 2026)</div><div class="aframe"><div class="rb-agcol-wrap"><div class="rb-agcol-hero"><h3>The end of <span class="rb-agcol-hl">manual collection.</span></h3><p>An AI billing agent that calls, emails and texts your late-paying customers, in your brand.</p><span class="rb-agcol-btn">Get a quote</span></div><div class="rb-agcol-serp"><span class="rb-agcol-cap">Search result preview</span><span class="rb-agcol-st">AI billing concierge on every customer account | AgentCollect</span><span class="rb-agcol-su">https://www.agentcollect.com</span><span class="rb-agcol-sd">We help companies get paid sooner, with an AI billing concierge on every customer account. A dedicated AI agent per account, under your brand, across vo...</span><span class="rb-agcol-note rb-agcol-bad">214 characters: the end ("We quote after reviewing your receivables") can be cut off.</span></div><div class="rb-agcol-list"><span class="rb-agcol-cap">/docs/mcp head</span><ul><li><span class="rb-agcol-bad">no canonical tag</span></li></ul></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-agcol-wrap"><div class="rb-agcol-hero"><h3>The end of <span class="rb-agcol-hl">manual collection.</span></h3><p>An AI billing agent that calls, emails and texts your late-paying customers, in your brand.</p><span class="rb-agcol-btn">Get a quote</span></div><div class="rb-agcol-serp"><span class="rb-agcol-cap">Search result preview</span><span class="rb-agcol-st">AI billing concierge on every customer account | AgentCollect</span><span class="rb-agcol-su">https://www.agentcollect.com</span><span class="rb-agcol-sd">Get paid sooner with an AI billing concierge on every customer account: one AI agent per account, under your brand, across voice, email and SMS.</span><span class="rb-agcol-note rb-agcol-ok">147 characters: fits in full.</span></div><div class="rb-agcol-list"><span class="rb-agcol-cap">/docs/mcp head</span><ul><li><span class="rb-agcol-ok">&lt;link rel="canonical" href="https://www.agentcollect.com/docs/mcp"/&gt;</span></li></ul></div></div></div></div></div>
   <ul class="small" style="margin-top:12px"><li>Meta description cut from 214 to 147 characters, same message.</li><li>Canonical tag added to /docs/mcp to match your other pages.</li><li>Navy, indigo and the indigo to green headline gradient from your homepage styles; no logo reused.</li></ul>
 </section>
@@ -58,7 +58,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=AgentCollect%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/agentcollect">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for AgentCollect. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AgentCollect.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for AgentCollect, made with AI coding tools. Site checks were run on 22 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with AgentCollect.</div></footer>
 <script src="tool.js"></script>
 <script>
 

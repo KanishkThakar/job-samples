@@ -16,11 +16,11 @@
   <div class="kicker">Signal quality checks · sample for Nortech AI</div>
   <h1>Anyone who types <em>www.nortech.ai</em> gets “site can't be reached”.</h1>
   <p class="lede">nortech.ai loads, but the www name doesn't exist in DNS, so visitors, email signatures or old links that add “www” fail before they reach your site. Below it is the signal quality checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>There is no www record at all.</h2>
   <div><p>On 18 Dec 2026 three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answered NXDOMAIN for <code>www.nortech.ai</code>, while <code>nortech.ai</code> resolves to 185.206.160.229 and returns 200. A browser opening <code>https://www.nortech.ai/</code> reports that the name does not resolve. Many people type “www” out of habit, and some tools and directories add it automatically.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Name</th><th>DNS</th><th>Result</th></tr><tr><td>nortech.ai</td><td>185.206.160.229</td><td><span class="pill good">200</span></td></tr><tr><td>www.nortech.ai</td><td>NXDOMAIN</td><td><span class="pill bad">can't be reached</span></td></tr></table></div>
@@ -55,7 +55,7 @@ dig www.nortech.ai @1.1.1.1 | grep status   <span class="c"># NXDOMAIN</span></p
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Nortech AI%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/nortech-ai">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Nortech AI. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nortech AI.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Nortech AI, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Nortech AI.</div></footer>
 <script src="tool.js"></script>
 <script>
 

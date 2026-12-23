@@ -16,11 +16,11 @@
   <div class="kicker">Contract data extraction test set · sample for Avokaado</div>
   <h1>Your robots.txt and sitemap point search engines at <em>avokaado.webflow.io</em>.</h1>
   <p class="lede">avokaado.io/robots.txt names <code>https://avokaado.webflow.io/sitemap.xml</code> as the sitemap, and avokaado.io/sitemap.xml lists all 181 URLs on the webflow.io staging host. That copy loads publicly with no noindex and neither site sets a canonical, so search engines are told to index a duplicate of the site under another domain. Below it is the contract data extraction test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a release</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>Every sitemap URL is on the staging domain.</h2>
   <div><p>On 19 Dec 2026 I read avokaado.io's robots.txt and sitemap. The robots file declares the webflow.io sitemap, and the sitemap at avokaado.io lists 181 pages, every one starting with <code>https://avokaado.webflow.io/</code> (for example /adoc, /integrations, /stories). The webflow.io home page returns 200 with no robots meta tag, and neither it nor avokaado.io has a <code>rel=canonical</code>, so the two copies compete in search.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Check</th><th>Result</th><th></th></tr><tr><td>robots.txt Sitemap line</td><td><span class="pill bad">avokaado.webflow.io/sitemap.xml</span></td><td></td></tr><tr><td>avokaado.io/sitemap.xml</td><td><span class="pill bad">181 of 181 URLs on webflow.io</span></td><td></td></tr><tr><td>avokaado.webflow.io home</td><td><span class="pill bad">200, no noindex</span></td><td></td></tr><tr><td>rel=canonical on either host</td><td><span class="pill bad">missing</span></td><td></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s https://avokaado.io/sitemap.xml | grep -o '&lt;loc&gt;[^&lt;]*' | head -
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Avokaado%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/avokaado">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Avokaado. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Avokaado.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Avokaado, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Avokaado.</div></footer>
 <script src="tool.js"></script>
 <script>
 

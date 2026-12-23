@@ -16,13 +16,13 @@
   <div class="kicker">Bank reconciliation matching test set · sample for Accountflow</div>
   <h1>Your footer's <em>Hjelpesenter</em> link opens a page that just says “Not found”.</h1>
   <p class="lede">Every page on accountflow.no, in Norwegian and English, has a footer link “Hjelpesenter” to <code>intercom.help/accountflow/nb</code>. That help centre returns 404 at every address I tried, so a customer looking for help during month-end gets a blank “Not found” page. Below it is the bank reconciliation matching test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the matchers</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the matchers</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>The only help link on the site leads nowhere.</h2>
-  <div><p>On 19 Dec 2026 I checked the footer on the home page, /en, /om-oss and /en/about-us. All four link “Hjelpesenter” to <code>https://intercom.help/accountflow/nb</code>. In a browser it shows a blank page reading “Not found”, served with status 404. The help centre root and the /en version return 404 too, and none of help., hjelp., support. or docs.accountflow.no exist, so it doesn't look like the help centre moved to another address.</p></div>
+  <div><p>On 19 Dec 2026 the check checked the footer on the home page, /en, /om-oss and /en/about-us. All four link “Hjelpesenter” to <code>https://intercom.help/accountflow/nb</code>. In a browser it shows a blank page reading “Not found”, served with status 404. The help centre root and the /en version return 404 too, and none of help., hjelp., support. or docs.accountflow.no exist, so it doesn't look like the help centre moved to another address.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL</th><th>Where</th><th>Status</th></tr><tr><td>intercom.help/accountflow/nb</td><td>Footer “Hjelpesenter”, every page</td><td><span class="pill bad">404</span></td></tr><tr><td>intercom.help/accountflow</td><td></td><td><span class="pill bad">404</span></td></tr><tr><td>intercom.help/accountflow/en</td><td></td><td><span class="pill bad">404</span></td></tr></table></div>
   <pre><span class="c"># reproduce</span>
 curl -sI https://intercom.help/accountflow/nb | head -1</pre>
@@ -55,7 +55,7 @@ curl -sI https://intercom.help/accountflow/nb | head -1</pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Accountflow%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/accountflow">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Accountflow. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Accountflow.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Accountflow, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Accountflow.</div></footer>
 <script src="tool.js"></script>
 <script>
 

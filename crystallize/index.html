@@ -16,11 +16,11 @@
   <div class="kicker">Agent-readable product data test set · sample for Crystallize</div>
   <h1>In your footer's <em>Developers</em> menu, “Livestreams” lands on “Page not found”.</h1>
   <p class="lede">On crystallize.com/about, and on the comics and release-note pages I sampled, the “Developers” menu lists Getting started, Dev guides, Open source, Livestreams and API status. Three of the learn links now redirect to the new /docs pages. “Livestreams” redirects to <code>/learn-old/livestreams</code>, which shows “Page not found”. Below it is the agent-readable product data test set my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Score the feeds</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score the feeds</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>One /learn link was left out of the move to /docs.</h2>
   <div><p>On 19 Dec 2026 I opened crystallize.com/about in a browser, opened the footer's “Developers” menu and clicked “Livestreams”. It went to crystallize.com/learn/livestreams, which answers with a 307 redirect to /learn-old/livestreams, and that page returns 404 with “Page not found | Crystallize”. The same link sits in the header's Developers menu. In a random sample of 80 pages from your sitemap (1,164 URLs), 26 carry it: 18 comics pages, 7 release notes and 1 blog post, plus /about. The docs, answers and compare pages I sampled use a newer menu without it.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Developers menu link</th><th>Goes to</th><th>Result</th></tr><tr><td>Getting started</td><td>/learn/user-guides/getting-started → /docs/getting-started</td><td><span class="pill ok">works</span></td></tr><tr><td>Dev guides</td><td>/learn/developer-guides → /docs/developer</td><td><span class="pill ok">works</span></td></tr><tr><td>Open source</td><td>/learn/open-source → /docs/developer</td><td><span class="pill ok">works</span></td></tr><tr><td>Livestreams</td><td>/learn/livestreams → /learn-old/livestreams</td><td><span class="pill bad">404</span></td></tr><tr><td>API status</td><td>status.crystallize.com</td><td><span class="pill ok">works</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sIL https://crystallize.com/learn/livestreams | grep -iE '^(HTTP|location)
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Crystallize%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/crystallize">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Crystallize. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Crystallize.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Crystallize, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Crystallize.</div></footer>
 <script src="tool.js"></script>
 <script>
 

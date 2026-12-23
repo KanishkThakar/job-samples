@@ -16,13 +16,13 @@
   <div class="kicker">Batch release data test set · sample for UP Catalyst</div>
   <h1>Release, hold or re-test: <em>per batch, per grade</em>, from the raw data.</h1>
   <p class="lede">Thirteen synthetic graphite and MWCNT batches, each with a cell log, a Raman spectrum, ash-test purity samples, a nitrogen isotherm and, for graphite, a size distribution, with problems planted on purpose. Two automated QC versions run on the same raw data and are scored on calls per grade, problems caught and good batches held back.</p>
-  <div class="btns"><a class="btn" href="#tool">Score a QC version</a><a class="btn ghost" href="#finding">What I checked</a></div>
+  <div class="btns"><a class="btn" href="#tool">Score a QC version</a><a class="btn ghost" href="#finding">What was checked</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I checked · 20 Dec 2026</div>
-  <h2>Nothing broken in the checks I ran on upcatalyst.com.</h2>
-  <p>Before building the tool, I looked at upcatalyst.com the way a crawler and a first-time visitor would. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
+  <div class="label">What was checked · 20 Dec 2026</div>
+  <h2>Nothing broken in the checks run on upcatalyst.com.</h2>
+  <p>Before the tool was built, upcatalyst.com was checked the way a crawler and a first-time visitor would see it. Everything in this table passed; I list it so you know what was covered. One thing I'd consider changing is below, as a suggestion.</p>
   <div class="tablewrap" style="margin-top:12px"><table><tr><th>Check</th><th>Result on 20 Dec 2026</th></tr><tr><td>Home page</td><td>200 at https://upcatalyst.com/, title “Home - UP Catalyst”</td></tr><tr><td>Meta description</td><td>present</td></tr><tr><td>Share image (og:image)</td><td>present and loads (200)</td></tr><tr><td>A made-up URL</td><td>returns 404, as it should</td></tr><tr><td>Sitemap</td><td>82 URLs listed; the 15 I requested all answered 200</td></tr><tr><td>Links on the home page</td><td>34 of 34 answered; none returned 404 or failed DNS</td></tr><tr><td>Images and scripts on the home page</td><td>40 checked; none returned 404</td></tr><tr><td>Email domains on the home page</td><td>1 found; each has mail servers (MX)</td></tr><tr><td>Old product URLs</td><td>/graphite/ redirects to /products-and-applications/graphite/; /mwcnt/, /graphene/ and /cnf return 404 and are still linked from 3 blog posts</td></tr></table></div>
   <div class="callout" style="margin-top:12px"><b>A suggestion, not a defect:</b> your old <code>/graphite/</code> address redirects to the new product page, but <code>/mwcnt/</code> does not: three blog posts link “carbon nanotubes” to it and land on a 404 (one also links /graphene and /cnf). A redirect from /mwcnt/ to /products-and-applications/carbon-nano-tubes/ would fix all three.</div>
 </section>
@@ -48,7 +48,7 @@
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=UP Catalyst%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/up-catalyst">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for UP Catalyst. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with UP Catalyst.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for UP Catalyst, made with AI coding tools. Site checks were run on 20 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with UP Catalyst.</div></footer>
 <script src="tool.js"></script>
 <script>
 

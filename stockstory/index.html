@@ -16,11 +16,11 @@
   <div class="kicker">Earnings story fact check · sample for StockStory</div>
   <h1>Your articles link to stock pages that <em>don't exist</em>, including today's.</h1>
   <p class="lede">On each StockStory article, the company name above the headline links to that stock's page. In a random sample of articles from your sitemap, 13 of the 75 stock pages that answered returned 404, among them Freeport-McMoRan, Ciena and CoreWeave, and today's “Why Bullish stock is up today” has the same problem. Below it is the earnings story fact check my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Check a story</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Check a story</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>The article exists; the stock page it points to doesn't.</h2>
   <div><p>On 18 Dec 2026 I took a random sample of 80 news articles from stockstory.org's sitemap and requested the stock page each one sits under (<code>/us/stocks/&lt;exchange&gt;/&lt;ticker&gt;</code>). Of the 76 distinct stock pages, 62 returned 200, 13 returned 404 and one reset the connection. Separately, in a browser, today's article “Why Bullish stock is up today” shows the breadcrumb “Bullish”, linking to <code>/us/stocks/nyse/blsh</code>, which returns 404, while a covered stock such as <code>/us/stocks/nasdaq/aapl</code> loads. A reader who clicks the company name for the full picture lands on an error page.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Stock page (linked from its articles)</th><th>Result</th></tr><tr><td>/us/stocks/nyse/blsh (Bullish, today's article)</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nyse/fcx</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nyse/cien</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nasdaq/crwv</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nyse/joby</td><td><span class="pill bad">404</span></td></tr><tr><td>9 more from the sample: acls, ant, asst, bull, mdgl, ntsk, skhy, dpc, gfi</td><td><span class="pill bad">404</span></td></tr><tr><td>/us/stocks/nasdaq/aapl</td><td><span class="pill good">200</span></td></tr></table></div>
@@ -56,7 +56,7 @@ curl -s -o /dev/null -w '%{http_code}\n' https://stockstory.org/us/stocks/nyse/b
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=StockStory%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/stockstory">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for StockStory. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with StockStory.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for StockStory, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with StockStory.</div></footer>
 <script src="tool.js"></script>
 <script>
 

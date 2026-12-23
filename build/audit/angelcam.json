@@ -1,6 +1,6 @@
 {
  "h2": "Three things on angelcam.com I would fix first",
- "intro": "I loaded only public pages with normal page loads (32 requests in total). Each item below was re-checked on 22 Dec 2026.",
+ "intro": "The check loaded only public pages with normal page loads (32 requests in total). Each item below was re-checked on 22 Dec 2026.",
  "findings": [
   {
    "kind": "SEO",

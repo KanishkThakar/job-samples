@@ -16,11 +16,11 @@
   <div class="kicker">Product configuration regression tests · sample for Narfin</div>
   <h1>Your privacy policy links to a website called <em>Policy.You</em>.</h1>
   <p class="lede">In the changes section of narfin.co/privacy-policy, “…at the top of this Privacy Policy.You are advised…” has no space after the full stop, so the page renders “Policy.You” as a link to <code>http://policy.you/</code>, a name that does not exist. Below it is the product configuration regression tests my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the regression</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the regression</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 18 Dec 2026</div>
+  <div class="label">What the check found · checked 18 Dec 2026</div>
   <h2>Two sentences ran together and became a link.</h2>
   <div><p>On 18 Dec 2026 I read narfin.co/privacy-policy in a browser. In the paragraph that starts “We may update our Privacy and Cookies Policy from time to time”, the text “Privacy Policy.You are advised to review our policies periodically” is missing the space after the full stop. The page turns “Policy.You” into a clickable link to <code>http://policy.you/</code>. Three public resolvers (1.1.1.1, 8.8.8.8 and 9.9.9.9) answer NXDOMAIN for <code>policy.you</code>, so anyone who clicks gets “site can't be reached”. The same paragraph has other joined sentences (“on this page.We will let you know”), which suggests the text was pasted without its line breaks.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>Text on /privacy-policy</th><th>Link</th><th>Result</th></tr><tr><td>“…this Privacy Policy.You are advised…”</td><td>http://policy.you/</td><td><span class="pill bad">no DNS</span></td></tr><tr><td>“…on this page.We will let you know…”</td><td>none</td><td><span class="pill warn">missing space</span></td></tr></table></div>
@@ -56,7 +56,7 @@ dig policy.you @1.1.1.1 | grep status   <span class="c"># NXDOMAIN</span></pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Narfin%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/narfin">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Narfin. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Narfin.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Narfin, made with AI coding tools. Site checks were run on 18 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Narfin.</div></footer>
 <script src="tool.js"></script>
 <script>
 

@@ -16,11 +16,11 @@
   <div class="kicker">Forest growth monitoring checks · sample for Arbonics</div>
   <h1>Your sitemap sends search engines to <em>/et/teadmiskeskus</em>, which returns 404.</h1>
   <p class="lede">arbonics.com/sitemap.xml lists <code>/et/teadmiskeskus</code> as the Estonian knowledge hub. That URL returns 404. The real page, which your Estonian navigation links to, is <code>/et/teadmistekeskus</code>, and the sitemap already lists 23 articles under it. Below it is the forest growth monitoring checks my email proposed.</p>
-  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what I found</a></div>
+  <div class="btns"><a class="btn" href="#tool">Run the checks</a><a class="btn ghost" href="#finding">See what the check found</a></div>
 </header>
 
 <section id="finding">
-  <div class="label">What I found · checked 19 Dec 2026</div>
+  <div class="label">What the check found · checked 19 Dec 2026</div>
   <h2>The hub page itself is missing from the sitemap under its real address.</h2>
   <div><p>On 19 Dec 2026 I read arbonics.com's sitemap (153 URLs). The Estonian hub entry is spelled <code>teadmiskeskus</code>, missing “te”. Search engines that crawl it get a 404, while the working hub at <code>/et/teadmistekeskus</code> isn't listed itself, only its articles. The English hub, /knowledge-hub, is listed correctly.</p></div>
   <div class="tablewrap" style="margin-top:16px"><table><tr><th>URL</th><th>Where</th><th>Status</th></tr><tr><td>/et/teadmiskeskus</td><td>sitemap.xml</td><td><span class="pill bad">404</span></td></tr><tr><td>/et/teadmistekeskus</td><td>Estonian nav (not in sitemap)</td><td><span class="pill ok">200</span></td></tr><tr><td>/knowledge-hub</td><td>sitemap.xml</td><td><span class="pill ok">200</span></td></tr></table></div>
@@ -55,7 +55,7 @@ curl -sI https://www.arbonics.com/et/teadmiskeskus | head -1</pre>
   <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Arbonics%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/arbonics">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
 </section>
 </div>
-<footer><div class="wrap">Made by Kanishk Thakar as a job sample for Arbonics. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arbonics.</div></footer>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Arbonics, made with AI coding tools. Site checks were run on 19 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Arbonics.</div></footer>
 <script src="tool.js"></script>
 <script>
 
