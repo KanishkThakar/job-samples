@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Spec review checker with tribal knowledge · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for CentralAgent: paste a design spec and notes on past incidents and decisions, and see which spec lines conflict with them, with the note cited, plus a review checklist.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ca-i{border-left:3px solid #dc2626;padding:6px 10px;margin:8px 0;background:#fef2f2;font-size:13px}.ca-w{border-left-color:#d97706;background:#fffbeb}.ca-i q{font-style:italic}.ca-c li{margin:4px 0}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ca{display:grid;gap:10px}.rb-ca-hero{background:#fff;color:#121317;border:1px solid #e4e4e7;border-radius:14px;padding:28px;display:grid;gap:12px;font-family:Inter,system-ui,sans-serif}.rb-ca-hero h3{font-family:Figtree,Inter,sans-serif;font-weight:500;font-size:28px;margin:0}.rb-ca-hero p{margin:0;color:#52525b}.rb-ca-btn{justify-self:start;background:#121317;color:#fff;border-radius:9999px;padding:8px 18px;font-size:14px}.rb-ca-serp{background:#fff;border:1px solid #e4e4e7;border-radius:10px;padding:10px 14px;display:grid;gap:2px;font-family:Arial,sans-serif}.rb-ca-u{color:#188038;font-size:13px}.rb-ca-t{color:#1a0dab;font-size:18px}.rb-ca-d{color:#4d5156;font-size:14px}.rb-ca-n{font-size:12px;font-family:ui-monospace,monospace;color:#b91c1c}.rb-ca-n.ok{color:#15803d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for CentralAgent</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with CentralAgent</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Spec review · sample for CentralAgent</div>
+  <h1>The spec looks fine. <em>The last incident says otherwise</em>.</h1>
+  <p class="lede">Paste a design spec and a few notes on past incidents and decisions. Each note says what to avoid or require and why. The checker flags spec lines that clash with a note, cites the note, and turns everything the spec touches into a review checklist.</p>
+  <div class="btns"><a class="btn" href="#tool">Review the spec</a><a class="btn ghost" href="#finding">See what the check found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>Three things on centralagent.ai I would fix first</h2>
+  <p>The check loaded public pages of centralagent.ai with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://centralagent.ai/" rel="nofollow noopener">https://centralagent.ai/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The home page meta description is 232 characters, so Google can cut it off well before the end.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;meta name=&quot;description&quot; content=&quot;CentralAgent captures meetings and agent sessions into one company brain, so every teammate and agent knows how your systems work.&quot;&gt;   (130 characters)</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://centralagent.ai/careers" rel="nofollow noopener">https://centralagent.ai/careers</a> · seen 23 Dec 2026</div><p style="margin:8px 0">/careers has two H1 headings, both "Current openings".</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>Keep one &lt;h1&gt;Current openings&lt;/h1&gt; and make the other an &lt;h2&gt;, or remove it.</code></pre></div><div class="card afind"><div class="small"><b>SEO</b> · <a href="https://centralagent.ai/how-it-works" rel="nofollow noopener">https://centralagent.ai/how-it-works</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The /how-it-works title is "How CentralAgent works · CentralAgent | CentralAgent.ai", with the brand three times. It fits in a result (about 509px), but the repeats push out words that could describe the page.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>&lt;title&gt;How it works | CentralAgent&lt;/title&gt;</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your home page hero and search result, before and after</h2>
+  <p>The home page hero is rebuilt here as a mock-up in your light look, with the search result before and after the description fix.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not CentralAgent's site, not affiliated with CentralAgent, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-ca"><div class="rb-ca-hero"><h3>The Company Brain That Doesn’t Degrade</h3><p>Make employees and agents know your company’s ins and outs like your most tenured engineer.</p><span class="rb-ca-btn">Get a demo</span></div><div class="rb-ca-serp"><span class="rb-ca-u">centralagent.ai</span><span class="rb-ca-t">CentralAgent · The Company Brain That Doesn't Degrade</span><span class="rb-ca-d">232-character description, cut off after about two lines…</span><span class="rb-ca-n">232 characters</span></div></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ca"><div class="rb-ca-hero"><h3>The Company Brain That Doesn’t Degrade</h3><p>Make employees and agents know your company’s ins and outs like your most tenured engineer.</p><span class="rb-ca-btn">Get a demo</span></div><div class="rb-ca-serp"><span class="rb-ca-u">centralagent.ai</span><span class="rb-ca-t">CentralAgent · The Company Brain That Doesn't Degrade</span><span class="rb-ca-d">CentralAgent captures meetings and agent sessions into one company brain, so every teammate and agent knows how your systems work.</span><span class="rb-ca-n ok">130 characters, shown in full</span></div></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Mock-up only: no logo, images or links from your site. The hero text is quoted from your home page.</li><li>The "before" snippet is a stand-in, not your real description text.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What would your most tenured engineer flag?</h2>
+  <div style="margin-bottom:16px"><p>Your site talks about making every employee and agent know how your systems work like your most tenured engineer. This miniature shows one use of that at toy scale: notes written once, checked against every new spec.</p><p class="small">Note format, one per line: <code>ID | date | avoid: a; b | require: c | why</code></p><p class="note"><b>Sample data:</b> the spec and notes below are made up for this demo. Nothing here comes from CentralAgent or its customers.</p></div>
+  <div class="tool"><div class="grid2"><div class="card" style="min-width:0"><div class="label">Design spec</div><textarea id="ca-spec" rows="12" style="width:100%;box-sizing:border-box;font-size:13px"></textarea></div><div class="card" style="min-width:0"><div class="label">Tribal knowledge notes</div><textarea id="ca-notes" rows="12" class="mono" style="width:100%;box-sizing:border-box;font-size:12px"></textarea></div></div><div class="btns" style="margin-top:8px"><button class="btn small" id="ca-go">Review</button></div><div id="ca-out" style="margin-top:12px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Matching is by phrase, so it misses a conflict written in other words and can flag a phrase used in a harmless way. A paid-trial version would pull notes from real incident reviews and meeting records, match by meaning with the source linked, and leave its findings as review comments on the spec.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on your real specs?</h2>
+  <p>Happy to build the full version as a paid trial, or help build the company brain at CentralAgent.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=CentralAgent%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/centralagent">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for CentralAgent, made with AI coding tools. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with CentralAgent.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

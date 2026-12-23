@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent memory continuity checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Airy Digital: paste an agent&#x27;s dated memory log, see it as a timeline, find facts that contradict each other, and get the facts to carry into the next context window.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ai-r{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px solid #f1f1f3}.ai-x{color:#b91c1c;font-weight:600}.ai-u{color:#15803d}.ai-c{border-left:3px solid #b91c1c;background:#fef2f2;padding:6px 10px;margin:6px 0;font-size:13px}.afinds{display:grid;gap:12px;margin-top:12px}.afind{min-width:0}.afix,.afix code{color:#1f2328!important;opacity:1!important}.afix{white-space:pre-wrap;overflow-x:auto;font-size:12.5px;background:#f6f6f4;padding:10px;border-radius:8px;margin:6px 0 0}.abefore-after{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.aframe{border:1px dashed #bbb;border-radius:10px;overflow:hidden;margin-top:6px;min-width:0}@media(max-width:760px){.abefore-after{grid-template-columns:minmax(0,1fr)}}.rb-ai{background:#141619;color:#f2f3f5;border-radius:14px;padding:40px 28px;display:grid;gap:10px;justify-items:center;text-align:center;font-family:Outfit,system-ui,sans-serif}.rb-ai h3{font-weight:500;font-size:30px;margin:0}.rb-ai p{margin:0;color:#a1a1aa}.rb-ai-door{border:1px solid #3f3f46;border-radius:8px;padding:6px 14px;font-size:13px}.rb-ai-n{font-family:ui-monospace,monospace;font-size:12px;color:#fca5a5}.rb-ai-n.ok{color:#86efac}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Airy Digital</b> · by Kanishk Thakar</span><span>Unofficial sample by Kanishk Thakar, not affiliated with Airy Digital</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Continuity · sample for Airy Digital</div>
+  <h1>An agent that remembers <em>should not contradict itself</em>.</h1>
+  <p class="lede">Paste an agent's memory log, one dated fact per line. The checker puts it in order, flags facts that change without a reason, and lists the current facts to carry into the next context window.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the memory</a><a class="btn ghost" href="#finding">See what the check found</a></div>
+</header>
+
+<section id="finding">
+  <div class="label">Site check · 23 Dec 2026</div>
+  <h2>One thing on airy.digital I would fix first</h2>
+  <p>The check loaded public pages of airy.digital with normal page loads only, and re-checked this on 23 Dec 2026.</p>
+  <div class="afinds"><div class="card afind"><div class="small"><b>AI crawlers</b> · <a href="https://airy.digital/" rel="nofollow noopener">https://airy.digital/</a> · seen 23 Dec 2026</div><p style="margin:8px 0">The home page has an "llms.txt" door that opens a letter in an on-page dialog, but <code>/llms.txt</code> itself returns 404 and the sitemap does not list it. Tools that look for llms.txt at the site root can miss the letter.</p><div class="small"><b>Fix:</b></div><pre class="afix"><code>Publish the letter as plain text at /llms.txt (Content-Type: text/plain)
+and add &lt;url&gt;&lt;loc&gt;https://airy.digital/llms.txt&lt;/loc&gt;&lt;/url&gt; to sitemap.xml.</code></pre></div></div>
+</section>
+
+<section id="rebuild">
+  <div class="label">Your page, with the fixes</div>
+  <h2>Your home page, before and after</h2>
+  <p>The home page is rebuilt here as a mock-up in your quiet dark look, showing what a crawler gets at /llms.txt before and after.</p>
+  <div class="callout" style="margin:12px 0"><b>Unofficial mock-up</b> from Kanishk Thakar, made with AI coding tools with original code. Not Airy Digital's site, not affiliated with Airy Digital, and nothing here links to a login, signup or payment.</div>
+  <div class="abefore-after"><div><div class="small"><b>Before</b> (as seen 23 Dec 2026)</div><div class="aframe"><div class="rb-ai"><h3>Airy Digital</h3><p>The digital life company.</p><span class="rb-ai-door">llms.txt</span><span class="rb-ai-n">GET /llms.txt → 404</span></div></div></div><div><div class="small"><b>After</b> (with the fixes)</div><div class="aframe"><div class="rb-ai"><h3>Airy Digital</h3><p>The digital life company.</p><span class="rb-ai-door">llms.txt</span><span class="rb-ai-n ok">GET /llms.txt → 200 text/plain · listed in sitemap.xml</span></div></div></div></div>
+  <ul class="small" style="margin-top:12px"><li>Mock-up only: no logo, images or links from your site. The text is quoted from your home page.</li></ul>
+</section>
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>What does the agent still believe, and where does it disagree with itself?</h2>
+  <div style="margin-bottom:16px"><p>Airy Digital calls itself the digital life company. A life-long assistant needs memory that stays consistent. This miniature checks one simple rule: a fact may change, but only with a stated reason such as moved, changed or updated.</p><p class="small">Line format: <code>YYYY-MM-DD key = value (optional reason)</code></p><p class="note"><b>Sample data:</b> the memory log below is made up for this demo. Nothing here comes from Airy Digital or its customers.</p></div>
+  <div class="tool"><div class="card"><div class="label">Memory log</div><textarea id="ai-in" rows="11" class="mono" style="width:100%;box-sizing:border-box;font-size:12px"></textarea><div class="btns" style="margin-top:8px"><button class="btn small" id="ai-go">Check</button></div></div><div class="grid2" style="margin-top:12px"><div class="card" style="min-width:0"><div class="label">Timeline</div><div id="ai-tl"></div></div><div class="card" style="min-width:0"><div class="label">Carry into the next context</div><div id="ai-carry"></div></div></div><div id="ai-out" style="margin-top:12px"></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Facts must be written as key = value, and only an explicit reason word counts as a real change. A paid-trial version would extract facts from free text, keep the source message for each one, ask the user when two facts clash, and test recall across real context resets.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Retrieval</h3><div class="small">I completed a RAG Systems and Agentic Workflows course (Board Infinity, 2026).</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on a real agent's memory?</h2>
+  <p>Happy to build the full version as a paid trial, or help with agent memory at Airy Digital.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Airy Digital%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/airy">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Airy Digital, made with AI coding tools. Site checks were run on 23 Dec 2026; the sites may have changed since.  All test data on this page is synthetic. Not affiliated with Airy Digital.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

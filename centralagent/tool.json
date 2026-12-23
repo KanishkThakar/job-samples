@@ -1,0 +1,14 @@
+{
+ "title": "Spec review checker with tribal knowledge",
+ "description": "A job sample for CentralAgent: paste a design spec and notes on past incidents and decisions, and see which spec lines conflict with them, with the note cited, plus a review checklist.",
+ "kicker": "Spec review · sample for CentralAgent",
+ "h1": "The spec looks fine. <em>The last incident says otherwise</em>.",
+ "lede": "Paste a design spec and a few notes on past incidents and decisions. Each note says what to avoid or require and why. The checker flags spec lines that clash with a note, cites the note, and turns everything the spec touches into a review checklist.",
+ "button": "Review the spec",
+ "h2": "What would your most tenured engineer flag?",
+ "intro": "<p>Your site talks about making every employee and agent know how your systems work like your most tenured engineer. This miniature shows one use of that at toy scale: notes written once, checked against every new spec.</p><p class=\"small\">Note format, one per line: <code>ID | date | avoid: a; b | require: c | why</code></p><p class=\"note\"><b>Sample data:</b> the spec and notes below are made up for this demo. Nothing here comes from CentralAgent or its customers.</p>",
+ "html": "<div class=\"grid2\"><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Design spec</div><textarea id=\"ca-spec\" rows=\"12\" style=\"width:100%;box-sizing:border-box;font-size:13px\"></textarea></div><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Tribal knowledge notes</div><textarea id=\"ca-notes\" rows=\"12\" class=\"mono\" style=\"width:100%;box-sizing:border-box;font-size:12px\"></textarea></div></div><div class=\"btns\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"ca-go\">Review</button></div><div id=\"ca-out\" style=\"margin-top:12px\"></div>",
+ "limits": "Matching is by phrase, so it misses a conflict written in other words and can flag a phrase used in a harmless way. A paid-trial version would pull notes from real incident reviews and meeting records, match by meaning with the source linked, and leave its findings as review comments on the spec.",
+ "assets": [],
+ "css": ".ca-i{border-left:3px solid #dc2626;padding:6px 10px;margin:8px 0;background:#fef2f2;font-size:13px}.ca-w{border-left-color:#d97706;background:#fffbeb}.ca-i q{font-style:italic}.ca-c li{margin:4px 0}"
+}

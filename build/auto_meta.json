@@ -6613,5 +6613,35 @@
   ],
   "cta_h2": "Want this as a real verify step?",
   "cta": "Happy to build the full version as a paid trial, or help with x402 and agent payments at Merit Systems."
+ },
+ "centralagent": {
+  "company": "CentralAgent",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S95"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "rag",
+   "taiuo"
+  ],
+  "cta_h2": "Want this on your real specs?",
+  "cta": "Happy to build the full version as a paid trial, or help build the company brain at CentralAgent."
+ },
+ "airy": {
+  "company": "Airy Digital",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S96"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "rag",
+   "taiuo"
+  ],
+  "cta_h2": "Want this on a real agent's memory?",
+  "cta": "Happy to build the full version as a paid trial, or help with agent memory at Airy Digital."
  }
 }

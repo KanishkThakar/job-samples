@@ -1,0 +1,14 @@
+{
+ "title": "Agent memory continuity checker",
+ "description": "A job sample for Airy Digital: paste an agent's dated memory log, see it as a timeline, find facts that contradict each other, and get the facts to carry into the next context window.",
+ "kicker": "Continuity · sample for Airy Digital",
+ "h1": "An agent that remembers <em>should not contradict itself</em>.",
+ "lede": "Paste an agent's memory log, one dated fact per line. The checker puts it in order, flags facts that change without a reason, and lists the current facts to carry into the next context window.",
+ "button": "Check the memory",
+ "h2": "What does the agent still believe, and where does it disagree with itself?",
+ "intro": "<p>Airy Digital calls itself the digital life company. A life-long assistant needs memory that stays consistent. This miniature checks one simple rule: a fact may change, but only with a stated reason such as moved, changed or updated.</p><p class=\"small\">Line format: <code>YYYY-MM-DD key = value (optional reason)</code></p><p class=\"note\"><b>Sample data:</b> the memory log below is made up for this demo. Nothing here comes from Airy Digital or its customers.</p>",
+ "html": "<div class=\"card\"><div class=\"label\">Memory log</div><textarea id=\"ai-in\" rows=\"11\" class=\"mono\" style=\"width:100%;box-sizing:border-box;font-size:12px\"></textarea><div class=\"btns\" style=\"margin-top:8px\"><button class=\"btn small\" id=\"ai-go\">Check</button></div></div><div class=\"grid2\" style=\"margin-top:12px\"><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Timeline</div><div id=\"ai-tl\"></div></div><div class=\"card\" style=\"min-width:0\"><div class=\"label\">Carry into the next context</div><div id=\"ai-carry\"></div></div></div><div id=\"ai-out\" style=\"margin-top:12px\"></div>",
+ "limits": "Facts must be written as key = value, and only an explicit reason word counts as a real change. A paid-trial version would extract facts from free text, keep the source message for each one, ask the user when two facts clash, and test recall across real context resets.",
+ "assets": [],
+ "css": ".ai-r{display:grid;grid-template-columns:92px 1fr;gap:8px;font-size:13px;padding:4px 0;border-bottom:1px solid #f1f1f3}.ai-x{color:#b91c1c;font-weight:600}.ai-u{color:#15803d}.ai-c{border-left:3px solid #b91c1c;background:#fef2f2;padding:6px 10px;margin:6px 0;font-size:13px}"
+}
