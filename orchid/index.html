@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Approve-before-send for assistant actions · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Orchid: an assistant drafts an email reply and a calendar move from one text message; each action waits for approval, can be edited or cancelled, and leaves a record of exactly what was sent or changed.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.oc{display:grid;grid-template-columns:340px 1fr;gap:18px;font-family:lausanne,system-ui,-apple-system,'Segoe UI',sans-serif;color:#08152e}@media(max-width:780px){.oc{grid-template-columns:1fr}}.oc-ph{background:#fcfcfd;border:10px solid #0c0c0c;border-radius:36px;height:600px;display:flex;flex-direction:column;overflow:hidden}.oc-top{text-align:center;padding:12px;font-weight:600;border-bottom:1px solid #eee}.oc-top span{font-size:10px;color:#797979;margin-left:4px}.oc-th{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}.oc-b{max-width:82%;padding:8px 12px;border-radius:18px;font-size:14px;line-height:1.35}.oc-b.me{align-self:flex-end;background:#0a84ff;color:#fff}.oc-b.as{align-self:flex-start;background:#f0f0f2}.oc-card{align-self:stretch;border:1px solid #e5e5ea;border-radius:16px;padding:10px 12px;background:#fff;font-size:13px}.oc-card h5{margin:0 0 4px;font-family:louize,Georgia,serif;font-weight:500;font-size:16px}.oc-card textarea,.oc-card input{width:100%;box-sizing:border-box;border:1px solid #e5e5ea;border-radius:8px;font:inherit;padding:6px}.oc-st{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.oc-st.wait{color:#b45309}.oc-st.done{color:#15803d}.oc-st.off{color:#797979}.oc-btns{display:flex;gap:6px;margin-top:8px}.oc-btns button{border:0;border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer;background:#f0f0f2;color:#08152e}.oc-btns .ok{background:#0a84ff;color:#fff}.oc-warn{color:#ff383c;font-size:12px;margin-top:4px}.oc-in{display:flex;gap:6px;padding:8px;border-top:1px solid #eee}.oc-in input{flex:1;border:1px solid #ddd;border-radius:999px;padding:8px 12px;font:inherit;font-size:13px}.oc-in button{background:#0a84ff;color:#fff;border:0;border-radius:50%;width:34px;cursor:pointer}.oc-h{font-family:louize,Georgia,serif;font-size:18px;margin:4px 0 8px}.oc-cal{display:grid;gap:4px;margin-bottom:16px}.oc-ev{display:grid;grid-template-columns:110px 1fr;font-size:13px;padding:6px 10px;border-radius:8px;background:#f5f3ec}.oc-ev.moved{background:#e0f2fe}.oc-log{font-size:12px;font-family:ui-monospace,monospace;background:#f5f3ec;border-radius:10px;padding:10px;min-height:80px;white-space:pre-wrap}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Orchid</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Orchid</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Approval flow · sample for Orchid</div>
+  <h1>“Reply to Maya and move the 3pm.” <em>Nothing goes out until you say so.</em></h1>
+  <p class="lede">One text message becomes two drafted actions: an email reply and a calendar move. Each waits as a card you can approve, edit or cancel. The calendar move is checked for clashes first, and every approved action leaves a record of exactly what was sent or changed, including your edits to the draft.</p>
+  <div class="btns"><a class="btn" href="#tool">Try the approval flow</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Approve, edit or cancel: what actually happened?</h2>
+  <div style="margin-bottom:16px"><p>Orchid's site says it helps you get things done, all through messages. An assistant that acts on your inbox and calendar needs one rule above the rest: show the action, wait for a yes, then do exactly that and keep a record. This miniature shows that flow at toy scale.</p><p class="note"><b>Sample data:</b> the people, emails and calendar below are made up for this demo, and nothing is really sent. Nothing here comes from Orchid or its users.</p></div>
+  <div class="tool"><div class="oc"><div class="oc-ph"><div class="oc-top">Assistant <span>sample</span></div><div class="oc-th" id="oc-th"></div><div class="oc-in"><input id="oc-msg" value="reply to maya that thursday works and move my 3pm to 4"><button id="oc-send">↑</button></div></div><div class="oc-side"><div class="oc-h">Calendar (Thu, made up)</div><div id="oc-cal" class="oc-cal"></div><div class="oc-h">Record of what was done</div><div id="oc-log" class="oc-log"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> Intent parsing is a few patterns, and sending and calendar writes are simulated in the page. A paid-trial version would build this on real mail and calendar APIs with one pending-action table, an idempotency key per approval so a double tap sends once, an undo window before delivery, and a record users can search from any chat.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on real inboxes?</h2>
+  <p>Happy to build the full version as a paid trial, or join Orchid as a product software engineer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Orchid%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/orchid">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Orchid, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Orchid.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
