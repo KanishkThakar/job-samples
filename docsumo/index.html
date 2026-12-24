@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Invoice extraction review · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Docsumo: a made-up scanned invoice with its OCR text, extracted fields with confidence scores, low-confidence fields flagged for human review, GSTIN checksum validation, and a check that line items plus tax equal the total.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ds{font-family:Geist,Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#0f1117;background:#f5f5fa;border-radius:14px;padding:14px}.ds-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px;font-size:13px}.ds-top label{display:flex;gap:8px;align-items:center}.ds-top input{accent-color:#3346d8}.ds-status{font-weight:600;border-radius:99px;padding:5px 12px;font-size:13px}.ds-status.rev{background:#fff1e0;color:#9a4d00}.ds-status.ok{background:#e2f5ec;color:#0b7a52}.ds-g{display:grid;grid-template-columns:1fr 1.15fr;gap:14px}@media(max-width:880px){.ds-g{grid-template-columns:1fr}}.ds-h{font-weight:600;font-size:14px;margin:4px 0 8px}.ds-scan{background:#fbfaf6;border-radius:4px;padding:16px 18px;font:12px/1.6 'Courier New',monospace;white-space:pre-wrap;color:#2a2a2a;box-shadow:0 6px 18px rgba(15,17,23,.1);transform:rotate(-.4deg);position:relative}.ds-scan:after{content:"SAMPLE · MADE UP";position:absolute;top:45%;left:14%;font:700 26px Geist,sans-serif;color:rgba(51,70,216,.07);transform:rotate(-16deg);pointer-events:none}.ds-scan mark{background:rgba(77,97,252,.12);color:inherit;border-radius:2px;padding:0 1px}.ds-scan mark.low{background:rgba(255,153,0,.28)}.ds-scan mark.hl{outline:2px solid #3346d8}.ds-f{background:#fff;border:1px solid #e6e6ef;border-radius:12px;padding:12px;min-width:0}.ds-fl{display:grid;grid-template-columns:120px 1fr 56px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f5;font-size:13px}.ds-fl label{color:rgba(15,17,23,.62)}.ds-fl input{border:1px solid #e1e1ea;border-radius:7px;padding:6px 8px;font:13px 'Geist Mono',ui-monospace,monospace;color:#0f1117;width:100%;box-sizing:border-box}.ds-fl.low input{border-color:#ff9900;background:#fffaf2}.ds-fl.fixed input{border-color:#0b7a52;background:#f3fbf7}.ds-c{font:600 12px 'Geist Mono',monospace;text-align:right}.ds-c.lo{color:#b35900}.ds-c.hi{color:#0b7a52}.ds-why{grid-column:2/-1;font-size:11.5px;color:#9a4d00}.ds-t{width:100%;border-collapse:collapse;font-size:12.5px}.ds-t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:rgba(15,17,23,.62);padding:5px 6px;border-bottom:1px solid #eee}.ds-t td{padding:5px 6px;border-bottom:1px solid #f4f4f8}.ds-t input{width:84px;border:1px solid #e1e1ea;border-radius:6px;padding:4px 6px;font:12px 'Geist Mono',monospace}.ds-t tr.low input.amt{border-color:#ff9900;background:#fffaf2}.ds-checks{display:grid;gap:6px}.ds-checks div{font-size:13px;padding:7px 10px;border-radius:8px;border-left:4px solid #0b7a52;background:#e2f5ec}.ds-checks div.bad{border-color:#d4380d;background:#fdeee9}.ds-json summary{cursor:pointer;font-weight:600;color:#3346d8;margin-top:10px;font-size:13px}.ds-json pre{background:#0f1117!important;color:#e6e6ef!important;border-radius:8px;padding:10px!important;font:11.5px/1.5 'Geist Mono',monospace;max-height:240px;overflow:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Docsumo</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Docsumo</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Document AI · sample for Docsumo</div>
+  <h1>The model read the invoice. <em>Which two fields should a person check?</em></h1>
+  <p class="lede">A made-up scanned GST invoice, its OCR text and the extracted fields: vendor, GSTINs, invoice number, date, line items, tax and total, each with a confidence score. Fields below the review threshold are flagged, every GSTIN is validated with its checksum, each line is checked as quantity × rate, and the totals must add up. Fix a flagged field and the checks rerun.</p>
+  <div class="btns"><a class="btn" href="#tool">Review the invoice</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Confidence, validation, then a human</h2>
+  <div style="margin-bottom:16px"><p>Extraction accuracy is never 100%, so the useful question is which fields need a person. Confidence alone is not enough: a GSTIN can be read with high confidence and still fail its checksum, and one misread digit in a line amount breaks the totals. Combining model confidence with business rules sends only the right fields to review.</p><p class="note"><b>Sample data:</b> the vendor, buyer, GSTINs, invoice and every amount are made up for this demo, and the OCR and extraction results are prepared in the page. Nothing here comes from Docsumo or its customers.</p></div>
+  <div class="tool"><div class="ds"><div class="ds-top"><label>Review threshold <input id="ds-th" type="range" min="0.5" max="0.99" step="0.01" value="0.85"><b id="ds-thv"></b></label><div id="ds-status" class="ds-status"></div></div><div class="ds-g"><div class="ds-doc"><div class="ds-h">Scanned invoice · OCR text</div><div id="ds-scan" class="ds-scan"></div></div><div class="ds-f"><div class="ds-h">Extracted fields</div><div id="ds-fields"></div><div class="ds-h">Line items</div><table class="ds-t"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th><th>Conf.</th></tr></thead><tbody id="ds-lines"></tbody></table><div class="ds-h">Checks</div><div id="ds-checks" class="ds-checks"></div><details class="ds-json"><summary>Output JSON</summary><pre id="ds-out"></pre></details></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> OCR text and confidences here are prepared for one sample. A paid-trial version would run real OCR and a layout-aware extraction model, calibrate confidence per field on labelled invoices, add vendor master-data matching and duplicate-invoice detection, and measure how many documents pass straight through without review at each threshold.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Tested on data it hadn&#x27;t seen</h3><div class="small">I co-authored LeafScope (54,305 images, 38 classes): 99.41% accuracy on internal data, 17.51% on external images.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on real document queues?</h2>
+  <p>Happy to build the full version as a paid trial, or join Docsumo's engineering team.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Docsumo%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/docsumo">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Docsumo, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Docsumo.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
