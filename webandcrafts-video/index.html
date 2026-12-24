@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Brand title card and social version: a motion demo for Webandcrafts · sample by Kanishk Thakar</title>
+<style>
+:root{--page:#f5f5f5;--ink:#141414;--muted:#5c5c5c;--acc:#b93093;--line:#e2e2e2;--sans:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;--dur:6s}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);line-height:1.55}
+.top{background:var(--ink);color:#f5f5f5;font-size:13px;padding:8px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top b{color:#e88ccf}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 20px}
+.kick{color:var(--acc);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.15;margin:6px 0 10px;letter-spacing:-.01em}
+.lede{max-width:740px;color:var(--muted)}
+.ctl{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:end;margin:22px 0}
+@media(max-width:700px){.ctl{grid-template-columns:1fr}}
+.ctl label{font-size:12px;color:var(--muted);display:grid;gap:4px}
+.ctl input[type=text]{background:#fff;border:1px solid var(--line);color:var(--ink);padding:10px 12px;font-size:15px;border-radius:6px;width:100%}
+.ctl input:focus{outline:2px solid var(--acc);border-color:transparent}
+.side{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.btn{display:inline-block;padding:8px 14px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:0;cursor:pointer}
+.btn.g{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.stage{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.cell{display:grid;gap:6px}.cap{font-size:12px;color:var(--muted)}.cap b{color:var(--ink)}
+.fr{position:relative;overflow:hidden;background:#141414;border-radius:4px;container-type:size;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.w{width:560px;aspect-ratio:16/9}.v{width:230px;aspect-ratio:9/16}
+@media(max-width:900px){.w{width:min(560px,92vw)}}
+.safe{position:absolute;inset:10%;border:1px dashed #fff;opacity:.5;pointer-events:none;display:none;z-index:5}.v .safe{inset:14% 8% 20% 8%}
+.guides .safe{display:block}
+.paused *{animation-play-state:paused!important}
+.note{margin-top:26px;border-left:3px solid var(--acc);padding:10px 14px;background:#fff;max-width:800px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:18px 20px;text-align:center}
+@media(prefers-reduced-motion:reduce){.fr *{animation-duration:0s!important}}
+@keyframes rise{0%,4%{opacity:0;transform:translateY(40%)}16%{opacity:1;transform:none}66%{opacity:1;transform:none}74%,100%{opacity:0;transform:translateY(-10%)}}
+@keyframes tag{0%,18%{opacity:0;transform:translateY(20%)}28%,66%{opacity:1;transform:none}72%,100%{opacity:0}}
+@keyframes bar{0%,8%{transform:scaleX(0)}20%,64%{transform:scaleX(1)}72%,100%{transform:scaleX(0);transform-origin:right}}
+@keyframes blk{0%,2%{transform:scale(0) rotate(-45deg)}12%,66%{transform:scale(1) rotate(0)}74%,100%{transform:scale(0) rotate(45deg)}}
+@keyframes wipe{0%,72%{transform:translateX(-101%)}80%,86%{transform:none}94%,100%{transform:translateX(101%)}}
+@keyframes sting{0%,79%{opacity:0;transform:scale(.6)}84%,90%{opacity:1;transform:none}95%,100%{opacity:0}}
+.wc{position:absolute;inset:0;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.w .wc{padding:0 12%}.v .wc{padding:14% 8% 20%;align-items:flex-start}
+.blk{width:5cqw;height:5cqw;background:var(--acc);margin-bottom:3cqmin;animation:blk var(--dur) infinite}.v .blk{width:12cqw;height:12cqw}
+.ttl{font-weight:800;line-height:1.05;letter-spacing:-.02em;overflow-wrap:anywhere;animation:rise var(--dur) infinite}
+.bar{height:max(2px,.7cqmin);width:16cqw;background:var(--acc);margin:3cqmin 0;transform-origin:left;animation:bar var(--dur) infinite}.v .bar{width:30cqw}
+.tg{color:#f5f5f5;opacity:.85;line-height:1.3;overflow-wrap:anywhere;animation:tag var(--dur) infinite}
+.wp{position:absolute;inset:0;background:var(--acc);animation:wipe var(--dur) infinite;z-index:2}
+.st{position:absolute;inset:0;display:grid;place-items:center;z-index:3;animation:sting var(--dur) infinite}
+.st i{display:block;width:9cqmin;height:9cqmin;border:max(2px,1.2cqmin) solid #fff;transform:rotate(45deg)}
+</style></head><body>
+<div class="top"><b>Unofficial sample - not made by or for Webandcrafts</b><span>Demo made with AI coding tools · Kanishk Thakar</span></div>
+<div class="wrap">
+<div class="kick">Motion template · brand title card · social version</div>
+<h1>One title and tagline, a brand title card and a social cut.</h1>
+<p class="lede">Type a title and a tagline. The 16:9 brand title card and the 9:16 social version update together: the title rises in, an accent bar draws under it, the tagline follows, and a colour wipe closes on a simple end sting, on a 6-second loop.</p>
+<div class="ctl"><label>Title<input type="text" id="t" maxlength="80" value="Built to grow"></label><label>Tagline<input type="text" id="s" maxlength="120" value="Branding, video and digital for growing brands"></label>
+<div class="side"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="g"> Show safe areas</label><button class="btn g" id="p" type="button">Pause</button></div></div>
+<div class="stage" id="stage">
+<div class="cell"><div class="cap"><b>16:9</b> brand title card</div><div class="fr w" data-r="w"><div class="safe"></div><div class="wc"><div class="blk"></div><div class="ttl"></div><div class="bar"></div><div class="tg"></div></div><div class="wp"></div><div class="st"><i></i></div></div></div>
+<div class="cell"><div class="cap"><b>9:16</b> social version</div><div class="fr v" data-r="v"><div class="safe"></div><div class="wc"><div class="blk"></div><div class="ttl"></div><div class="bar"></div><div class="tg"></div></div><div class="wp"></div><div class="st"><i></i></div></div></div>
+</div>
+<div class="note"><b>One template, every format.</b> The title card and the social version share one title and tagline: type them once and both sizes update, each with its own layout and safe area. Long text shrinks so it stays inside the safe areas.</div>
+<p style="color:var(--muted);font-size:13px;margin-top:14px">The default title and tagline are sample text written for this demo, not Webandcrafts copy. Colours follow webandcrafts.com. Everything in the frames is drawn with HTML and CSS: no logo, no photos, no footage.</p>
+<div class="row"><a class="btn" href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a><a class="btn g" href="https://kanishkthakar.github.io/portfolio/">Portfolio</a></div>
+</div>
+<footer>An unofficial sample from Kanishk Thakar. Demo made with AI coding tools. Not affiliated with Webandcrafts.</footer>
+<script>
+(function(){const F=[...document.querySelectorAll('.fr')];
+function fit(el,base,limit){const n=el.textContent.length;el.style.fontSize=(base*(n>limit?Math.max(.42,Math.sqrt(limit/n)):1)).toFixed(2)+'cqw'}
+function render(){const t=document.getElementById('t').value.trim()||'Your title',s=document.getElementById('s').value.trim()||'Your tagline';
+F.forEach(f=>{const w=f.dataset.r==='w';const a=f.querySelector('.ttl'),b=f.querySelector('.tg');a.textContent=t;b.textContent=s;fit(a,w?7.5:13,w?16:11);fit(b,w?2.6:5.6,w?50:28)})}
+document.querySelectorAll('.ctl input[type=text]').forEach(i=>i.addEventListener('input',render));
+document.getElementById('g').addEventListener('change',e=>document.getElementById('stage').classList.toggle('guides',e.target.checked));
+const pb=document.getElementById('p');pb.addEventListener('click',()=>{const s=document.getElementById('stage');s.classList.toggle('paused');pb.textContent=s.classList.contains('paused')?'Play':'Pause'});
+render()})();
+</script></body></html>
