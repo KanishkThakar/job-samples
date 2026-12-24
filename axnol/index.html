@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site-FAQ answer box: a demo for Axnol Digital Solutions · sample by Kanishk Thakar</title>
+<style>
+:root{--y:#ffc60d;--ink:#1d1d1f;--mut:#5c5c66;--line:#ececec;--soft:#fffbea}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.55}
+.top{background:var(--ink);color:#fff;font-size:13px;padding:8px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.top b{color:var(--y)}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px}
+.kick{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.kick span{background:var(--y);color:var(--ink);padding:2px 6px;border-radius:3px}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:10px 0 10px;letter-spacing:-.01em}h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--y) 60%)}
+.lede{max-width:760px;color:var(--mut)}
+.ask{display:flex;gap:8px;margin:24px 0 8px;flex-wrap:wrap}.ask input{flex:1;min-width:240px;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;font:inherit;font-size:16px}.ask input:focus{outline:3px solid var(--y);outline-offset:1px}
+.btn{border:0;border-radius:10px;padding:12px 18px;background:var(--y);color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;text-decoration:none;display:inline-block}.btn.g{background:transparent;border:2px solid var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;font:13px system-ui,sans-serif;cursor:pointer;color:var(--ink)}.chips button:hover{border-color:var(--y);background:var(--soft)}
+.g{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}@media(max-width:860px){.g{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}
+.ans{border-left:6px solid var(--y);background:var(--soft)}.ans.none{border-left-color:#c9c9cf;background:#f7f7f8}
+.ans h3{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}.ans .q{font-weight:800;font-size:17px;margin-bottom:6px}
+mark{background:var(--y);color:var(--ink);padding:0 2px;border-radius:2px}
+.score{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--mut)}.score .bar{flex:1;height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden;max-width:220px}.score .bar i{display:block;height:100%;background:var(--ink)}
+.th{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut);margin:10px 0}.th input{accent-color:var(--ink)}
+.alt{margin-top:12px;font-size:13px}#alt>div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}#alt span{color:var(--mut);font-variant-numeric:tabular-nums}
+label.fq{display:grid;gap:6px;font-size:13px;color:var(--mut)}textarea{border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.55 system-ui,sans-serif;color:var(--ink);resize:vertical;background:#fcfcfc}textarea:focus{outline:2px solid var(--y)}
+.src{font-size:12.5px;color:var(--mut);margin-top:18px;max-width:860px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:18px 20px;text-align:center}
+</style></head><body>
+<div class="top"><b>Unofficial sample - not made by or for Axnol Digital Solutions</b><span>Demo made with AI coding tools · Kanishk Thakar</span></div>
+<div class="wrap">
+<div class="kick"><span>AI/ML</span> &nbsp;Site FAQ answer box</div>
+<h1>A visitor asks a question. <em>The site answers from its own FAQ.</em></h1>
+<p class="lede">Paste a few FAQ paragraphs, then type a question. The box ranks every paragraph with TF-IDF keyword scoring in your browser, shows the best match with the most relevant sentence highlighted and a match score, and says “not in the FAQ” when nothing scores above the threshold. No API calls; nothing leaves the page.</p>
+<div class="ask"><input id="q" value="How long does it take to build a mobile app?"><button class="btn" id="go" type="button">Ask</button></div>
+<div class="chips" id="chips"></div>
+<div class="g">
+<div><div class="card ans" id="ans"></div><div class="th"><span>Answer threshold</span><input id="th" type="range" min="0.05" max="0.6" step="0.01" value="0.10"><b id="thv"></b></div><div class="card alt"><b style="font-size:13px">Other paragraphs, ranked</b><div id="alt"></div></div></div>
+<label class="fq">FAQ paragraphs (sample, one per blank-line block; first line is the question)<textarea id="faq" rows="22"></textarea></label>
+</div>
+<p class="src">The FAQ text is made-up sample text for a software company, not Axnol's real FAQ. Scoring is TF-IDF with cosine similarity over word stems, computed in the browser.</p>
+<div class="row"><a class="btn" href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a><a class="btn g" href="https://kanishkthakar.github.io/portfolio/">Portfolio</a></div>
+</div>
+<footer>An unofficial sample from Kanishk Thakar. Demo made with AI coding tools. Not affiliated with Axnol Digital Solutions.</footer>
+<script>
+(function(){const $=id=>document.getElementById(id);const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const FAQ=`What services do you offer?
+We build custom web applications, Android and iOS mobile apps, e-commerce stores and AI features such as chatbots and document search. We also redesign and modernise older apps.
+
+How long does a project take?
+A simple website takes two to four weeks. A mobile app usually takes eight to fourteen weeks depending on the number of screens, integrations and the review time on the app stores.
+
+How much does an app cost?
+Cost depends on scope. After a free discovery call we send a fixed quote with a breakdown by phase. Small projects start from a few lakh rupees; larger platforms are quoted per milestone.
+
+Which technologies do you use?
+Our main stack is Node.js and Express on the backend, React and Next.js on the web, React Native or Flutter for mobile, and PostgreSQL or MongoDB for data. AI features use Python services.
+
+Do you sign an NDA?
+Yes. We are happy to sign a non-disclosure agreement before you share any project details, and the code and designs belong to you after final payment.
+
+Do you offer support after launch?
+Every project includes 30 days of free bug fixes once the app goes live. After that we offer monthly support plans covering updates, monitoring and small changes.
+
+Can you work with our existing team?
+Yes. We can join your developers as an extension of the team, take over an existing codebase after a short code review, or work on a separate module.
+
+Where are you located and how do we communicate?
+Our team works from Trivandrum, Kerala. We work with clients across India and abroad over video calls, a shared project board and weekly progress updates.`;
+const PRE=["How long does it take to build a mobile app?","Do you use React?","Will you sign an NDA?","What happens after the app goes live?","Do you have an office in Dubai?","Can you integrate a chatbot?","Do you offer internships for students?"];
+const STOP=new Set("a an the of to and or in on for with is are be we you our your do does can it its that this what how which who will would after before from at by as about any much offer have".split(" "));
+const stem=w=>w.replace(/(ing|ed|es|s)$/,"").replace(/ie$/,"y");
+const SYN={app:"app",application:"app",apps:"app",long:"time",take:"time",time:"time",week:"time",cost:"price",price:"price",quote:"price",live:"launch",launch:"launch",nda:"nda",disclosure:"nda",react:"react",chatbot:"chatbot",bot:"chatbot",office:"locat",locat:"locat",located:"locat"};
+const tok=t=>t.toLowerCase().replace(/[^a-z0-9\s]/g," ").split(/\s+/).filter(w=>w&&!STOP.has(w)).map(w=>SYN[w]||SYN[stem(w)]||stem(w));
+function build(){return $("faq").value.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean).map(b=>{const [q,...r]=b.split("\n");return{q:q.trim(),a:r.join(" ").trim()||q,t:tok(b)}})}
+function run(){const D=build(),th=+$("th").value;$("thv").textContent=th.toFixed(2);if(!D.length){$("ans").innerHTML="Add some FAQ paragraphs.";return}
+ const df={};D.forEach(d=>new Set(d.t).forEach(w=>df[w]=(df[w]||0)+1));const idf=w=>Math.log((D.length+1)/((df[w]||0)+1))+1;
+ const vec=t=>{const v={};t.forEach(w=>v[w]=(v[w]||0)+1);Object.keys(v).forEach(w=>v[w]*=idf(w));return v};const norm=v=>Math.sqrt(Object.values(v).reduce((a,x)=>a+x*x,0))||1;
+ const cos=(a,b)=>Object.keys(a).reduce((s,w)=>s+(b[w]?a[w]*b[w]:0),0)/(norm(a)*norm(b));
+ const qt=tok($("q").value),qv=vec(qt);const R=D.map(d=>({d,s:cos(qv,vec(d.t))})).sort((a,b)=>b.s-a.s);const best=R[0];
+ if(!qt.length||best.s<th){$("ans").className="card ans none";$("ans").innerHTML=`<h3>No confident answer</h3><div class="q">Not in the FAQ</div>The closest paragraph scored ${best.s.toFixed(2)}, below the ${th.toFixed(2)} threshold, so the box does not guess. A real site would offer the contact form here.<div class="score"><span>best score</span><div class="bar"><i style="width:${Math.min(100,best.s*100)}%"></i></div><b>${best.s.toFixed(2)}</b></div>`}
+ else{const sents=best.d.a.split(/(?<=[.!?])\s+/);const ss=sents.map(x=>({x,s:cos(qv,vec(tok(x)))}));const top=ss.reduce((a,b)=>b.s>a.s?b:a,ss[0]);
+  $("ans").className="card ans";$("ans").innerHTML=`<h3>Best match from the FAQ</h3><div class="q">${esc(best.d.q)}</div>${sents.map(x=>x===top.x?`<mark>${esc(x)}</mark>`:esc(x)).join(" ")}<div class="score"><span>match score</span><div class="bar"><i style="width:${Math.min(100,best.s*100)}%"></i></div><b>${best.s.toFixed(2)}</b></div>`}
+ $("alt").innerHTML=R.slice(1,5).map(r=>`<div><span style="color:#1d1d1f">${esc(r.d.q)}</span><span>${r.s.toFixed(2)}</span></div>`).join("")}
+$("faq").value=FAQ;$("chips").innerHTML=PRE.map(p=>`<button type="button">${esc(p)}</button>`).join("");$("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("q").value=b.textContent;run()});
+$("go").onclick=run;$("q").addEventListener("keydown",e=>{if(e.key==="Enter")run()});["q","faq","th"].forEach(i=>$(i).addEventListener("input",run));run()})();
+</script></body></html>
