@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent-session timeline merger · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Multipeer: paste logs from two or three agent sessions; it merges them into one timeline, flags sessions editing the same file within a short window, and shows which session is working, idle or waiting for a human.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mp{font-family:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;color:#ece9e6;background:#0b0b0c;border-radius:16px;padding:16px}.mp-mono,.mp code{font-family:'Geist Mono',ui-monospace,Menlo,monospace}.mp-g{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}@media(max-width:860px){.mp-g{grid-template-columns:1fr}}.mp-in{background:#171413;border:1px solid #23201e;border-radius:12px;overflow:hidden}.mp-fh{display:flex;justify-content:space-between;padding:8px 12px;font:600 12px 'Geist Mono',monospace;color:#a6a19c;border-bottom:1px solid #23201e;flex-wrap:wrap;gap:6px}.mp-fh .mp-mono{color:#6b6b70;font-weight:400}.mp-in textarea{width:100%;box-sizing:border-box;background:#171413;border:0;color:#ece9e6;font:12px/1.6 'Geist Mono',ui-monospace,Menlo,monospace;padding:10px 12px;resize:vertical}.mp-in textarea:focus{outline:none;background:#1b1918}.mp-opts{display:flex;gap:16px;padding:8px 12px;border-top:1px solid #23201e;font-size:12.5px;color:#a6a19c;flex-wrap:wrap}.mp-opts input{width:52px;background:#0b0b0c;border:1px solid #23201e;border-radius:6px;color:#ece9e6;padding:3px 6px;font:inherit}.mp-st{min-width:0}.mp-h{font-weight:700;font-size:14px;margin:4px 0 8px}.mp-h span{font-weight:400;color:#6b6b70;font-size:12px}.mp-s{display:grid;gap:6px;margin-bottom:12px}.mp-sc{display:grid;grid-template-columns:12px 1fr auto;gap:10px;align-items:center;background:#171413;border:1px solid #23201e;border-radius:10px;padding:9px 11px;font-size:13px}.mp-sc i{width:10px;height:10px;border-radius:50%}.mp-sc small{display:block;color:#a6a19c;font-size:11.5px}.mp-pill{font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px}.mp-pill.work{background:#1f3326;color:#9fe0b2}.mp-pill.idle{background:#2a2622;color:#d6c9b8}.mp-pill.wait{background:#3a2a14;color:#ffc46b}.mp-pill.done{background:#23201e;color:#a6a19c}.mp-f{display:grid;gap:6px}.mp-f div{font-size:13px;background:#171413;border:1px solid #23201e;border-left:3px solid #ff6b5e;border-radius:8px;padding:8px 10px;line-height:1.5}.mp-f div.w{border-left-color:#ffb547}.mp-f div.ok{border-left-color:#7fd19a}.mp-f code{font-size:12px;color:#ece9e6;background:#23201e;border-radius:4px;padding:0 4px}.mp-tl{margin-top:14px;background:#171413;border:1px solid #23201e;border-radius:12px;padding:10px}.mp-tl svg{width:100%;height:auto}.mp-tl text{font:11px Manrope,system-ui,sans-serif;fill:#a6a19c}.mp-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:#a6a19c;margin-top:4px}.mp-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.mp-leg i.e{background:#ece9e6}.mp-leg i.r{border:2px solid #a6a19c;box-sizing:border-box}.mp-leg i.w{background:#ffb547;border-radius:2px;width:16px;height:6px}.mp-leg i.c{background:#ff6b5e;border-radius:1px;width:3px;height:12px}.mp-tw{max-height:280px;overflow:auto;border:1px solid #23201e;border-radius:12px}.mp-t{width:100%;border-collapse:collapse;font:12px 'Geist Mono',ui-monospace,monospace}.mp-t td{padding:6px 10px;border-bottom:1px solid #1b1918;white-space:nowrap}.mp-t tr.clash td{background:rgba(255,107,94,.1)}.mp-t tr.wait td{background:rgba(255,181,71,.08)}.mp-t td.s{font-weight:700}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Multipeer</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Multipeer</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Multiplayer agents · sample for Multipeer</div>
+  <h1>Three agents, one repo. <em>Who touched session.ts, and who is stuck waiting on you?</em></h1>
+  <p class="lede">Paste the logs of two or three agent sessions, one line per action: time, session, action and file. The merger lays them on one timeline, one lane per session, flags two sessions editing the same file within a window you choose, and shows each session's state right now: working, idle, or waiting for a human.</p>
+  <div class="btns"><a class="btn" href="#tool">Merge the sessions</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>One timeline for every agent</h2>
+  <div style="margin-bottom:16px"><p>Running agents in parallel only pays off if you can see them together: one session quietly editing a file another just changed, one idle for ten minutes, one blocked on a question nobody has answered. Each session's own log hides all three; the merged view shows them at a glance.</p><p class="note"><b>Sample data:</b> the three sessions below are made up for this demo, with one file clash planted on purpose. Nothing here comes from Multipeer or its users.</p></div>
+  <div class="tool"><div class="mp"><div class="mp-g"><div class="mp-in"><div class="mp-fh"><span>sessions.log</span><span class="mp-mono">time | session | action | file</span></div><textarea id="mp-t" rows="14" spellcheck="false"></textarea><div class="mp-opts"><label>Clash window <input id="mp-w" type="number" min="1" value="5"> min</label><label>Idle after <input id="mp-i" type="number" min="1" value="4"> min</label></div></div><div class="mp-st"><div class="mp-h">Right now <span id="mp-now"></span></div><div id="mp-s" class="mp-s"></div><div class="mp-h">Flags</div><div id="mp-f" class="mp-f"></div></div></div><div class="mp-tl"><svg id="mp-svg" viewBox="0 0 900 220" role="img" aria-label="Merged session timeline"></svg><div class="mp-leg"><span><i class="e"></i>edit</span><span><i class="r"></i>read or run</span><span><i class="w"></i>waiting for a human</span><span><i class="c"></i>file clash</span></div></div><div class="mp-h">Merged log</div><div class="mp-tw"><table class="mp-t"><tbody id="mp-rows"></tbody></table></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This merges pasted lines and treats the last log time as now. A paid-trial version would stream events from each agent's runtime as they happen, detect clashes at the moment a second session opens a file another is editing (and warn before it writes), surface waiting-for-human prompts as notifications, and keep the merged timeline as a replayable session history.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this live on the canvas?</h2>
+  <p>Happy to build the full version as a paid trial, or join Multipeer as an agent engineer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Multipeer%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/multipeer">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Multipeer, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Multipeer.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
