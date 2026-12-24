@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Shoot-day cut-list planner: a demo for Parrots Lab · sample by Kanishk Thakar</title>
+<style>
+:root{--bg:#101014;--card:#1a1a20;--g1:#3d3d47;--g2:#232825;--pink:#ff3e88;--ink:#f4f4f6;--mut:#a9a9b4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.55}
+.top{background:#000;font-size:13px;padding:8px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--g1)}.top b{color:var(--pink)}
+.wrap{max-width:1120px;margin:0 auto;padding:30px 20px}
+.kick{color:var(--pink);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.12;margin:6px 0 10px;letter-spacing:-.02em}h1 em{font-style:normal;color:var(--pink)}
+.lede{max-width:760px;color:var(--mut)}
+.g{display:grid;grid-template-columns:340px 1fr;gap:18px;margin-top:22px}@media(max-width:900px){.g{grid-template-columns:1fr}}
+.in{background:var(--card);border:1px solid var(--g1);border-radius:14px;padding:16px;align-self:start}
+.in label{display:grid;gap:5px;font-size:13px;color:var(--mut);margin-bottom:12px}
+.in select,.in input,.in textarea{background:var(--bg);border:1px solid var(--g1);color:var(--ink);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px}
+.in textarea{font-size:13px;line-height:1.45;resize:vertical}
+.in select:focus,.in input:focus,.in textarea:focus{outline:2px solid var(--pink);border-color:transparent}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out{min-width:0}
+.k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}@media(max-width:620px){.k{grid-template-columns:1fr 1fr}}
+.k div{background:var(--card);border:1px solid var(--g1);border-radius:12px;padding:10px 12px}.k b{display:block;font-size:24px}.k span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.k .pk b{color:var(--pink)}
+.warn{background:rgba(255,62,136,.12);border:1px solid rgba(255,62,136,.45);border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:12px}.okb{background:var(--g2);border:1px solid #33443a;border-radius:10px;padding:9px 12px;font-size:13px;margin-bottom:12px;color:#cfe9d6}
+.tw{background:var(--card);border:1px solid var(--g1);border-radius:14px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:9px 10px;border-bottom:1px solid var(--g1);position:sticky;top:0;background:var(--card)}
+td{padding:8px 10px;border-bottom:1px solid #26262d;vertical-align:top}td.n{color:var(--mut);font-variant-numeric:tabular-nums}
+.sec td{background:var(--g2);font-weight:700;color:var(--pink);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.hook{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+.fmt{display:inline-block;border:1px solid var(--g1);border-radius:5px;padding:0 6px;font-size:11px;margin:0 3px 3px 0;white-space:nowrap}.fmt.v{border-color:var(--pink);color:var(--pink)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-block;padding:9px 16px;border-radius:99px;background:var(--pink);color:#101014;text-decoration:none;font-weight:800;font-size:14px;border:0;cursor:pointer}.btn.g{background:transparent;color:var(--pink);border:1px solid var(--pink)}
+.src{font-size:12.5px;color:var(--mut);margin-top:14px;max-width:860px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+footer{border-top:1px solid var(--g1);color:var(--mut);font-size:13px;padding:18px 20px;text-align:center}
+</style></head><body>
+<div class="top"><b>Unofficial sample - not made by or for Parrots Lab</b><span>Demo made with AI coding tools · Kanishk Thakar</span></div>
+<div class="wrap">
+<div class="kick">Shoot planning tool · cut list</div>
+<h1>One shoot day, a month of videos. <em>Plan the cut list before the camera rolls.</em></h1>
+<p class="lede">Pick the business type, the shoot length, the ten questions customers ask most and how many customer stories you can film. The planner builds the cut list: an intro, one answer clip per question with a hook line, customer-story cuts and shorts pulled from the long interview, each with its target length and 9:16 or 16:9 deliverable, plus totals and a CSV you can paste into a sheet.</p>
+<div class="g">
+<div class="in">
+<label>Business type<select id="biz"><option value="dental">Dental clinic</option><option value="hvac" selected>HVAC and plumbing</option><option value="restaurant">Restaurant</option><option value="realestate">Real estate agent</option><option value="gym">Gym or fitness studio</option></select></label>
+<div class="row2"><label>Shoot length (hours)<input id="hrs" type="number" min="1" max="12" step="0.5" value="5"></label><label>Customer stories<input id="sto" type="number" min="0" max="6" value="2"></label></div>
+<label>Ten most-asked customer questions <small>(one per line, sample questions)</small><textarea id="q" rows="12"></textarea></label>
+</div>
+<div class="out">
+<div class="k" id="k"></div><div id="fit"></div>
+<div class="tw"><table><thead><tr><th>#</th><th>Clip</th><th>Target length</th><th>Deliverables</th><th>Cut from</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="bar"><button class="btn" id="csv" type="button">Copy as CSV</button><span id="cmsg" style="font-size:13px;color:var(--mut)"></span></div>
+</div></div>
+<p class="src">Lengths come from Parrots Lab's post “Video Production for Inland Empire Businesses: What to Film First in 2027” (26 Nov 2026): intro videos 60 to 90 seconds, a 30 to 90 second answer to each of the ten most-asked questions, and short-form clips usually under 60 seconds. The post does not give a length for customer stories, so 60 to 120 seconds (with a 9:16 cutdown under 60 seconds) is this demo's own assumption, as is the shoot-time estimate. The sample questions are made up. Everything here is drawn with HTML: no logo, no footage.</p>
+<div class="row"><a class="btn" href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a><a class="btn g" href="https://kanishkthakar.github.io/portfolio/">Portfolio</a></div>
+</div>
+<footer>An unofficial sample from Kanishk Thakar. Demo made with AI coding tools. Not affiliated with Parrots Lab.</footer>
+<script>
+(function(){const $=id=>document.getElementById(id);const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const Q={dental:["How much does a teeth cleaning cost without insurance?","Do you take my insurance?","Does a root canal hurt?","How long do veneers last?","Can I get an appointment this week?","Is teeth whitening safe for sensitive teeth?","What should I do in a dental emergency?","Do you treat kids?","How often should I get a checkup?","Do you offer payment plans?"],
+hvac:["How much does a new AC unit cost in the Inland Empire?","Why is my AC blowing warm air?","How often should I change my air filter?","Repair or replace: which makes sense for an old unit?","Do you offer same-day service?","What size AC do I need for my home?","How can I lower my summer electric bill?","Do you work on tankless water heaters?","What does a maintenance plan include?","Are there rebates for energy-efficient systems?"],
+restaurant:["Do you take reservations?","What is your most popular dish?","Do you have vegan or gluten-free options?","Do you cater events?","Is there parking nearby?","What are your happy hour times?","Can I order online for pickup?","Are kids welcome?","Do you host private parties?","Where do your ingredients come from?"],
+realestate:["Is now a good time to buy in Riverside?","How much house can I afford?","What does a buyer's agent cost me?","How long does it take to sell a home?","Should I sell before I buy?","What are closing costs?","Do I need 20% down?","How do you price a home?","What repairs should I make before listing?","How competitive are offers right now?"],
+gym:["How much is a membership?","Do you offer a free trial class?","I'm a beginner. Where do I start?","Do you have personal trainers?","What are your hours?","Is there a contract?","Do you have classes for seniors?","How soon will I see results?","Is there childcare?","Can I freeze my membership?"]};
+const sec=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function hook(q){q=q.trim().replace(/\?+$/,"");const lo=q.toLowerCase();
+ if(/^how much/.test(lo))return `“${q}?” Here's the real number, and what changes it.`;
+ if(/^(do|does|can|is|are|should) /.test(lo))return `Short answer to “${q}?”, then the one thing most people don't know.`;
+ if(/^why/.test(lo))return `“${q}?” The three most common reasons.`;
+ if(/^how (long|often|soon)/.test(lo))return `“${q}?” The honest timeline.`;
+ if(/^what/.test(lo))return `“${q}?” Explained in under a minute.`;
+ if(/ or /.test(lo))return `“${q}?” How we help customers decide.`;
+ return `“${q}?” Here's our answer.`}
+let rows=[];
+function build(){const qs=$("q").value.split(/\n/).map(s=>s.trim()).filter(Boolean).slice(0,10),ns=Math.max(0,Math.min(6,+$("sto").value||0)),hrs=Math.max(0.5,+$("hrs").value||5);
+ rows=[];const add=(sect,name,hook,lo,hi,fmts,from)=>rows.push({sect,name,hook,lo,hi,fmts,from});
+ add("Intro","Who we are, what we do, why choose us","Answers the post's three intro questions",60,90,["16:9","9:16"],"Intro interview + b-roll");
+ qs.forEach((q,i)=>add("FAQ answers",`FAQ ${i+1}: ${q.replace(/\?*$/,"?")}`,hook(q),30,90,["9:16","16:9"],"Long interview, question "+(i+1)));
+ for(let s=1;s<=ns;s++){add("Customer stories",`Customer story ${s}: full`,"Problem, what we did, result, in their words",60,120,["16:9"],`Story interview ${s}`);add("Customer stories",`Customer story ${s}: social cutdown`,"Strongest 1–2 lines + result on screen",30,59,["9:16"],`Story interview ${s}`)}
+ const shorts=[];qs.slice(0,Math.min(qs.length,6)).forEach((q,i)=>shorts.push([`Short: “${q.replace(/\?*$/,"?")}” answer in one line`,`FAQ ${i+1}`]));
+ shorts.push(["Short: behind the scenes on a job","B-roll"],["Short: top 3 questions in 45 seconds","FAQ answers 1–3"]);
+ shorts.forEach(([n,f])=>add("Shorts from the long interview",n,"Hook in the first 2 seconds, captions on",15,59,["9:16"],f));
+ /* shoot-time estimate (demo assumption): setup 45 min, intro 20, 7 min per FAQ, 35 per story, b-roll 45 */
+ const need=45+20+qs.length*7+ns*35+45,have=hrs*60;
+ const files=rows.reduce((a,r)=>a+r.fmts.length,0),mid=rows.reduce((a,r)=>a+(r.lo+r.hi)/2,0);
+ $("k").innerHTML=`<div class="pk"><b>${rows.length}</b><span>clips in the cut list</span></div><div><b>${files}</b><span>finished files (each ratio)</span></div><div><b>${sec(Math.round(rows.reduce((a,r)=>a+r.lo,0)))}–${sec(Math.round(rows.reduce((a,r)=>a+r.hi,0)))}</b><span>total runtime</span></div><div><b>${Math.round(files/4)}</b><span>weeks at 4 posts a week</span></div>`;
+ $("fit").innerHTML=qs.length<10?`<div class="warn">${qs.length} question${qs.length!==1?"s":""} entered. The post suggests writing down the ten customers ask most.</div>`:need>have?`<div class="warn">Estimated on-camera plan needs about ${Math.round(need/60*10)/10} h (setup, intro, 10 answers, ${ns} stor${ns!==1?"ies":"y"}, b-roll) but the shoot is ${hrs} h. Drop a story or add time.</div>`:`<div class="okb">Fits the ${hrs} h shoot: about ${Math.round(need/60*10)/10} h planned (setup, intro, ${qs.length} answers, ${ns} stor${ns!==1?"ies":"y"}, b-roll), ${Math.round(have-need)} min to spare.</div>`;
+ let last="";$("rows").innerHTML=rows.map((r,i)=>{const h=r.sect!==last?`<tr class="sec"><td colspan="5">${esc(r.sect)}</td></tr>`:"";last=r.sect;return h+`<tr><td class="n">${i+1}</td><td>${esc(r.name)}<span class="hook">${esc(r.hook)}</span></td><td class="n">${r.hi<60?"under 60 s":`${r.lo}–${r.hi} s`}</td><td>${r.fmts.map(f=>`<span class="fmt ${f==="9:16"?"v":""}">${f}</span>`).join("")}</td><td class="n">${esc(r.from)}</td></tr>`}).join("")}
+function csv(){const q=v=>`"${String(v).replace(/"/g,'""')}"`;return ["#,Section,Clip,Hook,Target length (s),Deliverables,Cut from"].concat(rows.map((r,i)=>[i+1,r.sect,r.name,r.hook,r.hi<60?"<60":`${r.lo}-${r.hi}`,r.fmts.join(" + "),r.from].map(q).join(","))).join("\n")}
+$("csv").onclick=()=>{const t=csv();const done=m=>{$("cmsg").textContent=m;setTimeout(()=>$("cmsg").textContent="",2000)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>done(`Copied ${rows.length} rows`),()=>done("Copy blocked by the browser"));else done("Clipboard not available")};
+$("biz").onchange=()=>{$("q").value=Q[$("biz").value].join("\n");build()};["q","hrs","sto"].forEach(i=>$(i).addEventListener("input",build));
+$("q").value=Q.hvac.join("\n");build()})();
+</script></body></html>
