@@ -7124,5 +7124,20 @@
   ],
   "cta_h2": "Want this after every robot run?",
   "cta": "Happy to build the full version as a paid trial, or join Maxun as a software engineer for AI and web data."
+ },
+ "native": {
+  "company": "Native",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S105"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "rag",
+   "taiuo"
+  ],
+  "cta_h2": "Want this on real vaults?",
+  "cta": "Happy to build the full version as a paid trial, or join Native as an AI engineer."
  }
 }
