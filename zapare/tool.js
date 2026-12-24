@@ -1,0 +1,28 @@
+/* Document ingestion pipeline (demo). Documents, patient, lab and clinic are invented; OCR is simulated. */
+(function(){const $=id=>document.getElementById(id);const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const DOCS={lab:{ocr:"NEELA DIAGNOSTICS (SAMPLE LAB)\nKakkanad, Kochi\n\nPatient: Meera Thomas      Age/Sex: 41/F\nPatient ID: SMP-20417\nRef. by: Dr. A. Varghese\nSample date: 21-12-2026   Report date: 22-12-2026\n\nTEST              RESULT   UNIT     RANGE\nHaemoglobin       11.2     g/dL     12.0-15.5\nFasting glucose   128      mg/dL    70-100\nTSH               2.4      mIU/L    0.4-4.0\n\n** End of report **",
+ fields:[["Patient name",/Patient:\s*([A-Za-z .]+?)\s{2,}/,1],["Patient ID",/Patient ID:\s*(\S+)/],["Age / sex",/Age\/Sex:\s*(\S+)/],["Report date",/Report date:\s*(\S+)/],["Haemoglobin",/Haemoglobin\s+([\d.]+)/,0,[12,15.5]],["Fasting glucose",/Fasting glucose\s+([\d.]+)/,0,[70,100]],["TSH",/TSH\s+([\d.]+)/,0,[.4,4]]],flaky:"extract"},
+ inv:{ocr:"KERALA MEDISUPPLY CO. (SAMPLE)\nGSTIN: 32SAMPLE0000Z1\n\nTAX INVOICE      No: KMS/26-27/0913\nDate: 19-12-2026\nBill to: Lotus Clinic, Edappally\n\nItem                    Qty   Rate     Amount\nNitrile gloves (box)    20    420.00   8,400.00\nSyringes 5 ml (100)     6     310.00   1,860.00\n\nSubtotal                               10,260.00\nGST 12%                                 1,231.20\nTOTAL                                  11,491.20",
+ fields:[["Invoice no.",/No:\s*(\S+)/],["Invoice date",/Date:\s*(\S+)/],["Supplier",/^(.+?) \(SAMPLE\)/m],["Bill to",/Bill to:\s*(.+)/],["Subtotal",/Subtotal\s+([\d,.]+)/],["GST",/GST 12%\s+([\d,.]+)/],["Total",/TOTAL\s+([\d,.]+)/]],flaky:"save"}};
+let doc="lab",role="viewer",jobs=[],res=null,running=false;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function drawScan(){$("zp-scan").textContent=DOCS[doc].ocr}
+function drawJobs(){$("zp-jobs").innerHTML=(jobs.length?jobs:[{name:"Waiting for a document",st:"queued",id:"-",note:"Press Ingest document"}]).map(j=>`<div class="zp-j"><b>${esc(j.name)}</b><span class="zp-s ${j.st}">${j.st}${j.st==="retry"?` (${j.n}/3)`:""}</span><small>task ${j.id}${j.note?" · "+esc(j.note):""}</small></div>`).join("")}
+function drawFields(){const tb=$("zp-f");if(!res){tb.innerHTML='<tr><td colspan="3" style="color:#565656">Fields appear after extraction.</td></tr>';$("zp-admin").innerHTML="";return}
+ tb.innerHTML=res.map(f=>{const phi=["Patient name","Patient ID"].includes(f.k)&&role==="viewer";return `<tr><td>${esc(f.k)}</td><td>${phi?'<span class="mask">••••••</span>':esc(f.v??"not found")}${f.flag?` <span class="zp-flag">${f.flag}</span>`:""}</td><td class="${f.c<0.9?"lo":""}">${f.v==null?"–":Math.round(f.c*100)+"%"}</td></tr>`}).join("");
+ $("zp-admin").innerHTML=role==="admin"?`<div class="zp-ad"><b>Admin only</b> · raw OCR text and job history<pre>${esc(DOCS[doc].ocr)}</pre><pre>${esc(jobs.map(j=>`${j.id} ${j.name}: ${j.hist.join(" → ")}`).join("\n"))}</pre><button class="rb" id="zp-re">Re-run pipeline</button></div>`:`<div class="zp-ad" style="color:#565656">Viewer: patient name and ID are masked, raw OCR text and re-run are hidden. Switch to Admin to see them.</div>`;
+ const rb=$("zp-re");if(rb)rb.onclick=run}
+async function run(){if(running)return;running=true;res=null;const D=DOCS[doc];const names=["ocr_document","extract_fields","validate_fields","save_record"];
+ jobs=names.map((n,i)=>({name:n,st:"queued",id:Math.random().toString(16).slice(2,10),n:0,hist:["queued"],note:""}));drawJobs();drawFields();await sleep(400);
+ for(const j of jobs){j.st="running";j.hist.push("running");drawJobs();await sleep(700);
+  if(j.name.startsWith(D.flaky==="extract"?"extract":"save")&&j.n===0){j.n=1;j.st="retry";j.hist.push("retry (countdown 2s)");j.note=D.flaky==="extract"?"worker lost connection to OCR store; autoretry":"database lock timeout; autoretry with backoff";drawJobs();await sleep(1200);j.st="running";j.hist.push("running");drawJobs();await sleep(600)}
+  if(j.name==="ocr_document")j.note=`${D.ocr.split("\n").length} lines read`;
+  if(j.name==="extract_fields"){res=D.fields.map(([k,re,_,rg])=>{const m=D.ocr.match(re);return{k,v:m?m[1].trim():null,c:m?0.88+((k.length*7)%11)/100:0,rg}});j.note=`${res.filter(f=>f.v).length}/${res.length} fields`;drawFields()}
+  if(j.name==="validate_fields"){let out=0;res.forEach(f=>{if(f.rg&&f.v){const v=parseFloat(f.v);if(v<f.rg[0])f.flag="low",out++;else if(v>f.rg[1])f.flag="high",out++}});
+   if(doc==="inv"){const n=s=>parseFloat(String(s).replace(/,/g,"")),[st,g,t]=["Subtotal","GST","Total"].map(k=>n(res.find(f=>f.k===k).v));const ok=Math.abs(st+g-t)<0.01;res.find(f=>f.k==="Total").flag=ok?"":"≠ subtotal + GST";j.note=ok?"subtotal + GST = total":"total mismatch"}else j.note=`${out} result${out!==1?"s":""} outside reference range`;drawFields()}
+  if(j.name==="save_record")j.note=`saved as ${doc==="lab"?"lab_report":"invoice"} #${Math.floor(Math.random()*900+100)} (idempotent on file hash)`;
+  j.st="done";j.hist.push("done");drawJobs();drawFields()}
+ running=false}
+document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{if(running)return;document.querySelectorAll("[data-d]").forEach(z=>z.classList.toggle("on",z===b));doc=b.dataset.d;jobs=[];res=null;drawScan();drawJobs();drawFields()});
+document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-r]").forEach(z=>z.classList.toggle("on",z===b));role=b.dataset.r;drawFields()});
+$("zp-run").onclick=run;drawScan();drawJobs();drawFields();run()})();

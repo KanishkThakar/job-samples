@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Document ingestion with a job queue · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Zapare Technologies: a made-up scanned invoice or lab report goes through OCR, field extraction and validation as background jobs (queued, running, done, retry), with viewer and admin views.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.zp{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d1d1f;background:#ededed;border-radius:16px;padding:16px}.zp-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}.zp button{font:600 13px Inter,sans-serif;border:1px solid #d0d0d0;background:#fff;color:#003150;border-radius:99px;padding:6px 13px;cursor:pointer}.zp button.on{background:#003150;border-color:#003150;color:#fff}.zp-role{font-size:13px;color:#565656;display:flex;gap:6px;align-items:center}.zp-g{display:grid;grid-template-columns:1fr 1.15fr;gap:16px}@media(max-width:860px){.zp-g{grid-template-columns:1fr}}.zp-h{font-family:degular,Inter,sans-serif;font-weight:700;font-size:16px;color:#003150;margin:4px 0 8px}.zp-h span{font-weight:400;font-size:12px;color:#565656}.zp-scan{background:#fbfaf6;border-radius:4px;padding:18px 20px;font:12px/1.55 'Courier New',monospace;color:#2a2a2a;transform:rotate(-.6deg);box-shadow:0 6px 18px rgba(0,0,0,.12);white-space:pre-wrap;position:relative;filter:contrast(.95)}.zp-scan:after{content:"SAMPLE · MADE UP";position:absolute;top:40%;left:12%;font:700 28px Inter,sans-serif;color:rgba(0,49,80,.08);transform:rotate(-18deg);pointer-events:none}.zp-run{margin-top:12px;width:100%;background:#003150!important;color:#fff!important;border-radius:10px!important;padding:10px!important}.zp-jobs{display:grid;gap:6px;margin-bottom:12px}.zp-j{display:grid;grid-template-columns:1fr auto;gap:4px;background:#fff;border-radius:10px;padding:8px 10px;font-size:13px}.zp-j small{grid-column:1/-1;color:#565656;font-size:11px;font-family:ui-monospace,monospace}.zp-s{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px}.zp-s.queued{background:#e5e5e5;color:#565656}.zp-s.running{background:#d8ecf7;color:#003150}.zp-s.done{background:#dff3e6;color:#1d6b3a}.zp-s.retry{background:#fdf0d5;color:#8a5a00}.zp-s.failed{background:#fde2e2;color:#9b1c1c}.zp-t{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:13px}.zp-t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#565656;padding:7px 10px;background:#f6f6f6}.zp-t td{padding:7px 10px;border-top:1px solid #efefef}.zp-t td.lo{color:#8a5a00}.zp-t .mask{color:#999;letter-spacing:.1em}.zp-ad{margin-top:12px;background:#fff;border-radius:10px;padding:10px;font-size:12px}.zp-ad pre{background:#f6f6f6!important;color:#333!important;padding:8px!important;border-radius:6px!important;margin:6px 0 0;font:11px/1.5 ui-monospace,monospace;white-space:pre-wrap;color:#333;max-height:160px;overflow:auto}.zp-ad .rb{margin-top:8px}.zp-flag{color:#9b1c1c;font-weight:700}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Zapare Technologies</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Zapare Technologies</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Document pipelines · sample for Zapare Technologies</div>
+  <h1>A scanned lab report arrives. <em>Every step runs as a job you can watch.</em></h1>
+  <p class="lede">Pick a made-up scanned invoice or lab report. It goes through four background jobs, as a Celery worker would run them: OCR, field extraction, validation and save. Each job shows its state (queued, running, done, retry), the extracted fields fill a table, and a role switch shows what a viewer sees compared with an admin.</p>
+  <div class="btns"><a class="btn" href="#tool">Try the pipeline</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Scan in, structured fields out</h2>
+  <div style="margin-bottom:16px"><p>Healthcare documents arrive as scans: claims, invoices, lab reports. Turning them into rows means OCR, extraction rules, validation and a database write, each of which can fail and must be retried without losing or duplicating the document. Who can see the patient's name matters as much as getting it right.</p><p class="note"><b>Sample data:</b> both documents, the patient, the lab and the clinic are made up for this demo. The OCR step is simulated with text prepared for each sample; nothing is uploaded or stored. Nothing here comes from Zapare or its clients.</p></div>
+  <div class="tool"><div class="zp"><div class="zp-top"><div class="zp-docs"><button data-d="lab" class="on">Lab report (sample)</button><button data-d="inv">Invoice (sample)</button></div><div class="zp-role">View as <button data-r="viewer" class="on">Viewer</button><button data-r="admin">Admin</button></div></div><div class="zp-g"><div><div class="zp-h">Scanned document</div><div id="zp-scan" class="zp-scan"></div><button id="zp-run" class="zp-run" type="button">Ingest document</button></div><div><div class="zp-h">Job queue <span>(Celery-style worker)</span></div><div id="zp-jobs" class="zp-jobs"></div><div class="zp-h">Extracted fields</div><table class="zp-t"><thead><tr><th>Field</th><th>Value</th><th>Confidence</th></tr></thead><tbody id="zp-f"></tbody></table><div id="zp-admin"></div></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> OCR here is simulated with prepared text, and extraction is a set of regular expressions. A paid-trial version would run Tesseract or a cloud OCR in Celery workers with Redis, extract fields with layout-aware rules or a small model, validate against reference ranges and master data, store results in PostgreSQL with an audit trail, and enforce field-level access by role in the API.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on real document queues?</h2>
+  <p>Happy to build the full version as a paid trial, or join Zapare as a Python software engineer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Zapare Technologies%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zapare">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Zapare Technologies, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Zapare Technologies.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Offline-first field form with sync queue · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Ideal IT Techno: a field worker fills an order form offline in a phone frame; entries queue on the device, retry with backoff, handle a version conflict, and a backend log shows the API calls once the phone is back online.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ol{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#0f172a;display:grid;grid-template-columns:330px 1fr;gap:20px}@media(max-width:820px){.ol{grid-template-columns:1fr}}.ol-ph{background:#0f172a;border-radius:38px;padding:12px;height:660px;display:flex;flex-direction:column;box-shadow:0 20px 40px rgba(15,23,42,.25)}.ol-bar{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:12px;padding:4px 14px 8px}.ol-bar button{border:0;border-radius:99px;padding:3px 10px;font:600 11px Inter,sans-serif;cursor:pointer}.ol-bar button.off{background:#f59e0b;color:#0f172a}.ol-bar button.on{background:#22c55e;color:#0f172a}.ol-app{background:#f8fafc;border-radius:26px;flex:1;overflow:auto;padding:14px}.ol-h{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:18px;margin-bottom:8px}.ol-h2{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:13px;margin:14px 0 6px;color:#475569}.ol-app label{display:grid;gap:3px;font-size:12px;color:#475569;margin-bottom:8px}.ol-app select,.ol-app input{border:1px solid #cbd5e1;border-radius:10px;padding:8px;font:inherit;font-size:13px;background:#fff;color:#0f172a}.ol-save{width:100%;border:0;border-radius:12px;padding:10px;background:#2563eb;color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}.ol-stock{font-size:12px;display:flex;gap:6px;align-items:center}.ol-stock input{width:60px}.ol-stock button{border:1px solid #2563eb;color:#2563eb;background:#fff;border-radius:8px;padding:5px 8px;cursor:pointer;font:600 12px Inter,sans-serif}.ol-q{list-style:none;margin:0;padding:0;display:grid;gap:6px}.ol-q li{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:7px 9px;font-size:12px}.ol-q .st{float:right;font-size:10px;font-weight:700;border-radius:99px;padding:1px 7px}.st.queued{background:#e2e8f0;color:#334155}.st.sending{background:#dbeafe;color:#1d4ed8}.st.retry{background:#fef3c7;color:#92400e}.st.synced{background:#dcfce7;color:#166534}.st.conflict{background:#fee2e2;color:#991b1b}.ol-q .key{display:block;color:#94a3b8;font-size:10px;font-family:ui-monospace,monospace}.ol-cf{margin-top:6px;display:flex;gap:6px}.ol-cf button{flex:1;border:0;border-radius:8px;padding:5px;font:600 11px Inter,sans-serif;cursor:pointer;background:#e2e8f0}.ol-cf button.m{background:#2563eb;color:#fff}.ol-side{display:grid;gap:8px;align-content:start;min-width:0}.ol-opts{display:grid;gap:4px;font-size:13px;color:#334155;background:#f1f5f9;border-radius:12px;padding:10px}.ol-lh{font-family:Sora,Inter,sans-serif;font-weight:600;font-size:14px}.ol-lh span{font-weight:400;color:#64748b;font-size:12px}.ol-log{background:#0f172a;color:#cbd5e1;border-radius:12px;padding:12px;font:11.5px/1.55 ui-monospace,Menlo,monospace;min-height:220px;max-height:320px;overflow:auto;white-space:pre-wrap;margin:0}.ol-log b{color:#93c5fd;font-weight:600}.ol-log i{color:#fca5a5;font-style:normal}.ol-log u{color:#86efac;text-decoration:none}.ol-db{font-size:12px;display:grid;gap:4px}.ol-db div{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:6px 9px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Ideal IT Techno</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Ideal IT Techno</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Mobile sync · sample for Ideal IT Techno</div>
+  <h1>No signal at the shop. <em>The order still gets through, exactly once.</em></h1>
+  <p class="lede">A field worker records orders on a phone with no network. Each entry waits in an on-device queue with its own idempotency key. When the phone comes back online the queue syncs: a failed call retries with backoff, a duplicate send is ignored by the server, and an edit to a record someone changed meanwhile shows up as a conflict to resolve.</p>
+  <div class="btns"><a class="btn" href="#tool">Try the offline form</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Offline, queued, synced: watch every API call</h2>
+  <div style="margin-bottom:16px"><p>Field apps built in React Native lose data in three ways: a save that silently fails with no network, a retry that creates the same order twice, and two people editing the same record. This miniature shows a queue that handles all three, with the server's side of every call in the log.</p><p class="note"><b>Sample data:</b> the shops, products and orders are made up for this demo, and the server is simulated in the page. Nothing here comes from Ideal IT Techno or its clients.</p></div>
+  <div class="tool"><div class="ol"><div class="ol-ph"><div class="ol-bar"><span>9:41</span><button id="ol-net" class="off" type="button">Offline</button></div><div class="ol-app"><div class="ol-h">New order</div><label>Shop<select id="ol-shop"><option>Sharma Kirana, Vijay Nagar</option><option>Patel Stores, Palasia</option><option>Jain Traders, Rajwada</option></select></label><label>Product<select id="ol-prod"><option>Atta 10 kg</option><option>Mustard oil 1 L</option><option>Basmati rice 5 kg</option></select></label><label>Quantity<input id="ol-qty" type="number" min="1" value="12"></label><button id="ol-save" class="ol-save" type="button">Save order</button><div class="ol-h2">Stock count (shared record)</div><div class="ol-stock">Sharma Kirana · Atta <input id="ol-sc" type="number" value="40"> <button id="ol-scs" type="button">Update</button></div><div class="ol-h2">On-device queue</div><ul id="ol-q" class="ol-q"></ul></div></div><div class="ol-side"><div class="ol-opts"><label><input type="checkbox" id="ol-flaky" checked> Flaky network (first send fails)</label><label><input type="checkbox" id="ol-dup" checked> Phone resends one call twice</label><label><input type="checkbox" id="ol-other" checked> A manager edits the stock count meanwhile</label></div><div class="ol-lh">Backend log <span>(simulated API)</span></div><pre id="ol-log" class="ol-log"></pre><div class="ol-lh">Server orders</div><div id="ol-db" class="ol-db"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The queue, network and server are simulated in one page. A paid-trial version would build this in React Native with SQLite or MMKV for the queue, NetInfo for connectivity, a background sync task, and a Node or Django API that stores idempotency keys and uses version numbers (or ETags) to detect conflicts.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this in your field apps?</h2>
+  <p>Happy to build the full version as a paid trial, or join Ideal IT Techno as a full stack developer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Ideal IT Techno%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/idealittechno">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Ideal IT Techno, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Ideal IT Techno.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
