@@ -6944,5 +6944,65 @@
   ],
   "cta_h2": "Want this on OptiFeed data?",
   "cta": "Happy to build the full version as a paid trial, or join Optify."
+ },
+ "bigohtech": {
+  "company": "Big Oh Tech",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J30"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this on your APIs?",
+  "cta": "Happy to build the full version as a paid trial, or join Big Oh Tech as a MEAN and MERN stack developer."
+ },
+ "jigrotech": {
+  "company": "JigroTech",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J31"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this on your enquiry page?",
+  "cta": "Happy to build the full version as a paid trial, or join JigroTech as a full stack developer intern."
+ },
+ "bharat-logistics": {
+  "company": "Bharat Logistic Solutions",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J32"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "ops",
+   "stack",
+   "sheets"
+  ],
+  "cta_h2": "Want this on your live shipments?",
+  "cta": "Happy to build the full version as a paid trial, or join the Digital Transformation team."
+ },
+ "gephels": {
+  "company": "Gephels Systems",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J33"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "stack",
+   "taiuo",
+   "humangraph"
+  ],
+  "cta_h2": "Want this for your campaigns?",
+  "cta": "Happy to build the full version as a paid trial, or join Gephels as a full stack developer."
  }
 }

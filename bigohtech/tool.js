@@ -1,0 +1,15 @@
+/* REST API health board (demo). Endpoints and calls are invented mock data. */
+(function(){const $=id=>document.getElementById(id);const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+function rng(s){let x=s;return()=>((x=(x*16807)%2147483647)/2147483647)}const r=rng(7);
+const EP=[["GET /api/products",90,40,0],["GET /api/products/:id",60,25,0],["POST /api/cart",140,60,.04],["POST /api/checkout",260,180,.12],["GET /api/orders",120,50,.02],["POST /api/auth/login",110,40,.06]];
+const lines=[];EP.forEach(([e,base,sp,err])=>{for(let i=0;i<20;i++){const slow=r()<.1?3:1;const ms=Math.round((base+r()*sp)*slow);const st=r()<err?(e.includes("login")?401:500+Math.floor(r()*4)):e.startsWith("POST")?201:200;lines.push(`${e}, ${ms}, ${st}`)}});
+const pct=(a,p)=>{if(!a.length)return 0;const s=[...a].sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.ceil(p/100*s.length)-1)]};
+function run(){const by={},bad=[];$("bo-t").value.split(/\n/).forEach((l,i)=>{if(!l.trim())return;const m=l.match(/^\s*(.+?)\s*,\s*(\d+(?:\.\d+)?)\s*(?:ms)?\s*,\s*(\d{3})\s*$/i);if(!m){bad.push(i+1);return}(by[m[1]]=by[m[1]]||[]).push({ms:+m[2],st:+m[3]})});
+ const P=+$("bo-p").value||400,E=+$("bo-e").value||0;let all=[],errs=0,fails=0;
+ const rows=Object.entries(by).map(([e,c])=>{const ms=c.map(x=>x.ms),er=c.filter(x=>x.st>=500).length,cl=c.filter(x=>x.st>=400&&x.st<500).length;all.push(...ms);errs+=er;const p50=pct(ms,50),p95=pct(ms,95),rate=er/c.length*100,ok=p95<=P&&rate<=E;if(!ok)fails++;
+  const why=[p95>P?`p95 ${p95} ms > ${P}`:"",rate>E?`errors ${rate.toFixed(1)}% > ${E}%`:""].filter(Boolean).join(", ");
+  return {e,html:`<tr><td>${esc(e)}</td><td>${c.length}</td><td>${p50} ms</td><td>${p95} ms<span class="bo-bar" style="width:${Math.min(80,p95/P*40)}px;background:${p95>P?"#f88f08":"#faaf00"}"></span></td><td>${rate.toFixed(1)}%${cl?` <span style="color:#b9bfcc">(+${cl} 4xx)</span>`:""}</td><td><span class="bo-pill ${ok?"p":"f"}">${ok?"PASS":"FAIL"}</span>${why?`<span class="bo-why">${esc(why)}</span>`:""}</td></tr>`,ok}}).sort((a,b)=>a.ok-b.ok);
+ const n=all.length;$("bo-k").innerHTML=`<div><b>${pct(all,50)} ms</b><span>overall p50</span></div><div class="${pct(all,95)>P?"bad":""}"><b>${pct(all,95)} ms</b><span>overall p95</span></div><div class="${n&&errs/n*100>E?"bad":""}"><b>${n?(errs/n*100).toFixed(1):0}%</b><span>5xx error rate</span></div><div class="${fails?"bad":"ok"}"><b>${Object.keys(by).length-fails}/${Object.keys(by).length}</b><span>endpoints pass</span></div>`;
+ $("bo-rows").innerHTML=rows.map(x=>x.html).join("")||'<tr><td colspan="6">No calls to summarise.</td></tr>';
+ $("bo-n").innerHTML=`p95 uses the nearest-rank method. 5xx counts as an error; 4xx (like a wrong password) is shown separately because it is usually the client, not the server.${bad.length?` <b style="color:#ffcf7a">Skipped line${bad.length>1?"s":""} ${bad.slice(0,6).join(", ")}: expected “endpoint, ms, status”.</b>`:""}`}
+$("bo-t").value=lines.join("\n");["bo-t","bo-p","bo-e"].forEach(i=>$(i).addEventListener("input",run));run()})();

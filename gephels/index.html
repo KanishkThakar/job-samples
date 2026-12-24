@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UTM link builder and checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Gephels Systems: enter a landing URL, source, medium and campaign; it builds the tagged link and warns about spaces, upper case, missing fields and other mistakes that split campaign reports. Runs in the browser.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.gp{font-family:Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;color:#2c3333;display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:840px){.gp{grid-template-columns:1fr}}.gp-in{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px}.gp-in label{display:grid;gap:4px;font-size:13px;font-weight:700;margin-bottom:10px}.gp-in small{font-weight:400;color:#777}.gp-in input:not([type=checkbox]){border:1px solid #ddd;border-radius:8px;padding:8px 10px;font:inherit;font-weight:400;color:#2c3333}.gp-in input:focus{outline:2px solid #f16823;border-color:transparent}.gp-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gp-auto{display:flex!important;align-items:center;gap:8px;font-weight:600!important}.gp-auto input{accent-color:#f16823}.gp-h{font-weight:800;font-size:14px;margin:6px 0 8px}.gp-ex{display:grid;gap:6px}.gp-ex button{text-align:left;border:1px solid rgba(241,104,35,.25);background:rgba(241,104,35,.06);border-radius:8px;padding:7px 10px;font:600 12px Nunito,sans-serif;color:#2c3333;cursor:pointer}.gp-ex button small{display:block;font-weight:400;color:#777}.gp-out{background:#1a1a2e;color:#fff;border-radius:14px;padding:16px;min-width:0}.gp-link{background:rgba(255,255,255,.06);border-radius:8px;padding:10px;font:12.5px/1.5 ui-monospace,Menlo,monospace;word-break:break-all}.gp-link .p{color:#f9a26c}.gp-link .v{color:#8fd1ff}.gp-btn{margin-top:8px;border:0;border-radius:99px;padding:8px 16px;background:#f16823;color:#fff;font:800 13px Nunito,sans-serif;cursor:pointer}.gp-w{display:grid;gap:6px}.gp-w div{font-size:13px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.06);border-left:4px solid #3498db}.gp-w .err{border-color:#ff5a5a}.gp-w .warn{border-color:#f16823}.gp-w .ok{border-color:#3fbf7f}.gp-w code{color:#8fd1ff}.gp-w button{margin-left:6px;border:0;border-radius:6px;padding:2px 8px;background:#f16823;color:#fff;font:700 11px Nunito,sans-serif;cursor:pointer}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Gephels Systems</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Gephels Systems</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Campaign tracking · sample for Gephels Systems</div>
+  <h1>“Facebook”, “facebook” and “fb” are three sources in GA4. <em>Catch it before the campaign goes live.</em></h1>
+  <p class="lede">Enter a landing page and the source, medium and campaign. The tool builds the tagged link and checks it: spaces, capital letters, missing fields, a medium outside the usual set, existing parameters on the URL and a #fragment in the wrong place. Each warning offers the cleaned-up value.</p>
+  <div class="btns"><a class="btn" href="#tool">Try the builder</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Build it clean, check it twice</h2>
+  <div style="margin-bottom:16px"><p>UTM mistakes do not break the link. They quietly split one campaign into several rows in analytics, so the report undercounts what worked. A builder that normalises and checks every value before the link is shared saves that clean-up later.</p><p class="note"><b>Sample data:</b> the example links below use made-up brands and example.com addresses. Nothing is sent anywhere, and nothing here comes from Gephels or its clients.</p></div>
+  <div class="tool"><div class="gp"><div class="gp-in"><label>Landing page URL<input id="gp-u"></label><div class="gp-2"><label>utm_source *<input id="gp-s"></label><label>utm_medium *<input id="gp-m"></label></div><label>utm_campaign *<input id="gp-c"></label><div class="gp-2"><label>utm_content <small>(optional)</small><input id="gp-ct"></label><label>utm_term <small>(optional)</small><input id="gp-t"></label></div><label class="gp-auto"><input type="checkbox" id="gp-fix" checked> Auto-clean values (lower case, spaces to underscores)</label><div class="gp-h">Examples</div><div id="gp-ex" class="gp-ex"></div></div><div class="gp-out"><div class="gp-h">Tagged link</div><div id="gp-link" class="gp-link"></div><button id="gp-copy" type="button" class="gp-btn">Copy link</button><div class="gp-h">Checks</div><div id="gp-w" class="gp-w"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This checks one link at a time against common rules. A paid-trial version would keep a shared naming dictionary per client (allowed sources, mediums and campaign patterns), build links in bulk from a sheet, shorten them, and audit live GA4 data for source and medium values that break the convention.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this for your campaigns?</h2>
+  <p>Happy to build the full version as a paid trial, or join Gephels as a full stack developer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Gephels Systems%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/gephels">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Gephels Systems, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Gephels Systems.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
