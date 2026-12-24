@@ -1,0 +1,14 @@
+/* Corporate NPS planner (demo). Employees, salaries and PRANs are invented; tax rules simplified. */
+(function(){const $=id=>document.getElementById(id);const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const E=[["Aarti Menon","110012345678",1800000],["Rahul Gupta","110023456789",1200000],["Sneha Iyer","110034567890",2600000],["Vikram Singh","",1500000],["Pooja Das","110045678901",900000],["Karan Mehta","110056789012",3600000],["Neha Kulkarni","110067890123",1400000],["Arjun Rao","11007890123",2100000],["Fatima Shaikh","110089012345",720000],["Deepak Nair","110090123456",4800000]];
+const SL=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+function tax(ti){if(ti<=1200000)return 0;let t=0,lo=0;for(const [hi,r] of SL){if(ti>lo)t+=(Math.min(ti,hi)-lo)*r;lo=hi}return t*1.04}
+const inr=v=>"₹"+Math.round(v).toLocaleString("en-IN");
+function run(){const p=+$("pb-p").value/100,bs=+$("pb-b").value;$("pb-pv").textContent=(p*100).toFixed(1).replace(".0","")+"%";let tot=0,save=0,bad=0,zero=0;
+ const rows=E.map(([n,pran,g])=>{const basic=g*bs,c=basic*p,ti0=Math.max(0,g-75000),s=tax(ti0)-tax(Math.max(0,ti0-c));const issue=!pran?"Missing PRAN":!/^\d{12}$/.test(pran)?`PRAN must be 12 digits (has ${pran.length})`:"";
+  if(issue)bad++;else{tot+=c/12;save+=s}if(!issue&&s<1)zero++;
+  return `<tr class="${issue?"bad":""}"><td>${esc(n)}</td><td>${pran?`<code>${esc(pran)}</code>`:"<i>none</i>"}</td><td class="num">${inr(g)}</td><td class="num">${inr(basic/12)}</td><td class="num">${inr(c/12)}</td><td class="num">${inr(s)}</td><td>${issue?`<span class="pb-s bad">${esc(issue)}</span>`:s<1?`<span class="pb-s zero">Ready · no tax to save</span>`:`<span class="pb-s ok">Ready</span>`}</td></tr>`}).join("");
+ $("pb-rows").innerHTML=rows;
+ $("pb-k").innerHTML=`<div><b>${inr(tot)}</b><span>company NPS per month (${E.length-bad} ready)</span></div><div><b>${inr(tot*12)}</b><span>company NPS per year</span></div><div class="g"><b>${inr(save)}</b><span>estimated tax saved by employees / yr</span></div><div class="${bad?"r":""}"><b>${bad}</b><span>row${bad!==1?"s":""} to fix before upload</span></div>`;
+ $("pb-n").innerHTML=`Employer contribution up to 14% of basic is deductible for the employee under section 80CCD(2) in the new regime. Tax saved = tax on (gross − ₹75,000) minus tax on the same less the employer contribution. ${zero?`${zero} employee${zero>1?"s":""} already pay${zero>1?"":"s"} no tax after the rebate, so the contribution is pure retirement saving for them. `:""}Rows to fix are left out of the totals. Simplified rules and made-up data: an illustration, not tax advice.`}
+["pb-p","pb-b"].forEach(i=>$(i).addEventListener("input",run));run()})();
