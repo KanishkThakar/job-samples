@@ -6794,5 +6794,20 @@
   ],
   "cta_h2": "Want this in front of your detection models?",
   "cta": "Happy to build the full version as a paid trial, or join EasyComm as a Computer Vision AI Engineer."
+ },
+ "hyperthread": {
+  "company": "Hyper Thread Solutions",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J10"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "rag",
+   "taiuo"
+  ],
+  "cta_h2": "Want this on your agent runs?",
+  "cta": "Happy to build the full version as a paid trial, or join Hyper Thread as an AI Engineer Intern."
  }
 }
