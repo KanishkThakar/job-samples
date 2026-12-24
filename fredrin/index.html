@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent ticket-plan checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Fredrin: paste a goal and the tickets an agent planned (title, depends-on, files touched, acceptance check); it draws the build order and flags dependency cycles, tickets that edit the same files in parallel, and tickets with no acceptance check.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.fr{font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;color:#16171a;background:#ece6db;border-radius:16px;padding:16px}.fr-win{background:#16171a;border-radius:12px;padding:0 0 10px;overflow:hidden}.fr-bar{display:flex;gap:6px;align-items:center;padding:9px 12px;background:#222328}.fr-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.fr-bar i:nth-child(2){background:#febc2e}.fr-bar i:nth-child(3){background:#28c840}.fr-bar span{margin-left:8px;font:12px ui-monospace,Menlo,monospace;color:#9a9aa2}.fr-goal{display:flex;gap:8px;align-items:center;color:#ee84a0;font:600 13px ui-monospace,Menlo,monospace;padding:10px 12px 4px}.fr-goal input{flex:1;background:transparent;border:0;border-bottom:1px dashed #44454c;color:#f6f3ee;font:inherit;padding:3px 0}.fr-win textarea{width:100%;box-sizing:border-box;background:transparent;border:0;color:#e9e6df;font:12.5px/1.6 ui-monospace,Menlo,monospace;padding:8px 12px;resize:vertical}.fr-win textarea:focus,.fr-goal input:focus{outline:none;background:rgba(238,132,160,.06)}.fr-fmt{font-size:11.5px;color:#9a9aa2;padding:0 12px}.fr-fmt code{color:#ee84a0}.fr-k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}@media(max-width:620px){.fr-k{grid-template-columns:1fr 1fr}}.fr-k div{background:#f6f3ee;border-radius:10px;padding:9px 12px}.fr-k b{display:block;font-size:22px}.fr-k span{font-size:11px;color:rgba(0,0,0,.55);text-transform:uppercase;letter-spacing:.05em}.fr-k .bad b{color:#d0365c}.fr-g{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}@media(max-width:880px){.fr-g{grid-template-columns:1fr}}.fr-graph,.fr-side{background:#f6f3ee;border-radius:12px;padding:12px;min-width:0}.fr-h{font-weight:700;font-size:14px;margin-bottom:8px}.fr-graph svg{width:100%;height:auto}.fr-graph text{font:11px ui-sans-serif,system-ui,sans-serif}.fr-p{display:grid;gap:7px}.fr-p div{background:#fff;border-left:4px solid #16171a;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45}.fr-p .cyc{border-color:#d0365c}.fr-p .clash{border-color:#e08a00}.fr-p .chk{border-color:#ee84a0}.fr-p .ok{border-color:#28c840}.fr-p code{font:12px ui-monospace,Menlo,monospace;background:#ece6db;border-radius:4px;padding:0 4px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Fredrin</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Fredrin</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent planning · sample for Fredrin</div>
+  <h1>The agent planned six tickets. <em>Two of them can never start.</em></h1>
+  <p class="lede">Paste a goal and the tickets an agent planned: title, what each depends on, the files it touches and how it will be checked. The checker lays out the build order in waves of tickets that can run in parallel, and flags dependency cycles, tickets that would edit the same file at the same time (merge-conflict risk), and tickets with no acceptance check.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the plan</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Waves, cycles, clashes, checks</h2>
+  <div style="margin-bottom:16px"><p>When AI workers plan, build and review together, a bad plan fails before any code is written: two tickets waiting on each other, two workers editing the same file in parallel, or a ticket nobody can mark done because it has no check. Catching those at plan time is cheaper than untangling a merge later.</p><p class="note"><b>Sample data:</b> the plan below is made up for this demo, with one dependency cycle and one file clash planted on purpose. Nothing here comes from Fredrin or its users.</p></div>
+  <div class="tool"><div class="fr"><div class="fr-win"><div class="fr-bar"><i></i><i></i><i></i><span>plan.txt</span></div><label class="fr-goal">Goal <input id="fr-g" value="Add SSO before the demo"></label><textarea id="fr-t" rows="11" spellcheck="false"></textarea><div class="fr-fmt">One ticket per line: <code>ID | title | deps: T1, T2 | files: a.ts, b.ts | check: how we know it works</code></div></div><div class="fr-k" id="fr-k"></div><div class="fr-g"><div class="fr-graph"><div class="fr-h">Build order</div><svg id="fr-svg" viewBox="0 0 640 300" role="img" aria-label="Ticket dependency graph"></svg></div><div class="fr-side"><div class="fr-h">Problems</div><div id="fr-p" class="fr-p"></div></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This parses one pasted plan and treats any two tickets with no dependency path between them as able to run in parallel. A paid-trial version would read the plan straight from the planner agent's output, predict touched files from the repo index when the agent leaves them out, suggest the smallest edge to remove to break a cycle, and block dispatch to workers until the plan passes.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this in front of your AI workers?</h2>
+  <p>Happy to build the full version as a paid trial, or join Fredrin as an agent engineer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Fredrin%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/fredrin">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Fredrin, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Fredrin.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
