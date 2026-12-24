@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>API response diff · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Brain InfoTech: paste two JSON API responses, before and after a change; it lists added, removed and changed fields by path and flags type changes that would break a front end.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.bd{font-family:Monda,ABeeZee,system-ui,-apple-system,'Segoe UI',sans-serif;color:#404040;display:grid;gap:16px}.bd-in{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.bd-in{grid-template-columns:1fr}}.bd-in label{display:grid;gap:5px;font-size:13px;font-weight:700}.bd-in textarea{font:12px/1.45 ui-monospace,Menlo,monospace;border:1px solid #eee;border-radius:8px;padding:10px;background:#f8f8f8;color:#404040;resize:vertical}.bd-in textarea:focus{outline:2px solid #7261ee;border-color:transparent}.bd-out{background:#fff;border:1px solid #eee;border-radius:10px;padding:16px;box-shadow:0 8px 24px rgba(114,97,238,.08);overflow-x:auto}.bd-k{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.bd-k div{border-radius:8px;padding:6px 12px;background:#f8f8f8;font-size:12px}.bd-k b{font-size:18px;margin-right:4px}.bd-k .br{background:#ffece6;color:#c2380f}.bd-e{color:#c2380f;font-size:13px}.bd-t{width:100%;border-collapse:collapse;font-size:13px}.bd-t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#888;padding:6px 8px;border-bottom:1px solid #eee}.bd-t td{padding:7px 8px;border-bottom:1px solid #f4f4f4;vertical-align:top}.bd-t td:first-child,.bd-t td:nth-child(3),.bd-t td:nth-child(4){font-family:ui-monospace,Menlo,monospace;font-size:12px;word-break:break-all}.bd-p{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;white-space:nowrap}.bd-p.add{background:#e7f8ef;color:#167a4a}.bd-p.rem{background:#ffece6;color:#c2380f}.bd-p.chg{background:#eeebff;color:#5a46d6}.bd-p.typ{background:#ff4a17;color:#fff}tr.brk{background:#fff6f3}.bd-why{display:block;font-size:11px;color:#c2380f;margin-top:2px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Brain InfoTech</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Brain InfoTech</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">API contracts · sample for Brain InfoTech</div>
+  <h1>The API changed. <em>Will the app still work?</em></h1>
+  <p class="lede">Paste a JSON response from before a backend change and one from after. The diff lists every added, removed and changed field by its path, and flags the changes a front end would break on: a field whose type changed, or one the app reads that is now gone.</p>
+  <div class="btns"><a class="btn" href="#tool">Try the diff</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Before and after: which changes break the screen?</h2>
+  <div style="margin-bottom:16px"><p>Most API bugs that reach users are not crashes on the server. They are a price that became a string, an id that became a number, or a list that became an object, and the app screen silently shows nothing. Comparing the two responses field by field catches those before release.</p><p class="note"><b>Sample data:</b> the order API responses below are made up for this demo, with one type change planted on purpose. Nothing here comes from Brain InfoTech or its clients.</p></div>
+  <div class="tool"><div class="bd"><div class="bd-in"><label>Before (old response)<textarea id="bd-a" rows="14" spellcheck="false"></textarea></label><label>After (new response)<textarea id="bd-b" rows="14" spellcheck="false"></textarea></label></div><div class="bd-out"><div class="bd-k" id="bd-k"></div><div id="bd-e" class="bd-e"></div><table class="bd-t"><thead><tr><th>Path</th><th>Change</th><th>Before</th><th>After</th></tr></thead><tbody id="bd-r"></tbody></table></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This compares two sample responses. A paid-trial version would diff against the OpenAPI schema or a stored contract test in CI, compare every item in a list rather than the first, and fail the build when a breaking change lands without a version bump.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this in your release checks?</h2>
+  <p>Happy to build the full version as a paid trial, or join Brain InfoTech.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Brain InfoTech%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/braininfotech">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Brain InfoTech, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Brain InfoTech.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

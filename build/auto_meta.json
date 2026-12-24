@@ -6809,5 +6809,50 @@
   ],
   "cta_h2": "Want this on your agent runs?",
   "cta": "Happy to build the full version as a paid trial, or join Hyper Thread as an AI Engineer Intern."
+ },
+ "braininfotech": {
+  "company": "Brain InfoTech",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J11"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this in your release checks?",
+  "cta": "Happy to build the full version as a paid trial, or join Brain InfoTech."
+ },
+ "eastencher": {
+  "company": "Eastencher",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J12"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "taiuo",
+   "stack",
+   "humangraph"
+  ],
+  "cta_h2": "Want this on your client forms?",
+  "cta": "Happy to build the full version as a paid trial, or join Eastencher."
+ },
+ "investoxpert": {
+  "company": "InvestoXpert",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J13"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "finance",
+   "stack",
+   "sheets"
+  ],
+  "cta_h2": "Want this on your listings?",
+  "cta": "Happy to build the full version as a paid trial, or join InvestoXpert."
  }
 }

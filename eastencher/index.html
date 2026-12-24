@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>JSON Schema form builder · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Eastencher: paste a JSON Schema and the form renders live with types, required fields and validation messages, alongside the JSON the form produces.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.ef{font-family:'Open Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:#f2f1f3;background:#0e0e0e;border-radius:16px;padding:16px;display:grid;grid-template-columns:1fr 1.1fr .9fr;gap:14px}@media(max-width:980px){.ef{grid-template-columns:1fr}}.ef-sc{display:grid;gap:6px;align-content:start;align-self:start;font-family:Jost,sans-serif;font-size:14px}.ef-sc textarea{font:12px/1.45 ui-monospace,Menlo,monospace;background:#17151a;color:#e6e0ef;border:1px solid #2b2731;border-radius:10px;padding:10px;resize:vertical}.ef-sc textarea:focus,.ef-card input:focus,.ef-card select:focus{outline:2px solid #c666ef;border-color:transparent}.ef-se{color:#fb64bf;font-size:12px}.ef-card{background:#17151a;border:1px solid #2b2731;border-radius:14px;padding:16px}.ef-h{font-family:Jost,sans-serif;font-size:20px;font-weight:600;margin-bottom:10px;background:linear-gradient(90deg,#a66bff,#fb64bf);-webkit-background-clip:text;background-clip:text;color:transparent}.ef-card label{display:grid;gap:4px;font-size:13px;margin-bottom:10px;color:#cdc4d9}.ef-card label.ck{display:flex;align-items:center;gap:8px}.ef-card .rq{color:#fb64bf}.ef-card input,.ef-card select{background:#0e0e0e;border:1px solid #2b2731;border-radius:8px;padding:8px 10px;color:#f2f1f3;font:inherit}.ef-card input.bad,.ef-card select.bad{border-color:#fb64bf}.ef-m{font-size:11px;color:#fb64bf;min-height:14px}.ef-d{font-size:11px;color:#8d8496}.ef-st{margin-top:6px;font-size:13px;font-weight:600}.ef-st.ok{color:#7be0a6}.ef-st.no{color:#fb64bf}.ef-btn{border:0;border-radius:999px;padding:9px 18px;font:600 14px Jost,sans-serif;color:#fff;background:linear-gradient(90deg,#a66bff,#fb64bf);cursor:pointer}.ef-out{align-self:start;background:#17151a;border:1px solid #2b2731;border-radius:14px;padding:12px;min-width:0}.ef-oh{font-family:Jost,sans-serif;font-size:14px;margin-bottom:6px}.ef-out pre{margin:0;font:12px/1.5 ui-monospace,Menlo,monospace;color:#e6e0ef;white-space:pre-wrap;word-break:break-word}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Eastencher</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Eastencher</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Forms from schemas · sample for Eastencher</div>
+  <h1>Write the schema once. <em>The form, the checks and the JSON follow.</em></h1>
+  <p class="lede">Paste a JSON Schema. The form renders live: text, email, number, dropdown and checkbox fields from the types, required fields marked, and validation messages as you type. Next to it is the JSON the form produces, ready to send to an API.</p>
+  <div class="btns"><a class="btn" href="#tool">Try the form builder</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>One schema, a working form</h2>
+  <div style="margin-bottom:16px"><p>Client onboarding forms change every few weeks: a new field, a new rule, a dropdown with one more option. When the form is generated from a JSON Schema, that change is one line in the schema, and the front end, the validation and the API payload stay in step.</p><p class="note"><b>Sample data:</b> the client onboarding schema below is made up for this demo. Nothing you type is sent anywhere. Nothing here comes from Eastencher or its clients.</p></div>
+  <div class="tool"><div class="ef"><label class="ef-sc">JSON Schema<textarea id="ef-s" rows="20" spellcheck="false"></textarea><span id="ef-se" class="ef-se"></span></label><div class="ef-card"><div class="ef-h" id="ef-t"></div><form id="ef-f" novalidate></form><div class="ef-st" id="ef-st"></div></div><div class="ef-out"><div class="ef-oh">Output JSON</div><pre id="ef-o"></pre></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This supports the common keywords (type, required, enum, format email, minLength, maxLength, pattern, minimum, maximum, default) for a flat object. A paid-trial version would use a full validator such as Ajv, handle nested objects and arrays, add conditional fields, and share the same schema with the backend so both sides validate the same rules.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on your client forms?</h2>
+  <p>Happy to build the full version as a paid trial, or join Eastencher.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Eastencher%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/eastencher">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Eastencher, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Eastencher.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
