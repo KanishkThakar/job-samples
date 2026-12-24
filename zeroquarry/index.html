@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent-rules clarity checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for ZeroQuarry: paste an AGENTS.md or CLAUDE.md-style list of rules for coding agents; it flags rules an agent cannot check (vague words), rules with no concrete example, and rules that contradict each other, and suggests a testable rewrite for each.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.zq{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#1a1b20;background:#fafaf8;border:1px solid #d5d5d0;border-radius:14px;padding:16px}.zq-mono,.zq code{font-family:'JetBrains Mono',ui-monospace,Menlo,monospace}.zq-g{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}@media(max-width:860px){.zq-g{grid-template-columns:1fr}}.zq-in{background:#fff;border:1px solid #d5d5d0;border-radius:10px;overflow:hidden}.zq-fh{display:flex;justify-content:space-between;padding:8px 12px;background:#f1f1ee;font:600 12px 'JetBrains Mono',monospace;color:#454a57;border-bottom:1px solid #d5d5d0}.zq-in textarea{width:100%;box-sizing:border-box;border:0;padding:10px 12px;font:12.5px/1.6 'JetBrains Mono',ui-monospace,monospace;color:#1a1b20;resize:vertical;background:#fff}.zq-in textarea:focus{outline:2px solid #3d74d9;outline-offset:-2px}.zq-k{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.zq-k div{background:#fff;border:1px solid #d5d5d0;border-radius:10px;padding:8px 10px}.zq-k b{display:block;font-size:22px}.zq-k span{font-size:11px;color:#6e7380;text-transform:uppercase;letter-spacing:.04em}.zq-k .r b{color:#c22f38}.zq-k .g b{color:#1e9e68}.zq-c{display:grid;gap:8px}.zq-c div{background:#fff;border:1px solid #d5d5d0;border-left:4px solid #c22f38;border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.5}.zq-c div.t{border-left-color:#d98a1a}.zq-c div.ok{border-left-color:#1e9e68}.zq-h{font-weight:700;font-size:15px;margin:16px 0 8px}.zq-r{display:grid;gap:8px}.zq-rule{background:#fff;border:1px solid #d5d5d0;border-radius:10px;padding:10px 12px;font-size:13px}.zq-rule .q{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#1a1b20}.zq-rule mark{background:rgba(194,47,56,.14);color:#a1222b;border-radius:3px;padding:0 2px}.zq-tags{margin:6px 0 0;display:flex;gap:5px;flex-wrap:wrap}.zq-tag{font-size:11px;font-weight:600;border-radius:99px;padding:1px 8px;background:#f1f1ee;color:#454a57}.zq-tag.v{background:#fbe6e7;color:#a1222b}.zq-tag.c{background:#fbe6e7;color:#a1222b}.zq-tag.e{background:#fdf0dc;color:#8a5200}.zq-tag.ok{background:#e1f4ea;color:#14744b}.zq-rw{margin-top:8px;border-top:1px dashed #d5d5d0;padding-top:7px;color:#454a57}.zq-rw b{color:#1e9e68;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-right:4px}.zq-rw code{background:#f1f1ee;border-radius:4px;padding:0 4px;font-size:12px;color:#1a1b20}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for ZeroQuarry</b> · by Kanishk Thakar</span><span>Not made by or affiliated with ZeroQuarry</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Rules for coding agents · sample for ZeroQuarry</div>
+  <h1>“Be careful with secrets.” <em>How would an agent know it passed?</em></h1>
+  <p class="lede">Paste the rules you give your coding agents. The checker reads each one and flags wording an agent cannot verify (“be careful”, “where possible”, “enough”), rules with no concrete example, and pairs of rules that pull in opposite directions. Each flagged rule gets a suggested rewrite with a condition, an action and a check.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the rules</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Vague, example-free or contradictory</h2>
+  <div style="margin-bottom:16px"><p>ZeroQuarry's Show HN was about teaching agents your secure development practices. Agents follow rules literally: a rule with no measurable condition gets interpreted differently every run, and two rules that conflict get resolved by whichever the agent read last. This miniature checks how rules are written, not the code they protect.</p><p class="note"><b>Sample data:</b> the rules file below is made up for this demo, with vague and conflicting rules planted on purpose. It contains no vulnerability details. Nothing here comes from ZeroQuarry or its customers.</p></div>
+  <div class="tool"><div class="zq"><div class="zq-g"><div class="zq-in"><div class="zq-fh"><span>AGENTS.md</span><span class="zq-mono" id="zq-n"></span></div><textarea id="zq-t" rows="16" spellcheck="false"></textarea></div><div class="zq-out"><div class="zq-k" id="zq-k"></div><div id="zq-c" class="zq-c"></div></div></div><div class="zq-h">Rule by rule</div><div id="zq-r" class="zq-r"></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This uses a word list and topic rules, so it can miss vague phrasing it doesn't know and flag tensions that are fine in context. A paid-trial version would pair the patterns with an LLM judge scored against labelled rule sets, turn each testable rule into an automated check (a pre-commit hook or CI step), and serve the rules to agents over MCP with the check attached.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on your customers' rule files?</h2>
+  <p>Happy to build the full version as a paid trial, or join ZeroQuarry as an agent engineer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=ZeroQuarry%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/zeroquarry">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for ZeroQuarry, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with ZeroQuarry.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
