@@ -6914,5 +6914,35 @@
   ],
   "cta_h2": "Want this on your live forecasts?",
   "cta": "Happy to build the full version as a paid trial, or join WeatherCast as a full-stack developer."
+ },
+ "neroex": {
+  "company": "Neroex",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J53"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "taiuo",
+   "stack"
+  ],
+  "cta_h2": "Want this for your creators?",
+  "cta": "Happy to build the full version as a paid trial, or join Neroex."
+ },
+ "optify": {
+  "company": "Optify Industrial Solutions",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J54"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "stack",
+   "sheets",
+   "taiuo"
+  ],
+  "cta_h2": "Want this on OptiFeed data?",
+  "cta": "Happy to build the full version as a paid trial, or join Optify."
  }
 }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Dryer run monitor with a daily report · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Optify Industrial Solutions: a made-up 24-hour dryer run with inlet temperature, outlet moisture and steam use, a target moisture band, alerts when moisture drifts out of band, and a daily report card with energy, minutes out of band and estimated savings against a fixed setpoint.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.op{font-family:Avenir,'Avenir Next','Segoe UI',system-ui,-apple-system,sans-serif;color:#072136;background:#ede9e1;border-radius:14px;padding:14px}.op-bar{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font-size:13px;margin-bottom:12px}.op-bar input{width:64px;border:1px solid #c9c2b4;border-radius:6px;padding:5px 6px;font:inherit;color:#072136;background:#fff}.op-tag{margin-left:auto;background:#072136;color:#fff;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:4px 10px}.op-g{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}@media(max-width:880px){.op-g{grid-template-columns:1fr}}.op-charts{background:#fff;border-radius:12px;padding:10px}.op-charts svg{width:100%;height:auto}.op-charts text{font:11px Avenir,'Segoe UI',sans-serif;fill:#4b5d6c}.op-side{min-width:0}.op-card{background:#072136;color:#fff;border-radius:12px;padding:14px}.op-ch{font-weight:700;font-size:15px;margin-bottom:10px;color:#21af8d;letter-spacing:.02em}.op-r{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:13px}.op-r b{font-size:16px}.op-r.sv b{color:#21af8d}.op-r.bad b{color:#f6a45b}.op-small{font-size:11px;opacity:.7;margin-top:8px;line-height:1.4}.op-ch2{font-weight:700;margin:12px 0 6px}.op-al{display:grid;gap:6px;max-height:240px;overflow:auto}.op-al div{background:#fff;border-left:4px solid #f08a24;border-radius:8px;padding:7px 10px;font-size:12px}.op-al div.ok{border-color:#21af8d}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Optify Industrial Solutions</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Optify Industrial Solutions</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Dryer monitoring · sample for Optify Industrial Solutions</div>
+  <h1>24 hours of drying on one screen. <em>When did moisture drift, and what did it cost?</em></h1>
+  <p class="lede">A made-up 24-hour paddy dryer run, every 5 minutes: inlet air temperature, outlet grain moisture and steam use. Set the target moisture band and the dashboard marks every stretch outside it, raises an alert for each, and fills a daily report card: steam used, minutes out of band, and the estimated saving compared with running at a fixed temperature setpoint.</p>
+  <div class="btns"><a class="btn" href="#tool">Open the dashboard</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>One run, one report card</h2>
+  <div style="margin-bottom:16px"><p>Optify's site describes the OptiFeed controller with reports, alerts and daily graphs for industrial dryers. A plant manager reading that report wants three answers: did the grain stay in spec, how much steam went in, and what did the controller save compared with the old fixed setpoint. This miniature computes all three from a run log.</p><p class="note"><b>Made-up data:</b> every number below is simulated in the page for this demo. It is not data from Optify, OptiFeed or any real dryer, and the savings figure is an illustration, not a claim.</p></div>
+  <div class="tool"><div class="op"><div class="op-bar"><label>Target moisture band <input id="op-lo" type="number" step="0.1" value="13.0"> to <input id="op-hi" type="number" step="0.1" value="14.0"> %</label><label>Fixed setpoint for comparison <input id="op-fx" type="number" step="1" value="78"> °C</label><span class="op-tag">Made-up data</span></div><div class="op-g"><div class="op-charts"><svg id="op-c" viewBox="0 0 640 420" role="img" aria-label="24-hour dryer run charts"></svg></div><div class="op-side"><div class="op-card"><div class="op-ch">Daily report · sample run</div><div id="op-rep"></div></div><div class="op-ch2">Alerts</div><div id="op-al" class="op-al"></div></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The run here is simulated, and the fixed-setpoint comparison uses a simple model (steam roughly proportional to the temperature rise times airflow). A paid-trial version would read the controller's logs from PLC or MQTT tags, store them in a time-series database, compute the report on a schedule, send alerts by SMS or WhatsApp, and compare against the plant's own baseline runs.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Messy spreadsheets in</h3><div class="small">For the NMIMS Exam Timetable Generator I built flexible spreadsheet ingestion with an LLM-assisted reading plan, turning inconsistent source layouts into structured inputs.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on OptiFeed data?</h2>
+  <p>Happy to build the full version as a paid trial, or join Optify.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Optify Industrial Solutions%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/optify">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Optify Industrial Solutions, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Optify Industrial Solutions.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
