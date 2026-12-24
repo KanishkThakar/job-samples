@@ -7034,5 +7034,20 @@
   ],
   "cta_h2": "Want this inside your customers' VPCs?",
   "cta": "Happy to build the full version as a paid trial, or join Kodense."
+ },
+ "ezeeassist": {
+  "company": "EZee Assist",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J57"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "rag",
+   "humangraph",
+   "taiuo"
+  ],
+  "cta_h2": "Want this across your franchise brands?",
+  "cta": "Happy to build the full version as a paid trial, or join EZee Assist as a machine learning engineer."
  }
 }
