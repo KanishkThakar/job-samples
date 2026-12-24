@@ -7094,5 +7094,35 @@
   ],
   "cta_h2": "Want this on your customers' rule files?",
   "cta": "Happy to build the full version as a paid trial, or join ZeroQuarry as an agent engineer."
+ },
+ "kortix": {
+  "company": "Kortix",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S103"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "taiuo",
+   "stack"
+  ],
+  "cta_h2": "Want this on every skill in CompanyOS?",
+  "cta": "Happy to build the full version as a paid trial, or join Kortix as a forward deployed engineer."
+ },
+ "maxun": {
+  "company": "Maxun",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "S104"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "taiuo",
+   "stack"
+  ],
+  "cta_h2": "Want this after every robot run?",
+  "cta": "Happy to build the full version as a paid trial, or join Maxun as a software engineer for AI and web data."
  }
 }

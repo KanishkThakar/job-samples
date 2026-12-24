@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent skill-file checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Kortix: paste a SKILL.md-style file; it checks that the description says when to use the skill, that each step names its tool and has a success check, and scores how likely an agent is to pick the skill for sample requests.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.kx{font-family:roobert,Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#1d1d1d}.kx-g{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:860px){.kx-g{grid-template-columns:1fr}}.kx-in{border:1px solid #e3e3e3;border-radius:12px;overflow:hidden;background:#fff}.kx-fh{padding:8px 12px;font:600 12px roobertMono,ui-monospace,Menlo,monospace;color:#666;background:#f5f5f5;border-bottom:1px solid #e3e3e3}.kx textarea{width:100%;box-sizing:border-box;border:0;padding:10px 12px;font:12.5px/1.6 roobertMono,ui-monospace,Menlo,monospace;color:#1d1d1d;resize:vertical;background:#fff}.kx textarea:focus{outline:2px solid #1d1d1d;outline-offset:-2px}.kx-out{min-width:0}.kx-k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.kx-k div{border:1px solid #e3e3e3;border-radius:10px;padding:9px 11px}.kx-k b{display:block;font-size:22px;font-weight:600}.kx-k span{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em}.kx-k .bad b{color:#b42318}.kx-k .ok b{color:#2d7a3a}.kx-h{font-weight:600;font-size:14px;margin:10px 0 6px}.kx-h span{font-weight:400;font-size:12px;color:#666}.kx-c{display:grid;gap:5px}.kx-c div{font-size:13px;padding:6px 10px;border-radius:8px;background:#f5f5f5}.kx-c div b{margin-right:6px}.kx-c .ok b{color:#2d7a3a}.kx-c .bad{background:#fdf1f0}.kx-c .bad b{color:#b42318}.kx-s{display:grid;gap:6px}.kx-st{border:1px solid #e3e3e3;border-radius:10px;padding:8px 10px;font-size:13px}.kx-st .tg{display:inline-block;font-size:11px;border-radius:99px;padding:0 8px;margin:4px 4px 0 0;background:#eef6ef;color:#2d7a3a}.kx-st .tg.no{background:#fdf1f0;color:#b42318}.kx-trig{margin-top:14px;border:1px solid #e3e3e3;border-radius:12px;padding:12px;background:#fff}.kx-trig textarea{border:1px solid #e3e3e3;border-radius:8px}.kx-pr{display:grid;grid-template-columns:1fr 90px 90px;gap:10px;align-items:center;font-size:13px;padding:7px 0;border-top:1px solid #f0f0f0}.kx-pr:first-child{border-top:0}.kx-bar{height:8px;border-radius:4px;background:#eee;position:relative;overflow:hidden}.kx-bar i{position:absolute;left:0;top:0;bottom:0;background:#1d1d1d}.kx-bar.n i{background:#2d7a3a}.kx-ph{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:.05em;display:grid;grid-template-columns:1fr 90px 90px;gap:10px;margin-top:8px}.kx-sug{margin-top:10px;background:#f5f5f5;border-radius:10px;padding:10px 12px;font-size:13px}.kx-sug code{font-family:roobertMono,ui-monospace,monospace;font-size:12px}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Kortix</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Kortix</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Agent skills · sample for Kortix</div>
+  <h1>The skill works. <em>Will the agent ever pick it?</em></h1>
+  <p class="lede">Paste a SKILL.md-style file: name, description, steps and tools. The checker tests what an agent relies on: a description that says when to use the skill, a named tool on every step, a success check on every step, and tools that are declared and actually used. Then it scores sample requests to show whether an agent would pick this skill, before and after a suggested description.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the skill</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Discoverable, runnable, checkable</h2>
+  <div style="margin-bottom:16px"><p>An agent chooses a skill mostly from its name and description, then follows the steps literally. A vague description means the skill is never picked; a step with no tool means the agent improvises; a step with no check means nobody knows it worked. This miniature checks a skill file for all three.</p><p class="note"><b>Sample data:</b> the “weekly finance close” skill below is made up for this demo, with gaps planted on purpose, and the pick score is a simple word-match model, not a real agent. Nothing here comes from Kortix or its users.</p></div>
+  <div class="tool"><div class="kx"><div class="kx-g"><div class="kx-in"><div class="kx-fh">SKILL.md</div><textarea id="kx-t" rows="20" spellcheck="false"></textarea></div><div class="kx-out"><div class="kx-k" id="kx-k"></div><div class="kx-h">Checks</div><div id="kx-c" class="kx-c"></div><div class="kx-h">Steps</div><div id="kx-s" class="kx-s"></div></div></div><div class="kx-trig"><div class="kx-h">Would an agent pick this skill? <span>sample requests, one per line</span></div><textarea id="kx-r" rows="4" spellcheck="false"></textarea><div id="kx-p"></div><div id="kx-sug" class="kx-sug"></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> The pick score here is keyword overlap with a small synonym list, not a model's real choice. A paid-trial version would replay a set of labelled requests through the actual agent router to measure pick rate per skill, lint every SKILL.md in CI, check declared tools against the tool registry, and suggest description rewrites from the requests that missed.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this on every skill in CompanyOS?</h2>
+  <p>Happy to build the full version as a paid trial, or join Kortix as a forward deployed engineer.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Kortix%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/kortix">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Kortix, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Kortix.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>

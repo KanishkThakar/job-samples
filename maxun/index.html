@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Scrape-result checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Maxun: paste a JSON array of scraped rows and the expected fields; it flags missing or empty fields, type drift, duplicate rows and rows that are really page chrome such as “Load more”, and gives a quality score.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.mx{font-family:Geist,Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#1f2937}.mx-g{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}@media(max-width:860px){.mx-g{grid-template-columns:1fr}}.mx-in label{display:grid;gap:5px;font-size:13px;font-weight:600;margin-bottom:10px;color:#11181c}.mx-in small{font-weight:400;color:#6b7280}.mx-in input,.mx-in textarea{border:1px solid #e5e7eb;border-radius:10px;padding:9px 10px;font:12.5px/1.55 'Geist Mono',ui-monospace,Menlo,monospace;color:#1f2937;background:#fff;resize:vertical}.mx-in input:focus,.mx-in textarea:focus{outline:2px solid #ff00c3;border-color:transparent}.mx-e{color:#b42318;font-size:13px}.mx-out{background:#11181c;color:#fff;border-radius:14px;padding:16px}.mx-score{display:flex;gap:14px;align-items:center}.mx-ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none}.mx-ring div{width:76px;height:76px;border-radius:50%;background:#11181c;display:grid;place-content:center;text-align:center}.mx-ring b{font-size:24px}.mx-ring span{font-size:10px;color:#9ca3af;text-transform:uppercase;letter-spacing:.06em}.mx-sum{font-size:13px;line-height:1.6;color:#d1d5db}.mx-sum b{color:#fff}.mx-h{font-weight:600;font-size:14px;margin:12px 0 6px}.mx-out .mx-h{color:#fff}.mx-fill{display:grid;gap:6px}.mx-fr{display:grid;grid-template-columns:80px 1fr 46px;gap:8px;align-items:center;font-size:12.5px}.mx-fr code{font-family:'Geist Mono',monospace;color:#ff8ae0;background:transparent!important;padding:0!important}.mx-b{height:8px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden}.mx-b i{display:block;height:100%;background:#ff00c3}.mx-fr span:last-child{text-align:right;font-variant-numeric:tabular-nums}.mx-tw{overflow-x:auto;border:1px solid #e5e7eb;border-radius:12px;background:#fff}.mx-t{width:100%;border-collapse:collapse;font-size:12.5px}.mx-t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#6b7280;background:#f9fafb;padding:8px}.mx-t td{padding:7px 8px;border-top:1px solid #f3f4f6;vertical-align:top;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mx-t td.bad{background:#fff0fb;color:#a3007c}.mx-t td.iss{white-space:normal}.mx-t tr.drop td{color:#9ca3af;text-decoration:line-through}.mx-t tr.drop td.iss{text-decoration:none}.mx-tag{display:inline-block;font-size:10.5px;font-weight:600;border-radius:99px;padding:1px 7px;margin:0 3px 3px 0;background:#f3f4f6;color:#374151}.mx-tag.r{background:#ffe0f6;color:#a3007c}.mx-tag.ok{background:#e7f7ee;color:#137a43}.mx-cl summary{cursor:pointer;font-weight:600;color:#c4009a;margin-top:10px;font-size:13px}.mx-cl pre{background:#11181c!important;color:#e5e7eb!important;border-radius:10px;padding:10px!important;font:11.5px/1.5 'Geist Mono',monospace;max-height:260px;overflow:auto}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Maxun</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Maxun</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Web data quality · sample for Maxun</div>
+  <h1>The robot returned 12 rows. <em>How many are real products?</em></h1>
+  <p class="lede">Paste the rows a scraper returned and the fields you expect, with types. The checker flags each row: missing or empty fields, a price that arrived as text, duplicates of another row, and rows that are really page chrome (“Load more”, “Sponsored”, pagination). It gives a quality score and the cleaned rows you could ship to an API.</p>
+  <div class="btns"><a class="btn" href="#tool">Check the rows</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Missing, drifted, duplicated, or not data at all</h2>
+  <div style="margin-bottom:16px"><p>A scraper that “worked” can still return a list where some prices are text, one item appears twice, and the last row is the “Load more” button. Those slip into the API and break whatever reads it. Checking every run against an expected schema catches them before they ship.</p><p class="note"><b>Sample data:</b> the product rows below are made up for this demo (example.com URLs), with problems planted on purpose. Nothing here was scraped from any site, and nothing comes from Maxun or its users.</p></div>
+  <div class="tool"><div class="mx"><div class="mx-g"><div class="mx-in"><label>Expected fields <small>(name:type, ? = optional; types: string, number, url)</small><input id="mx-f"></label><label>Scraped rows (JSON array)<textarea id="mx-t" rows="17" spellcheck="false"></textarea></label><div id="mx-e" class="mx-e"></div></div><div class="mx-out"><div class="mx-score"><div class="mx-ring" id="mx-ring"></div><div id="mx-sum" class="mx-sum"></div></div><div class="mx-h">Field fill rate</div><div id="mx-fill" class="mx-fill"></div></div></div><div class="mx-h">Row by row</div><div class="mx-tw"><table class="mx-t"><thead id="mx-th"></thead><tbody id="mx-rows"></tbody></table></div><details class="mx-cl"><summary>Cleaned rows (JSON)</summary><pre id="mx-out"></pre></details></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This checks one pasted result against a typed field list. A paid-trial version would run the same checks after every robot run, keep a history per robot so a sudden drop in fill rate raises an alert, learn chrome patterns per site, coerce types with locale-aware parsing, and expose the quality score in the API response.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Client delivery</h3><div class="small">At Taiuo Tech I delivered projects for multiple US clients on FastAPI, Next.js and Expo / React Native, including skin-analysis workflows with local vision models and photo-quality gates.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this after every robot run?</h2>
+  <p>Happy to build the full version as a paid trial, or join Maxun as a software engineer for AI and web data.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Maxun%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/maxun">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Maxun, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Maxun.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
