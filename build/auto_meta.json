@@ -6884,5 +6884,20 @@
   ],
   "cta_h2": "Want this on real document queues?",
   "cta": "Happy to build the full version as a paid trial, or join Zapare as a Python software engineer."
+ },
+ "telradsol": {
+  "company": "Teleradiology Solutions",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J14"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "ocr",
+   "humangraph",
+   "stack"
+  ],
+  "cta_h2": "Want this before sign-off?",
+  "cta": "Happy to build the full version as a paid trial, or join Teleradiology Solutions."
  }
 }

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Radiology report structure checker · a job sample by Kanishk Thakar</title>
+<meta name="description" content="A job sample for Teleradiology Solutions: paste a made-up free-text radiology report; it splits it into clinical history, technique, findings and impression, flags missing sections and findings not echoed in the impression, and lists left/right words so a laterality mismatch stands out. Not a medical device; made-up data only.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>.tr{font-family:Lato,system-ui,-apple-system,'Segoe UI',sans-serif;color:#071836}.tr-warn{background:#071836;color:#fff;font-weight:700;font-size:13px;letter-spacing:.02em;padding:8px 12px;border-radius:6px;margin-bottom:12px;border-left:5px solid #1bbde4}.tr-g{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}@media(max-width:860px){.tr-g{grid-template-columns:1fr}}.tr-in{display:grid;gap:5px;font:700 15px Rajdhani,Lato,sans-serif;align-content:start}.tr-in textarea{font:13px/1.55 Lato,system-ui,sans-serif;border:1px solid #c8dcf1;border-radius:6px;padding:10px;background:#f7faff;color:#071836;resize:vertical}.tr-in textarea:focus{outline:2px solid #1bbde4;border-color:transparent}.tr-out{background:#fff;border:1px solid #c8dcf1;border-top:4px solid #1bbde4;border-radius:6px;padding:14px;min-width:0}.tr-k{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tr-k div{flex:1;min-width:80px;background:#e1f0ff;border-radius:6px;padding:7px 10px}.tr-k b{display:block;font:700 22px Rajdhani,sans-serif}.tr-k span{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#38506f}.tr-k .bad{background:#fde8e8}.tr-k .bad b{color:#b42318}.tr-f{display:grid;gap:6px;margin-bottom:8px}.tr-f div{font-size:13px;padding:7px 10px;border-radius:5px;border-left:4px solid #b42318;background:#fdf1f1}.tr-f div.warn{border-color:#d98a00;background:#fff7e6}.tr-f div.ok{border-color:#1a8a5a;background:#ecf8f2}.tr-h{font:700 16px Rajdhani,Lato,sans-serif;margin:12px 0 6px;color:#071836}.tr-s{display:flex;gap:6px;flex-wrap:wrap}.tr-s span{font-size:12px;border-radius:99px;padding:3px 10px;background:#e1f0ff;color:#071836}.tr-s span.miss{background:#fde8e8;color:#b42318;text-decoration:line-through}.tr-t{width:100%;border-collapse:collapse;font-size:13px}.tr-t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#38506f;padding:5px 8px;border-bottom:1px solid #c8dcf1}.tr-t td{padding:6px 8px;border-bottom:1px solid #eef4fb}.tr-t tr.mm{background:#fdf1f1}.tr-t tr.mm td:last-child{color:#b42318;font-weight:700}.tr-w{font-size:12px;line-height:1.9}.tr-w span{display:inline-block;border-radius:4px;padding:0 6px;margin:0 4px 4px 0;background:#f1f1f1}.tr-w span.L{background:#e1f0ff}.tr-w span.R{background:#fff0d9}.tr-w small{color:#38506f}</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span><b>Job sample for Teleradiology Solutions</b> · by Kanishk Thakar</span><span>Not made by or affiliated with Teleradiology Solutions</span></div></div>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Report QA · sample for Teleradiology Solutions</div>
+  <h1>Right lower zone in the findings, left in the impression. <em>Would you catch it at 3 a.m.?</em></h1>
+  <p class="lede">Paste a free-text radiology report. The checker splits it into clinical history, technique, findings and impression, flags a missing section, flags abnormal findings the impression never mentions, and lines up every left and right word by finding so a side mismatch is obvious.</p>
+  <div class="btns"><a class="btn" href="#tool">Try the checker</a></div>
+</header>
+
+
+
+<section id="tool">
+  <div class="label">For the work itself</div>
+  <h2>Four sections, every side checked</h2>
+  <div style="margin-bottom:16px"><p><b>Not a medical device. Made-up data only.</b> This is a text-structure demo for software engineering, not a clinical tool. It must not be used with real patient reports or to support any diagnosis.</p><p>Laterality errors and findings that never reach the impression are among the easiest report errors to make and the easiest to check with software before sign-off. This miniature runs those checks on the text alone.</p><p class="note"><b>Sample data:</b> the chest X-ray report below is invented for this demo, with one left/right mismatch planted on purpose. It describes no real patient. Nothing here comes from Teleradiology Solutions or its clients.</p></div>
+  <div class="tool"><div class="tr"><div class="tr-warn">Not a medical device · made-up data only · do not paste real patient reports</div><div class="tr-g"><label class="tr-in">Report text (made up)<textarea id="tr-t" rows="17" spellcheck="false"></textarea></label><div class="tr-out"><div class="tr-k" id="tr-k"></div><div id="tr-f" class="tr-f"></div><div class="tr-h">Sections found</div><div id="tr-s" class="tr-s"></div><div class="tr-h">Left / right by finding</div><table class="tr-t"><thead><tr><th>Finding</th><th>Findings say</th><th>Impression says</th><th></th></tr></thead><tbody id="tr-l"></tbody></table><div class="tr-h">Every side word</div><div id="tr-w" class="tr-w"></div></div></div></div></div>
+  <div class="callout warn" style="margin-top:16px"><b>Limits, honestly:</b> This works on section headings, a short list of finding terms and side words in plain English. A paid-trial version would use a proper clinical NLP pipeline with negation detection, map terms to a vocabulary such as RadLex, check the side against the order and DICOM laterality tags, and run as a pre-sign-off check inside the reporting workflow.</div>
+</section>
+
+<section id="me">
+  <div class="label">Who made this</div>
+  <h2>Why I would be useful here</h2>
+  <p class="lede" style="font-size:17px">I'm Kanishk Thakar, a Data Science student in Mumbai and co-founder/CFO of Soul Yatri.</p>
+  <div class="grid2" style="margin-top:16px"><div class="card"><h3>Document pipelines with evidence</h3><div class="small">I built NyayaLens OCR pipelines (PaddleOCR, Tesseract, OpenCV, FastAPI) that keep evidence for human review.</div></div><div class="card"><h3>Agents that act</h3><div class="small">I built Human Graph, a local agent on Ollama and Playwright that runs browser and file actions with approvals.</div></div><div class="card"><h3>Backend stack</h3><div class="small">I work in Python, FastAPI and PostgreSQL, alongside TypeScript, React and Next.js.</div></div><div class="card"><h3>Remote, from Mumbai</h3><div class="small">I can join immediately, and I'm open to a paid trial, part-time, full-time or internship role.</div></div></div>
+</section>
+
+<section id="next">
+  <h2>Want this before sign-off?</h2>
+  <p>Happy to build the full version as a paid trial, or join Teleradiology Solutions.</p>
+  <div class="btns"><a class="btn" href="mailto:kanishkthakar15@gmail.com?subject=Teleradiology Solutions%20job%20sample">kanishkthakar15@gmail.com</a><a class="btn ghost" href="https://github.com/KanishkThakar/job-samples/tree/main/telradsol">This page's code</a><a class="btn ghost" href="https://kanishk-thakar-portfolio.vercel.app">Portfolio</a></div>
+</section>
+</div>
+<footer><div class="wrap">A job sample from Kanishk Thakar for Teleradiology Solutions, made with AI coding tools.  All test data on this page is synthetic. Not affiliated with Teleradiology Solutions.</div></footer>
+<script src="tool.js"></script>
+<script>
+
+</script>
+</body>
+</html>
