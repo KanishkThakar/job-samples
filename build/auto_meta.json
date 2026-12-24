@@ -6763,5 +6763,21 @@
   ],
   "cta_h2": "Want this across real engines?",
   "cta": "Happy to build the full version as a paid trial, or join Aiso as a full stack software engineer."
+ },
+ "idatalytics": {
+  "company": "iDatalytics",
+  "me": " I am a Data Science student in Mumbai and co-founder/CFO of Soul Yatri. I built Human Graph, an agent for browser and file actions with action-bound approvals using Playwright, and hold a RAG Systems and Agentic Workflows certification.",
+  "entries": [
+   "J8"
+  ],
+  "checked": "23 Dec 2026",
+  "facts": [
+   "humangraph",
+   "voice",
+   "rag",
+   "taiuo"
+  ],
+  "cta_h2": "Want this on your RAG pipelines?",
+  "cta": "Happy to build the full version as a paid trial, or join iDatalytics as an Applied AI Engineer."
  }
 }
