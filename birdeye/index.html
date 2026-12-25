@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Voice-call replay and debugger: a demo for Birdeye · sample by Kanishk Thakar</title>
+<style>
+:root{--b:#1a6cf0;--bd:#0b3d91;--ink:#16213a;--mut:#5a6478;--line:#e3e8f0;--soft:#f3f7ff;--red:#d93025;--amb:#b26a00;--grn:#188038}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.5}
+.top{background:var(--bd);color:#fff;font-size:13px;padding:8px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 20px}
+.kick{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--b)}
+h1{font-size:clamp(26px,3.6vw,38px);line-height:1.15;margin:8px 0}.lede{max-width:820px;color:var(--mut)}
+.card{border:1px solid var(--line);border-radius:14px;background:#fff;padding:14px;box-shadow:0 1px 3px rgba(20,40,90,.05)}
+.ctl{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:20px 0 14px}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--b);color:#fff;font-weight:700;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}.btn.g{background:#fff;color:var(--b);border:1px solid var(--b)}
+#scrub{flex:1;min-width:220px;accent-color:var(--b)}#clock{font-variant-numeric:tabular-nums;font-weight:700;min-width:110px}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}@media(max-width:900px){.g3{grid-template-columns:1fr}}.scroll{max-height:640px;overflow:auto}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:0 0 10px}
+.turn{border-left:4px solid var(--line);padding:6px 10px;margin-bottom:8px;border-radius:0 8px 8px 0;opacity:.35;transition:opacity .15s}
+.turn.on{opacity:1}.turn.now{background:var(--soft)}.turn.c{border-left-color:#8a94a8}.turn.a{border-left-color:var(--b)}
+.turn .h{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}.turn .h b{color:var(--ink);text-transform:uppercase;letter-spacing:.06em}
+.lat{font-size:12px;margin-top:3px;font-variant-numeric:tabular-nums}.lat.ok{color:var(--grn)}.lat.slow{color:var(--red);font-weight:700}
+.cut{font-size:12px;color:var(--amb);font-weight:700}
+svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.act{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden;opacity:.3}.act.on{opacity:1}
+.act .h{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;background:var(--soft);font-size:13px;font-weight:700}
+.act.fail .h{background:#fdecea}.pill{font-size:11px;border-radius:99px;padding:1px 8px;color:#fff;background:var(--grn)}.act.fail .pill{background:var(--red)}
+.act pre{margin:0;padding:8px 10px;font:11.5px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;word-break:break-word;background:#fff;color:var(--ink)}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.sum div{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px}.sum b{display:block;font-size:20px}
+.src{font-size:12.5px;color:var(--mut);margin-top:18px;max-width:900px}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:18px 20px;text-align:center}
+</style></head><body>
+<div class="top"><b>Demo for Birdeye, made with AI coding tools, not affiliated</b><span>Unofficial sample by Kanishk Thakar · all call data is made up</span></div>
+<div class="wrap">
+<div class="kick">Forward-deployed voice AI · call debugger</div>
+<h1>Replay one front-desk call, turn by turn.</h1>
+<p class="lede">A made-up call to a made-up dental clinic, "Maple Grove Dental (sample)". Scrub through it to see the transcript, the speech pipeline events (STT partial and final, end-of-turn, TTS start and stop, one barge-in) and every action the agent called. Each agent turn shows its response latency, from the caller's final STT result to the first TTS audio. Turns over 1 s are flagged.</p>
+<div class="ctl"><button class="btn" id="play" type="button">▶ Play</button><input id="scrub" type="range" min="0" max="39000" step="50" value="39000"><span id="clock"></span><button class="btn g" id="next" type="button">Next event ›</button></div>
+<div class="card"><h2>Timeline</h2><svg id="tl" viewBox="0 0 1000 300"></svg>
+<div class="legend"><span><i style="background:#8a94a8"></i>caller speech</span><span><i style="background:#a9c5ff"></i>STT partial</span><span><i style="background:#1a6cf0"></i>STT final</span><span><i style="background:#16213a"></i>end of turn</span><span><i style="background:#1a6cf0;opacity:.75"></i>TTS playing</span><span><i style="background:#b26a00"></i>barge-in cut</span><span><i style="background:#188038"></i>action ok</span><span><i style="background:#d93025"></i>action failed</span></div>
+<div class="sum" id="sum"></div></div>
+<div class="g3">
+<div class="card"><h2>Transcript (sample)</h2><div id="tx" class="scroll"></div></div>
+
+<div class="card"><h2>Agent actions (webhook payloads, sample)</h2><div id="acts" class="scroll"></div></div>
+</div>
+<p class="src">Everything here is made-up sample data: the clinic, the caller, the times, the payloads and the tool names. It shows how I would debug a voice agent's call log. It says nothing about how Birdeye's own agents work. No audio is used; times are in milliseconds from call start.</p>
+<div class="row"><a class="btn" href="mailto:kanishkthakar15@gmail.com">kanishkthakar15@gmail.com</a><a class="btn g" href="https://kanishkthakar.github.io/portfolio/">Portfolio</a></div>
+</div>
+<footer>An unofficial sample from Kanishk Thakar. Demo made with AI coding tools. Not affiliated with Birdeye.</footer>
+<script>
+const END=39000;
+// who, start, end, text, sttFinal (caller), eot (caller), partials (caller), cutAt (agent barge-in)
+const T=[
+{w:'a',s:0,e:3200,t:"Thanks for calling Maple Grove Dental. This is the virtual front desk. How can I help today?"},
+{w:'c',s:3800,e:7400,t:"Hi, I need a cleaning, sometime next week if possible.",p:[4600,5500,6400,7200],f:7550,eot:7850},
+{w:'a',s:8450,e:14200,t:"Sure. Next week I have Tuesday at 10:30 AM or Thursday at 4:15 PM. Which works better?"},
+{w:'c',s:14800,e:16900,t:"Thursday works.",p:[15600,16500],f:17050,eot:17300},
+{w:'a',s:18450,e:24000,cut:22080,t:"You're booked for Thursday at 4:15 PM with Dr. Rao. I'll text you a confirmation. Can I also check your insurance before the visit—",said:"You're booked for Thursday at 4:15 PM with Dr. Rao. I'll text you a confirmation. Can I also check your insur—"},
+{w:'c',s:21900,e:25600,t:"Oh, sorry, yes. It's Delta Dental, member ID on the card ends 4417. Can you check that?",p:[22700,23600,24500,25400],f:25750,eot:26000,barge:true},
+{w:'a',s:26500,e:27700,t:"One moment while I check that."},
+{w:'a',s:28300,e:33500,t:"I couldn't verify your insurance just now. A team member will call you back today to confirm it. Your Thursday booking stays in place."},
+{w:'c',s:34100,e:35300,t:"Okay, thanks.",p:[34800],f:35450,eot:35700},
+{w:'a',s:36300,e:38800,t:"You're welcome. See you Thursday. Goodbye!"}];
+const A=[
+{n:'check_slots',s:7900,e:8300,ok:true,req:{service:"cleaning",window:"next_week",location:"sample-clinic-01"},res:{status:200,slots:["Tue 10:30","Thu 16:15"]}},
+{n:'book_appointment',s:17350,e:18300,ok:true,req:{service:"cleaning",slot:"Thu 16:15",provider:"Dr. Rao (sample)",caller:"+91-XXXXX-X0000 (fake)"},res:{status:201,booking_id:"bk_demo_0042"}},
+{n:'send_sms_confirmation',s:18350,e:18700,ok:true,req:{to:"+91-XXXXX-X0000 (fake)",template:"booking_confirmed",booking_id:"bk_demo_0042"},res:{status:202,queued:true}},
+{n:'insurance_verify',s:26050,e:28050,ok:false,req:{payer:"Delta Dental",member_id_last4:"4417",booking_id:"bk_demo_0042"},res:{status:504,error:"payer_timeout",after_ms:2000},fb:"fallback: say 'a team member will call you back', create callback task"},
+{n:'create_callback_task',s:28100,e:28250,ok:true,req:{reason:"insurance_verify_failed",booking_id:"bk_demo_0042",due:"today"},res:{status:201,task_id:"cb_demo_007"}}];
+// latency: first agent turn after each caller final
+T.forEach((x,i)=>{if(x.w!=='c')return;const nx=T.slice(i+1).find(y=>y.w==='a'&&y.s>x.f);if(nx&&!nx.lat)nx.lat=nx.s-x.f;});
+const fmt=ms=>{const s=Math.round(ms/100)/10;return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')};
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const X=ms=>40+ms/END*950;
+const lanes=['Caller','STT','Turn','TTS','Actions'];
+function drawTL(now){let h='';
+ lanes.forEach((l,i)=>{const y=20+i*48;h+=`<text x="0" y="${y+18}" font-size="11" fill="#5a6478">${l}</text><line x1="40" x2="990" y1="${y+34}" y2="${y+34}" stroke="#e3e8f0"/>`});
+ for(let s=0;s<=END;s+=5000)h+=`<text x="${X(s)}" y="268" font-size="10" fill="#5a6478" text-anchor="${s===0?'start':'middle'}">${s/1000}s</text>`;
+ T.forEach(x=>{if(x.w==='c'){h+=`<rect x="${X(x.s)}" y="24" width="${X(x.e)-X(x.s)}" height="22" rx="3" fill="#8a94a8"/>`;
+   x.p.forEach(p=>h+=`<rect x="${X(p)-1}" y="76" width="3" height="18" fill="#a9c5ff"/>`);
+   h+=`<path d="M${X(x.f)} 70l7 15-7 15-7-15z" fill="#1a6cf0"/><rect x="${X(x.eot)-1.5}" y="120" width="3" height="24" fill="#16213a"/>`;}
+  else{const e=x.cut||x.e;h+=`<rect x="${X(x.s)}" y="172" width="${X(e)-X(x.s)}" height="22" rx="3" fill="#1a6cf0" opacity=".75"/>`;
+   if(x.cut){h+=`<line x1="${X(x.cut)}" x2="${X(x.cut)}" y1="10" y2="200" stroke="#b26a00" stroke-width="2" stroke-dasharray="4 3"/><text x="${X(x.cut)+4}" y="166" font-size="10.5" fill="#b26a00" font-weight="700">barge-in: TTS cut ${x.cut-21900} ms</text>`;}
+   if(x.lat!=null){const sl=x.lat>1000;h+=`<text x="${X(x.s)}" y="210" font-size="10" fill="${sl?'#d93025':'#188038'}" font-weight="${sl?700:400}">${x.lat} ms</text>`;}}});
+ A.forEach(a=>h+=`<rect x="${X(a.s)}" y="222" width="${Math.max(4,X(a.e)-X(a.s))}" height="16" rx="3" fill="${a.ok?'#188038':'#d93025'}"><title>${a.n}</title></rect>`);
+ h+=`<rect x="${X(now)-1}" y="10" width="2" height="245" fill="#d93025"/>`;
+ document.getElementById('tl').innerHTML=h;}
+function render(){const now=+scrub.value;document.getElementById('clock').textContent=fmt(now)+' / '+fmt(END);
+ document.getElementById('tx').innerHTML=T.map(x=>{const on=now>=x.s,cur=on&&now<=(x.cut||x.e);
+  const txt=x.cut&&now>=x.cut?x.said:x.t;let m='';
+  if(x.lat!=null)m+=`<div class="lat ${x.lat>1000?'slow':'ok'}">Latency ${x.lat} ms${x.lat>1000?' · over 1 s':''}</div>`;
+  if(x.cut)m+=`<div class="cut">TTS cut at ${fmt(x.cut)}, ${x.cut-21900} ms after caller speech began</div>`;
+  if(x.barge)m+=`<div class="cut">Barge-in: caller spoke over the agent</div>`;
+  return `<div class="turn ${x.w}${on?' on':''}${cur?' now':''}"><div class="h"><b>${x.w==='c'?'Caller':'Agent'}</b><span>${fmt(x.s)}–${fmt(x.cut||x.e)}</span></div>${esc(txt)}${m}</div>`}).join('');
+ document.getElementById('acts').innerHTML=A.map(a=>`<div class="act${a.ok?'':' fail'}${now>=a.s?' on':''}"><div class="h"><span>${a.n}</span><span class="pill">${now<a.e?(now>=a.s?'running':'pending'):(a.ok?'ok':'failed')}</span></div><pre>${esc(JSON.stringify({event:"tool_call",tool:a.n,at_ms:a.s,duration_ms:a.e-a.s,request:a.req,response:now>=a.e?a.res:"(waiting)"},null,1))}${a.fb&&now>=a.e?'\n'+esc(a.fb):''}</pre></div>`).join('');
+ const lats=T.filter(x=>x.lat!=null),slow=lats.filter(x=>x.lat>1000);
+ document.getElementById('sum').innerHTML=`<div><b>${lats.length}</b>agent replies timed</div><div><b>${Math.round(lats.reduce((a,x)=>a+x.lat,0)/lats.length)} ms</b>mean latency</div><div><b style="color:#d93025">${slow.length}</b>over 1 s</div><div><b>180 ms</b>barge-in cut</div><div><b style="color:#d93025">1</b>failed action, fell back</div>`;
+ drawTL(now);}
+const scrub=document.getElementById('scrub');scrub.oninput=render;
+const evs=[...new Set([...T.flatMap(x=>[x.s,x.cut||x.e,x.f,x.eot].filter(v=>v!=null)),...A.flatMap(a=>[a.s,a.e])])].sort((a,b)=>a-b);
+document.getElementById('next').onclick=()=>{stop();const n=evs.find(v=>v>+scrub.value);scrub.value=n==null?0:n;render();};
+let tm=null;const pb=document.getElementById('play');
+function stop(){clearInterval(tm);tm=null;pb.textContent='▶ Play';}
+pb.onclick=()=>{if(tm)return stop();if(+scrub.value>=END)scrub.value=0;pb.textContent='❚❚ Pause';tm=setInterval(()=>{scrub.value=Math.min(END,+scrub.value+200);render();if(+scrub.value>=END)stop();},50);};
+render();
+</script>
+</body></html>
